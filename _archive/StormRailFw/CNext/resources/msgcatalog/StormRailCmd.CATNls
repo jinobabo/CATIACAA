@@ -1,0 +1,5 @@
+StormRailCmd.stFrom.Message = "From Point 를 선택하세요";
+StormRailCmd.stTo.Message = "To Point 를 선택하세요";
+StormRailCmd.stWall.Message = "Storm Rail 을 붙일 벽면을 선택하세요";
+StormRailCmd.stOpp.Message = "반대 면을 선택하거나 [건너뛰기]를 누르세요";
+StormRailCmd.stItem.Message = "간섭 Item 을 선택하고 [확인]을 누르세요";
