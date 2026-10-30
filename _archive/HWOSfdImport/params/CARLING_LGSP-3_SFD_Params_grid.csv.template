@@ -1,0 +1,3 @@
+axis,name,position
+# 프레임/종통재/갑판 Grid 정의 (AVEVA Frame/Longitudinal Table에서 작성)
+# 예) X,FR45,26100   Y,LP12,8000   Z,DK3,14550

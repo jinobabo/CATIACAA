@@ -1,0 +1,10 @@
+[BEGIN] open SFD context (SRS simulated from grid file)
+[PANEL] temporary support on Z=14550.0 (n=0,0,1) t=10.0
+[STIFF] CARLING_LGSP-3_001   FB  FB100x10               on SUP_Z=14550.0                web(0,0,-1) flg(0,0,0) WEB_CENTER
+        OnCurve: reference = DMS(SUP_Z=14550.0), curve = line P0(26120.0,7360.0,14550.0) P1(26120.0,8268.0,14550.0)
+[STIFF] CARLING_LGSP-3_002   FB  FB100x10               on SUP_Z=14550.0                web(0,0,-1) flg(0,0,0) WEB_CENTER
+        OnCurve: reference = DMS(SUP_Z=14550.0), curve = line P0(26120.0,8280.0,14550.0) P1(26120.0,9188.0,14550.0)
+[STIFF] CARLING_LGSP-3_003   FB  FB100x10               on SUP_Z=14550.0                web(0,0,-1) flg(0,0,0) WEB_CENTER
+        OnCurve: reference = DMS(SUP_Z=14550.0), curve = line P0(26120.0,9200.0,14550.0) P1(26120.0,10108.0,14550.0)
+[END] rollback/dry-run
+SUMMARY total=3 created=3 skipped=0 failed=0 supports(fromPlates=0 created=1 found=0) planes(srs=0 abs=0) stiffeners(surfsurf=0 oncurve=3)

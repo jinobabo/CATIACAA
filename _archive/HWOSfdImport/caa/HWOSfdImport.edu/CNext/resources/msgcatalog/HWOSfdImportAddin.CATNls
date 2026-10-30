@@ -1,0 +1,4 @@
+HWOSfdImportTlb.Title = "HWO SFD Import";
+HWOStepCheckStr.Title = "Check STEP model";
+HWOSfdStepStr.Title   = "SFD from STEP model";
+HWOSddStepStr.Title   = "SDD from STEP model";

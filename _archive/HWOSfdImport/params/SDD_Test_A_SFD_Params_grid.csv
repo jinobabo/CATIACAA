@@ -1,0 +1,9 @@
+axis,name,position,family,index,spacing,base,srs_name
+# srs_name = SFD Space Reference System plane (LONG.n / CROSS.n / DECK.n). Empty -> resolved in CATIA by coordinate, else absolute plane
+Y,L.-18,-10800,L,-18,600,0,LONG.-18
+Y,L.4,2400,L,4,600,0,LONG.4
+Y,L.9,5400,L,9,600,0,LONG.9
+Y,L.14,8400,L,14,600,0,LONG.14
+Y,L.17,10200,L,17,600,0,LONG.17
+Y,L.18,10800,L,18,600,0,LONG.18
+Z,DECK_Z8500,8500,DECK_Z8500,0,0,8500,

@@ -1,0 +1,20 @@
+grid: params/SDD_Test_A_SFD_Params_grid.csv
+target: SDD (PANEL)
+[BEGIN] SDD root product (CATISddUseProductFactoryExt on root occurrence); SRS product = root part (simulated from grid)
+        absolute planes / trace lines -> 3D shape product 'HWO_SDD_Ref'
+[PLANE] HWO_REF_X=15600.0 (absolute reference plane)
+[PLANE] HWO_REF_X=34200.0 (absolute reference plane)
+[PRODUCT Panel] Deck spn-49692105-00003356 CreateProductPanel -> GetPanel
+        SetCategory(Panel) SetName(Deck spn-49692105-00003356) | SetSupport(HWO_REF Z=8500.0, ctx=HWO_SDD_Ref, ctx=this product) | Material on product: STEEL (TBD)
+        thickness 20.0, throw(0,0,1) | limits (ctx each): SRS_LONG.-18 SRS_LONG.18 HWO_REF_X=15600.0 HWO_REF_X=34200.0
+        LimitDetailLevel=Coarse | CATISddUsePlatesMngt::Run()
+[PRODUCT Stiffener] DkLStf-L.17        T   T292.1x320x23.1/41.4 root->AddStiffener -> GetStiffener | material on product
+        SurfSurf: First=(SDD_Deck spn-49692105-00003356 function, SDD_Deck spn-49692105-00003356 product) Second=(LONG.17, SRS product) offset 0.0 | limits: ExplicitLimits() from support plate
+[PRODUCT Stiffener] DkLStf-L.14        FB  FB160x10             root->AddStiffener -> GetStiffener | material on product
+        SurfSurf: First=(SDD_Deck spn-49692105-00003356 function, SDD_Deck spn-49692105-00003356 product) Second=(LONG.14, SRS product) offset 0.0 | limits: ExplicitLimits() from support plate
+[PRODUCT Stiffener] DkLStf-L.9         HP  HP200x12             root->AddStiffener -> GetStiffener | material on product
+        SurfSurf: First=(SDD_Deck spn-49692105-00003356 function, SDD_Deck spn-49692105-00003356 product) Second=(LONG.9, SRS product) offset 0.0 | limits: ExplicitLimits() from support plate
+[PRODUCT Stiffener] DkLStf-L.4         L   L200x90x10/10        root->AddStiffener -> GetStiffener | material on product
+        SurfSurf: First=(SDD_Deck spn-49692105-00003356 function, SDD_Deck spn-49692105-00003356 product) Second=(LONG.4, SRS product) offset 0.0 | limits: ExplicitLimits() from support plate
+[END] rollback/dry-run (SDD: UpdateAll(root))
+SUMMARY total=5 created=5 skipped=0 failed=0 supports(fromPlates=1 created=0 found=0) planes(srs=6 abs=2) stiffeners(surfsurf=4 oncurve=0)

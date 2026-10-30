@@ -1,0 +1,3 @@
+CARLING_LGSP-3_001             FB100x10                 max dev   0.000 mm  OK
+CARLING_LGSP-3_002             FB100x10                 max dev   0.000 mm  OK
+CARLING_LGSP-3_003             FB100x10                 max dev   0.000 mm  OK

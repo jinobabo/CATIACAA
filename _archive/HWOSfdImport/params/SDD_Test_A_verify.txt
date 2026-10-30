@@ -1,0 +1,5 @@
+Deck spn-49692105-00003356     PLATE t20                max dev   0.000 mm  OK
+DkLStf-L.17                    T292.1x320x23.1/41.4     max dev   0.000 mm  OK
+DkLStf-L.14                    FB160x10                 max dev   0.000 mm  OK
+DkLStf-L.9                     HP200x12                 max dev   0.002 mm  OK
+DkLStf-L.4                     L200x90x10/10            max dev   0.000 mm  OK

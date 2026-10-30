@@ -1,0 +1,12 @@
+member_id,action,result,object_id,message
+"-","BEGIN",OK,"CTX",""
+"CARLING_LGSP-3_001","CREATE_SUPPORT Z=14550.0",OK,"SUP_Z=14550.0",""
+"CARLING_LGSP-3_001","CREATE_STIFFENER FB100x10 on SUP_Z=14550.0 [on curve, absolute trace]",OK,"CARLING_LGSP-3_001",""
+"CARLING_LGSP-3_002","CREATE_STIFFENER FB100x10 on SUP_Z=14550.0 [on curve, absolute trace]",OK,"CARLING_LGSP-3_002",""
+"CARLING_LGSP-3_003","CREATE_STIFFENER FB100x10 on SUP_Z=14550.0 [on curve, absolute trace]",OK,"CARLING_LGSP-3_003",""
+"DUP-FB_001","CREATE_SUPPORT Z=20000.0",OK,"SUP_Z=20000.0",""
+"DUP-FB_001","CREATE_STIFFENER FB120x12 on SUP_Z=20000.0 [on curve, absolute trace]",OK,"DUP-FB_001",""
+"DUP-FB_002","CREATE_STIFFENER FB120x12 on SUP_Z=20000.0 [on curve, absolute trace]",OK,"DUP-FB_002",""
+"WEDGE-ENDCUT","VALIDATE",FAIL,"","REVIEW member (non-box solid) - manual modelling"
+"FILLET-FB","VALIDATE",FAIL,"","REVIEW member (non-box solid) - manual modelling"
+"-","END (dry-run)",OK,"CTX",""

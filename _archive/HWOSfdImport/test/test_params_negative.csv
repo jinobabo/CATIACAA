@@ -1,0 +1,6 @@
+member_id,source_name,member_type,section,thickness,height,length,length_axis,thickness_axis,height_axis,p0_x,p0_y,p0_z,p1_x,p1_y,p1_z,web_dx,web_dy,web_dz,plane_nx,plane_ny,plane_nz,plane_offset,u_axis,u_min,u_max,v_axis,v_min,v_max,support_ref,grid_ref,material,grade,status,note
+OK1,OK1,STIFFENER,FB100x10,10,100,908,Y,X,Z,26120,7360,14550,26120,8268,14550,0,0,-1,,,,,,,,,,,,,,,OK,
+BADLEN,BADLEN,STIFFENER,FB100x10,10,100,900,Y,X,Z,26120,7360,14550,26120,8268,14550,0,0,-1,,,,,,,,,,,,,,,OK,
+BADWEB,BADWEB,STIFFENER,FB100x10,10,100,908,Y,X,Z,26120,7360,14550,26120,8268,14550,0,1,0,,,,,,,,,,,,,,,OK,
+PL1,PL1,PLATE,,12,800,1500,Y,X,Z,,,,,,,,,,1,0,0,26000,Y,7000,8500,Z,13750,14550,,,,,OK,
+RV1,RV1,REVIEW,,10,100,908,,,,,,,,,,,,,,,,,,,,,,,,,,,REVIEW,

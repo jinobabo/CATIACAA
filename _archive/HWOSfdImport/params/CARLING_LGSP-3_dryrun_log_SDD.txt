@@ -1,0 +1,12 @@
+target: SDD (PANEL)
+[BEGIN] SDD root product (CATISddUseProductFactoryExt on root occurrence); SRS product = root part (simulated from grid)
+        absolute planes / trace lines -> 3D shape product 'HWO_SDD_Ref'
+[PRODUCT PANEL] temporary support on Z=14550.0 t=10.0
+[PRODUCT Stiffener] CARLING_LGSP-3_001 FB  FB100x10             root->AddStiffener -> GetStiffener | material on product
+        OnCurve: Reference=(SUP_Z=14550.0 function, product) Curve=(line in HWO_SDD_Ref) P0(26120,7360,14550) P1(26120,8268,14550) | length = trace (temporary support, no ExplicitLimits)
+[PRODUCT Stiffener] CARLING_LGSP-3_002 FB  FB100x10             root->AddStiffener -> GetStiffener | material on product
+        OnCurve: Reference=(SUP_Z=14550.0 function, product) Curve=(line in HWO_SDD_Ref) P0(26120,8280,14550) P1(26120,9188,14550) | length = trace (temporary support, no ExplicitLimits)
+[PRODUCT Stiffener] CARLING_LGSP-3_003 FB  FB100x10             root->AddStiffener -> GetStiffener | material on product
+        OnCurve: Reference=(SUP_Z=14550.0 function, product) Curve=(line in HWO_SDD_Ref) P0(26120,9200,14550) P1(26120,10108,14550) | length = trace (temporary support, no ExplicitLimits)
+[END] rollback/dry-run (SDD: UpdateAll(root))
+SUMMARY total=3 created=3 skipped=0 failed=0 supports(fromPlates=0 created=1 found=0) planes(srs=0 abs=0) stiffeners(surfsurf=0 oncurve=3)

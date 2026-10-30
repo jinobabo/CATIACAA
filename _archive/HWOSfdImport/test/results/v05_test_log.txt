@@ -1,0 +1,52 @@
+=== SDD_Test_A (synthetic B-Rep rebuilt from v03 CSV + edge cases)
+9 solids -> SDD_Test_A.brep
+  grid -> SDD_Test_A_cpp_grid.csv
+  solids 9 : PLATE 1  STIFFENER 6  REVIEW 2
+  Deck spn-49692105-00003356         PLATE                                           
+  DkLStf-L.17                        STIFFENER T292.1x320x23.1/41.4       WEB_FACE   Deck spn-49692105-00003356
+  DkLStf-L.14                        STIFFENER FB160x10                   WEB_FACE   Deck spn-49692105-00003356
+  DkLStf-L.9                         STIFFENER HP200x12                   WEB_FACE   Deck spn-49692105-00003356
+  DkLStf-L.4                         STIFFENER L200x90x10/10              WEB_FACE   Deck spn-49692105-00003356
+  DUP-FB_001                         STIFFENER FB120x12                   WEB_CENTER SUPPORT_Z20000
+  DUP-FB_002                         STIFFENER FB120x12                   WEB_CENTER SUPPORT_Z20000
+  WEDGE-ENDCUT                       REVIEW                                          
+  FILLET-FB                          REVIEW                                          
+  [parity] C++ params == Python params (byte-identical)
+  [parity] C++ grid == Python grid (byte-identical)
+  [round-trip vs v03 CSV]
+    DkLStf-L.17                    fillet_radii     ref='12.7'                       cand=''
+    DkLStf-L.9                     fillet_radii     ref='8'                          cand=''
+    DkLStf-L.4                     fillet_radii     ref='7 14'                       cand=''
+    5 reference rows, 3 differences
+  [dry-run SFD, grid = recognized _grid.csv]
+    SUMMARY total=9 created=7 skipped=2 failed=0 supports(fromPlates=1 created=1 found=0) planes(srs=6 abs=2) stiffeners(surfsurf=4 oncurve=2)
+  [dry-run SDD, grid = recognized _grid.csv]
+    SUMMARY total=9 created=7 skipped=2 failed=0 supports(fromPlates=1 created=1 found=0) planes(srs=6 abs=2) stiffeners(surfsurf=4 oncurve=2)
+=== CARLING_LGSP-3 (synthetic B-Rep rebuilt from v03 CSV + edge cases)
+7 solids -> CARLING_LGSP-3.brep
+  solids 7 : PLATE 0  STIFFENER 5  REVIEW 2
+  CARLING_LGSP-3_001                 STIFFENER FB100x10                   WEB_CENTER SUPPORT_Z14550
+  CARLING_LGSP-3_002                 STIFFENER FB100x10                   WEB_CENTER SUPPORT_Z14550
+  CARLING_LGSP-3_003                 STIFFENER FB100x10                   WEB_CENTER SUPPORT_Z14550
+  DUP-FB_001                         STIFFENER FB120x12                   WEB_CENTER SUPPORT_Z20000
+  DUP-FB_002                         STIFFENER FB120x12                   WEB_CENTER SUPPORT_Z20000
+  WEDGE-ENDCUT                       REVIEW                                          
+  FILLET-FB                          REVIEW                                          
+  [parity] C++ params == Python params (byte-identical)
+  [round-trip vs v03 CSV]
+    3 reference rows, 0 differences
+  [dry-run SFD]
+    SUMMARY total=7 created=5 skipped=2 failed=0 supports(fromPlates=0 created=2 found=0) planes(srs=0 abs=0) stiffeners(surfsurf=0 oncurve=5)
+  [dry-run SDD]
+    SUMMARY total=7 created=5 skipped=2 failed=0 supports(fromPlates=0 created=2 found=0) planes(srs=0 abs=0) stiffeners(surfsurf=0 oncurve=5)
+=== mock CGM extractor
+  one solid per CATVolume                                    OK
+  6 faces                                                    OK
+  each loop = 4 distinct corners (reversed uses handled)     OK
+  all faces planar                                           OK
+  consecutive loop points differ                             OK
+  box translated by occurrence position                      OK
+  recognized as FB100x10                                     OK
+  MOCK EXTRACTOR TEST OK
+=== refman stub compile
+  STUB CHECK OK (SFD + SDD + v05 STEP model)

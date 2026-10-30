@@ -1,0 +1,15 @@
+grid: ../params/SDD_Test_A_SFD_Params_grid.csv
+[BEGIN] open SFD context (SRS simulated from grid file)
+[PLANE] HWO_REF_X=15600.0 (absolute reference plane)
+[PLANE] HWO_REF_X=34200.0 (absolute reference plane)
+[PANEL] Deck spn-49692105-00003356 t=20.0 support absolute Z=8500.0 throw(0,0,1) limits: SRS_LONG.-18 SRS_LONG.18 HWO_REF_X=15600.0 HWO_REF_X=34200.0
+[STIFF] DkLStf-L.17          T   T292.1x320x23.1/41.4   on PANEL_Deck spn-49692105-00003356 web(0,0,-1) flg(0,-1,0) WEB_FACE
+        SurfSurf: first = DMS(PANEL_Deck spn-49692105-00003356), second = LONG.17 offset 0.0, limits HWO_REF_X=15600.0 .. HWO_REF_X=34200.0
+[STIFF] DkLStf-L.14          FB  FB160x10               on PANEL_Deck spn-49692105-00003356 web(0,0,-1) flg(0,-1,0) WEB_FACE
+        SurfSurf: first = DMS(PANEL_Deck spn-49692105-00003356), second = LONG.14 offset 0.0, limits HWO_REF_X=15600.0 .. HWO_REF_X=34200.0
+[STIFF] DkLStf-L.9           HP  HP200x12               on PANEL_Deck spn-49692105-00003356 web(0,0,-1) flg(0,-1,0) WEB_FACE
+        SurfSurf: first = DMS(PANEL_Deck spn-49692105-00003356), second = LONG.9 offset 0.0, limits HWO_REF_X=15600.0 .. HWO_REF_X=34200.0
+[STIFF] DkLStf-L.4           L   L200x90x10/10          on PANEL_Deck spn-49692105-00003356 web(0,0,-1) flg(0,-1,0) WEB_FACE
+        SurfSurf: first = DMS(PANEL_Deck spn-49692105-00003356), second = LONG.4 offset 0.0, limits HWO_REF_X=15600.0 .. HWO_REF_X=34200.0
+[END] rollback/dry-run
+SUMMARY total=5 created=5 skipped=0 failed=0 supports(fromPlates=1 created=0 found=0) planes(srs=6 abs=2) stiffeners(surfsurf=4 oncurve=0)
