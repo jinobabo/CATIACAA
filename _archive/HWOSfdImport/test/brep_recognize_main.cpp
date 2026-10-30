@@ -1,7 +1,10 @@
-// brep_recognize_main.cpp (v05) - offline run of the CATIA-side recognizer on a B-Rep dump
-//   brep_recognize <in.brep> <out_params.csv> [--support-side max|min] [--srs-map map.csv] [--tol mm]
+// brep_recognize_main.cpp (v05) - offline run of the CATIA-side reader + recognizer
+//   brep_recognize <in.brep | in.stp> <out_params.csv> [--support-side max|min] [--srs-map map.csv] [--tol mm] [--dump out.brep]
+//   .stp/.step -> hwo::SfdStepReader (same code as the "from STEP file" commands); .brep -> neutral dump
 // Writes <out>.csv and <out>_grid.csv exactly like tools/step_to_sfd_params.py.
 #include "HWOSfdBrepRecognizer.h"
+#include "HWOSfdStepReader.h"
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -10,10 +13,11 @@ using namespace hwo;
 int main(int argc, char** argv)
 {
     if (argc < 3) { std::printf("usage: brep_recognize in.brep out.csv [--support-side max|min] [--srs-map map.csv] [--tol mm]\n"); return 2; }
-    RecognizeOptions o;
+    RecognizeOptions o; std::string dump;
     for (int i = 3; i + 1 < argc; i += 2) {
         std::string k = argv[i], v = argv[i + 1];
         if (k == "--support-side") o.supportSide = v;
+        else if (k == "--dump") dump = v;
         else if (k == "--tol") o.tol = std::atof(v.c_str());
         else if (k == "--srs-map") {
             std::ifstream in(v.c_str()); std::string line;
@@ -28,7 +32,12 @@ int main(int argc, char** argv)
         }
     }
     std::vector<BrepSolid> solids; std::vector<std::string> err;
-    if (!BrepRead(argv[1], solids, err)) { for (auto& e : err) std::printf("ERR %s\n", e.c_str()); return 1; }
+    std::string in = argv[1], ext = in.substr(in.find_last_of('.') + 1);
+    for (char& c : ext) c = (char)std::tolower((unsigned char)c);
+    bool ok = (ext == "stp" || ext == "step") ? SfdStepReader().Read(in, solids, err) : BrepRead(in, solids, err);
+    for (auto& e : err) std::printf("%s %s\n", ok ? "INFO" : "ERR", e.c_str());
+    if (!ok) return 1;
+    if (!dump.empty()) BrepWrite(dump, solids);
     SfdBrepRecognizer rec(o);
     rec.Run(solids);
     std::string out = argv[2];

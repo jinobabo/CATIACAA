@@ -1,4 +1,4 @@
-// HWOSfdImportAddin.cpp — v05 (v04 + STEP-model commands: SFD / SDD / check)
+// HWOSfdImportAddin.cpp — v05 (v04 + STEP-model commands and STEP-file commands: SFD / SDD / check)
 #include "HWOSfdImportAddin.h"
 #include "CATCreateWorkshop.h"        // NewAccess / SetAccessCommand / AddToolbarView macros  [D] (CATAfrFoundation)
 #include "CATAfrCommandHeader.h"      // [C] CATAfrFoundation
@@ -23,6 +23,10 @@ void HWOSfdImportAddin::CreateCommands()
   new HWOSfdImportHeader("HWOStepCheckHdr",  "HWOSfdImportCAA", "HWOStepRecognizeCmd", (void *)NULL);
   new HWOSfdImportHeader("HWOSfdStepHdr",    "HWOSfdImportCAA", "HWOSfdStepImportCmd", (void *)NULL);
   new HWOSfdImportHeader("HWOSddStepHdr",    "HWOSfdImportCAA", "HWOSddStepImportCmd", (void *)NULL);
+  // v05: one click from a .stp file (C++ STEP reader, no native import / selection needed)
+  new HWOSfdImportHeader("HWOStepFileCheckHdr", "HWOSfdImportCAA", "HWOStepFileCheckCmd", (void *)NULL);
+  new HWOSfdImportHeader("HWOSfdStepFileHdr",   "HWOSfdImportCAA", "HWOSfdStepFileCmd",   (void *)NULL);
+  new HWOSfdImportHeader("HWOSddStepFileHdr",   "HWOSfdImportCAA", "HWOSddStepFileCmd",   (void *)NULL);
 }
 
 CATCmdContainer * HWOSfdImportAddin::CreateToolbars()
@@ -43,6 +47,15 @@ CATCmdContainer * HWOSfdImportAddin::CreateToolbars()
   NewAccess(CATCmdStarter,   pStr5, HWOSddStepStr);
   SetAccessCommand(pStr5, "HWOSddStepHdr");
   SetAccessNext(pStr4, pStr5);
+  NewAccess(CATCmdStarter,   pStr6, HWOStepFileCheckStr); // v05 STEP file
+  SetAccessCommand(pStr6, "HWOStepFileCheckHdr");
+  SetAccessNext(pStr5, pStr6);
+  NewAccess(CATCmdStarter,   pStr7, HWOSfdStepFileStr);
+  SetAccessCommand(pStr7, "HWOSfdStepFileHdr");
+  SetAccessNext(pStr6, pStr7);
+  NewAccess(CATCmdStarter,   pStr8, HWOSddStepFileStr);
+  SetAccessCommand(pStr8, "HWOSddStepFileHdr");
+  SetAccessNext(pStr7, pStr8);
   AddToolbarView(pTlb, 1, Right);
   return pTlb;
 }

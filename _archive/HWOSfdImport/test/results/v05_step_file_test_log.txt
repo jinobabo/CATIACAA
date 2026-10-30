@@ -1,0 +1,28 @@
+=== SDD_Test A.stp (Model Conversion 폴더 원본, 패키지에 미포함)
+  grid -> SDD_Test_A.cpp_grid.csv
+  solids 5 : PLATE 1  STIFFENER 4  REVIEW 0
+  Deck spn-49692105-00003356         PLATE                                           
+  DkLStf-L.17                        STIFFENER T292.1x320x23.1/41.4       WEB_FACE   Deck spn-49692105-00003356
+  DkLStf-L.14                        STIFFENER FB160x10                   WEB_FACE   Deck spn-49692105-00003356
+  DkLStf-L.9                         STIFFENER HP200x12                   WEB_FACE   Deck spn-49692105-00003356
+  DkLStf-L.4                         STIFFENER L200x90x10/10              WEB_FACE   Deck spn-49692105-00003356
+  [reader]     B-Rep dump C++ == Python (byte-identical)
+  [recognizer] params CSV C++ == Python (byte-identical)
+  [grid]       C++ == Python (byte-identical)
+  [dry-run SFD] SUMMARY total=5 created=5 skipped=0 failed=0 supports(fromPlates=1 created=0 found=0) planes(srs=6 abs=2) stiffeners(surfsurf=4 oncurve=0)
+=== SFD_Test A.1.stp (Model Conversion 폴더 원본, 패키지에 미포함)
+  INFO 7 surface model(s) (SHELL_BASED_SURFACE_MODEL) and no solid: SFD surface export is not supported yet
+  solids 0 : PLATE 0  STIFFENER 0  REVIEW 0
+  [reader]     B-Rep dump C++ == Python (byte-identical)
+  [recognizer] params CSV C++ == Python (byte-identical)
+=== step/HWO_reader_test_asm.stp (make_test_step.py: 중첩 배치·90° 회전·CIRCLE·원통 fillet·구멍·이름 중복)
+  grid -> HWO_reader_test_asm.cpp_grid.csv
+  solids 4 : PLATE 1  STIFFENER 2  REVIEW 1
+  PLT-DK                             PLATE                                           
+  STF-L.5_001                        STIFFENER FB100x10                   WEB_CENTER PLT-DK
+  STF-L.5_002                        STIFFENER FB100x10                   WEB_CENTER PLT-DK
+  STF-L.3                            REVIEW                                          
+  [reader]     B-Rep dump C++ == Python (byte-identical)
+  [recognizer] params CSV C++ == Python (byte-identical)
+  [grid]       C++ == Python (byte-identical)
+  [dry-run SFD] SUMMARY total=4 created=3 skipped=1 failed=0 supports(fromPlates=1 created=0 found=0) planes(srs=0 abs=4) stiffeners(surfsurf=0 oncurve=2)

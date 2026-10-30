@@ -14,7 +14,9 @@
 #ifndef HWOSfdStepImportCmd_H
 #define HWOSfdStepImportCmd_H
 #include "CATCommand.h"
+#include "HWOSfdBrepTypes.h"
 #include <string>
+#include <vector>
 
 class HWOSfdStepImportCmd : public CATCommand
 {
@@ -24,6 +26,9 @@ public:
     virtual ~HWOSfdStepImportCmd();
     virtual CATStatusChangeRC Activate(CATCommand* iFromClient, CATNotification* iEvtDat);
     virtual CATStatusChangeRC Cancel(CATCommand* iFromClient, CATNotification* iEvtDat);
+    // shared with HWOSfdStepFileCmd: solids -> audit files -> recognizer -> RunFromParams. Returns the result text.
+    static std::string RecognizeAndBuild(std::vector<hwo::BrepSolid>& ioSolids, const std::string& iSourceName,
+                                         const std::string& iMode, const std::string& iSourceInfo);
 protected:
     explicit HWOSfdStepImportCmd(const char* iMode); // "SFD" | "SDD" | "CHECK"
     std::string _mode;

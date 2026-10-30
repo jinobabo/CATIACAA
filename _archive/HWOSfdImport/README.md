@@ -1,6 +1,12 @@
-# HWO SFD/SDD Import v05: STEP 모델 직접 Import (C 방식)
+# HWO SFD/SDD Import v05: STEP 직접 Import (STEP 파일 · STEP 모델)
 
-## v05 추가: STEP 모델에서 바로 생성 (요약)
+## v05 추가 ①: STEP 파일 한 번에 (요약)
+- **Check / SFD / SDD from STEP file**: .stp를 고르면 C++ STEP 리더(`hwo::SfdStepReader`)가 읽고, 인식한 뒤 SFD/SDD를 생성합니다. 표준 Import도, Python도 필요 없습니다.
+- 리더는 Python v03 리더를 그대로 옮긴 것입니다. SDD_Test A.stp에서 dump·Params·Grid가 Python과 바이트 단위로 같습니다.
+- 범위: 평면, 직선·원호 Edge, 원통 fillet, 조립 배치. B-spline 곡면(곡 외판)은 아래 ② STEP 모델 경로를 씁니다.
+- 시험: `cd test && make && sh step_parity.sh model.stp` (로그: `test/results/v05_step_file_test_log.txt`)
+
+## v05 추가 ②: STEP 모델에서 바로 생성 (요약)
 Python 파서를 따로 돌리지 않습니다. **3DEXPERIENCE 표준 STEP Import**로 들여온 제품을 트리에서 선택한 뒤 명령을 실행하면, CAA가 B-Rep(CATBody)을 직접 읽어 판·Stiffener를 인식하고 SFD/SDD를 만듭니다.
 - 새 툴바 명령 3개
   - **Check STEP model**: 인식만 하고 아무것도 만들지 않습니다.
@@ -10,7 +16,7 @@ Python 파서를 따로 돌리지 않습니다. **3DEXPERIENCE 표준 STEP Impor
 - 감사 파일은 `%HWO_SFD_WORKDIR%`(없으면 `%TEMP%`)에 남습니다: `HWO_<root>_<시각>.brep / _SFD_Params.csv / _SFD_Params_grid.csv / _import_report.csv`
 - SRS 이름 매핑(선택): 작업 폴더의 `hwo_srs_map.csv`
 - [C] 로컬 R2026x refman에는 STEP 파일 import용 공개 CAA API가 없습니다. 그래서 STEP Import 자체는 표준 기능으로 합니다.
-- 상세 매핑, 검증 결과, 미확인 항목(T1~T8): **HWOSfdImport_CAA_MAPPING_v05_STEP.md**
+- 상세 매핑, 검증 결과, 미확인 항목(T1~T8): **HWOSfdImport_CAA_MAPPING_v05.1_STEP.md**
 - 시험: `cd test && make && sh caa_refman_stubs/check.sh && sh caa_refman_stubs/mock_test.sh` (결과: `test/results/v05_test_log.txt`)
 
 ---
