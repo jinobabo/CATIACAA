@@ -1,0 +1,5 @@
+// HWOCataImportHeader.CATNls (v03)
+HWOCataImportHeader.HWOCataImportHdr.Title     = "AVEVA catalogue -> native part";
+HWOCataImportHeader.HWOCataImportHdr.ShortHelp = "Build a parametric CATIA part (parameters, formulas, design table, Pad/Shaft/Loft, connectors) from an AVEVA Paragon catalogue DATAL file";
+HWOCataImportHeader.HWOCataCheckHdr.Title      = "AVEVA catalogue check";
+HWOCataImportHeader.HWOCataCheckHdr.ShortHelp  = "Compile an AVEVA Paragon catalogue DATAL file and report formulas, family structure and errors (no geometry)";

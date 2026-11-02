@@ -1,0 +1,50 @@
+# HWOCataImport v03 — test log (2026-10-31T02:14Z)
+# input: 131 AVEVA Paragon catalogue DATAL files (Source/AVEVA catalogue, project copy), 24,381 SCOMPONENT
+
+$ python3 tools/paragon.py src --dump out/all.plan --report out/coverage.csv
+components 24381  with errors 238  without solid 14  ports 54955 (not on an end face 12412)
+
+$ node tools/js_parity.js out/templates_all.json out/all.plan        # JS evaluator vs Python
+components 24381 (python 24381)  identical 24381  different 0  max numeric diff 0
+
+$ python3 tools/check_catia_formulas.py out/templates_all.json        # DATAL expression -> CATIA text -> value
+{'same': 14284}
+
+$ python3 tools/build_all.py out/templates_all.json out/all.build      # Python BuildScript reference
+components 24381 with duplicate parameter names 0 {}
+
+$ python3 tools/build_validate.py out/templates_all.json out/all.plan out/build   # A numbers, B formula replay, D family structure
+{'comp': 24381, 'A_ok': 24381, 'B_ok': 24381, 'fam': 131, 'fam_same': 121, 'fam_split': 10}
+families with more than one structure: 10
+  ('HSTD-PIPE-FBLI-FLAN-P5312S-15-150.txt', '/HSTD-PIPE-FBLI-FLAN-P5312S-15-150', 53, 2)
+  ('HSTD-PIPE-FBLI-FLAN-P5312S-200.txt', '/HSTD-PIPE-FBLI-FLAN-P5312S-200', 6, 2)
+  ('HSTD-PIPE-FBLI-FLAN-P5312S-250-1000.txt', '/HSTD-PIPE-FBLI-FLAN-P5312S-250-1000', 124, 3)
+  ('VBPUSA2AT-STDUSE.txt', '/VBPUSA2AT-STDUSE', 9, 9)
+  ('VBPUSA3AT-STDUSE.txt', '/VBPUSA3AT-STDUSE', 9, 9)
+  ('HSTD-PIPE-REDU-BWD-P5331S-CON.txt', '/HSTD-PIPE-REDU-BWD-P5331S-CON', 657, 2)
+  ('HSTD-PIPE-TRAP-FLAN-P5911S-16K.txt', '/HSTD-PIPE-TRAP-FLAN-P5911S-16K', 16, 2)
+  ('HSTD-PIPE-VALV-FLAN-P5102S.txt', '/HSTD-PIPE-VALV-FLAN-P5102S', 24, 2)
+  ('HSTD-PIPE-VALV-FLAN-P5216S-U-5K.txt', '/HSTD-PIPE-VALV-FLAN-P5216S-U-5K', 15, 2)
+  ('VBPUSA3AT-STDUSE1.txt', '/VBPUSA3AT-STDUSE', 9, 9)
+
+$ node tools/build_perturb_check.js out/templates_all.json out/build/perturbed_formula.txt   # C parametric (PARA*1.03, ANGL+7)
+rows 24381  formulas==evaluator 24142  differ 0  topology changed by the perturbation 239  replay failed 0
+topology changes by category: [["/HSTD-PIPE-FLAN-SWF-P5304S",65],["/HSTD-PIPE-WELD-SWF-PENATTA",37],["/HSTD-PIPE-PCOM-FLAN-P5820S-B",31],["/HSTD-PIPE-VALV-FLAN-P5229S",29],["/HSTD-PIPE-VTWA-FLAN-P5232S-LTYPE",22],["/HSTD-PIPE-VALV-FLAN-P5216S-U-5K",10],["/HSTD-PIPE-VTWA-FLAN-P5232S-TTYPE",9],["/HSTD-PIPE-VENDOR-BUYOUNG-FILT-BGYSA",8],["/HSTD-PIPE-TRAP-FLAN-P5911S-16K",7],["/HSTD-PIPE-VENDOR-NK-NK1-NOZZL",6]]
+
+$ g++ -std=c++11 ... HWOCataCore.m/src/*.cpp test/hwo_cata_main.cpp -o hwo_cata ; ./hwo_cata src --plan cpp.plan --build cpp.build
+plan: components 24381  with errors 238
+build: components 24381  with errors 238  formulas 392062
+$ cmp cpp.plan out/all.plan ; cmp cpp.build out/all.build
+all.plan  : C++ == Python (byte identical, 14960170 bytes)
+all.build : C++ == Python (byte identical, 39241223 bytes)
+
+$ caa/HWOCataImport.edu/test/caa_stubs/check.sh
+STUB CHECK OK (HWOCataBuilderCAA + HWOCataImportCmd)
+
+$ caa/HWOCataImport.edu/test/caa_stubs/mock_test.sh out/all.build
+components 24381  build OK 24143  with remarks 238  failed 0  (catalogue errors 238, builder errors 0)
+script ops: PAD 53736 POCKET 0 SHAFT 11261 GROOVE 0 LOFT 1012 SPHERE 1164 | P-points 100178 connectors 54955 | VAR 392062
+CATIA calls: Pad 53736 Pocket 0 Shaft 11261 Groove 0 GSD-Loft 1012 GSD-Sphere 1164 CloseSurface 2176 | AxisSystem 101342 Port 54955
+Knowledge: Formula 1007395 Rule 835 inputs 1519368 (null 0) | Length 1382410 Real 2042936 Angle 4656 String 35964 | published 1658581
+GSD: Point 242924 Direction 118421 Line 118421 Circle 53424 Plane 53736 Polyline 13597
+MOCK BUILD PASS

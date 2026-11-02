@@ -1,0 +1,43 @@
+BUILD 1
+COMP /DSME-ANSISTEEL-BEND-100 /HSTD_PIPE_CATA_ANSI_BEND BEND
+PARAM PARA1 REAL 100
+PARAM PARA2 STRING TUB
+PARAM PARA3 REAL 114.3
+PARAM PARA4 REAL 343
+PARAM ANGL REAL 90
+PARAM DDRADIUS REAL 343
+PARAM IPAR1 REAL 0
+VAR P1_X F -343.000000 -(DDRADIUS * tan(ANGL / 2 * 1deg))
+VAR T1 F 1.000000 sqrt(cos(ANGL * 1deg) * cos(ANGL * 1deg) + sin(ANGL * 1deg) * sin(ANGL * 1deg))
+VAR P2_X F 0.000000 cos(ANGL * 1deg) / T1 * (DDRADIUS * tan(ANGL / 2 * 1deg))
+VAR P2_Y F 343.000000 sin(ANGL * 1deg) / T1 * (DDRADIUS * tan(ANGL / 2 * 1deg))
+VAR P2_D_X F 0.000000 cos(ANGL * 1deg) / T1
+VAR P2_D_Y F 1.000000 sin(ANGL * 1deg) / T1
+VAR T2 F 1.000000 sqrt(-P2_D_Y * -P2_D_Y)
+VAR T3 F 1.000000 sqrt(-(-P2_D_Y / T2) * -(-P2_D_Y / T2))
+VAR T4 F 1.000000 -(-P2_D_Y / T2 * P2_D_Y) * -(-P2_D_Y / T2 * P2_D_Y) + -P2_D_Y / T2 * P2_D_X * (-P2_D_Y / T2 * P2_D_X)
+VAR T5 F 1.000000 sqrt(T4)
+VAR T6 F 1.000000 -(-P2_D_Y / T2 * P2_D_Y) / T5 * (-(-P2_D_Y / T2 * P2_D_Y) / T5) + -P2_D_Y / T2 * P2_D_X / T5 * (-P2_D_Y / T2 * P2_D_X / T5)
+VAR T7 F 0.000000 -(-(-P2_D_Y / T2) / T3 * (-P2_D_Y / T2 * P2_D_X / T5)) * -(-(-P2_D_Y / T2) / T3 * (-P2_D_Y / T2 * P2_D_X / T5))
+VAR T8 F 0.000000 -(-(-P2_D_Y / T2) / T3 * (-P2_D_Y / T2 * P2_D_X / T5)) * -((P2_X - P1_X) * (-(-P2_D_Y / T2 * P2_D_Y) / T5) + P2_Y * (-P2_D_Y / T2 * P2_D_X / T5))
+VAR T9 F 343.000000 (P2_Y * (-(-P2_D_Y / T2) / T3) * T6 - T8) / (-(-P2_D_Y / T2) / T3 * (-(-P2_D_Y / T2) / T3) * T6 - T7)
+VAR T10 F 343.000000 sqrt(-(-(-P2_D_Y / T2) / T3 * T9) * -(-(-P2_D_Y / T2) / T3 * T9))
+VAR T11 F 117649.000000 (P2_X - P1_X) * (P2_X - P1_X) + (P2_Y - -(-P2_D_Y / T2) / T3 * T9) * (P2_Y - -(-P2_D_Y / T2) / T3 * T9)
+VAR T12 F 343.000000 sqrt(T11)
+VAR T13 F 1.000000 -(-(-(-P2_D_Y / T2) / T3 * T9) / T10 * ((P2_X - P1_X) / T12)) * -(-(-(-P2_D_Y / T2) / T3 * T9) / T10 * ((P2_X - P1_X) / T12))
+VAR T14 F 1.000000 sqrt(T13)
+VAR T15 F 90.000000 acos(max(-1, min(1, -(-(-P2_D_Y / T2) / T3 * T9) / T10 * ((P2_Y - -(-P2_D_Y / T2) / T3 * T9) / T12)))) / 1deg
+VAR F4_C_Y F 343.000000 -(-P2_D_Y / T2) / T3 * T9
+VAR F4_A_Z F 1.000000 -(-(-(-P2_D_Y / T2) / T3 * T9) / T10 * ((P2_X - P1_X) / T12)) / T14
+VAR F4_S_Y F -1.000000 -(-(-P2_D_Y / T2) / T3 * T9) / T10
+VAR F4_P_Y F 0.000000 F4_C_Y + F4_S_Y * T10
+VAR F4_N_X F 1.000000 -(F4_A_Z * F4_S_Y)
+VAR F4_R F 57.150000 (PARA3 + IPAR1) / 2
+AXIS P1 TUB 100 P1_X,0,0 (-1),0,0
+AXIS P2 TUB 100 P2_X,P2_Y,0 P2_D_X,P2_D_Y,0
+AXIS P21 - 0 0,0,0 1,0,0
+SKIP LINE drawing symbol line
+SKIP LINE drawing symbol line
+SKIP LINE drawing symbol line
+OP SHAFT F4 0 prof=CIRCLE c=P1_X,F4_P_Y,0 n=F4_N_X,0,0 r=F4_R ax_o=P1_X,F4_C_Y,0 ax_d=0,0,F4_A_Z ang=T15 shape=CTORUS R=T10 st=0,F4_S_Y,0
+END
