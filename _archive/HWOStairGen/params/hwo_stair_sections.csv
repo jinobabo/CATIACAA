@@ -1,0 +1,8 @@
+# HWO stair : AVEVA section / material name -> CATIA Structure resource name
+# Copy to %HWO_STAIR_WORKDIR% (else %TEMP%). Right column MUST be a name that exists in the
+# loaded Structure resources (Section Reference / Material catalog). Values below are PLACEHOLDERS [E].
+aveva_name,catia_name
+SCC125X50X3.2X20,C125x50x20x3.2
+ERW-SPP-20A,Pipe27.2x2.8
+SEA75X6,L75x75x6
+SS400,SS400

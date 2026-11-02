@@ -1,0 +1,3 @@
+HWOStairHeader.HWOStairHdr.Title     = "Steel Stair (parametric)";
+HWOStairHeader.HWOStairHdr.ShortHelp = "Create or regenerate a parametric inclined steel stair (SFD members / panels)";
+HWOStairHeader.HWOStairHdr.Help      = "Height, width, angle -> stringers, treads, handrails, end details, support. Select a stair member first to edit it. Side files in %HWO_STAIR_WORKDIR% (else %TEMP%)";

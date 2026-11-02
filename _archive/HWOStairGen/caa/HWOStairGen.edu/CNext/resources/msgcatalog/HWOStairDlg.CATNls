@@ -1,0 +1,20 @@
+// dialog titles (object names of HWOStairCmd::BuildDialog)
+Title = "HWO Steel Stair";
+MainFrame.Title = "Main dimensions";
+MainFrame.TagLbl.Title = "Tag (stair id)";
+MainFrame.HeightLbl.Title = "Height H : lower floor -> upper landing (mm)";
+MainFrame.WidthLbl.Title = "Width W : between stringer webs (mm)";
+MainFrame.AngleLbl.Title = "Angle (deg)";
+MainFrame.RiseModeLbl.Title = "Tread rule";
+MainFrame.MaxRiseLbl.Title = "Max rise (mm)";
+MainFrame.FixedRiseLbl.Title = "Fixed rise (mm)";
+PlaceFrame.Title = "Placement : top end of the left stringer";
+PlaceFrame.TopXLbl.Title = "X (mm)";
+PlaceFrame.TopYLbl.Title = "Y (mm)";
+PlaceFrame.TopZLbl.Title = "Z (mm)";
+PlaceFrame.HeadingLbl.Title = "Descent direction";
+OptFrame.Title = "Options";
+OptFrame.OptRail.Title = "Handrails (rails + posts)";
+OptFrame.OptEnds.Title = "Top / bottom details";
+OptFrame.OptSup.Title = "Middle support + brackets";
+OptFrame.OptLips.Title = "Tread lips (30 mm)";
