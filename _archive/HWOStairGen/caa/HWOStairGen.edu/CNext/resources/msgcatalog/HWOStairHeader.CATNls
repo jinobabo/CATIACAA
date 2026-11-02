@@ -1,3 +1,6 @@
 HWOStairHeader.HWOStairHdr.Title     = "Steel Stair (parametric)";
 HWOStairHeader.HWOStairHdr.ShortHelp = "Create or regenerate a parametric inclined steel stair (SFD members / panels)";
 HWOStairHeader.HWOStairHdr.Help      = "Height, width, angle -> stringers, treads, handrails, end details, support. Select a stair member first to edit it. Side files in %HWO_STAIR_WORKDIR% (else %TEMP%)";
+HWOStairHeader.HWOStairSddHdr.Title     = "Steel Stair SDD (parametric)";
+HWOStairHeader.HWOStairSddHdr.ShortHelp = "Create or regenerate the parametric steel stair as SDD member / plate products";
+HWOStairHeader.HWOStairSddHdr.Help      = "Open the SDD assembly. Reference points / planes go to the 3D shape product HWO_SDD_Ref (%HWO_STAIR_REF_PRODUCT%), else the root 3D part. Select a stair product first to edit it.";

@@ -10,6 +10,7 @@
 #include "CATError.h"
 #include "CATErrorMacros.h"                    // CATTry / CATCatch
 #include "CATFrmEditor.h"                      // CATAfrFoundation
+#include "CATIPartRequest.h"                    // CATMecModLiveUseItf  [C] GetSurfBodies (v05.1)
 #include "CATCSO.h"                            // CATAfrFoundation  [C] InitElementList / NextElement
 #include "CATPathElement.h"                    // CATVisItf
 #include "CATIAlias.h"                         // ObjectModelerSystem
@@ -74,6 +75,23 @@ static HRESULT InsertIn(const CATIMmiMechanicalFeature_var &iFeat, const CATIMmi
   CATIMmiMechanicalFeature_var spNone;
   return spPV->InsertInProceduralView(iSet, FALSE, spNone);
 }
+
+// =====================================================================
+HRESULT HWOStairBridge::InitFromPart(HWOStairContext &ioCtx, const CATIMmiMechanicalFeature_var &iPart, CATUnicodeString &oMsg)
+{
+  ioCtx.spPart = iPart;
+  if (!ioCtx.spPart || FAILED(ioCtx.spPart->GetPrtContainer(ioCtx.spContainer)) || !ioCtx.spContainer)
+  { oMsg = "Spec container not found"; return E_FAIL; }
+  ioCtx.spSfdPart = NULL_var;                                     // not used on the SDD reference part
+  ioCtx.spGSMFactory  = ioCtx.spContainer;                        // [E] QI on spec container (v05.1 pattern)
+  ioCtx.spParmFactory = ioCtx.spContainer;                        // [C] "fact = cont"
+  if (!ioCtx.spGSMFactory || !ioCtx.spParmFactory) { oMsg = "GSD / Knowledge factory not available"; return E_FAIL; }
+  ioCtx.created.RemoveAll();
+  oMsg = "OK";
+  return S_OK;
+}
+
+CATUnicodeString HWOStairBridge::NameOfObject(const CATBaseUnknown_var &iObj) { return NameOf(iObj); }
 
 // =====================================================================
 HRESULT HWOStairBridge::InitFromActivePart(HWOStairContext &ioCtx, CATUnicodeString &oMsg)
@@ -153,6 +171,26 @@ HRESULT HWOStairBridge::DeleteByPrefix(HWOStairContext &ioCtx, const CATUnicodeS
   }
   for (int i = 1; i <= sets.Size(); i++)
   {
+    CATIUseEntity_var spEnt = sets[i];
+    CATBoolean can = FALSE;
+    if (!!spEnt && SUCCEEDED(DataCommonProtocolServices::CanDelete(spEnt, can)) && can)
+      if (SUCCEEDED(DataCommonProtocolServices::Delete(spEnt))) oDeleted++;
+  }
+  return S_OK;
+}
+
+// =====================================================================
+HRESULT HWOStairBridge::DeleteSetByName(HWOStairContext &ioCtx, const CATUnicodeString &iSetName, int &oDeleted)
+{
+  oDeleted = 0;
+  CATIPartRequest_var spReq = ioCtx.spPart;                        // [C] REF CATIPartRequest on the MechanicalPart
+  if (!spReq) return E_FAIL;
+  CATListValCATBaseUnknown_var sets;
+  CATUnicodeString allViews("MfDefault3DView");                    // [C] default context (v05.1 HWOSfdBrepExtractorCAA)
+  if (FAILED(spReq->GetSurfBodies(allViews, sets))) return E_FAIL;
+  for (int i = 1; i <= sets.Size(); i++)
+  {
+    if (NameOf(sets[i]) != iSetName) continue;
     CATIUseEntity_var spEnt = sets[i];
     CATBoolean can = FALSE;
     if (!!spEnt && SUCCEEDED(DataCommonProtocolServices::CanDelete(spEnt, can)) && can)

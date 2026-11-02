@@ -1,5 +1,5 @@
 // =====================================================================
-// HWOStairCmd.cpp  —  v01
+// HWOStairCmd.cpp  —  v02 (v01 + SDD target)
 //   Dialog classes / methods / styles checked in generated/refman/Dialog (R2026x):
 //     CATDlgDialog(parent, name, style) style CATDlgWndBtnOKApplyClose  [C]
 //       GetDiaOKNotification / GetDiaAPPLYNotification / GetDiaCLOSENotification  [C]
@@ -16,6 +16,8 @@
 #include "HWOIStairBuilder.h"
 #include "HWOStairBuilderCAA.h"
 #include "HWOStairBridge.h"
+#include "HWOStairSddBuilderCAA.h"
+#include "HWOStairSddBridge.h"
 #include "CATApplicationFrame.h"
 #include "CATDlgDialog.h"
 #include "CATDlgFrame.h"
@@ -32,10 +34,32 @@
 
 using namespace hwo::stair;
 CATCreateClass(HWOStairCmd);
+CATCreateClass(HWOStairSddCmd);
 
-HWOStairCmd::HWOStairCmd()
-  : CATCommand(NULL, "HWOStairCmd"), _dlg(NULL), _tag(NULL), _h(NULL), _w(NULL), _a(NULL), _rmax(NULL), _rfix(NULL),
-    _x(NULL), _y(NULL), _z(NULL), _mode(NULL), _head(NULL), _rail(NULL), _ends(NULL), _sup(NULL), _lips(NULL), _summary(NULL), _editMode(0)
+HWOStairSddCmd::HWOStairSddCmd() : HWOStairCmd(HWOStairCmd::TargetSDD) {}
+HWOStairSddCmd::~HWOStairSddCmd() {}
+
+// SDD edit mode: the selected product is named <tag>_<ROLE>...; the tag is the longest
+// prefix (cut at '_') that has a spec side file written at the last OK / Apply
+static std::string TagFromNames(const CATListValCATUnicodeString& names, StairParams& ioP)
+{
+    for (int i = 1; i <= names.Size(); i++) {
+        std::string n = names[i].ConvertToChar();
+        const std::string set = "HWO_STAIR_";
+        if (n.compare(0, set.size(), set) == 0) n = n.substr(set.size()) + "_";
+        for (size_t k = n.rfind('_'); k != std::string::npos && k > 0; k = n.rfind('_', k - 1)) {
+            std::string tag = n.substr(0, k);
+            StairParams p = ioP;
+            if (HWOStairBuilderCAA::ReadSpecFile(tag, p)) { ioP = p; ioP.tag = tag; return tag; }
+            if (k == 0) break;
+        }
+    }
+    return "";
+}
+
+HWOStairCmd::HWOStairCmd(int iTarget)
+  : CATCommand(NULL, iTarget == TargetSDD ? "HWOStairSddCmd" : "HWOStairCmd"), _dlg(NULL), _tag(NULL), _h(NULL), _w(NULL), _a(NULL), _rmax(NULL), _rfix(NULL),
+    _x(NULL), _y(NULL), _z(NULL), _mode(NULL), _head(NULL), _rail(NULL), _ends(NULL), _sup(NULL), _lips(NULL), _summary(NULL), _editMode(0), _target(iTarget)
 {
     RequestStatusChange(CATCommandMsgRequestExclusiveMode);
 }
@@ -49,10 +73,16 @@ HWOStairCmd::~HWOStairCmd()
 CATStatusChangeRC HWOStairCmd::Activate(CATCommand*, CATNotification*)
 {
     // edit mode : a stair member (or its set) selected before launching the command
-    CATUnicodeString tag = HWOStairBridge::SelectedStairTag();
+    CATUnicodeString tag;
+    if (_target == TargetSDD) {
+        CATListValCATUnicodeString names;
+        HWOStairSddBridge::SelectedObjectNames(names);                     // product / feature names on the CSO path
+        std::string t = TagFromNames(names, _p);
+        if (!t.empty()) { tag = CATUnicodeString(t.c_str()); _editMode = 1; }
+    } else tag = HWOStairBridge::SelectedStairTag();
     if (tag.GetLengthInChar() > 0) {
         _p.tag = tag.ConvertToChar();
-        _editMode = HWOStairBuilderCAA::ReadSpecFile(_p.tag, _p) ? 1 : 0;   // side file written at the last OK/Apply
+        if (_target != TargetSDD) _editMode = HWOStairBuilderCAA::ReadSpecFile(_p.tag, _p) ? 1 : 0;   // side file written at the last OK/Apply
     } else {
         StairParams last;
         if (HWOStairBuilderCAA::ReadSpecFile("last", last)) { _p = last; _p.tag += "_NEW"; }  // start from the last stair
@@ -88,6 +118,7 @@ void HWOStairCmd::BuildDialog()
     CATApplicationFrame* pFrame = CATApplicationFrame::GetFrame();
     _dlg = new CATDlgDialog(pFrame ? pFrame->GetMainWindow() : NULL, "HWOStairDlg", CATDlgWndBtnOKApplyClose | CATDlgGridLayout);
     // titles come from HWOStairDlg.CATNls (resources/msgcatalog)
+    if (_target == TargetSDD) { CATUnicodeString t("HWO Steel Stair - SDD (Structure Detail Design)"); _dlg->SetTitle(t); }
 
     CATDlgFrame* fMain = new CATDlgFrame(_dlg, "MainFrame", CATDlgGridLayout);
     fMain->SetGridConstraints(0, 0, 1, 1, CATGRID_4SIDES);
@@ -165,7 +196,7 @@ StairParams HWOStairCmd::FromDialog() const
 void HWOStairCmd::Refresh()
 {
     StairPlan plan = StairPlanner::Plan(FromDialog());
-    std::string s = StairPlanner::Summary(plan);
+    std::string s = (_target == TargetSDD ? "[SDD products] " : "[SFD part] ") + StairPlanner::Summary(plan);
     for (size_t i = 0; i < plan.warnings.size(); i++) { s += "\nWARN "; s += plan.warnings[i]; }
     if (_editMode) s += "\n(Edit: OK replaces stair '" + plan.params.tag + "')";
     CATUnicodeString u(s.c_str()); _summary->SetTitle(u);
@@ -178,12 +209,12 @@ void HWOStairCmd::OnModify(CATCommand*, CATNotification*, CATCommandClientData) 
 void HWOStairCmd::OnApply(CATCommand*, CATNotification*, CATCommandClientData)
 {
     _p = FromDialog();
-    std::string rep = Run(_p);
+    std::string rep = Run(_p, _target);
     _editMode = 1;
     CATApplicationFrame* pFrame = CATApplicationFrame::GetFrame();
     if (pFrame) {
         CATDlgNotify* pN = new CATDlgNotify(pFrame->GetMainWindow(), "HWOStairResult", CATDlgNfyInformation);
-        CATUnicodeString msg(rep.c_str()), title("HWO Steel Stair");
+        CATUnicodeString msg(rep.c_str()), title(_target == TargetSDD ? "HWO Steel Stair (SDD)" : "HWO Steel Stair");
         pN->DisplayBlocked(msg, title);
         pN->RequestDelayedDestruction();
     }
@@ -203,16 +234,27 @@ void HWOStairCmd::OnClose(CATCommand*, CATNotification*, CATCommandClientData)
 }
 
 // ---------------------------------------------------------------------
-std::string HWOStairCmd::Run(const StairParams& p)
+std::string HWOStairCmd::Run(const StairParams& p, int iTarget)
 {
     StairPlan plan = StairPlanner::Plan(p);
     if (!plan.ok()) return StairPlanner::Summary(plan);
-    HWOStairBuilderCAA builder;
-    BuildSummary s = BuildStair(plan, builder, false);
-    char b[600];
-    std::snprintf(b, sizeof b, "Stair %s\n%s\n\nDeleted (previous stair): %d\nMembers: %d created / %d failed\nPlates: %d created / %d failed\nSection map: %s\nSpec file: %s/HWO_STAIR_%s.txt",
-                  p.tag.c_str(), StairPlanner::Summary(plan).c_str(), s.deletedOld, s.membersOk, s.membersFailed,
-                  s.platesOk, s.platesFailed, builder.MapMessage().c_str(), HWOStairBuilderCAA::WorkDir().c_str(), p.tag.c_str());
+    BuildSummary s;
+    std::string mapMsg, where;
+    if (iTarget == TargetSDD) {
+        HWOStairSddBuilderCAA builder(HWOStairSddBuilderCAA::DefaultRefProductTitle());
+        s = BuildStair(plan, builder, false);
+        mapMsg = builder.MapMessage();
+        where = "SDD root assembly (reference geometry: " + HWOStairSddBuilderCAA::DefaultRefProductTitle() + ")";
+    } else {
+        HWOStairBuilderCAA builder;
+        s = BuildStair(plan, builder, false);
+        mapMsg = builder.MapMessage();
+        where = "UI-active SFD part";
+    }
+    char b[800];
+    std::snprintf(b, sizeof b, "Stair %s -> %s\n%s\n\nDeleted (previous stair): %d\nMembers: %d created / %d failed\nPlates: %d created / %d failed\nSection map: %s\nSpec file: %s/HWO_STAIR_%s.txt",
+                  p.tag.c_str(), where.c_str(), StairPlanner::Summary(plan).c_str(), s.deletedOld, s.membersOk, s.membersFailed,
+                  s.platesOk, s.platesFailed, mapMsg.c_str(), HWOStairBuilderCAA::WorkDir().c_str(), p.tag.c_str());
     std::string r = b;
     for (size_t i = 0; i < s.log.size() && i < 15; i++) { r += "\n"; r += s.log[i]; }
     if (s.log.size() > 15) r += "\n...";

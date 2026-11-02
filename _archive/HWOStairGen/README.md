@@ -1,114 +1,97 @@
-# HWO 파라메트릭 철계단 v01 — 높이·폭·각도로 SFD 계단 생성/재생성 (CAA)
+# HWO 파라메트릭 철계단 v02 — SDD(Structure Detail Design) 기준 CAA
 
-작성 2026-11-02
-- 기준 모델: AVEVA `152UM-FTIL301-P-11A` (제공자료\poc_20250306\01.의장SpecCata\outf\stru\rvm, ATT·RVM)
-- 대상: 3DEXPERIENCE R2026x **SFD(Structure Functional Design) Member / Panel**
-- 방식: **CAA 명령 + 재생성**. 값을 바꾸고 OK를 누르면 같은 Tag의 이전 계단을 지우고 다시 만듭니다.
-- CAA 근거: 로컬 CAA Encyclopedia `Source\win_b64.doc` (Use Case + refman). 태그 **[C]** 문서 확인 · **[D]** 도출 · **[E]** 첫 실행에서 확인 필요
+작성 2026-11-02 · v01(SFD) 위에 **SDD 경로를 추가**했습니다. SFD 명령은 그대로 남아 있습니다.
+- 기준 모델: AVEVA `152UM-FTIL301-P-11A` (v01과 같음, 원본 대조는 `README_v01_SFD.md` 2·5절)
+- 대상: 3DEXPERIENCE R2026x **SDD Member Product / Plate Product** (SDD assembly 아래 Product 1개씩)
+- 방식: CAA 명령 + 재생성 (같은 Tag의 이전 계단 Product를 지우고 다시 만듦)
+- 표기: **[C]** 로컬 CAA 문서 확인 · **[D]** 문서에서 도출 · **[E]** 첫 실행에서 확인 필요
 
 ## 1. 결과 요약
 | 항목 | 내용 |
 |---|---|
-| 입력 | 높이 H, 폭 W, 각도 θ, 단 규칙(최대 단 높이), 배치(상단 기준점 X/Y/Z, 내려가는 방향), 옵션 4개 |
-| 생성 (기본값) | Member 30개(Stringer 2, 상부 연장 2, 하부 받침 2, 난간 Rail 10, 중간 Rail 2, 기둥 12) · Panel 61개(디딤판 18, Lip 36, Landing 1, 끝판 4, 브래킷 2) |
-| 기준 형상 | 점 52개 · 평면 109개 (중복 제거, `<tag>_REF` 세트) |
-| 원본 재현 | 원본 단 규칙(RMODE=1)으로 **모든 부재가 0.002 mm 이내** 일치 (`test/results/parity_summary.txt`) |
-| CAA 호출 검사 | refman 시그니처 stub에 대해 컴파일 통과 (`test/caa_refman_stubs/check.sh`). **RADE 빌드·CATIA 실행 전** |
+| 새 명령 | 툴바 *HWO Steel Outfitting* › **Steel Stair SDD** (`HWOStairSddCmd`). 대화상자·파라미터는 v01과 같음 |
+| 생성 (기본값) | **SDD Member Product 30개 + SDD Plate Product 61개 = Product 91개** |
+| 기준 형상 | 점 52개 · 평면 109개 → 3D shape Product `HWO_SDD_Ref`의 세트 `HWO_STAIR_<tag>` (없으면 root의 3D Part) |
+| 형상 계산 | v01 Planner 그대로 → 원본 대조 결과(0.002 mm 이내) 유지. SFD/SDD 객체 수·좌표 동일 (`test/results/sdd_default_plan.csv`) |
+| CAA 호출 검사 | refman 시그니처 stub 컴파일 통과: SFD + SDD (`test/results/stub_check_log.txt`). **RADE 빌드·CATIA 실행 전** |
 
-## 2. 원본 분석 (ATT 기준)
-| 구성 | AVEVA | 값 |
-|---|---|---|
-| Stringer | SCTN × 2, `SCC125X50X3.2X20.SS400` | Y 6010 / 6610 (간격 600), 상단 (-33790, 13922.956) → 하단 (-36767.344, 9670.869), **55°**, 길이 5,190.8 |
-| 상·하부 | SCTN 상부 수평 80, 하부 수직 140, 6T 끝판 4장 | 하부 바닥 Z 9491.456, 상부 Landing Z 13810.456 → **H = 4,319.0** |
-| 디딤판 | 2.3T 절곡판: 상판 600×180 + 앞·뒤 Lip 30 | 18단, 상단부터 229.42 간격 (맨 아래 단만 189.4) |
-| 난간 | ERW-SPP-20A: 상부 Rail(GENSEC, 굽힘 3) + 중간 Rail + 기둥 6×2 | Rail Y = Stringer 바깥 25, 기둥 = Stringer 선에 수직 450, 간격 800 |
-| 중간 지지 | SEA75X6 앵글 2개 (BANG −35) + 8T 삼각 브래킷 2장 | Stringer 길이의 65.4% 위치, 선 아래 206.9, 오른쪽 Stringer 밖 720까지 |
-| 제외 | 6T 경사 Cleat 12장, 1.6T 측판·하부판 4장 | v01 범위 밖 (8절) |
+## 2. SFD → SDD 차이
+| 항목 | v01 SFD | v02 SDD | 근거 |
+|---|---|---|---|
+| 작업 대상 | UI-active SFD 3D Part | **SDD root assembly** (편집기 UI-active 경로의 최상위 occurrence) | [E] (HWOSfdImport v04와 같은 방식) |
+| 부재 | `CATISfdUseFunctionFactory::CreateMember` (Part 안 Feature) | `CATISddUseProductFactory::CreateProductMember` → `CATISddUseProductMember::GetMember` | [C] REF + UC-SMBR |
+| 판 | `CreatePanel` → `CATISfdUsePlatesMngt::Run` | `CATISddUseProductFactory::CreateProductPlate` → `GetPlate` (Run 불필요) | [C] REF + UC-SPLT |
+| 기준 점·평면 | 같은 Part의 `<tag>_REF` 세트 | **다른 Product**(`HWO_SDD_Ref`)의 3D Part → 입력마다 context(Product) 전달 | [C] REF 3인자 시그니처 |
+| Support / Limit | `SetSupport(plane, NULL, NULL)` | `SetSupport(plane, refProduct, plateProduct)`, `SetLimitingObject(plane, refProduct, plateProduct, "", -1)` | [C] REF (v04 SDD Import와 같음) |
+| 부재 끝점 | `SetStartPoint(pt)` | `SetStartPoint(pt, refProduct, memberProduct)`, 실패 시 1인자 (UC-SMBR 방식) | [C] 두 시그니처 모두 REF |
+| 재질 | Feature | **Product** (`CATIStrUseMaterialMngt_var = product`) | [C] UC-SMBR / UC-SPLT |
+| 두께 | `ValuateReal("2.3mm")` | `Valuate(0.0023)` (MKS, UC: `Valuate(0.01)` = 10 mm) | [C] UC-SPLT |
+| 판 Category | `SldPanel` | **`Panel`** (UC-SPLT 값) | [C] |
+| Update | `DataCommonProtocolServices::Update(part)` | 기준 Part Update 후 `CAASddModelServices::UpdateAll(root)` | [C] UC-SGEN (샘플 서비스) |
+| 재생성 삭제 | Part의 Members/Panels 이름 | root 자식 중 Member/Plate Product, 이름이 `<tag>_`로 시작 → `Delete`; 기준 세트는 `CATIPartRequest::GetSurfBodies`로 찾아 삭제 | [C] 호출 / [E] occurrence 삭제·이름 |
+| 편집 모드 | CSO 경로의 `HWO_STAIR_<tag>` 세트 | CSO 경로의 Product 이름 → `_` 앞부분 중 사양 파일(`HWO_STAIR_<tag>.txt`)이 있는 가장 긴 것 | [D] |
 
-## 3. 파라미터와 규칙
-**주 파라미터 (대화상자)**
-| 이름 | 기본값 | 정의 |
-|---|---|---|
-| Tag | 152UM-FTIL301 | 계단 ID. 모든 객체 이름 앞에 붙고, 재생성 때 이 Tag로 이전 계단을 찾습니다 |
-| H | 4,319 mm | 하부 바닥 → 상부 Landing 면 |
-| W | 600 mm | Stringer Web 사이 = 디딤판 길이 |
-| θ | 55° | Stringer 경사 (허용 30~75°, 45~65° 밖이면 경고) |
-| 단 규칙 | 단 높이 기준 | **단수 n = ⌈H / 최대 단 높이⌉, 단 높이 = H / n, 단 너비 = 단 높이 / tan θ** (선택하신 규칙). "상단부터 고정 간격"(원본 방식)도 선택 가능 |
-| 최대 단 높이 | 230 mm | 기본값에서 19단 × 227.3 mm, 디딤판 18장 |
-| 배치 | (-33790, 6010, 13922.956), −X | 왼쪽 Stringer 상단 끝. 높이를 바꾸면 **상단은 고정, 하부 바닥이 내려갑니다** |
-| 옵션 | 모두 켬 | 난간 / 상·하부 연결부 / 중간 지지대 / 디딤판 Lip |
+문서 위치 (`Source\win_b64.doc`): UC-SMBR `English/CAASddDetDesign/CAASddUcCreateMember.htm`, UC-SPLT `CAASddUcCreatePlate.htm`, UC-SGEN `CAASddGeneralities.htm`, REF `generated/refman/CATStrUseItf/interface_CATISddUseProductFactory_39004.htm`, `interface_CATISddUseProductMember_36032.htm`.
 
-**파생 규칙 (모두 원본에서 측정)**
-- Stringer 하단 = 바닥 + 179.4, 길이 L = (상단 Z − 하단 Z) / sin θ
-- 디딤판: Stringer 선과 만나는 점 기준 앞 30(Nosing), 뒤 150 → 깊이 180. Lip은 판 두께만큼 아래에서 30
-- 난간: **수직 높이 784.6 유지** (기둥 길이 = 784.6 × cos θ). 기둥은 하단에서 799 지점부터 800 간격. 상부 Rail은 하부 수직 다리 → 경사 → 상단 꺾임 → Landing 위 1,169 → 수직으로 내림
-- 지지대: 길이의 65.4% 지점, 앵글 BANG = θ − 90°, 브래킷 삼각형은 각도에 맞춰 회전
-- 경고: 단 너비 > 디딤판 깊이(위에서 틈이 보임), 겹침 > 60 mm, 단 사이 높이 < 100 mm
-
-## 4. CATIA 객체와 CAA 호출
+## 3. CATIA 객체 구조 (SDD)
 ```
-<Part (SFD 3D Part, UI-active)>
-  HWO_STAIR_<tag>          Geometrical Set  — Member (+ Panel, 4절 [E])
-    <tag>_REF              Geometrical Set  — 점 <tag>_Pnnn, 평면 <tag>_PLnnn
-    <tag>_Spec             String 파라미터 — 계단 사양 문자열 [E]
+<SDD root product>  (UI-active assembly)
+  152UM-FTIL301_STR_L/R, _TOP_L/R, _FOOT_L/R, _RAIL_L1..R4, _RAILM_L/R, _POST_L01..R06, _SUP_1/2   SDD Member Product × 30  (Category Beam, Pt-Pt)
+  152UM-FTIL301_TRD_01..18, _LIPF_.., _LIPB_.., _LANDING, _CLIPT/CLIPB_L/R, _BRKT_1/2   SDD Plate Product × 61  (Category Panel)
+  HWO_SDD_Ref  (3D shape product, 사용자가 미리 만듦 · 이름은 %HWO_STAIR_REF_PRODUCT%로 변경 가능)
+    3D Part
+      HWO_STAIR_152UM-FTIL301          Geometrical Set
+        152UM-FTIL301_P001..P052       점 (Knowledge Length 파라미터)
+        152UM-FTIL301_PL001..PL109     평면 Ax+By+Cz=D
+        152UM-FTIL301_Spec             String 파라미터 (세트가 허용할 때)  [E]
 ```
-| 객체 | 호출 순서 | 근거 |
+
+## 4. 호출 순서 (HWOStairSddBridge.cpp)
+| 객체 | 호출 | 근거 |
 |---|---|---|
-| 점 / 평면 | `CATIGSMUseFactory::CreatePoint(3×Length)`, `CreatePlane(A,B,C,D)` → `InsertInProceduralView` → Update | [C] REF, v05.1 동일 |
-| Member (Stringer, Rail, 기둥, 앵글) | `CATISfdUseFunctionFactory::CreateMember(set)` → `SetCategory("Beam")` → `SetName` → `SetMaterial` → `SetType(catStrProfilePts)` → `SetSectionName` → `SetAnchorPoint` → `GetAngle()->Valuate` → `CATIStrUseProfilePtPt::SetStartPoint/SetEndPoint` | [C] UC CAASfdUcCreateMember (Point-Point 절과 같은 순서), enum은 refman |
-| Panel (디딤판, Lip, Landing, 끝판, 브래킷) | `CreatePanel` → `SetCategory` → `SetSupport`(3인자) → 두께·Offset·Throw → 변마다 Limit 평면 `SetLimitingObject` + `SetOrientation(Unknown,-1)` → `SetMaterial` → `CATISfdUsePlatesMngt::Run` | [C] UC CAASfdUcCreatePanel (v05.1 동일) |
-| 재생성 | `CATISfdUsePart::GetMembers/GetPanels` → 이름이 `<tag>_`로 시작 → `DataCommonProtocolServices::Delete`, 이어서 아버지 세트 `HWO_STAIR_<tag>` 삭제 | [C] 시그니처 |
-| 편집 모드 | 실행 전에 계단 부재를 선택 → CSO 경로에서 `HWO_STAIR_<tag>` 찾기 → 사양 파일 읽기 | [C] CATCSO / CATPathElement (v05.1 동일) |
-| 대화상자 | `CATDlgDialog(… CATDlgWndBtnOKApplyClose \| CATDlgGridLayout)`, `CATDlgSpinner(CATDlgSpnEntry\|CATDlgSpnDouble)` + `SetMinMaxStep/SetValue/GetValue`, `CATDlgCombo`, `CATDlgCheckButton`, `CATDlgLabel`, `CATGRID_*` | [C] refman Dialog 클래스 페이지 (`OKApplyCancel` 스타일은 없어서 `OKApplyClose` 사용) |
-| 툴바 | `CATIAfrGeneralWksAddin` → "HWO Steel Outfitting › Steel Stair" | [C] v05.1 동일 |
+| Member | `CreateProductMember` → `GetMember` → `SetCategory("Beam")` → `SetAutomaticName(FALSE)` → `SetName` → `SetType(catStrProfilePts)` → `SetSectionName` → `SetAnchorPoint` → `GetAngle()->Valuate(rad)` → `GetWebAnchorPointOffset / GetFlangeAnchorPointOffset ->Valuate(0)` → `CATIStrUseProfilePtPt::SetStartPoint / SetEndPoint` → Product `SetMaterial` | [C] UC-SMBR "Pt/Pt" 절 순서 |
+| Plate | `CreateProductPlate` → `GetPlate` → `SetCategory("Panel")` → `SetName` → `SetSupport`(3인자) → `GetSupportOffset()->Valuate(0)` → Product `SetMaterial` → `GetThickness()->Valuate(m)` → `GetOffset()->Valuate(0)` → `SetThrowOrientation` → `SetOffsetMode(catStrPlateOffset)` → Limit마다 `SetLimitingObject`(5인자) + `SetOrientation` → `SetLimitDetailLevel(Coarse)` | [C] UC-SPLT 4~9단계, REF |
+| 기준 점·평면 | `CATIGSMUseFactory::CreatePoint / CreatePlane` → `InsertInProceduralView` (v01 함수 재사용, 기준 Part의 context) | [C] |
+| 마무리 | 기준 Part Update → `UpdateAll(root)` → 사양 파일 저장 | [C] |
+| 실패 시 | 만든 Product 역순 Delete + 기준 세트·점·평면 삭제 (`Rollback`) | [E] |
 
-## 5. 검증
-- **원본 대조** (`test/stair_parity.py`, RMODE=1): Stringer·상하부·Rail 점·기둥·앵글 0.002 mm 이하, 디딤판·Lip·Landing·끝판·브래킷 0.002 mm 이하 → `test/results/parity_original_rule.csv`
-- **변형 시험** (`test/stair_plan`): A=45/60/65/70, H=2000~5200, W=500~800, 방향 4개, 범위 밖 입력 NG 확인. 측면도: `test/results/side_views.png`
-- **CAA stub 컴파일**: `sh test/caa_refman_stubs/check.sh` → OK (Bridge·Builder·Command/Dialog). Add-in 매크로는 v05.1과 같이 범위 밖
-- 기본값 Plan CSV: `test/results/default_plan.csv` (CATIA에서 만들어질 객체와 좌표 그대로)
+## 5. 빌드 · 실행
+1. `caa/HWOStairGen.edu`를 RADE 작업공간에 복사 → mkmk (모듈 `HWOStairCore.m`, `HWOStairCAA.m`)
+2. **CAA 샘플 서비스**: `HWOStairSddNav.cpp`가 `CAASddNavigationServices`(FindProductFromTitle, GetMechanicalPartFromProduct), `CAASddModelServices::UpdateAll`을 씁니다 (CAADoc `CAAStructureDetDesign.edu`). `Imakefile.mk`의 `HWO_CAASDD_SAMPLES_MODULE`에 해당 모듈 이름을 넣거나 소스를 복사하세요 (v04 SDD Import와 같음).
+3. 단면·재질 매핑: `params/hwo_stair_sections.csv` → `%HWO_STAIR_WORKDIR%`(없으면 `%TEMP%`), 오른쪽 열을 **SDD 단면 카탈로그 이름**으로 수정
+4. SDD assembly를 열고, 그 아래에 3D shape Product **`HWO_SDD_Ref`**를 하나 만들어 둡니다 (없으면 root Product의 3D Part 사용)
+5. 툴바 **Steel Stair SDD** → 값 입력 → Apply / OK. 수정은 계단 Product 하나를 선택하고 다시 실행
+6. 오프라인 확인: `cd test && make && ./stair_plan "H=3500;W=800;A=50" out.csv SDD`
 
-## 6. 빌드 · 실행
-1. `caa/HWOStairGen.edu`를 RADE 작업공간에 복사 → mkmk (모듈: `HWOStairCore.m`, `HWOStairCAA.m`)
-2. **단면·재질 이름 매핑**: `params/hwo_stair_sections.csv`를 `%HWO_STAIR_WORKDIR%`(없으면 `%TEMP%`)에 복사하고 오른쪽 열을 **실제 Structure Resource 이름**으로 고칩니다 (지금 값은 자리표시)
-3. SFD 3D Part를 열어 UI-active로 둡니다 → 툴바 **Steel Stair** → 값 입력 → Apply(결과창, 대화상자 유지) / OK
-4. 수정: 계단 부재 하나를 선택 → Steel Stair → 값 변경 → OK (같은 Tag의 이전 계단 삭제 후 재생성)
-5. 오프라인 확인: `cd test && make && ./stair_plan "H=3500;W=800;A=50" out.csv`
-
-## 7. 첫 실행에서 확인할 항목 [E]
+## 6. 첫 실행에서 확인할 항목 [E]
 | # | 항목 | 확인 방법 / 대안 |
 |---|---|---|
-| E1 | 단면 이름 `SCC125X50X3.2X20`, `ERW-SPP-20A`, `SEA75X6`, 재질 `SS400`의 CATIA 이름 | 매핑 CSV 수정. 없으면 Member 생성이 실패하고 결과창에 단면 이름이 나옵니다 |
-| E2 | Anchor (`catStrTopLeft` 등)와 β 각도: AVEVA LTOC/LBOC, BANG 0/180/±90과 같은 방향인지 | Stringer 하나만 보고 `HWOStairPlanner.cpp`의 anchor·beta 수정 |
-| E3 | `GetAngle()->Valuate(rad)` 단위 | 90° 입력 시 회전량 확인 |
-| E4 | `CreatePanel(dest = Geometrical Set)` 허용 여부 | 실패 시 자동으로 Part에 생성 (재생성 삭제는 이름 기준이라 영향 없음) |
-| E5 | Limit `SetOrientation(Unknown)`이 다각형 안쪽을 남기는지 | 반대면 `InvertLimit(-1)` 추가 (v05.1 메모와 같음) |
-| E6 | Throw 방향 (디딤판 −Z, Lip ±X, 끝판·브래킷 ±Y) | 판 두께가 반대로 나오면 `throwDir` 부호 변경 |
-| E7 | 세트 삭제 시 하위 점·평면까지 지워지는지, `_var` 비교 | 남으면 `<tag>_REF` 세트를 따로 삭제 |
-| E8 | 사양 String 파라미터를 세트에 붙일 수 있는지 (`AllowUserAppend`) | 실패해도 사양은 사이드 파일에 남음 |
-| E9 | Spinner 값에 단위가 붙는지 (mm 숫자 그대로인지) | 값이 1000배로 보이면 표시용 변환 추가 |
-| E10 | Imakefile 모듈 `JS0GROUP JS0FM DI0PANV2`, IdentityCard 태그 문법 | v05.1 빌드 결과와 같게 맞춤 |
+| D1 | 대화형에서 SDD root occurrence 취득 (UI-active 경로 최상위) | 결과창에 "No product occurrence in the UI-active path"가 나오면 root를 선택·활성화 후 재실행 |
+| D2 | `HWO_CAASDD_SAMPLES_MODULE` 모듈 이름 / 헤더 위치 | RADE에서 `CAAStructureDetDesign.edu` 모듈 목록 확인 |
+| D3 | 끝점 3인자 `SetStartPoint(pt, refProduct, memberProduct)` 동작 | 실패하면 코드가 1인자(UC 방식)로 다시 시도. 둘 다 실패하면 결과창에 부재 이름 표시 |
+| D4 | 단면 이름이 SDD 카탈로그에 있는지 (`SCC125X50X3.2X20`, `ERW-SPP-20A`, `SEA75X6`, `SS400`) | 매핑 CSV 수정 |
+| D5 | 판 Category `Panel`이 회사 Resource에 있는지 (UC 값) | 없으면 `HWOStairSddBuilderCAA.cpp`의 `s.category` 변경 (예: Deck/Bulkhead 계열 이름) |
+| D6 | Limit 방향 (`SetOrientation(Unknown)`이 다각형 안쪽을 남기는지) | 반대면 `InvertLimit(-1)` 추가 (v01 E5와 같음) |
+| D7 | 경사 판의 Throw (`StrUnknownOrientation`) | 두께 방향이 반대면 builder의 Orientation 매핑 수정 |
+| D8 | Product 이름 = Member/Plate 이름(SetName)인지, 재생성 때 이름으로 찾아지는지 | 이전 계단이 안 지워지면 `SddName()`에서 Product alias 사용으로 변경 |
+| D9 | Product occurrence를 `DataCommonProtocolServices::Delete`로 지울 수 있는지 | 안 되면 PLM 삭제 서비스로 교체 (v04 S6과 같은 항목) |
+| D10 | `UpdateAll` 시간 (Product 91개) | 느리면 Product별 Update 후 마지막 UpdateAll 생략 검토 |
+| — | v01 항목 E2(Anchor·β), E3(각도 단위), E8, E9, E10 | 그대로 유효 |
 
-## 8. 한계와 다음 단계
-- 파라미터 → 형상 연결은 **재생성 방식**입니다. 트리에서 값을 바꿔 바로 Update되는 Knowledge 수식 연동은 아닙니다 (다음 단계: 사양 파라미터를 Reaction/EKL로 묶어 명령 자동 호출)
-- 상부 Rail의 굽힘(R 50~100)은 직선 Member 4개로 나눴습니다 (SFD Member에 곡선 경로 Point-Point 없음)
-- 6T 경사 Cleat 12장과 1.6T 측판·하부판 4장은 생성하지 않습니다
-- 바닥·Landing 구조와의 연결(Limit, Endcut)은 넣지 않았습니다. 상부 기준점은 수치 입력
-- SDD(Product 단위)로 만들려면 v05.1의 SDD Bridge 경로를 같은 Planner에 붙이면 됩니다
+## 7. 한계
+- SDD 고유 기능(Endcut, Slot, Bracket 객체, Plate 간 연결)은 넣지 않았습니다. 판은 모두 **평면 Plate Product**, 브래킷도 Plate로 만듭니다 (SDD Bracket Product 전환은 다음 단계).
+- 상부 Rail 굽힘은 v01과 같이 직선 Member 4개입니다. SDD Member는 Curve 방식(`catStrProfileCrv`)이 있어 다음 단계에서 곡선 Rail로 바꿀 수 있습니다 [C] UC-SMBR "Member with Curve".
+- 경사 Cleat 12장, 1.6T 측판·하부판 4장 미생성 (v01과 같음).
 
-## 9. 파일
+## 8. 파일 (v01 대비 변경)
 ```
-caa/HWOStairGen.edu/
-  ProtectedInterfaces/HWOStairTypes.h, HWOStairPlanner.h, HWOIStairBuilder.h
-  HWOStairCore.m/src/HWOStairPlanner.cpp          파라미터 → 부재·판 (CAA 무관, 시험 가능)
-  HWOStairCAA.m/src/HWOStairBridge.cpp            CAA 호출 (근거 태그)
-                    HWOStairBuilderCAA.cpp        점·평면 중복 제거, Panel Limit 평면 계산, 사이드 파일
-                    HWOStairCmd.cpp               대화상자 + 재생성
-                    HWOStairAddin.cpp             툴바
-  CNext/…                                         dico, CATNls (영문 + Korean)
-params/hwo_stair_sections.csv                      단면·재질 이름 매핑 (자리표시)
-test/stair_plan_main.cpp, ConsoleStairBuilder.h    Dry-run
-test/stair_parity.py                               원본 ATT 대조
-test/caa_refman_stubs/                             refman 시그니처 stub + check.sh
-test/results/                                      parity, plan CSV, side_views.png
+신규  ProtectedInterfaces/HWOStairRefGeom.h, HWOStairCore.m/src/HWOStairRefGeom.cpp   기준 점·평면 계산 (SFD 로직 분리, 순수 C++)
+신규  HWOStairCAA.m/LocalInterfaces|src/HWOStairSddBridge.*    SDD CAA 호출
+신규  HWOStairCAA.m/LocalInterfaces|src/HWOStairSddBuilderCAA.* SDD Builder
+신규  HWOStairCAA.m/LocalInterfaces|src/HWOStairSddNav.*       root·Product 탐색 (v04 HWOSddNav와 같음)
+변경  HWOStairBridge.*   InitFromPart, NameOfObject, DeleteSetByName 추가 (SFD 동작은 그대로)
+변경  HWOStairCmd.*      HWOStairSddCmd 추가, Run(p, target)
+변경  HWOStairAddin.cpp, CATNls, Imakefile.mk
+신규  test/ConsoleSddStairBuilder.h, stair_plan "... SDD" 모드, results/sdd_*.csv
+README_v01_SFD.md       v01 설명 (원본 분석·파라미터·SFD 항목)
 ```

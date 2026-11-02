@@ -1,5 +1,5 @@
 // =====================================================================
-// HWOStairBridge.h  —  v01  (R2026x CAA, SFD = Structure Functional Design)
+// HWOStairBridge.h  —  v02  (R2026x CAA, SFD = Structure Functional Design)
 //   Thin layer over the published CAA interfaces used by the stair builder.
 //   Patterns reused from HWOSfdImport v05.1 (HWOSfdApiBridge, same evidence tags).
 //
@@ -53,6 +53,14 @@ class HWOStairBridge
 public:
   // UI-active SFD part -> container, factories                                  [C] UC-UIA
   static HRESULT InitFromActivePart(HWOStairContext &ioCtx, CATUnicodeString &oMsg);
+  // v02 : any 3D part (no SFD discipline check) -> container, GSD / Knowledge factories.
+  //       Used by the SDD path for the reference-geometry part.                       [C] same calls as InitFromActivePart
+  static HRESULT InitFromPart(HWOStairContext &ioCtx, const CATIMmiMechanicalFeature_var &iPart, CATUnicodeString &oMsg);
+  // v02 : name of a feature / product (CATIStrUseCategoryMngt name is not readable -> alias)  [E] alias == SetName value
+  static CATUnicodeString NameOfObject(const CATBaseUnknown_var &iObj);
+  // v02 : geometrical sets of the part named iSetName deleted (with their content [E])
+  //       CATIPartRequest::GetSurfBodies("", list) lists the geometrical sets          [C] REF (v05 SFD import)
+  static HRESULT DeleteSetByName(HWOStairContext &ioCtx, const CATUnicodeString &iSetName, int &oDeleted);
 
   // geometrical set under iFather (part or another set)                          [C] CATIMmiUseSetFactory
   static HRESULT CreateSet(HWOStairContext &ioCtx, const CATIMmiMechanicalFeature_var &iFather,

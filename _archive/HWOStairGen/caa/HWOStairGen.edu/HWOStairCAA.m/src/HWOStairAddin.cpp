@@ -1,4 +1,4 @@
-// HWOStairAddin.cpp — toolbar "HWO Steel Outfitting" with the "Steel Stair" command
+// HWOStairAddin.cpp — v02 toolbar "HWO Steel Outfitting": "Steel Stair" (SFD part) + "Steel Stair SDD" (SDD products)
 #include "HWOStairAddin.h"
 #include "CATCreateWorkshop.h"        // NewAccess / SetAccessCommand / AddToolbarView  [D] (CATAfrFoundation)
 #include "CATAfrCommandHeader.h"      // [C] CATAfrFoundation
@@ -13,7 +13,8 @@ HWOStairAddin::~HWOStairAddin() {}
 
 void HWOStairAddin::CreateCommands()
 {
-  new HWOStairHeader("HWOStairHdr", "HWOStairCAA", "HWOStairCmd", (void *)NULL);
+  new HWOStairHeader("HWOStairHdr",    "HWOStairCAA", "HWOStairCmd",    (void *)NULL);
+  new HWOStairHeader("HWOStairSddHdr", "HWOStairCAA", "HWOStairSddCmd", (void *)NULL);   // v02
 }
 
 CATCmdContainer * HWOStairAddin::CreateToolbars()
@@ -22,6 +23,9 @@ CATCmdContainer * HWOStairAddin::CreateToolbars()
   NewAccess(CATCmdStarter,   pStr, HWOStairStr);
   SetAccessCommand(pStr, "HWOStairHdr");
   SetAccessChild(pTlb, pStr);
+  NewAccess(CATCmdStarter,   pSdd, HWOStairSddStr);           // v02
+  SetAccessCommand(pSdd, "HWOStairSddHdr");
+  SetAccessNext(pStr, pSdd);
   AddToolbarView(pTlb, 1, Right);
   return pTlb;
 }

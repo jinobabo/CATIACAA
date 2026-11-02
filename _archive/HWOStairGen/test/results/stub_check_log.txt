@@ -1,1 +1,1 @@
-STUB CHECK OK (bridge + builder + command/dialog)
+STUB CHECK OK (SFD + SDD bridge, builders, command/dialog)

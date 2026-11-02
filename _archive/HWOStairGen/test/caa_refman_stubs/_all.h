@@ -1,6 +1,6 @@
 // ======================================================================
 // Stub CAA headers built from the R2026x refman signatures (Source/win_b64.doc)
-// Purpose (HWOStairGen v01, extended from HWOSfdImport v05.1): compile-check that the stair CAA layer calls the
+// Purpose (HWOStairGen v02 = v01 + SDD member/plate products, extended from HWOSfdImport v05.1): compile-check that the stair CAA layer calls the
 // documented methods with documented argument types. NOT the real headers.
 // ======================================================================
 #pragma once
@@ -149,7 +149,8 @@ struct CATIStrUseProfileLimitMngt : CATBaseUnknown { HRESULT SetLimitingObject(C
 struct CATIStrUseSectionMngt : CATBaseUnknown {
   HRESULT SetSectionName(const CATUnicodeString&); HRESULT SetAnchorPoint(const CATUnicodeString&);
   HRESULT SetWebOrientation(CATStrOrientation&, const CATBaseUnknown_var&); HRESULT SetFlangeOrientation(CATStrOrientation&, const CATBaseUnknown_var&);
-  HRESULT SetAngleMode(CATStrSectionOrientationMode); HRESULT GetAngle(CATICkeParm_var&); HRESULT SetWebAnchorPointOffsetMode(CATStrWebAnchorPointOffsetMode&); }; typedef Var<CATIStrUseSectionMngt> CATIStrUseSectionMngt_var;
+  HRESULT SetAngleMode(CATStrSectionOrientationMode); HRESULT GetAngle(CATICkeParm_var&);
+  HRESULT GetWebAnchorPointOffset(CATICkeParm_var&); HRESULT GetFlangeAnchorPointOffset(CATICkeParm_var&); HRESULT SetWebAnchorPointOffsetMode(CATStrWebAnchorPointOffsetMode&); }; typedef Var<CATIStrUseSectionMngt> CATIStrUseSectionMngt_var;
 struct CATIStrUsePlate : CATBaseUnknown { HRESULT GetDelimitedSupport(CATIMmiMechanicalFeature_var&); }; typedef Var<CATIStrUsePlate> CATIStrUsePlate_var;
 struct CATIRfgUsePart : CATBaseUnknown { HRESULT GetPlaneSystems(CATListValCATIMmiMechanicalFeature_var&);
   HRESULT GetCentreLinePlane(CATIMmiMechanicalFeature_var&); HRESULT GetMidShipPlane(CATIMmiMechanicalFeature_var&); }; typedef Var<CATIRfgUsePart> CATIRfgUsePart_var;
@@ -169,7 +170,9 @@ struct CATISddUseStiffener : CATBaseUnknown {}; typedef Var<CATISddUseStiffener>
 struct CATISddUseProductPanel : CATIPLMNavOccurrence { HRESULT GetPanel(CATISddUsePanel_var&); }; typedef Var<CATISddUseProductPanel> CATISddUseProductPanel_var;
 struct CATISddUseProductPlate : CATIPLMNavOccurrence { HRESULT GetPlate(CATISddUsePlate_var&); }; typedef Var<CATISddUseProductPlate> CATISddUseProductPlate_var;
 struct CATISddUseProductStiffener : CATIPLMNavOccurrence { HRESULT GetStiffener(CATISddUseStiffener_var&); }; typedef Var<CATISddUseProductStiffener> CATISddUseProductStiffener_var;
-struct CATISddUseProductFactory : CATBaseUnknown { HRESULT CreateProductPlate(CATISddUseProductPlate_var&); }; typedef Var<CATISddUseProductFactory> CATISddUseProductFactory_var;
+struct CATISddUseMember : CATBaseUnknown {}; typedef Var<CATISddUseMember> CATISddUseMember_var;
+struct CATISddUseProductMember : CATIPLMNavOccurrence { HRESULT GetMember(CATISddUseMember_var&); }; typedef Var<CATISddUseProductMember> CATISddUseProductMember_var;
+struct CATISddUseProductFactory : CATBaseUnknown { HRESULT CreateProductPlate(CATISddUseProductPlate_var&); HRESULT CreateProductMember(CATISddUseProductMember_var&); }; typedef Var<CATISddUseProductFactory> CATISddUseProductFactory_var;
 struct CATISddUseProductFactoryExt : CATBaseUnknown { HRESULT CreateProductPanel(CATISddUseProductPanel_var&); }; typedef Var<CATISddUseProductFactoryExt> CATISddUseProductFactoryExt_var;
 struct CATISddUsePlatesMngt : CATBaseUnknown { HRESULT SetCuttingElements(CATLISTV(CATIMmiMechanicalFeature_var)&); HRESULT Run(); }; typedef Var<CATISddUsePlatesMngt> CATISddUsePlatesMngt_var;
 struct CATISddUsePanelLimitDetailMngt : CATBaseUnknown { HRESULT SetLimitDetailLevel(CATSddPanelLimitDetailLevel); }; typedef Var<CATISddUsePanelLimitDetailMngt> CATISddUsePanelLimitDetailMngt_var;
