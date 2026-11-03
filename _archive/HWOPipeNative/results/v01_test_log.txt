@@ -1,0 +1,42 @@
+[1] plan {"lines":8,"runs":14,"parts":84,"pipes":44,"refs":40,"refsRev":27,"conn":114,"ops":57,"facetEnv":1,"ok":4,"warn":2,"ng":2}
+     WARN /-142TM-GM431-원본 PPIECE OK,OK,INFO,INFO,INFO,INFO,INFO,INFO,WARN
+     WARN /100A-CA-000 PPIECE -
+     OK   /132TM-ZZ555 PPIECE -
+     NG   /142CM-AV109 PPIECE NG,NG,NG,NG,NG,NG
+     NG   /142CM-CE201 PPIECE NG,NG,INFO,INFO,INFO,INFO,INFO,NG,WARN,WARN
+     OK   /142CM-EG107 PPIECE OK
+     OK   /142NM-EG107 PPIECE OK
+     OK   /142UM-EG107 PPIECE OK
+[2] REV primitives (all spec REV) → native ops: 2676; box equal ±0.05 mm 2650; inside a looser REV box 25; outside 1 [ [ '/JABA3/VGBBRR240AT-40-GBBRR', 6, 0.232 ] ]
+[3] reference ports placed with the part matrix vs route: 168; off > 0.5 mm 2 [ [ 'B1/FBLIND 1', 'P2', 16 ], [ 'B2/PCOMPONENT 1', 'P2', 4.35 ] ]
+[4] connections 114; gap > 0.5 mm 5 [
+  [ '/100A-CA-000/B1', 'B1/GASKET 2.P2', 'B1/FLANGE 2.P1', 1.5 ],
+  [ '/100A-CA-000/B1', 'B1/GASKET 3.P2', 'B1/VALVE 2.P1', 1.5 ],
+  [ '/100A-CA-000/B1', 'B1/GASKET 4.P2', 'B1/FLANGE 4.P1', 1.5 ],
+  [ '/100A-CA-000/B2', 'B2/GASKET 1.P2', 'B2/FLANGE 2.P1', 1.5 ],
+  [ '/142CM-CE201/B2', 'B2/GASKET 1.P2', 'B2/PCOMPONENT 1.P1', 3 ]
+]
+[5] build script /home/claude/caa/results/sample_8lines.hnb
+
+=== C++ core: hwo_pn_check (reads only the .hnb) ===
+Build script 2026-11-03T04:59:57.062Z
+References 40 (shape ops 57, envelope boxes 1, ports 83)
+Lines 8  Parts 84  Rigid pipes 44 (nodes 105)  Connections 114  Cross-line 9
+Check: connections off > tol 5 (max gap 3.000 mm) · missing ports 0 · missing references 0 · bend nodes without room 0
+  /100A-CA-000/B1: B1/GASKET 2.P2 - B1/FLANGE 2.P1 gap 1.500 mm, dir dot -1.0000
+  /100A-CA-000/B1: B1/GASKET 3.P2 - B1/VALVE 2.P1 gap 1.500 mm, dir dot -1.0000
+  /100A-CA-000/B1: B1/GASKET 4.P2 - B1/FLANGE 4.P1 gap 1.500 mm, dir dot -1.0000
+  /100A-CA-000/B2: B2/GASKET 1.P2 - B2/FLANGE 2.P1 gap 1.500 mm, dir dot -1.0000
+  /142CM-CE201/B2: B2/GASKET 1.P2 - B2/PCOMPONENT 1.P1 gap 3.000 mm, dir dot -1.0000
+(exit 3 : 3 = connections off, the 5 gaps next to parts without REV)
+
+=== CAA stub compile check ===
+STUB CHECK OK (HWOPipeNativeBuilder + HWOPipeNativeCmd)
+
+=== CAA builder mock run ===
+References 40 (failed 0)  Shaft 56  Pad 0  Loft 0  Envelope box 1  shape failures 0  Ports 83 (failed 0)
+Parts 84 (failed 0)  Rigid pipes 44 (failed 0)  nodes 105  bend radii 17  Connections 114 (failed 0)
+expected : refs 40  shaft 56  pad 0  loft 0  env 1  ports 83  parts 84  pipes 44  nodes 105  radii 17  conns 114
+recorded : refs 40  shaft 56  pad 1  loft 0  close 0  ports 83  parts 84 (positions 84)  pipes 44  nodes 105  radii 17  conns 114  axis 56  padOffset 1
+geometry : connections off (>0.5 mm or not opposite) 5 · max gap 3.000 mm · worst direction dot -1.00000  (script check: 5 off)
+MOCK OK (hr 0, builder errors 0)

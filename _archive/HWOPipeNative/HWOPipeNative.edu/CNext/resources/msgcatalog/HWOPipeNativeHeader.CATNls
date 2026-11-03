@@ -1,0 +1,5 @@
+// HWOPipeNativeHeader.CATNls (v01)
+HWOPipeNativeHeader.HWOPipeNativeHdr.Title          = "AVEVA REV/DATAL -> native piping";
+HWOPipeNativeHeader.HWOPipeNativeHdr.ShortHelp      = "Build part references (REV shape + ports), placed parts, rigid pipes with bends and port connections from an HWO build script (.hnb)";
+HWOPipeNativeHeader.HWOPipeNativeCheckHdr.Title     = "Build script check";
+HWOPipeNativeHeader.HWOPipeNativeCheckHdr.ShortHelp = "Read an HWO build script (.hnb) and check connections, ports and bend nodes (no CATIA object)";
