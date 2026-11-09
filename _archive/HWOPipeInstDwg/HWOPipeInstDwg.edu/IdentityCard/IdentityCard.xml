@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HWOPipeInstDwg.edu prerequisites (v01). Framework names = refman framework folders [C]. Tag syntax [E] (compare with RADE). -->
+<Framework>
+  <Prerequisite name="System"                      access="Public"/>
+  <Prerequisite name="Mathematics"                 access="Public"/>
+  <Prerequisite name="ObjectModelerSystem"         access="Public"/>
+  <Prerequisite name="ObjectModelerBase"           access="Public"/>
+  <Prerequisite name="VisualizationInterfaces"     access="Public"/>
+  <Prerequisite name="Dialog"                      access="Public"/>
+  <Prerequisite name="DialogEngine"                access="Public"/>
+  <Prerequisite name="AfrFoundation"               access="Public"/>
+  <Prerequisite name="AfrInterfaces"               access="Public"/>
+  <Prerequisite name="KnowledgeInterfaces"         access="Public"/>
+  <Prerequisite name="CATPLMComponentInterfaces"   access="Public"/>
+  <Prerequisite name="ProductStructureInterfaces"  access="Public"/>
+  <Prerequisite name="PLMModelerBaseInterfaces"    access="Public"/>
+  <Prerequisite name="DraftingUseItf"              access="Public"/>
+  <Prerequisite name="CATDraftingGenUseItf"        access="Public"/>
+  <Prerequisite name="CATAnnotationUseItf"         access="Public"/>
+  <Prerequisite name="CATSketcherUseItf"           access="Public"/>
+  <Prerequisite name="CATPipeTubeDesignUseItf"     access="Public"/>
+  <Prerequisite name="CATSrsUseItf"                access="Public"/>
+</Framework>

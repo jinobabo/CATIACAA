@@ -1,0 +1,5 @@
+// HWOPidHeader.CATNls (v01)
+HWOPidHeader.HWOPidHdr.Title            = "Pipe install drawing";
+HWOPidHeader.HWOPidHdr.ShortHelp        = "Create installation views (area box), line labels, symbols, installation dimensions and FR ruler on the active sheet from a rule (.hidr)";
+HWOPidHeader.HWOPidPreviewHdr.Title     = "Install drawing preview";
+HWOPidHeader.HWOPidPreviewHdr.ShortHelp = "Same analysis without changing the drawing: model dump (.hmod), plan CSV and SVG preview per view in HWO_PID_WORKDIR";

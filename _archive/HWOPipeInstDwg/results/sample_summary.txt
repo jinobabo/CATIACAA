@@ -1,0 +1,41 @@
+MODEL HWO PID v01 synthetic sample (not HWO data) - ER block FR24-FR38: items 12, planes 37
+VIEW ACC. UPP DECK PLAN (A-DECK)  type P  scale 1/50  items 12  area u[-4600,4600] v[-4050,4050]
+  circle DN: 1
+  circle UP: 2
+  dim H: 11
+  dim V: 5
+  line DN: 1
+  line RULER: 13
+  line SLOPE: 3
+  line UP: 4
+  text DN: 1
+  text EQUIPMENT: 1
+  text GASKET: 1
+  text INSUL: 2
+  text LABEL: 5
+  text RULER: 12
+  text SLOPE: 1
+  text SUPPORT: 3
+  text UP: 2
+  text VALVE: 2
+VIEW SECTION A-A (FR31 LOOKING FWD)  type S  scale 1/50  items 6  area u[-4050,4050] v[-1850,1850]
+  circle CUT: 6
+  dim H: 5
+  dim V: 4
+  line CUT: 12
+  text LABEL: 5
+  text SUPPORT: 1
+VIEW ELEVATION B-B (LONG3 LOOKING STBD)  type E  scale 1/50  items 2  area u[-4600,4600] v[-1850,1850]
+  circle CUT: 1
+  dim H: 3
+  dim V: 1
+  line CUT: 2
+  line RULER: 13
+  text INSUL: 1
+  text LABEL: 2
+  text RULER: 12
+NOTES 1
+  - view ACC. UPP DECK PLAN (A-DECK): BG001-2-40H_R1 vertical segment inside the area (no UP/DN mark)
+SVG ./HWO_PID_view1.svg
+SVG ./HWO_PID_view2.svg
+SVG ./HWO_PID_view3.svg

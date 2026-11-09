@@ -1,0 +1,20 @@
+ok   parse minimal rule
+ok   U x V = N for type P
+ok   parse minimal rule
+ok   U x V = N for type S
+ok   parse minimal rule
+ok   U x V = N for type E
+ok   plan projection X->u, Y->v
+ok   section (look +X) projection Y->-u, Z->v
+ok   spool label PY104-17-15A
+ok   line label when spool label off
+ok   parse model
+ok   one UP mark (P1 riser leaves the area upward)
+ok   one DN mark (P2 drop leaves the area downward)
+ok   one slope mark (P2 100/1600 = 3.6 deg)
+ok   two line labels
+ok   ruler FR1, FR2
+ok   horizontal and vertical installation dimensions
+ok   P1 corner x=1200 dimensioned from nearest FR1 (+400)
+ok   slope text 1/16
+SELFTEST OK

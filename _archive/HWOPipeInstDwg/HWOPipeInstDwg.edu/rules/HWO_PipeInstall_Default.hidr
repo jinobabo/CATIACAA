@@ -1,0 +1,112 @@
+; =====================================================================
+; HWO Pipe Installation Drawing rule (v01)  — keys follow the HWO "Label/Symbol for Install drawing" dialog
+; Units: mm, absolute ship coordinates. Lines starting with ';' or '#' are comments.
+; =====================================================================
+[Project]
+Name=8302
+; [E] generative-view annotation coordinates: 0 = model mm (default), 1 = sheet mm. Check once in CATIA (see README §6).
+ViewCoordScaled=0
+
+; ---- views (R2: Area Volume + section + look direction; R3: Plan / Section / Elevation) -------------
+; Type: P = plan (look down -Z), S = section (look along +X), E = elevation (look along +Y). Look=/Up= override.
+; Box = xmin,ymin,zmin,xmax,ymax,zmax  (area volume, only items inside are drawn)
+[View]
+Name=ACC. UPP DECK PLAN (A-DECK)
+Type=P
+Box=20400,-500,27700,29600,7600,30700
+Scale=1/50
+SheetPos=330,330
+
+[View]
+Name=SECTION A-A (FR31 LOOKING FWD)
+Type=S
+Box=24400,-500,27000,25200,7600,30700
+Scale=1/50
+SheetPos=330,120
+
+[View]
+Name=ELEVATION B-B (LONG3 LOOKING STBD)
+Type=E
+Look=0,-1,0
+Box=20400,1800,27000,29600,2400,30700
+Scale=1/50
+SheetPos=700,120
+
+; ---- labels / symbols (R1) ------------------------------------------------------------------------
+[Label]
+TextHeight=2.0
+OffsetX=0
+OffsetY=0
+Italic=0
+BoxRect=1
+UnderLine=0
+LeaderLine=1
+; Direction = Horizontal | Vertical | Flow
+Direction=Flow
+SpoolLabel=1
+; order of fields; "A+B" glues fields without separator → PY104-17-15A
+SpoolFields=SYSTEM+SYSNO,SERIAL,SIZE+SPEC
+FieldSep=-
+; DeckHeight = Top/Btm (BOP from deck) | Center (H: centre from deck) | None
+DeckHeight=Center
+DeckHgt=0
+SupportLabel=1
+ValveNo=1
+ValvePostfix=V
+GasketType=1
+SectionMark=1
+InsulationMark=1
+SlopMark=1
+SlopChkAngle=3.0
+SlopDispAngle=3.0
+SlopMinDN=0
+SlopMaxDN=1000
+SlopGap=5.0
+; Selection = Window (all items in the area) | Digitize (only ids listed in Select=)
+Selection=Window
+Select=
+
+; ---- installation dimensions + position ruler (R2, R3) -------------------------------------------
+[Dimension]
+Enable=1
+Horizontal=1
+Vertical=1
+; dimension rows below / left of the area, sheet mm
+Offset=8
+; merge key points closer than this along the measured axis, model mm
+MinGap=300
+Ruler=1
+RulerGap=6
+RulerAxisName=FR
+
+; ---- CATIA attribute names → label keys (extractor). [E] confirm names on the HWO piping data model. ----
+[AttrMap]
+LINE=V_LineID
+SYSTEM=V_System
+SYSNO=V_SystemNo
+SERIAL=V_Serial
+SPEC=V_Spec
+SIZE=V_NominalSize
+POSNO=V_PosNo
+MODULE=V_Module
+INSUL=V_Insulation
+TAG=V_Tag
+GASKET=V_GasketType
+
+; ---- reference planes for dimensions / ruler -----------------------------------------------------
+; Source = SRS (CATIA Space Reference System, queried per index range) | Rule (only Plane= lines)
+; [E] SRS plane naming (CROSS./LONG./DECK.) — confirm on the HWO SRS, change the prefixes here if needed.
+[Grid]
+Source=SRS
+XSrsPrefix=CROSS.
+XShowPrefix=FR
+XRange=0,300
+YSrsPrefix=LONG.
+YShowPrefix=LONG
+YRange=-25,25
+ZSrsPrefix=DECK.
+ZShowPrefix=DECK
+ZRange=0,15
+; extra / named planes (always used; e.g. decks with names as on the HWO drawings)
+Plane=Z,A-DECK (A/B 27700),27700
+Plane=Z,B-DECK (A/B 30700),30700

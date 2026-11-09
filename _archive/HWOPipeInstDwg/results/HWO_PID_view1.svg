@@ -1,0 +1,791 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='-143.00 -96.00 256.96 238.00' width='257mm' height='238mm' font-family='Arial' >
+<rect x='-100000' y='-100000' width='200000' height='200000' fill='#ffffff'/>
+<text x='-141.00' y='-90.00' font-size='4' font-weight='bold'>ACC. UPP DECK PLAN (A-DECK)  (1/50)</text>
+<rect x='-92.00' y='-81.00' width='184.00' height='162.00' fill='none' stroke='#999' stroke-width='0.25' stroke-dasharray='2 1'/>
+<line x1='-90.00' y1='47.00' x2='-88.72' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-88.72' y1='47.00' x2='-87.44' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-87.44' y1='47.00' x2='-86.16' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-86.16' y1='47.00' x2='-84.88' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-84.88' y1='47.00' x2='-83.59' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-83.59' y1='47.00' x2='-82.31' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-82.31' y1='47.00' x2='-81.03' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-81.03' y1='47.00' x2='-79.75' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-79.75' y1='47.00' x2='-78.47' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-78.47' y1='47.00' x2='-77.19' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-77.19' y1='47.00' x2='-75.91' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-75.91' y1='47.00' x2='-74.62' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-74.62' y1='47.00' x2='-73.34' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-73.34' y1='47.00' x2='-72.06' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-72.06' y1='47.00' x2='-70.78' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-70.78' y1='47.00' x2='-69.50' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-69.50' y1='47.00' x2='-68.22' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-68.22' y1='47.00' x2='-66.94' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-66.94' y1='47.00' x2='-65.66' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-65.66' y1='47.00' x2='-64.38' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-64.38' y1='47.00' x2='-63.09' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-63.09' y1='47.00' x2='-61.81' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-61.81' y1='47.00' x2='-60.53' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-60.53' y1='47.00' x2='-59.25' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-59.25' y1='47.00' x2='-57.97' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-57.97' y1='47.00' x2='-56.69' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-56.69' y1='47.00' x2='-55.41' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-55.41' y1='47.00' x2='-54.12' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-54.12' y1='47.00' x2='-52.84' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-52.84' y1='47.00' x2='-51.56' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-51.56' y1='47.00' x2='-50.28' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-50.28' y1='47.00' x2='-49.00' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-49.00' y1='47.00' x2='-47.72' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-47.72' y1='47.00' x2='-46.44' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-46.44' y1='47.00' x2='-45.16' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-45.16' y1='47.00' x2='-43.88' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-43.88' y1='47.00' x2='-42.59' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-42.59' y1='47.00' x2='-41.31' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-41.31' y1='47.00' x2='-40.03' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-40.03' y1='47.00' x2='-38.75' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-38.75' y1='47.00' x2='-37.47' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-37.47' y1='47.00' x2='-36.19' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-36.19' y1='47.00' x2='-34.91' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-34.91' y1='47.00' x2='-33.62' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-33.62' y1='47.00' x2='-32.34' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-32.34' y1='47.00' x2='-31.06' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-31.06' y1='47.00' x2='-29.78' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-29.78' y1='47.00' x2='-28.50' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-28.50' y1='47.00' x2='-27.22' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-27.22' y1='47.00' x2='-25.94' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-25.94' y1='47.00' x2='-24.66' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-24.66' y1='47.00' x2='-23.38' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-23.38' y1='47.00' x2='-22.09' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-22.09' y1='47.00' x2='-20.81' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-20.81' y1='47.00' x2='-19.53' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-19.53' y1='47.00' x2='-18.25' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-18.25' y1='47.00' x2='-16.97' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-16.97' y1='47.00' x2='-15.69' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-15.69' y1='47.00' x2='-14.41' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-14.41' y1='47.00' x2='-13.12' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-13.12' y1='47.00' x2='-11.84' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-11.84' y1='47.00' x2='-10.56' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-10.56' y1='47.00' x2='-9.28' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-9.28' y1='47.00' x2='-8.00' y2='47.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='47.00' x2='-8.00' y2='46.31' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='46.31' x2='-8.00' y2='45.62' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='45.62' x2='-8.00' y2='44.94' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='44.94' x2='-8.00' y2='44.25' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='44.25' x2='-8.00' y2='43.56' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='43.56' x2='-8.00' y2='42.88' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='42.88' x2='-8.00' y2='42.19' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='42.19' x2='-8.00' y2='41.50' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='41.50' x2='-8.00' y2='40.81' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='40.81' x2='-8.00' y2='40.12' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='40.12' x2='-8.00' y2='39.44' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='39.44' x2='-8.00' y2='38.75' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='38.75' x2='-8.00' y2='38.06' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='38.06' x2='-8.00' y2='37.38' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='37.38' x2='-8.00' y2='36.69' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='36.69' x2='-8.00' y2='36.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='36.00' x2='-8.00' y2='35.31' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='35.31' x2='-8.00' y2='34.62' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='34.62' x2='-8.00' y2='33.94' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='33.94' x2='-8.00' y2='33.25' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='33.25' x2='-8.00' y2='32.56' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='32.56' x2='-8.00' y2='31.88' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='31.88' x2='-8.00' y2='31.19' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='31.19' x2='-8.00' y2='30.50' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='30.50' x2='-8.00' y2='29.81' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='29.81' x2='-8.00' y2='29.12' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='29.12' x2='-8.00' y2='28.44' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='28.44' x2='-8.00' y2='27.75' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='27.75' x2='-8.00' y2='27.06' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='27.06' x2='-8.00' y2='26.38' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='26.38' x2='-8.00' y2='25.69' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='25.69' x2='-8.00' y2='25.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='25.00' x2='-8.00' y2='24.31' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='24.31' x2='-8.00' y2='23.62' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='23.62' x2='-8.00' y2='22.94' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='22.94' x2='-8.00' y2='22.25' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='22.25' x2='-8.00' y2='21.56' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='21.56' x2='-8.00' y2='20.88' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='20.88' x2='-8.00' y2='20.19' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='20.19' x2='-8.00' y2='19.50' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='19.50' x2='-8.00' y2='18.81' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='18.81' x2='-8.00' y2='18.12' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='18.12' x2='-8.00' y2='17.44' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='17.44' x2='-8.00' y2='16.75' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='16.75' x2='-8.00' y2='16.06' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='16.06' x2='-8.00' y2='15.38' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='15.38' x2='-8.00' y2='14.69' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='14.69' x2='-8.00' y2='14.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='14.00' x2='-8.00' y2='13.31' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='13.31' x2='-8.00' y2='12.62' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='12.62' x2='-8.00' y2='11.94' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='11.94' x2='-8.00' y2='11.25' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='11.25' x2='-8.00' y2='10.56' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='10.56' x2='-8.00' y2='9.88' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='9.88' x2='-8.00' y2='9.19' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='9.19' x2='-8.00' y2='8.50' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='8.50' x2='-8.00' y2='7.81' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='7.81' x2='-8.00' y2='7.12' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='7.12' x2='-8.00' y2='6.44' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='6.44' x2='-8.00' y2='5.75' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='5.75' x2='-8.00' y2='5.06' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='5.06' x2='-8.00' y2='4.38' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='4.38' x2='-8.00' y2='3.69' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='3.69' x2='-8.00' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-8.00' y1='3.00' x2='-6.56' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-6.56' y1='3.00' x2='-5.12' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-5.12' y1='3.00' x2='-3.69' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-3.69' y1='3.00' x2='-2.25' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-2.25' y1='3.00' x2='-0.81' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-0.81' y1='3.00' x2='0.62' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='0.62' y1='3.00' x2='2.06' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='2.06' y1='3.00' x2='3.50' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='3.50' y1='3.00' x2='4.94' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='4.94' y1='3.00' x2='6.38' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='6.38' y1='3.00' x2='7.81' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='7.81' y1='3.00' x2='9.25' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='9.25' y1='3.00' x2='10.69' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='10.69' y1='3.00' x2='12.12' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='12.12' y1='3.00' x2='13.56' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='13.56' y1='3.00' x2='15.00' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='15.00' y1='3.00' x2='16.44' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='16.44' y1='3.00' x2='17.88' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='17.88' y1='3.00' x2='19.31' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='19.31' y1='3.00' x2='20.75' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='20.75' y1='3.00' x2='22.19' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='22.19' y1='3.00' x2='23.62' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='23.62' y1='3.00' x2='25.06' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='25.06' y1='3.00' x2='26.50' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='26.50' y1='3.00' x2='27.94' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='27.94' y1='3.00' x2='29.38' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='29.38' y1='3.00' x2='30.81' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='30.81' y1='3.00' x2='32.25' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='32.25' y1='3.00' x2='33.69' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='33.69' y1='3.00' x2='35.12' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='35.12' y1='3.00' x2='36.56' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.56' y1='3.00' x2='38.00' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='38.00' y1='3.00' x2='39.44' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='39.44' y1='3.00' x2='40.88' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='40.88' y1='3.00' x2='42.31' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='42.31' y1='3.00' x2='43.75' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='43.75' y1='3.00' x2='45.19' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='45.19' y1='3.00' x2='46.62' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='46.62' y1='3.00' x2='48.06' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='48.06' y1='3.00' x2='49.50' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='49.50' y1='3.00' x2='50.94' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='50.94' y1='3.00' x2='52.38' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='52.38' y1='3.00' x2='53.81' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='53.81' y1='3.00' x2='55.25' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='55.25' y1='3.00' x2='56.69' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='56.69' y1='3.00' x2='58.12' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='58.12' y1='3.00' x2='59.56' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='59.56' y1='3.00' x2='61.00' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='61.00' y1='3.00' x2='62.44' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='62.44' y1='3.00' x2='63.88' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='63.88' y1='3.00' x2='65.31' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='65.31' y1='3.00' x2='66.75' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='66.75' y1='3.00' x2='68.19' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='68.19' y1='3.00' x2='69.62' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='69.62' y1='3.00' x2='71.06' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='71.06' y1='3.00' x2='72.50' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='72.50' y1='3.00' x2='73.94' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='73.94' y1='3.00' x2='75.38' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='75.38' y1='3.00' x2='76.81' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='76.81' y1='3.00' x2='78.25' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='78.25' y1='3.00' x2='79.69' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='79.69' y1='3.00' x2='81.12' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='81.12' y1='3.00' x2='82.56' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='82.56' y1='3.00' x2='84.00' y2='3.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-80.00' y1='31.00' x2='-78.19' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-78.19' y1='31.00' x2='-76.38' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-76.38' y1='31.00' x2='-74.56' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-74.56' y1='31.00' x2='-72.75' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-72.75' y1='31.00' x2='-70.94' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-70.94' y1='31.00' x2='-69.12' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-69.12' y1='31.00' x2='-67.31' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-67.31' y1='31.00' x2='-65.50' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-65.50' y1='31.00' x2='-63.69' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-63.69' y1='31.00' x2='-61.88' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-61.88' y1='31.00' x2='-60.06' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-60.06' y1='31.00' x2='-58.25' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-58.25' y1='31.00' x2='-56.44' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-56.44' y1='31.00' x2='-54.62' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-54.62' y1='31.00' x2='-52.81' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-52.81' y1='31.00' x2='-51.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-51.00' y1='31.00' x2='-49.19' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-49.19' y1='31.00' x2='-47.38' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-47.38' y1='31.00' x2='-45.56' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-45.56' y1='31.00' x2='-43.75' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-43.75' y1='31.00' x2='-41.94' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-41.94' y1='31.00' x2='-40.12' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-40.12' y1='31.00' x2='-38.31' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-38.31' y1='31.00' x2='-36.50' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-36.50' y1='31.00' x2='-34.69' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-34.69' y1='31.00' x2='-32.88' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-32.88' y1='31.00' x2='-31.06' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-31.06' y1='31.00' x2='-29.25' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-29.25' y1='31.00' x2='-27.44' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-27.44' y1='31.00' x2='-25.62' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-25.62' y1='31.00' x2='-23.81' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-23.81' y1='31.00' x2='-22.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-22.00' y1='31.00' x2='-20.19' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-20.19' y1='31.00' x2='-18.38' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-18.38' y1='31.00' x2='-16.56' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-16.56' y1='31.00' x2='-14.75' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-14.75' y1='31.00' x2='-12.94' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-12.94' y1='31.00' x2='-11.12' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-11.12' y1='31.00' x2='-9.31' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-9.31' y1='31.00' x2='-7.50' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-7.50' y1='31.00' x2='-5.69' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-5.69' y1='31.00' x2='-3.88' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-3.88' y1='31.00' x2='-2.06' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-2.06' y1='31.00' x2='-0.25' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-0.25' y1='31.00' x2='1.56' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='1.56' y1='31.00' x2='3.38' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='3.38' y1='31.00' x2='5.19' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='5.19' y1='31.00' x2='7.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='7.00' y1='31.00' x2='8.81' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='8.81' y1='31.00' x2='10.62' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='10.62' y1='31.00' x2='12.44' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='12.44' y1='31.00' x2='14.25' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='14.25' y1='31.00' x2='16.06' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='16.06' y1='31.00' x2='17.88' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='17.88' y1='31.00' x2='19.69' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='19.69' y1='31.00' x2='21.50' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='21.50' y1='31.00' x2='23.31' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='23.31' y1='31.00' x2='25.12' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='25.12' y1='31.00' x2='26.94' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='26.94' y1='31.00' x2='28.75' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='28.75' y1='31.00' x2='30.56' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='30.56' y1='31.00' x2='32.38' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='32.38' y1='31.00' x2='34.19' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='34.19' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='31.00' stroke='#1b9e77' stroke-width='0.43' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-52.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-52.00' y1='-33.00' x2='-51.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-51.00' y1='-33.00' x2='-50.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-50.00' y1='-33.00' x2='-49.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-49.00' y1='-33.00' x2='-48.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-48.00' y1='-33.00' x2='-47.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-47.00' y1='-33.00' x2='-46.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-46.00' y1='-33.00' x2='-45.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-45.00' y1='-33.00' x2='-44.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-44.00' y1='-33.00' x2='-43.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-43.00' y1='-33.00' x2='-42.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-42.00' y1='-33.00' x2='-41.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-41.00' y1='-33.00' x2='-40.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-40.00' y1='-33.00' x2='-39.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-39.00' y1='-33.00' x2='-38.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-38.00' y1='-33.00' x2='-37.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-37.00' y1='-33.00' x2='-36.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-36.00' y1='-33.00' x2='-35.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-35.00' y1='-33.00' x2='-34.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-34.00' y1='-33.00' x2='-33.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-33.00' y1='-33.00' x2='-32.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-32.00' y1='-33.00' x2='-31.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-31.00' y1='-33.00' x2='-30.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-30.00' y1='-33.00' x2='-29.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-29.00' y1='-33.00' x2='-28.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-28.00' y1='-33.00' x2='-27.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-27.00' y1='-33.00' x2='-26.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-26.00' y1='-33.00' x2='-25.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-25.00' y1='-33.00' x2='-24.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-24.00' y1='-33.00' x2='-23.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-23.00' y1='-33.00' x2='-22.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-22.00' y1='-33.00' x2='-21.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-21.00' y1='-33.00' x2='-20.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-20.00' y1='-33.00' x2='-19.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-19.00' y1='-33.00' x2='-18.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-18.00' y1='-33.00' x2='-17.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-17.00' y1='-33.00' x2='-16.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-16.00' y1='-33.00' x2='-15.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-15.00' y1='-33.00' x2='-14.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-14.00' y1='-33.00' x2='-13.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-13.00' y1='-33.00' x2='-12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-12.00' y1='-33.00' x2='-11.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-11.00' y1='-33.00' x2='-10.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-10.00' y1='-33.00' x2='-9.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-9.00' y1='-33.00' x2='-8.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-8.00' y1='-33.00' x2='-7.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-7.00' y1='-33.00' x2='-6.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-6.00' y1='-33.00' x2='-5.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-5.00' y1='-33.00' x2='-4.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-4.00' y1='-33.00' x2='-3.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-3.00' y1='-33.00' x2='-2.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-2.00' y1='-33.00' x2='-1.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-1.00' y1='-33.00' x2='0.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='0.00' y1='-33.00' x2='1.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='1.00' y1='-33.00' x2='2.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='2.00' y1='-33.00' x2='3.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='3.00' y1='-33.00' x2='4.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='4.00' y1='-33.00' x2='5.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='5.00' y1='-33.00' x2='6.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='6.00' y1='-33.00' x2='7.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='7.00' y1='-33.00' x2='8.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='8.00' y1='-33.00' x2='9.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='9.00' y1='-33.00' x2='10.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='10.00' y1='-33.00' x2='11.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='11.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='12.00' y1='-33.00' x2='12.00' y2='-33.00' stroke='#1f78b4' stroke-width='0.97' stroke-linecap='round'/>
+<line x1='-36.00' y1='-57.00' x2='-34.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-34.38' y1='-57.00' x2='-32.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-32.75' y1='-57.00' x2='-31.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-31.12' y1='-57.00' x2='-29.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-29.50' y1='-57.00' x2='-27.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-27.88' y1='-57.00' x2='-26.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-26.25' y1='-57.00' x2='-24.62' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-24.62' y1='-57.00' x2='-23.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-23.00' y1='-57.00' x2='-21.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-21.38' y1='-57.00' x2='-19.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-19.75' y1='-57.00' x2='-18.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-18.12' y1='-57.00' x2='-16.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-16.50' y1='-57.00' x2='-14.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-14.88' y1='-57.00' x2='-13.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-13.25' y1='-57.00' x2='-11.62' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-11.62' y1='-57.00' x2='-10.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-10.00' y1='-57.00' x2='-8.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-8.38' y1='-57.00' x2='-6.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-6.75' y1='-57.00' x2='-5.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-5.12' y1='-57.00' x2='-3.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-3.50' y1='-57.00' x2='-1.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-1.88' y1='-57.00' x2='-0.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-0.25' y1='-57.00' x2='1.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='1.38' y1='-57.00' x2='3.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='3.00' y1='-57.00' x2='4.62' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='4.62' y1='-57.00' x2='6.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='6.25' y1='-57.00' x2='7.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='7.88' y1='-57.00' x2='9.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='9.50' y1='-57.00' x2='11.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='11.12' y1='-57.00' x2='12.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='12.75' y1='-57.00' x2='14.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='14.38' y1='-57.00' x2='16.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='16.00' y1='-57.00' x2='17.62' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='17.62' y1='-57.00' x2='19.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='19.25' y1='-57.00' x2='20.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='20.88' y1='-57.00' x2='22.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='22.50' y1='-57.00' x2='24.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='24.12' y1='-57.00' x2='25.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='25.75' y1='-57.00' x2='27.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='27.38' y1='-57.00' x2='29.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='29.00' y1='-57.00' x2='30.62' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='30.62' y1='-57.00' x2='32.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='32.25' y1='-57.00' x2='33.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='33.88' y1='-57.00' x2='35.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='35.50' y1='-57.00' x2='37.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='37.12' y1='-57.00' x2='38.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='38.75' y1='-57.00' x2='40.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='40.38' y1='-57.00' x2='42.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='42.00' y1='-57.00' x2='43.62' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='43.62' y1='-57.00' x2='45.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='45.25' y1='-57.00' x2='46.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='46.88' y1='-57.00' x2='48.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='48.50' y1='-57.00' x2='50.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='50.12' y1='-57.00' x2='51.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='51.75' y1='-57.00' x2='53.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='53.38' y1='-57.00' x2='55.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='55.00' y1='-57.00' x2='56.62' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='56.62' y1='-57.00' x2='58.25' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='58.25' y1='-57.00' x2='59.88' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='59.88' y1='-57.00' x2='61.50' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='61.50' y1='-57.00' x2='63.12' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='63.12' y1='-57.00' x2='64.75' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='64.75' y1='-57.00' x2='66.38' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='66.38' y1='-57.00' x2='68.00' y2='-57.00' stroke='#1f78b4' stroke-width='1.21' stroke-linecap='round'/>
+<line x1='-68.00' y1='-13.00' x2='-66.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-66.12' y1='-13.00' x2='-64.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-64.25' y1='-13.00' x2='-62.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-62.38' y1='-13.00' x2='-60.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-60.50' y1='-13.00' x2='-58.62' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-58.62' y1='-13.00' x2='-56.75' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-56.75' y1='-13.00' x2='-54.88' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-54.88' y1='-13.00' x2='-53.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-53.00' y1='-13.00' x2='-51.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-51.12' y1='-13.00' x2='-49.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-49.25' y1='-13.00' x2='-47.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-47.38' y1='-13.00' x2='-45.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-45.50' y1='-13.00' x2='-43.62' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-43.62' y1='-13.00' x2='-41.75' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-41.75' y1='-13.00' x2='-39.88' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-39.88' y1='-13.00' x2='-38.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-38.00' y1='-13.00' x2='-36.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-36.12' y1='-13.00' x2='-34.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-34.25' y1='-13.00' x2='-32.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-32.38' y1='-13.00' x2='-30.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-30.50' y1='-13.00' x2='-28.62' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-28.62' y1='-13.00' x2='-26.75' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-26.75' y1='-13.00' x2='-24.88' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-24.88' y1='-13.00' x2='-23.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-23.00' y1='-13.00' x2='-21.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-21.12' y1='-13.00' x2='-19.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-19.25' y1='-13.00' x2='-17.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-17.38' y1='-13.00' x2='-15.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-15.50' y1='-13.00' x2='-13.62' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-13.62' y1='-13.00' x2='-11.75' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-11.75' y1='-13.00' x2='-9.88' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-9.88' y1='-13.00' x2='-8.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-8.00' y1='-13.00' x2='-6.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-6.12' y1='-13.00' x2='-4.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-4.25' y1='-13.00' x2='-2.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-2.38' y1='-13.00' x2='-0.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='-0.50' y1='-13.00' x2='1.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='1.38' y1='-13.00' x2='3.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='3.25' y1='-13.00' x2='5.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='5.12' y1='-13.00' x2='7.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='7.00' y1='-13.00' x2='8.88' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='8.88' y1='-13.00' x2='10.75' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='10.75' y1='-13.00' x2='12.62' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='12.62' y1='-13.00' x2='14.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='14.50' y1='-13.00' x2='16.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='16.38' y1='-13.00' x2='18.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='18.25' y1='-13.00' x2='20.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='20.12' y1='-13.00' x2='22.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='22.00' y1='-13.00' x2='23.88' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='23.88' y1='-13.00' x2='25.75' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='25.75' y1='-13.00' x2='27.62' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='27.62' y1='-13.00' x2='29.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='29.50' y1='-13.00' x2='31.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='31.38' y1='-13.00' x2='33.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='33.25' y1='-13.00' x2='35.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='35.12' y1='-13.00' x2='37.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='37.00' y1='-13.00' x2='38.88' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='38.88' y1='-13.00' x2='40.75' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='40.75' y1='-13.00' x2='42.62' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='42.62' y1='-13.00' x2='44.50' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='44.50' y1='-13.00' x2='46.38' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='46.38' y1='-13.00' x2='48.25' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='48.25' y1='-13.00' x2='50.12' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='50.12' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='-13.00' stroke='#d95f02' stroke-width='0.67' stroke-linecap='round'/>
+<rect x='-41.20' y='45.80' width='2.40' height='2.40' fill='#333'/>
+<rect x='18.80' y='-58.20' width='2.40' height='2.40' fill='#333'/>
+<rect x='38.80' y='-58.20' width='2.40' height='2.40' fill='#333'/>
+<path d='M-25.20 48.20l1.20 -2.40l1.20 0z' fill='#555'/>
+<path d='M10.80 4.20l1.20 -2.40l1.20 0z' fill='#555'/>
+<path d='M-1.20 -55.80l1.20 -2.40l1.20 0z' fill='#555'/>
+<rect x='54.80' y='-42.20' width='2.40' height='2.40' fill='#888'/>
+<circle cx='36.00' cy='31.00' r='2.40' fill='none' stroke='#c00' stroke-width='0.3'/>
+<circle cx='12.00' cy='-33.00' r='2.40' fill='none' stroke='#c00' stroke-width='0.3'/>
+<circle cx='52.00' cy='-13.00' r='2.40' fill='none' stroke='#c00' stroke-width='0.3'/>
+<line x1='34.30' y1='32.70' x2='37.70' y2='29.30' stroke='#c00' stroke-width='0.25'/>
+<line x1='34.30' y1='29.30' x2='37.70' y2='32.70' stroke='#c00' stroke-width='0.25'/>
+<line x1='10.30' y1='-31.30' x2='13.70' y2='-34.70' stroke='#c00' stroke-width='0.25'/>
+<line x1='-25.00' y1='-28.00' x2='-15.00' y2='-28.00' stroke='#06c' stroke-width='0.25'/>
+<line x1='-15.00' y1='-28.00' x2='-16.50' y2='-28.80' stroke='#06c' stroke-width='0.25'/>
+<line x1='-15.00' y1='-28.00' x2='-16.50' y2='-27.20' stroke='#06c' stroke-width='0.25'/>
+<line x1='50.30' y1='-11.30' x2='53.70' y2='-14.70' stroke='#c00' stroke-width='0.25'/>
+<line x1='50.30' y1='-14.70' x2='53.70' y2='-11.30' stroke='#c00' stroke-width='0.25'/>
+<line x1='-92.00' y1='127.00' x2='92.00' y2='127.00' stroke='#000' stroke-width='0.25'/>
+<line x1='-84.00' y1='127.00' x2='-84.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='-68.00' y1='127.00' x2='-68.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='-52.00' y1='127.00' x2='-52.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='-36.00' y1='127.00' x2='-36.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='-20.00' y1='127.00' x2='-20.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='-4.00' y1='127.00' x2='-4.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='12.00' y1='127.00' x2='12.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='28.00' y1='127.00' x2='28.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='44.00' y1='127.00' x2='44.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='60.00' y1='127.00' x2='60.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='76.00' y1='127.00' x2='76.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='92.00' y1='127.00' x2='92.00' y2='124.00' stroke='#000' stroke-width='0.25'/>
+<line x1='-84.00' y1='81.00' x2='-84.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-90.00' y1='47.00' x2='-90.00' y2='89.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-84.00' y1='89.00' x2='-90.00' y2='89.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-87.00' y='88.40' font-size='2' fill='#090' text-anchor='middle'>300</text>
+<line x1='-84.00' y1='81.00' x2='-84.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-80.00' y1='31.00' x2='-80.00' y2='97.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-84.00' y1='97.00' x2='-80.00' y2='97.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-82.00' y='96.40' font-size='2' fill='#090' text-anchor='middle'>200</text>
+<line x1='-36.00' y1='81.00' x2='-36.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-40.00' y1='47.00' x2='-40.00' y2='105.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-36.00' y1='105.00' x2='-40.00' y2='105.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-38.00' y='104.40' font-size='2' fill='#090' text-anchor='middle'>200</text>
+<line x1='-20.00' y1='81.00' x2='-20.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-24.00' y1='47.00' x2='-24.00' y2='113.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-20.00' y1='113.00' x2='-24.00' y2='113.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-22.00' y='112.40' font-size='2' fill='#090' text-anchor='middle'>200</text>
+<line x1='-4.00' y1='81.00' x2='-4.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-8.00' y1='47.00' x2='-8.00' y2='89.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-4.00' y1='89.00' x2='-8.00' y2='89.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-6.00' y='88.40' font-size='2' fill='#090' text-anchor='middle'>200</text>
+<line x1='-4.00' y1='81.00' x2='-4.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='0.00' y1='-57.00' x2='0.00' y2='97.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-4.00' y1='97.00' x2='0.00' y2='97.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-2.00' y='96.40' font-size='2' fill='#090' text-anchor='middle'>200</text>
+<line x1='12.00' y1='81.00' x2='12.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='20.00' y1='-57.00' x2='20.00' y2='105.00' stroke='#090' stroke-width='0.15'/>
+<line x1='12.00' y1='105.00' x2='20.00' y2='105.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='16.00' y='104.40' font-size='2' fill='#090' text-anchor='middle'>400</text>
+<line x1='28.00' y1='81.00' x2='28.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='36.00' y1='31.00' x2='36.00' y2='113.00' stroke='#090' stroke-width='0.15'/>
+<line x1='28.00' y1='113.00' x2='36.00' y2='113.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='32.00' y='112.40' font-size='2' fill='#090' text-anchor='middle'>400</text>
+<line x1='44.00' y1='81.00' x2='44.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='52.00' y1='-13.00' x2='52.00' y2='89.00' stroke='#090' stroke-width='0.15'/>
+<line x1='44.00' y1='89.00' x2='52.00' y2='89.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='48.00' y='88.40' font-size='2' fill='#090' text-anchor='middle'>400</text>
+<line x1='60.00' y1='81.00' x2='60.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='68.00' y1='-57.00' x2='68.00' y2='97.00' stroke='#090' stroke-width='0.15'/>
+<line x1='60.00' y1='97.00' x2='68.00' y2='97.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='64.00' y='96.40' font-size='2' fill='#090' text-anchor='middle'>400</text>
+<line x1='76.00' y1='81.00' x2='76.00' y2='-81.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='84.00' y1='3.00' x2='84.00' y2='105.00' stroke='#090' stroke-width='0.15'/>
+<line x1='76.00' y1='105.00' x2='84.00' y2='105.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='80.00' y='104.40' font-size='2' fill='#090' text-anchor='middle'>400</text>
+<line x1='-92.00' y1='43.00' x2='92.00' y2='43.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-8.00' y1='47.00' x2='-100.00' y2='47.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-100.00' y1='43.00' x2='-100.00' y2='47.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-100.60' y='45.00' font-size='2' fill='#090' text-anchor='middle' transform='rotate(-90 -100.60 45.00)'>200</text>
+<line x1='-92.00' y1='29.00' x2='92.00' y2='29.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-80.00' y1='31.00' x2='-108.00' y2='31.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-108.00' y1='29.00' x2='-108.00' y2='31.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-108.60' y='30.00' font-size='2' fill='#090' text-anchor='middle' transform='rotate(-90 -108.60 30.00)'>100</text>
+<line x1='-92.00' y1='1.00' x2='92.00' y2='1.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='-8.00' y1='3.00' x2='-116.00' y2='3.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-116.00' y1='1.00' x2='-116.00' y2='3.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-116.60' y='2.00' font-size='2' fill='#090' text-anchor='middle' transform='rotate(-90 -116.60 2.00)'>100</text>
+<line x1='-92.00' y1='-27.00' x2='92.00' y2='-27.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='12.00' y1='-33.00' x2='-124.00' y2='-33.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-124.00' y1='-27.00' x2='-124.00' y2='-33.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-124.60' y='-30.00' font-size='2' fill='#090' text-anchor='middle' transform='rotate(-90 -124.60 -30.00)'>300</text>
+<line x1='-92.00' y1='-55.00' x2='92.00' y2='-55.00' stroke='#090' stroke-width='0.15' stroke-dasharray='1 1'/>
+<line x1='68.00' y1='-57.00' x2='-100.00' y2='-57.00' stroke='#090' stroke-width='0.15'/>
+<line x1='-100.00' y1='-55.00' x2='-100.00' y2='-57.00' stroke='#090' stroke-width='0.25' marker-start='url(#a)' marker-end='url(#a)'/>
+<text x='-100.60' y='-56.00' font-size='2' fill='#090' text-anchor='middle' transform='rotate(-90 -100.60 -56.00)'>100</text>
+<line x1='38.00' y1='-1.00' x2='38.00' y2='3.00' stroke='#666' stroke-width='0.15'/><circle cx='38.00' cy='3.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 38.00 -1.00)'><rect x='28.76' y='-4.00' width='18.48' height='6.00' fill='#fff' stroke='#000' stroke-width='0.25'/><text x='38.00' y='-1.80' font-size='2.00' fill='#000' text-anchor='middle'>PY104-17-15A</text><text x='38.00' y='1.20' font-size='2.00' fill='#000' text-anchor='middle'>H:1700</text></g>
+<g transform='rotate(-0.00 41.07 27.89)'><text x='41.07' y='28.45' font-size='1.60' fill='#a0a' text-anchor='middle'>UP</text></g>
+<line x1='-22.00' y1='27.00' x2='-22.00' y2='31.00' stroke='#666' stroke-width='0.15'/><circle cx='-22.00' cy='31.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 -22.00 27.00)'><rect x='-30.52' y='24.00' width='17.04' height='6.00' fill='#fff' stroke='#000' stroke-width='0.25'/><text x='-22.00' y='26.20' font-size='2.00' fill='#000' text-anchor='middle'>LA188-4-15A</text><text x='-22.00' y='29.20' font-size='2.00' fill='#000' text-anchor='middle'>H:1600</text></g>
+<g transform='rotate(-0.00 -22.00 22.60)'><path d='M-25.36 23.80L-18.64 23.80L-22.00 20.40z' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='-22.00' y='23.16' font-size='1.60' fill='#a0a' text-anchor='middle'>INS Y</text></g>
+<g transform='rotate(-0.00 17.07 -36.11)'><text x='17.07' y='-35.55' font-size='1.60' fill='#a0a' text-anchor='middle'>DN</text></g>
+<line x1='-20.00' y1='-37.00' x2='-20.00' y2='-33.00' stroke='#666' stroke-width='0.15'/><circle cx='-20.00' cy='-33.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 -20.00 -37.00)'><rect x='-28.52' y='-40.00' width='17.04' height='6.00' fill='#fff' stroke='#000' stroke-width='0.25'/><text x='-20.00' y='-37.80' font-size='2.00' fill='#000' text-anchor='middle'>BG001-2-40H</text><text x='-20.00' y='-34.80' font-size='2.00' fill='#000' text-anchor='middle'>H:800</text></g>
+<g transform='rotate(-0.00 -20.00 -25.80)'><text x='-20.00' y='-25.24' font-size='1.60' fill='#a0a' text-anchor='middle'>SLOP 1/16</text></g>
+<line x1='16.00' y1='-61.00' x2='16.00' y2='-57.00' stroke='#666' stroke-width='0.15'/><circle cx='16.00' cy='-57.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 16.00 -61.00)'><rect x='7.48' y='-64.00' width='17.04' height='6.00' fill='#fff' stroke='#000' stroke-width='0.25'/><text x='16.00' y='-61.80' font-size='2.00' fill='#000' text-anchor='middle'>FW016-3-50H</text><text x='16.00' y='-58.80' font-size='2.00' fill='#000' text-anchor='middle'>H:2400</text></g>
+<g transform='rotate(-0.00 57.07 -16.11)'><text x='57.07' y='-15.55' font-size='1.60' fill='#a0a' text-anchor='middle'>UP</text></g>
+<line x1='-8.00' y1='-17.00' x2='-8.00' y2='-13.00' stroke='#666' stroke-width='0.15'/><circle cx='-8.00' cy='-13.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 -8.00 -17.00)'><rect x='-16.52' y='-20.00' width='17.04' height='6.00' fill='#fff' stroke='#000' stroke-width='0.25'/><text x='-8.00' y='-17.80' font-size='2.00' fill='#000' text-anchor='middle'>GS221-1-25A</text><text x='-8.00' y='-14.80' font-size='2.00' fill='#000' text-anchor='middle'>H:1950</text></g>
+<g transform='rotate(-0.00 -8.00 -21.40)'><path d='M-11.36 -20.20L-4.64 -20.20L-8.00 -23.60z' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='-8.00' y='-20.84' font-size='1.60' fill='#a0a' text-anchor='middle'>INS Y</text></g>
+<line x1='-38.23' y1='45.23' x2='-40.00' y2='47.00' stroke='#666' stroke-width='0.15'/><circle cx='-40.00' cy='47.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 -38.23 45.23)'><path d='M-45.31 43.73H-31.15L-29.65 45.23L-31.15 46.73H-45.31z' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='-38.23' y='45.93' font-size='2.00' fill='#a0a' text-anchor='middle'>PY104-01V</text></g>
+<line x1='27.78' y1='-52.76' x2='20.00' y2='-57.00' stroke='#666' stroke-width='0.15'/><circle cx='20.00' cy='-57.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 27.78 -52.76)'><path d='M20.70 -54.26H34.86L36.36 -52.76L34.86 -51.26H20.70z' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='27.78' y='-52.06' font-size='2.00' fill='#a0a' text-anchor='middle'>FW016-02V</text></g>
+<line x1='41.56' y1='-58.56' x2='40.00' y2='-57.00' stroke='#666' stroke-width='0.15'/><circle cx='40.00' cy='-57.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 41.56 -58.56)'><text x='41.56' y='-58.00' font-size='1.60' fill='#a0a' text-anchor='middle'>P</text></g>
+<line x1='-22.23' y1='45.23' x2='-24.00' y2='47.00' stroke='#666' stroke-width='0.15'/><circle cx='-24.00' cy='47.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 -22.23 45.23)'><rect x='-25.71' y='43.73' width='6.96' height='3.00' rx='1.50' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='-22.23' y='45.93' font-size='2.00' fill='#a0a' text-anchor='middle'>B145</text></g>
+<line x1='13.77' y1='1.23' x2='12.00' y2='3.00' stroke='#666' stroke-width='0.15'/><circle cx='12.00' cy='3.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 13.77 1.23)'><rect x='10.29' y='-0.27' width='6.96' height='3.00' rx='1.50' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='13.77' y='1.93' font-size='2.00' fill='#a0a' text-anchor='middle'>B155</text></g>
+<line x1='1.77' y1='-58.77' x2='0.00' y2='-57.00' stroke='#666' stroke-width='0.15'/><circle cx='0.00' cy='-57.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 1.77 -58.77)'><rect x='-1.71' y='-60.27' width='6.96' height='3.00' rx='1.50' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='1.77' y='-58.07' font-size='2.00' fill='#a0a' text-anchor='middle'>UA45</text></g>
+<line x1='57.77' y1='-42.77' x2='56.00' y2='-41.00' stroke='#666' stroke-width='0.15'/><circle cx='56.00' cy='-41.00' r='0.35' fill='#666'/>
+<g transform='rotate(-0.00 57.77 -42.77)'><rect x='47.09' y='-44.27' width='21.36' height='3.00' fill='#fff' stroke='#a0a' stroke-width='0.25'/><text x='57.77' y='-42.07' font-size='2.00' fill='#a0a' text-anchor='middle'>NO.1 F.W. PUMP</text></g>
+<g transform='rotate(-0.00 -84.00 122.00)'><text x='-84.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR26</text></g>
+<g transform='rotate(-0.00 -68.00 122.00)'><text x='-68.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR27</text></g>
+<g transform='rotate(-0.00 -52.00 122.00)'><text x='-52.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR28</text></g>
+<g transform='rotate(-0.00 -36.00 122.00)'><text x='-36.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR29</text></g>
+<g transform='rotate(-0.00 -20.00 122.00)'><text x='-20.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR30</text></g>
+<g transform='rotate(-0.00 -4.00 122.00)'><text x='-4.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR31</text></g>
+<g transform='rotate(-0.00 12.00 122.00)'><text x='12.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR32</text></g>
+<g transform='rotate(-0.00 28.00 122.00)'><text x='28.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR33</text></g>
+<g transform='rotate(-0.00 44.00 122.00)'><text x='44.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR34</text></g>
+<g transform='rotate(-0.00 60.00 122.00)'><text x='60.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR35</text></g>
+<g transform='rotate(-0.00 76.00 122.00)'><text x='76.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR36</text></g>
+<g transform='rotate(-0.00 92.00 122.00)'><text x='92.00' y='122.70' font-size='2.00' fill='#000' text-anchor='middle'>FR37</text></g>
+<defs><marker id='a' viewBox='0 0 10 10' refX='5' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 2L10 5L0 8z' fill='#090'/></marker></defs>
+</svg>
