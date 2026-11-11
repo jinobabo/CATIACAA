@@ -1,11 +1,12 @@
-
 /* ---------------- v02: Scheme Directory 열기 (scheme + 선체 IGES + GenTab 위치표) ---------------- */
 const BUILTIN_T = () => { const n = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [+k, v])); return new SchemeCore.Tables(n(SAMPLE.tables.FR), n(SAMPLE.tables.LPY), n(SAMPLE.tables.LPZ), { proj: SAMPLE.tables.proj }); };
 const DS = { busy: false, job: 0, recs: [], dir: '' };
 function kindOf(p) {
   if (!p.plane) return '';
-  const v = Math.round(+p.plane[1]), fr = p.plane[0] === 'X' && MODEL.tables ? Object.entries(MODEL.tables.FR).find(([, x]) => Math.abs(x - v) < 0.5) : null;
-  return p.plane[0] === 'Z' ? `Deck / Tank top (Z=${v})` : p.plane[0] === 'Y' ? `Girder / L.BHD (Y=${v})` : `Floor / Web (X=${fr ? 'FR' + fr[0] : v})`;
+  const v = Math.round(+p.plane[1]);
+  let frs = ''; if (p.plane[0] === 'X' && MODEL.tables) { const e = Object.entries(MODEL.tables.FR).map(([k, x]) => [+k, x]).sort((a, b) => Math.abs(a[1] - v) - Math.abs(b[1] - v))[0]; const off = Math.round(v - e[1]); frs = 'FR' + e[0] + (off ? (off > 0 ? '+' : '') + off : ''); }
+  const br = /-B\d|-B[A-Z]?\d*$/.test(p.name);
+  return p.plane[0] === 'Z' ? `Deck / Tank top (Z=${v})` : p.plane[0] === 'Y' ? `Girder / L.BHD (Y=${v})` : `${br ? 'Bracket' : 'Floor / Web'} (X=${frs || v})`;
 }
 function setModel(R, folder, T, hull, meta) {
   freeAll(); S.built = false; S.sel = null; S.view = 'summary'; S.open = { blk: true }; HULL = hull; S.hullOn = false;
@@ -33,7 +34,8 @@ function setModel(R, folder, T, hull, meta) {
   $('#hint').hidden = false; renderTree(); renderResult(); render();
 }
 function loadSample() {
-  const T = BUILTIN_T(), folder = SchemeCore.readFolder(SAMPLE.files), R = SchemeCore.resolveAll(folder, T, null);
+  const T = BUILTIN_T(), folder = SchemeCore.readFolder(SAMPLE.files), R = SchemeCore.resolveAll(folder, T, null, { approx: approxCfg() });
+  MODEL.src = { folder, T, hull: null };
   setModel(R, folder, T, null, { dir: '(내장 샘플 · Source/Scheme 13개)', tsrc: `GenTab 내장 (PROJ ${SAMPLE.tables.proj})` });
   DS.recs = SAMPLE.files.map(f => { const p = PAN.find(q => q.file === f.name); return { path: f.name, kind: 'scheme', st: p ? p.status : 'need', info: p ? (p.status === 'ok' ? `${p.name} · 생성 가능` : `${p.name} · ${p.why}`) : '' }; });
   DS.dir = '(내장 샘플)';
@@ -98,7 +100,8 @@ async function sLoad(list, dirName, flat) {
   const T = (frRows.length || lpRows.length) ? SchemeCore.tablesFromRows(frRows.length ? frRows : null, lpRows.length ? lpRows : null, BUILTIN_T()) : BUILTIN_T();
   const tsrc = tnames.length ? `${tnames.join(' · ')}${T.meta.proj ? ` (PROJ ${T.meta.proj})` : ''}` + (!frRows.length || !lpRows.length ? ' + 내장 표 보충' : '') : `GenTab 내장 (PROJ ${SAMPLE.tables.proj}) — 폴더에 위치표 없음`;
   if (!T.meta.proj) T.meta.proj = SAMPLE.tables.proj;
-  const folder = SchemeCore.readFolder(sch.map(s => ({ name: s.name, text: s.text }))), R = SchemeCore.resolveAll(folder, T, hull && hull.ok ? hull : null);
+  const folder = SchemeCore.readFolder(sch.map(s => ({ name: s.name, text: s.text }))), R = SchemeCore.resolveAll(folder, T, hull && hull.ok ? hull : null, { approx: approxCfg() });
+  MODEL.src = { folder, T, hull: hull && hull.ok ? hull : null };
   for (const s of sch) { const p = [...R.panels].find(q => q.file === s.name); s.rec.st = p ? p.status : 'skip'; s.rec.info = p ? (p.status === 'ok' ? `${p.name} · 생성 가능${p.assume.length ? ' (가정 포함)' : ''}` : `${p.name} · ${(Array.isArray(p.why) ? p.why : [p.why]).filter((m, i, a) => a.indexOf(m) === i).slice(0, 3).join(' · ')}${p.why.length > 3 ? ' …' : ''}`) : 'PAN 문장 없음'; }
   setModel(R, folder, T, hull && hull.ok ? hull : null, { dir: DS.dir, tsrc });
   DS.busy = false; $('#sOK').disabled = false; sRender();
@@ -118,3 +121,61 @@ $('#sOK').onclick = () => { if (DS.busy) return; $('#sdlg').hidden = true; openD
 $('#sCancel').onclick = $('#sdlgX').onclick = () => { $('#sdlg').hidden = true; prompt('명령 취소'); };
 makeDrag($('#sdlg'), $('#sdlgH'));
 ICON.hull = '<path d="M1 6h14l-2 6H3z" fill="none" stroke="currentColor"/><path d="M4 6V3h5v3" fill="none" stroke="currentColor"/>';
+
+
+/* ---------------- v03: 근사 모드 (선체 Offset · 빠진 패널 이름 규칙) ---------------- */
+const APPROX = { on: true, ttDeg: 10, ttY0: 11040, rows: null };
+function defaultRows(T) {     // calibrated so that every 222-000 bottom longitudinal / plate lies on the flat bottom (FR67 10,700 → FR71 16,250) [E]
+  const x67 = T.fr(67), x71 = T.fr(71), yf = x => Math.round(10700 + (x - x67) * (16250 - 10700) / (x71 - x67));
+  return [66, 67, 68, 69, 70, 71, 72].filter(f => { try { T.fr(f); return true; } catch (e) { return false; } }).map(fr => ({ fr, yf: yf(T.fr(fr)), deg: 12 }));
+}
+function approxCfg() { const T = (MODEL.src && MODEL.src.T) || BUILTIN_T(); if (!APPROX.rows) APPROX.rows = defaultRows(T); APPROX.on = $('#sApprox') ? $('#sApprox').checked : APPROX.on; return APPROX; }
+function rerun(msg) {
+  const s = MODEL.src; if (!s) return;
+  const wasBuilt = S.built, R = SchemeCore.resolveAll(s.folder, s.T, s.hull, { approx: approxCfg() });
+  setModel(R, s.folder, s.T, s.hull, {}); MODEL.src = s; fillDialog();
+  if (wasBuilt) { readOpts(); build(false); }
+  prompt(msg || `다시 해석 — 생성 ${PAN.filter(p => p.status === 'ok').length} · 근사 포함 ${PAN.filter(p => p.status === 'ok' && p.approx && p.approx.length).length} · 자료 필요 ${PAN.filter(p => p.status === 'need').length}`);
+}
+function openApprox() {
+  approxCfg(); $('#sdlg').hidden = true; $('#dlg').hidden = true; $('#adlg').hidden = false; aFill();
+  prompt('근사 선체: 프레임별 평저 반폭(Y)과 그 바깥 바닥 상승각을 고친 뒤 Apply — 선도/Offset 값이 있으면 그대로 넣으세요');
+}
+function aFill() {
+  $('#aOn').checked = APPROX.on;
+  $('#arows').innerHTML = APPROX.rows.map((r, k) => `<tr><td class="nm">FR${r.fr}</td><td class="dim">${Math.round(MODEL.src.T.fr(r.fr)).toLocaleString()}</td><td><input data-k="${k}" data-f="yf" type="number" step="10" value="${r.yf}"></td><td><input data-k="${k}" data-f="deg" type="number" step="0.5" value="${r.deg}"></td></tr>`).join('');
+  $('#aTT').value = APPROX.ttDeg; $('#aTY').value = APPROX.ttY0; aPreview();
+}
+function aRead() {
+  document.querySelectorAll('#arows input').forEach(i => { APPROX.rows[+i.dataset.k][i.dataset.f] = +i.value; });
+  APPROX.ttDeg = +$('#aTT').value; APPROX.ttY0 = +$('#aTY').value; APPROX.on = $('#aOn').checked; if ($('#sApprox')) $('#sApprox').checked = APPROX.on;
+}
+function aPreview() {   // small section sketch of the approximate hull at FR69 + the assumed outer tank top
+  const c = $('#apv'), g = c.getContext('2d'), W = c.width, H = c.height; g.clearRect(0, 0, W, H);
+  const T = MODEL.src.T, H0 = SchemeCore.approxHull(T, APPROX), sx = W / 24000, sy = H / 6000, X = y => 10 + y * sx, Y = z => H - 12 - z * sy;
+  g.strokeStyle = '#c9d1dc'; g.lineWidth = 1; for (let y = 0; y <= 22000; y += 2000) { g.beginPath(); g.moveTo(X(y), 0); g.lineTo(X(y), H); g.stroke(); }
+  const fr = [67, 69, 71].filter(f => { try { T.fr(f); return true; } catch (e) { return false; } }), cols = ['#9a7b2f', '#c29a34', '#e0b955'];
+  fr.forEach((f, k) => { const x = T.fr(f); g.strokeStyle = cols[k]; g.lineWidth = 2; g.beginPath(); for (let y = 0; y <= 22000; y += 250) { const z = H0.z(x, y); y ? g.lineTo(X(y), Y(z)) : g.moveTo(X(y), Y(z)); } g.stroke(); g.fillStyle = cols[k]; g.fillText('FR' + f, X(22000) - 34, Y(H0.z(x, 22000)) - 4 > 10 ? Y(H0.z(x, 22000)) - 4 : 10 + k * 11); });
+  g.strokeStyle = '#5f7fa6'; g.setLineDash([5, 3]); g.beginPath(); g.moveTo(X(0), Y(3000)); g.lineTo(X(APPROX.ttY0), Y(3000)); g.lineTo(X(22000), Y(3000 + Math.tan(APPROX.ttDeg * Math.PI / 180) * (22000 - APPROX.ttY0))); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#5f7fa6'; g.fillText('Tank top (TT1A Z3000 · TT1B 경사)', X(600), Y(3000) - 6); g.fillStyle = '#6b7684'; g.fillText('Y 0', 6, H - 2); g.fillText('22,000', X(22000) - 34, H - 2);
+}
+$('#arows').addEventListener('input', () => { aRead(); aPreview(); });
+['#aTT', '#aTY'].forEach(s => $(s).addEventListener('input', () => { aRead(); aPreview(); }));
+$('#aDefault').onclick = () => { APPROX.rows = defaultRows(MODEL.src.T); APPROX.ttDeg = 10; APPROX.ttY0 = 11040; aFill(); };
+$('#aApply').onclick = () => { aRead(); rerun(); };
+$('#aOK').onclick = () => { aRead(); $('#adlg').hidden = true; rerun(); };
+$('#aCancel').onclick = $('#adlgX').onclick = () => { $('#adlg').hidden = true; prompt('명령 취소'); };
+makeDrag($('#adlg'), $('#adlgH'));
+$('#sApprox').onchange = () => { APPROX.on = $('#sApprox').checked; rerun(APPROX.on ? '근사 모드 켬 — 다시 해석했습니다' : '근사 모드 끔 — scheme·위치표·IGES로 확정되는 것만 생성'); sRefreshList(); };
+function sRefreshList() { for (const r of DS.recs) if (r.kind === 'scheme') { const p = PAN.find(q => q.file === r.path); if (p) { r.st = p.status; r.info = p.status === 'ok' ? `${p.name} · 생성 가능${p.approx && p.approx.length ? ' (근사)' : ''}${p.assume.length ? ' (가정 포함)' : ''}` : `${p.name} · ${(p.whyAll || [p.why]).slice(0, 3).join(' · ')}`; } } sRender(); }
+ICON.ahull = '<path d="M1 4h4l3 6h7" fill="none" stroke="currentColor"/><path d="M1 13h14" stroke="currentColor" stroke-dasharray="2 2"/>';
+// approximate hull surface for display (FR range of the rows, |Y| ≤ 25 m, Z ≤ 6 m)
+function ahullItem() {
+  const T = MODEL.src.T, H0 = SchemeCore.approxHull(T, APPROX), xs = APPROX.rows.map(r => T.fr(r.fr)), mb = MB(), ny = 40;
+  for (let i = 0; i + 1 < xs.length; i++) for (let k = 0; k < ny; k++) {
+    const y0 = -25000 + 50000 * k / ny, y1 = -25000 + 50000 * (k + 1) / ny, P = (x, y) => L([x, y, Math.min(H0.z(x, y), 6000)]);
+    const a = P(xs[i], y0), b = P(xs[i + 1], y0), c = P(xs[i + 1], y1), d = P(xs[i], y1), n = unit(cross(sub(b, a), sub(d, a)));
+    if (isFinite(n[0])) quad(mb, a, b, c, d, n);
+  }
+  return { id: '__ahull', panel: '__ahull', kind: 'ahull', obj: null, mb, col: COL.ahull, alpha: 0.28, opt: 'hull', on: true };
+}

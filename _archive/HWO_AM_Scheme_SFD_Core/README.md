@@ -1,9 +1,17 @@
-# HWO AM Hull Scheme → SFD Core v02
+# HWO AM Hull Scheme → SFD Core v03 (근사 모드)
 
-- `scheme_core.js` : 브라우저/Node 공용 범용 해석기
-  - scheme(*.sch) 문장 → 패널 → FR·LP 위치표로 mm 좌표 → 경계 다각형(평면·다른 패널·곡선·선체 곡면) → Seam → Plate → Stiffener(ST/SL 참조, X1/X2 끝) → Flange → Opening
-  - 빠진 패널은 반대 현 블록(222↔232)의 같은 이름 패널로 평면을 가정하고 기록 (assume)
-  - 선체 IGES(Type 128 NURBS) 읽기 → 삼각망 → 평면 단면 (SUR='DMHULL' 경계)
-  - GenTab FR/LP *.xlsx 읽기 (브라우저 DecompressionStream)
-- `node_test.js` : `node node_test.js [hull.igs]` — sch/ 폴더의 13개를 해석, v01 결과와 비교 (Plate·보강재·Opening·Flange 동일 확인)
-- `app2.js` + `app_dir.js` + `page2.py` : CATIA 화면 데모 v02 생성
+v02 범용 해석기 + 근사 모드 (`resolveAll(folder, tables, hull, { approx })`)
+
+| 비어 있는 것 | 근사 규칙 | 표시 |
+|---|---|---|
+| 선체 곡면 (IGES 없음/범위 밖) | 근사 선체 단면: 프레임별 평저 반폭(Y) + 바깥 바닥 상승각, 프레임 사이 직선 보간 | `approx[]`, 황색 Plate |
+| 선체 곡선 DMS81·DMS89 (Z=0 패널) | 근사 평저 끝선 Y = 평저 반폭(X) | 〃 |
+| 선체 Longi L130… | Y = LP13… (L 번호 / 10), Z = 근사 선체 위 | 〃 |
+| 패널 xxx-GR12A | Y = LP12 (222 = 좌현 +, 232 = 우현 −) | 〃 |
+| 패널 xxx-TT1B | Y `ttY0`에서 TT1A 높이, 바깥으로 `ttDeg`° 상승하는 경사면 | 〃 |
+| 다른 패널 보강재 STk / SLk (패널 없음) | Y = LPk | 〃 |
+| 여러 구간 곡선 (점·패널·반경 기준) | 첫 구간이 직선 하나면 그 직선, 아니면 경계에서 생략하고 인접 경계를 바로 연결 | `notes[]` |
+| 같은 평면인 연속 경계 | 하나로 합침 | `notes[]` |
+
+기본 선체 Offset: FR67 10,700 → FR71 16,250 (222-000 바닥 보강재·Plate가 모두 평저 안에 들도록 맞춤), 상승각 12° — 가정.
+`node node_test.js on|off` : 근사 켬/끔 결과 (끔 = v02와 동일 4개, 켬 = 12개, FR68C는 722-000 필요)

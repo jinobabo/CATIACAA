@@ -105,8 +105,8 @@ const hex = h => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 2
 
 /* ---------------- model ---------------- */
 let PAN = [], OK = [], SRC = {}, HULL = null, MODEL = { dir: '(내장 샘플)', tables: null, tsrc: '', files: [] };
-const COL = { plate: [0x9db8d6, 0x88a9cc, 0xb3c7de, 0x7f9fc3], stiffT: 0x5f7fa6, stiffF: 0x4f9a7a, flange: 0x8e7cc3, hole: 0x2b3440, seam: 0xc2185b, ghost: 0x6b7a8c, sel: 0xf08c1a };
-const S = { hullOn: false, meshes: [], built: false, shown: 0, sel: null, open: { blk: true }, tab: 0, view: 'summary', ghost: true, holes: true, labels: true, timer: null, panel: null,
+const COL = { approx: [0xe3cd8f, 0xd6bd76, 0xecd9a6, 0xcfb468], ahull: 0xd8c08a, plate: [0x9db8d6, 0x88a9cc, 0xb3c7de, 0x7f9fc3], stiffT: 0x5f7fa6, stiffF: 0x4f9a7a, flange: 0x8e7cc3, hole: 0x2b3440, seam: 0xc2185b, ghost: 0x6b7a8c, sel: 0xf08c1a };
+const S = { hullOn: false, ahullOn: true, meshes: [], built: false, shown: 0, sel: null, open: { blk: true }, tab: 0, view: 'summary', ghost: true, holes: true, labels: true, timer: null, panel: null,
             cam: { yaw: rad(-150), pitch: rad(25), dist: 42000, tgt: [0, -2000, 0] }, opt: { pla: true, sti: true, hol: true, fla: true } };
 function itemsFor(p) {
   const out = [], gh = !!p.ghost; const _push = out.push.bind(out); out.push = (...a) => _push(...a.map(m => (m.ghost = gh, m)));
@@ -114,7 +114,7 @@ function itemsFor(p) {
   p.plates.forEach((q, k) => {
     let t = q.mat, base = q.poly3;
     if (p.plane[0] === 'Y') base = q.poly3.map(v => [v[0], v[1] - t / 2, v[2]]);           // girder: centred (A-5)
-    out.push({ id: `${p.name}|PL|${k}`, panel: p.name, kind: 'plate', obj: q, mb: plateMesh(base, pn, t), col: gh ? COL.ghost : COL.plate[k % 4], alpha: gh ? 0.2 : 1, opt: 'pla' });
+    out.push({ id: `${p.name}|PL|${k}`, panel: p.name, kind: 'plate', obj: q, mb: plateMesh(base, pn, t), col: gh ? COL.ghost : (p.approx && p.approx.length ? COL.approx[k % 4] : COL.plate[k % 4]), alpha: gh ? 0.2 : 1, opt: 'pla' });
   });
   p.seams.forEach((s, k) => out.push({ id: `${p.name}|SE|${k}`, panel: p.name, kind: 'seam', obj: s, mb: lineMesh(add(s.a, mul(pn, (p.plates[0] ? p.plates[0].mat : 20) + 4)), add(s.b, mul(pn, (p.plates[0] ? p.plates[0].mat : 20) + 4)), pn, 60), col: gh ? COL.ghost : COL.seam, alpha: gh ? 0.3 : 1, opt: 'pla' }));
   p.stiffs.forEach((s, k) => out.push({ id: `${p.name}|ST|${k}`, panel: p.name, kind: 'stiff', obj: s, mb: stiffMesh(s), col: gh ? COL.ghost : (s.prof.type === 'T' ? COL.stiffT : COL.stiffF), alpha: gh ? 0.2 : 1, opt: 'sti' }));
@@ -131,7 +131,7 @@ function fitView(list) { if (!list.length) return; const [lo, hi] = bbox(list); 
 function freeAll() { if (GLOK) for (const m of S.meshes) if (m.g) for (const b of [m.g.pb, m.g.nb, m.g.ib]) gl.deleteBuffer(b); S.meshes = []; }
 
 /* ---------------- render ---------------- */
-function visible(m) { if (m.kind === 'hull') return S.hullOn; return m.on && S.opt[m.opt] && (!m.ghost || S.ghost) && (m.kind !== 'hole' || S.holes); }
+function visible(m) { if (m.kind === 'hull') return S.hullOn; if (m.kind === 'ahull') return S.ahullOn; return m.on && S.opt[m.opt] && (!m.ghost || S.ghost) && (m.kind !== 'hole' || S.holes); }
 function render() {
   if (!GLOK) { labels(); return; }
   const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -177,11 +177,11 @@ function triad() {
 function build(animate) {
   clearTimeout(S.timer); freeAll(); S.sel = null;
   const sel = OK.filter(p => p.ghost ? S.ghost : $(`#chk_${cssId(p.name)}`)?.checked !== false);
-  const items = []; for (const p of sel) items.push(...itemsFor(p)); if (HULL && HULL.ok) items.push(hullItem());
+  const items = []; for (const p of sel) items.push(...itemsFor(p)); if (HULL && HULL.ok) items.push(hullItem()); if (APPROX.on && PAN.some(p => p.approx && p.approx.some(t => /근사 선체|평저/.test(t)))) items.push(ahullItem());
   if (GLOK) for (const m of items) m.g = upload(m.mb);
-  S.meshes = items; S.built = true; fitView(items.filter(m => !m.ghost && m.kind !== 'hull')); S.cam.dist *= 0.9; $('#hint').hidden = true;
+  S.meshes = items; S.built = true; fitView(items.filter(m => !m.ghost && m.kind !== 'hull' && m.kind !== 'ahull')); S.cam.dist *= 0.9; $('#hint').hidden = true;
   const order = []; for (const p of sel) for (const k of ['plate', 'seam', 'stiff', 'flange', 'hole']) order.push(...items.filter(m => m.panel === p.name && m.kind === k));
-  if (HULL && HULL.ok) items.filter(m => m.kind === 'hull').forEach(m => m.on = true);
+  items.filter(m => m.kind === 'hull' || m.kind === 'ahull').forEach(m => m.on = true);
   S.shown = 0; const N = order.length, batch = Math.max(1, Math.ceil(N / 60));
   const step = () => {
     for (let k = 0; k < batch && S.shown < N; k++) order[S.shown++].on = true;
@@ -194,6 +194,7 @@ function build(animate) {
 }
 const KIND = { plate: 'Plate', seam: 'Seam', stiff: 'Stiffener', flange: 'Flange', hole: 'Opening' };
 const cnt = k => S.meshes.filter(m => m.kind === k && !m.ghost).length;
+const nonGeo = m => m.kind === 'hull' || m.kind === 'ahull';
 const cssId = s => s.replace(/[^A-Za-z0-9]/g, '_');
 
 /* ---------------- spec tree ---------------- */
@@ -209,7 +210,7 @@ function renderTree() {
       const ms = S.meshes.filter(m => m.panel === p.name && m.on);
       if (p.ghost && !S.ghost) continue;
       const k = 'P' + p.name;
-      h += node(1, `<b>${esc(p.name)}</b> <span class="dim">${esc(p.kind)}</span>${p.ghost ? ' <span class="badge">가정</span>' : ''}${S.built && !ms.length ? ' <span class="dim">(대기)</span>' : ''}`, { tw: ms.length ? k : null, id: 'P:' + p.name, pick: 1, ico: p.ghost ? '#b9c2cc' : '#7aa7d8' });
+      h += node(1, `<b>${esc(p.name)}</b> <span class="dim">${esc(p.kind)}</span>${p.ghost ? ' <span class="badge">가정</span>' : ''}${p.approx && p.approx.length ? ' <span class="badge" style="background:#fff6d6;color:#7a5a00;border-color:#e3cd8f">근사</span>' : ''}${S.built && !ms.length ? ' <span class="dim">(대기)</span>' : ''}`, { tw: ms.length ? k : null, id: 'P:' + p.name, pick: 1, ico: p.ghost ? '#b9c2cc' : p.approx && p.approx.length ? '#e3cd8f' : '#7aa7d8' });
       if (S.open[k] && ms.length) for (const kind of ['plate', 'seam', 'stiff', 'flange', 'hole']) {
         const list = ms.filter(m => m.kind === kind); if (!list.length) continue;
         const gk = k + kind; h += node(2, `${KIND[kind]}s <span class="dim">(${list.length})</span>`, { tw: gk, ico: kind === 'hole' ? '#2b3440' : kind === 'seam' ? '#c2185b' : kind === 'flange' ? '#8e7cc3' : '#9db8d6' });
@@ -258,23 +259,24 @@ function renderResult() {
     if (m.kind === 'stiff') rows += `<tr><th>Section</th><td>${esc(o.prof.label)} (AM Type ${o.prof.am} → ${esc(o.prof.catia)})</td></tr><tr><th>재질</th><td>${esc(o.qua)}</td></tr><tr><th>길이</th><td>${f0(o.len)} mm</td></tr><tr><th>시작 → 끝</th><td>(${o.a.map(f0).join(', ')}) → (${o.b.map(f0).join(', ')})</td></tr>`;
     if (m.kind === 'flange') rows += `<tr><th>Section</th><td>${esc(o.prof.label)} · ${esc(o.qua)}</td></tr>`;
     if (m.kind === 'hole') rows += `<tr><th>Type · 크기</th><td>${esc(o.typ)} (${o.w} × ${o.h})</td></tr>${o.approx ? '<tr><th>위치</th><td class="res-warn">근사 — M1 오프셋 방향 확인 필요</td></tr>' : ''}`;
-    R.innerHTML = `<div class="sect"><table>${rows}</table></div><div class="sect"><h3>scheme 원문 (${esc(p.file)})</h3>${srcBlock(o.src)}</div>` + (p.assume.length ? `<div class="note">${p.assume.map(esc).join('<br>')}</div>` : '');
+    R.innerHTML = `<div class="sect"><table>${rows}</table></div><div class="sect"><h3>scheme 원문 (${esc(p.file)})</h3>${srcBlock(o.src)}</div>` + approxNote(p) + (p.assume.length ? `<div class="note">${p.assume.map(esc).join('<br>')}</div>` : '');
     return;
   }
   renderSummary();
 }
+function approxNote(p) { return p.approx && p.approx.length ? `<div class="sect"><h3 style="color:#7a5a00">근사 근거 (${p.approx.length})</h3><div class="note" style="background:#fffaf0;border-left:3px solid #e3cd8f">${p.approx.map(esc).join('<br>')}</div></div>` : ''; }
 function panelInfo(p) {
   const ms = S.meshes.filter(m => m.panel === p.name && m.on), c = k => ms.filter(m => m.kind === k).length;
   return `<div class="sect"><table><tr><th>종류</th><td>${esc(p.kind)}</td></tr><tr><th>파일</th><td>${esc(p.file)}</td></tr><tr><th>대칭</th><td>${esc(p.sym || '-')}</td></tr><tr><th>지지 평면</th><td>${p.plane[0]} = ${f0(+p.plane[1])} mm</td></tr>
     <tr><th>경계 (해석)</th><td>${esc(p.boundary.resolved)}</td></tr><tr><th>생성</th><td>Plate ${c('plate')} · Seam ${c('seam')} · 보강재 ${c('stiff')} · Flange ${c('flange')} · Opening ${c('hole')}</td></tr></table></div>
-    <div class="sect"><h3>PAN · BOU 원문</h3>${srcBlock((p.pan || '') + '\n' + p.boundary.src + (p.boundary.curve ? '\n' + p.boundary.curve : ''))}</div>` + (p.assume.length ? `<div class="note"><b>가정</b><br>${p.assume.map(esc).join('<br>')}</div>` : '');
+    <div class="sect"><h3>PAN · BOU 원문</h3>${srcBlock((p.pan || '') + '\n' + p.boundary.src + (p.boundary.curve ? '\n' + p.boundary.curve : ''))}</div>` + approxNote(p) + (p.assume.length ? `<div class="note"><b>가정</b><br>${p.assume.map(esc).join('<br>')}</div>` : '') + ((p.notes || []).length ? `<div class="note"><b>생략·참고</b><br>${p.notes.map(esc).join('<br>')}</div>` : '');
 }
 function renderSummary() {
   $('#rtitle').textContent = '결과 — Scheme → SFD';
   const ok = PAN.filter(p => p.status === 'ok'), need = PAN.filter(p => p.status === 'need');
-  let h = `<div class="sect"><div class="sum" style="padding:0 8px"><div><span class="dim">생성 패널</span><b>${ok.length}</b></div><div><span class="dim">가정 참조</span><b>${PAN.filter(p => p.ghost).length}</b></div><div><span class="dim">자료 필요</span><b>${need.length}</b></div></div>`;
+  let h = `<div class="sect"><div class="sum" style="padding:0 8px"><div><span class="dim">생성 패널</span><b>${ok.length}</b></div><div><span class="dim">근사 포함</span><b>${ok.filter(p => p.approx && p.approx.length).length}</b></div><div><span class="dim">자료 필요</span><b>${need.length}</b></div></div>`;
   if (S.built) h += `<div class="sum" style="padding:6px 8px 0"><div><span class="dim">Plate</span><b>${cnt('plate')}</b></div><div><span class="dim">보강재</span><b>${cnt('stiff')}</b></div><div><span class="dim">Opening</span><b>${cnt('hole')}</b></div></div>`;
-  h += `</div><div class="sect"><h3>패널</h3><table class="rep"><tr><th>패널</th><th>상태</th></tr>` + PAN.map(p => `<tr class="pk" data-id="${p.status === 'need' ? 'N:' : 'P:'}${esc(p.name)}" style="cursor:pointer"><td>${esc(p.name)}</td><td>${p.status === 'ok' ? '<span class="res-ok">생성</span>' : p.ghost ? '<span class="res-warn">가정(대칭)</span>' : `<span class="dim">${esc((p.whyAll || [p.why]).slice(0, 2).join(' · '))}${(p.whyAll || []).length > 2 ? ` 외 ${p.whyAll.length - 2}건` : ''}</span>`}</td></tr>`).join('') + '</table></div>';
+  h += `</div><div class="sect"><h3>패널</h3><table class="rep"><tr><th>패널</th><th>상태</th></tr>` + PAN.map(p => `<tr class="pk" data-id="${p.status === 'need' ? 'N:' : 'P:'}${esc(p.name)}" style="cursor:pointer"><td>${esc(p.name)}</td><td>${p.status === 'ok' ? (p.approx && p.approx.length ? '<span class="res-warn">생성 (근사)</span>' : '<span class="res-ok">생성</span>') : p.ghost ? '<span class="res-warn">가정(대칭)</span>' : `<span class="dim">${esc((p.whyAll || [p.why]).slice(0, 2).join(' · '))}${(p.whyAll || []).length > 2 ? ` 외 ${p.whyAll.length - 2}건` : ''}</span>`}</td></tr>`).join('') + '</table></div>';
   h += `<div class="note">좌표: FR·LP GenTab(PROJ 5485)으로 FR67+1410 → X 75,400 처럼 풀었습니다. Hole 중 HE는 위치 근사(~).</div>`;
   $('#result').innerHTML = h;
 }
@@ -289,7 +291,7 @@ function renderTables() {
 }
 function renderStatus() {
   $('#rtitle').textContent = `판정 보고서 — scheme ${Object.keys(SRC).length}개`;
-  $('#result').innerHTML = `<div class="sect"><table class="rep"><tr><th>패널</th><th>종류</th><th>판정</th></tr>` + PAN.map(p => `<tr><td>${esc(p.name)}</td><td class="dim">${esc(p.kind)}</td><td>${p.status === 'ok' ? '<span class="res-ok">생성</span>' + (p.assume.length ? ' <span class="res-warn">(가정 포함)</span>' : '') : p.ghost ? '<span class="res-warn">대칭 가정</span>' : esc(p.why)}</td></tr>`).join('') +
+  $('#result').innerHTML = `<div class="sect"><table class="rep"><tr><th>패널</th><th>종류</th><th>판정</th></tr>` + PAN.map(p => `<tr><td>${esc(p.name)}</td><td class="dim">${esc(p.kind)}</td><td>${p.status === 'ok' ? '<span class="res-ok">생성</span>' + (p.approx && p.approx.length ? ` <span class="res-warn">(근사 ${p.approx.length})</span>` : '') + (p.assume.length ? ' <span class="res-warn">(가정 포함)</span>' : '') : p.ghost ? '<span class="res-warn">대칭 가정</span>' : esc(p.why)}</td></tr>`).join('') +
     `</table></div><div class="sect"><h3>가정</h3><div class="note">${[...new Set(PAN.flatMap(p => p.assume || []))].map(esc).join('<br>')}</div></div>`;
 }
 function renderSrc() {
@@ -322,12 +324,12 @@ const ICON = { open: '<path d="M2 4h5l1 2h6v7H2z" fill="none" stroke="currentCol
   sti: '<path d="M2 4h12M8 4v9M5 13h6" stroke="currentColor" fill="none"/>' };
 const TABS = [
   { n: 'Scheme 이관', tools: [['open', 'Scheme 열기 (Directory)', () => openSchemeDir()], ['part', 'SFD 생성', () => openDlg()], ['tab', '위치표 FR · LP', () => { S.view = 'tables'; renderResult(); prompt('FR·LP 기호를 mm로 바꾸는 표 (GenTab)'); }],
-    ['rep', '판정 보고서', () => { S.view = 'status'; renderResult(); prompt('13개 scheme의 생성 가능 여부와 가정'); }], ['src', 'scheme 원문', () => { S.view = 'src'; renderResult(); prompt('선택한 패널의 scheme 원문'); }]] },
+    ['rep', '판정 보고서', () => { S.view = 'status'; renderResult(); prompt('scheme별 생성 가능 여부 · 근사 · 가정'); }], ['ahull', '근사 설정 (선체 Offset)', () => openApprox()], ['src', 'scheme 원문', () => { S.view = 'src'; renderResult(); prompt('선택한 패널의 scheme 원문'); }]] },
   { n: '보기', tools: [['iso', 'Isometric', () => setView(-150, 25)], ['iso', '아래에서 (보강재)', () => setView(-125, -28)], ['iso', 'Top (Z)', () => setView(-90, 89)], ['iso', 'Front (−Y)', () => setView(-90, 0)], ['iso', 'Section (X)', () => setView(180, 0)],
     ['fit', 'Fit All', () => { fitView(S.meshes.filter(visible)); render(); }],
     ['ghost', '가정 형상 (대칭)', () => { S.ghost = !S.ghost; $('#oGhost').checked = S.ghost; render(); renderTree(); renderTools(); }, () => S.ghost],
     ['sti', '보강재', () => { S.opt.sti = !S.opt.sti; $('#oSti').checked = S.opt.sti; render(); renderTools(); }, () => S.opt.sti],
-    ['hole', 'Opening', () => { S.holes = !S.holes; render(); renderTools(); }, () => S.holes], ['hull', '선체 곡면 (IGES)', () => toggleHull(), () => S.hullOn], ['lbl', '패널 이름', () => { S.labels = !S.labels; render(); renderTools(); }, () => S.labels]] },
+    ['hole', 'Opening', () => { S.holes = !S.holes; render(); renderTools(); }, () => S.holes], ['hull', '선체 곡면 (IGES)', () => toggleHull(), () => S.hullOn], ['ahull', '근사 선체', () => { S.ahullOn = !S.ahullOn; render(); renderTools(); }, () => S.ahullOn], ['lbl', '패널 이름', () => { S.labels = !S.labels; render(); renderTools(); }, () => S.labels]] },
 ];
 function setView(y, p) { S.cam.yaw = rad(y); S.cam.pitch = rad(p); render(); }
 function renderTools() {
@@ -354,5 +356,7 @@ $('#reset').onclick = () => location.reload();
 
 /* ---------------- start ---------------- */
 if (!GLOK) { const e = $('#err'); e.style.display = 'block'; e.textContent = '이 브라우저에서 WebGL을 쓸 수 없어 3D 미리보기를 표시하지 못합니다. Spec Tree와 결과 패널은 정상 동작합니다.'; }
+
+
 
 

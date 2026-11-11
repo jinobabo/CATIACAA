@@ -160,3 +160,18 @@ tr.pk{cursor:pointer}tr.pk:hover td{background:#f1f5fa}
 #plist label{align-items:flex-start}#plist label.dim{color:#7a8796}
 #plist .dim{font-size:11px}
 .dlg .grp{font-weight:600;color:var(--muted);font-size:11.5px;margin-top:4px}
+
+#sdlg{left:12px;right:auto;width:470px}
+#sdlg[hidden],#dlg[hidden]{display:none}
+#sdlg .row{display:flex;gap:6px;align-items:center;margin:2px 0 6px}
+#sdlg .path{flex:1;min-width:0;padding:4px 6px;border:1px solid #b9c5d4;border-radius:3px;background:#fff;font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#slist{max-height:250px;overflow:auto;border:1px solid #d3dbe5;border-radius:3px;margin-top:6px}
+#slist td.mono{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#slist tr.dimrow td{color:#6f7c8b}
+#sstat{font-size:12px;margin-top:4px;line-height:1.45}
+#sdrop{display:none;position:absolute;inset:0;border:2px dashed #0b6bcb;background:rgba(11,107,203,.08);border-radius:4px;pointer-events:none;align-items:center;justify-content:center;font-weight:600;color:#0b6bcb}
+#sdrop.on{display:flex}
+
+#adlg{left:12px;right:auto;width:460px}
+#adlg[hidden]{display:none}
+#adlg .ptab input{width:96px}
