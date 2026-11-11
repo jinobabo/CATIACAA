@@ -1,0 +1,41 @@
+Shape JB (Jumbo Bulb Bar, ProfileType Bulb) level GeometryOnly, row 400x12
+  parm D = 400
+  parm Tw = 12
+  parm CatalogName = HWO
+  parm ProfileType = Bulb
+  seg0 line key MoldedFlange1(3)
+  seg1 line key WebInner-(13)
+  seg2 line key Outer(23)
+  seg3 line key Outer(23)
+  seg4 line key Outer(23)
+  seg5 line key Outer(23)
+  seg6 line key MoldedFlange2(22)
+  seg7 line key WebInner+(12)
+  WARN GeometryOnly: bulb head dimensions are not in AM (a x s) -> approximate polyline, no driving dimensions. Sketch the bulb by hand from the HP standard
+
+--- builder calls ---
+Begin JB
+Parm D = 400 mm
+Parm Tw = 12 mm
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'Bulb'
+OpenSketch xy
+Line0 (0,0)-(12,0)
+Line1 (12,0)-(12,332)
+Line2 (12,332)-(31.8,351.04)
+Line3 (31.8,351.04)-(48,376.2)
+Line4 (48,376.2)-(47.4,394.56)
+Line5 (47.4,394.56)-(45,400)
+Line6 (45,400)-(0,400)
+Line7 (0,400)-(0,0)
+Name seg0 (3) MoldedFlange1
+Name seg1 (13) WebInner-
+Name seg2 (23) Outer
+Name seg3 (23) Outer
+Name seg4 (23) Outer
+Name seg5 (23) Outer
+Name seg6 (22) MoldedFlange2
+Name seg7 (12) WebInner+
+CloseSketch
+DesignTable ../data/DT_HWO_JB.txt
+End

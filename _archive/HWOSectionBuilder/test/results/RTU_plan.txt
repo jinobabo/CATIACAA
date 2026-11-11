@@ -1,0 +1,73 @@
+Shape RTU (Rectangular Tube, ProfileType RectangularHollow) level Full, row 30x20x1.2
+  parm D = 30
+  parm Bf = 20
+  parm WallThickness = 1.2
+  parm A = 114.2
+  parm CatalogName = HWO
+  parm ProfileType = RectangularHollow
+  seg0 line key MoldedFlange1(3)
+  seg1 line key Outer(23)
+  seg2 line key Outer(23)
+  seg3 line key Outer(23)
+  seg4 line key Inner(24)
+  seg5 line key Inner(24)
+  seg6 line key Inner(24)
+  seg7 line key Inner(24)
+  cst Distance s0 s2 -> D
+  cst Distance s3 s1 -> Bf
+  cst Distance s0 s4 -> WallThickness
+  cst Distance s1 s5 -> WallThickness
+  cst Distance s2 s6 -> WallThickness
+  cst Distance s3 s7 -> WallThickness
+  WARN RTU: a/b direction (D = a, Bf = b) to be confirmed (1.1 OI-06)
+
+--- builder calls ---
+Begin RTU
+Parm D = 30 mm
+Parm Bf = 20 mm
+Parm WallThickness = 1.2 mm
+Parm A = 114.2 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'RectangularHollow'
+OpenSketch xy
+Line0 (0,0)-(20,0)
+Line1 (20,0)-(20,30)
+Line2 (20,30)-(0,30)
+Line3 (0,30)-(0,0)
+Line4 (1.2,1.2)-(18.8,1.2)
+Line5 (18.8,1.2)-(18.8,28.8)
+Line6 (18.8,28.8)-(1.2,28.8)
+Line7 (1.2,28.8)-(1.2,1.2)
+Cst Horizontal s0
+Cst Vertical s1
+Cst Horizontal s2
+Cst Vertical s3
+Cst Coincident s0 s1
+Cst Coincident s1 s2
+Cst Coincident s2 s3
+Cst Coincident s3 s0
+Cst Horizontal s4
+Cst Vertical s5
+Cst Horizontal s6
+Cst Vertical s7
+Cst Coincident s4 s5
+Cst Coincident s5 s6
+Cst Coincident s6 s7
+Cst Coincident s7 s4
+Cst Distance s0 s2 -> D
+Cst Distance s3 s1 -> Bf
+Cst Distance s0 s4 -> WallThickness
+Cst Distance s1 s5 -> WallThickness
+Cst Distance s2 s6 -> WallThickness
+Cst Distance s3 s7 -> WallThickness
+Name seg0 (3) MoldedFlange1
+Name seg1 (23) Outer
+Name seg2 (23) Outer
+Name seg3 (23) Outer
+Name seg4 (24) Inner
+Name seg5 (24) Inner
+Name seg6 (24) Inner
+Name seg7 (24) Inner
+CloseSketch
+DesignTable ../data/DT_HWO_RTU.txt
+End

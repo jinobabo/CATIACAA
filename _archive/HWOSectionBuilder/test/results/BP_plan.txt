@@ -1,0 +1,41 @@
+Shape BP (Bulb Bar, ProfileType Bulb) level GeometryOnly, row 100x6
+  parm D = 100
+  parm Tw = 6
+  parm CatalogName = HWO
+  parm ProfileType = Bulb
+  seg0 line key MoldedFlange1(3)
+  seg1 line key WebInner-(13)
+  seg2 line key Outer(23)
+  seg3 line key Outer(23)
+  seg4 line key Outer(23)
+  seg5 line key Outer(23)
+  seg6 line key MoldedFlange2(22)
+  seg7 line key WebInner+(12)
+  WARN GeometryOnly: bulb head dimensions are not in AM (a x s) -> approximate polyline, no driving dimensions. Sketch the bulb by hand from the HP standard
+
+--- builder calls ---
+Begin BP
+Parm D = 100 mm
+Parm Tw = 6 mm
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'Bulb'
+OpenSketch xy
+Line0 (0,0)-(6,0)
+Line1 (6,0)-(6,83)
+Line2 (6,83)-(10.95,87.76)
+Line3 (10.95,87.76)-(15,94.05)
+Line4 (15,94.05)-(14.4,98.64)
+Line5 (14.4,98.64)-(12,100)
+Line6 (12,100)-(0,100)
+Line7 (0,100)-(0,0)
+Name seg0 (3) MoldedFlange1
+Name seg1 (13) WebInner-
+Name seg2 (23) Outer
+Name seg3 (23) Outer
+Name seg4 (23) Outer
+Name seg5 (23) Outer
+Name seg6 (22) MoldedFlange2
+Name seg7 (12) WebInner+
+CloseSketch
+DesignTable ../data/DT_HWO_BP.txt
+End

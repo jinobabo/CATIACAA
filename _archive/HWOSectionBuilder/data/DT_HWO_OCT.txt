@@ -1,0 +1,4 @@
+Section size	PartNumber	D	A	CatalogName	ProfileType
+16	HWO-OCT-16	16	212.1	HWO	Octagon
+19	HWO-OCT-19	19	299.1	HWO	Octagon
+22	HWO-OCT-22	22	401	HWO	Octagon

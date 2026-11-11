@@ -1,0 +1,34 @@
+Shape STP (Steel Pipe, ProfileType Pipe) level Full, row 10.5x1.7
+  parm vxm = 5.25
+  parm WallThickness = 1.7
+  parm A = 47
+  parm CatalogName = HWO
+  parm ProfileType = Pipe
+  parm HWO_InnerR [helper] = 3.55
+  seg0 circle key Outer(23)
+  seg1 circle key Inner(24)
+  cst Radius s0 -> vxm
+  cst Radius s1 -> HWO_InnerR
+  cst Concentric s0 s1
+  formula HWO_InnerR = vxm - WallThickness
+
+--- builder calls ---
+Begin STP
+Parm vxm = 5.25 mm
+Parm WallThickness = 1.7 mm
+Parm A = 47 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'Pipe'
+Parm HWO_InnerR = 3.55 mm
+OpenSketch xy
+Circle0 c(5.25,5.25) r5.25
+Circle1 c(5.25,5.25) r3.55
+Cst Radius s0 -> vxm
+Cst Radius s1 -> HWO_InnerR
+Cst Concentric s0 s1
+Name seg0 (23) Outer
+Name seg1 (24) Inner
+CloseSketch
+Formula HWO_InnerR = vxm - WallThickness
+DesignTable ../data/DT_HWO_STP.txt
+End

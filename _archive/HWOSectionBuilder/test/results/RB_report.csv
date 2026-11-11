@@ -1,0 +1,13 @@
+step,item,status,detail
+Begin,"RB",OK,"recorded"
+Parameter,"vxm",OK,"recorded"
+Parameter,"A",OK,"recorded"
+Parameter,"CatalogName",OK,"recorded"
+Parameter,"ProfileType",OK,"recorded"
+Sketch,"open",OK,"recorded"
+Geometry,"seg0",OK,"recorded"
+Constraint,"Radius = vxm",OK,"recorded"
+Key,"Outer(23)",OK,"recorded"
+Sketch,"close",OK,"recorded"
+DesignTable,"../data/DT_HWO_RB.txt",OK,"recorded"
+End,"update",OK,"recorded"

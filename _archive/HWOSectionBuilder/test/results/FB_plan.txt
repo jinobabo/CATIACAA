@@ -1,0 +1,42 @@
+Shape FB (Flat Bar, ProfileType RectangularBar) level Full, row 75x7
+  parm D = 75
+  parm Tw = 7
+  parm A = 525
+  parm CatalogName = HWO
+  parm ProfileType = RectangularBar
+  seg0 line key MoldedFlange1(3)
+  seg1 line key WebInner-(13)
+  seg2 line key MoldedFlange2(22)
+  seg3 line key WebInner+(12)
+  cst Distance s0 s2 -> D
+  cst Distance s3 s1 -> Tw
+
+--- builder calls ---
+Begin FB
+Parm D = 75 mm
+Parm Tw = 7 mm
+Parm A = 525 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'RectangularBar'
+OpenSketch xy
+Line0 (0,0)-(7,0)
+Line1 (7,0)-(7,75)
+Line2 (7,75)-(0,75)
+Line3 (0,75)-(0,0)
+Cst Horizontal s0
+Cst Vertical s1
+Cst Horizontal s2
+Cst Vertical s3
+Cst Coincident s0 s1
+Cst Coincident s1 s2
+Cst Coincident s2 s3
+Cst Coincident s3 s0
+Cst Distance s0 s2 -> D
+Cst Distance s3 s1 -> Tw
+Name seg0 (3) MoldedFlange1
+Name seg1 (13) WebInner-
+Name seg2 (22) MoldedFlange2
+Name seg3 (12) WebInner+
+CloseSketch
+DesignTable ../data/DT_HWO_FB.txt
+End

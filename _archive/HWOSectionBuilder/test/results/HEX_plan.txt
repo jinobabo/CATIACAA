@@ -1,0 +1,45 @@
+Shape HEX (Hexagon Bar, ProfileType Hexagon) level Partial, row 16
+  parm D = 16
+  parm A = 221.7
+  parm CatalogName = HWO
+  parm ProfileType = Hexagon
+  seg0 line key MoldedFlange1(3)
+  seg1 line key Outer(23)
+  seg2 line key Outer(23)
+  seg3 line key Outer(23)
+  seg4 line key Outer(23)
+  seg5 line key Outer(23)
+  cst Distance s0 s3 -> D
+  WARN Partial: only D (across flats) is driven; regular polygon equal-length / angle constraints to add by hand
+
+--- builder calls ---
+Begin HEX
+Parm D = 16 mm
+Parm A = 221.7 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'Hexagon'
+OpenSketch xy
+Line0 (4.6188,0)-(13.8564,8.88178e-16)
+Line1 (13.8564,8.88178e-16)-(18.4752,8)
+Line2 (18.4752,8)-(13.8564,16)
+Line3 (13.8564,16)-(4.6188,16)
+Line4 (4.6188,16)-(0,8)
+Line5 (0,8)-(4.6188,0)
+Cst Horizontal s0
+Cst Horizontal s3
+Cst Coincident s0 s1
+Cst Coincident s1 s2
+Cst Coincident s2 s3
+Cst Coincident s3 s4
+Cst Coincident s4 s5
+Cst Coincident s5 s0
+Cst Distance s0 s3 -> D
+Name seg0 (3) MoldedFlange1
+Name seg1 (23) Outer
+Name seg2 (23) Outer
+Name seg3 (23) Outer
+Name seg4 (23) Outer
+Name seg5 (23) Outer
+CloseSketch
+DesignTable ../data/DT_HWO_HEX.txt
+End

@@ -1,0 +1,4 @@
+Section size	PartNumber	D	Bf	A	CatalogName	ProfileType
+16	HWO-SQ-16	16	16	256	HWO	RectangularBar
+19	HWO-SQ-19	19	19	361	HWO	RectangularBar
+22	HWO-SQ-22	22	22	484	HWO	RectangularBar

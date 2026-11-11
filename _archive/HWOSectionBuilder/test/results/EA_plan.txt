@@ -1,0 +1,60 @@
+Shape EA (Angle (Equal thk.), ProfileType Angle) level Full, row 75x75x6
+  parm D = 75
+  parm Bf = 75
+  parm Tw = 6
+  parm Tf = 6
+  parm A = 864
+  parm CatalogName = HWO
+  parm ProfileType = Angle
+  seg0 line key MoldedFlange1(3)
+  seg1 line key WebInner-(13)
+  seg2 line key Flange2Inner-(17)
+  seg3 line key Flange2Toe-(19)
+  seg4 line key MoldedFlange2(22)
+  seg5 line key WebInner+(12)
+  cst Distance s0 s4 -> D
+  cst Distance s5 s1 -> Tw
+  cst Distance s5 s3 -> Bf
+  cst Distance s4 s2 -> Tf
+
+--- builder calls ---
+Begin EA
+Parm D = 75 mm
+Parm Bf = 75 mm
+Parm Tw = 6 mm
+Parm Tf = 6 mm
+Parm A = 864 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'Angle'
+OpenSketch xy
+Line0 (0,0)-(6,0)
+Line1 (6,0)-(6,69)
+Line2 (6,69)-(75,69)
+Line3 (75,69)-(75,75)
+Line4 (75,75)-(0,75)
+Line5 (0,75)-(0,0)
+Cst Horizontal s0
+Cst Vertical s1
+Cst Horizontal s2
+Cst Vertical s3
+Cst Horizontal s4
+Cst Vertical s5
+Cst Coincident s0 s1
+Cst Coincident s1 s2
+Cst Coincident s2 s3
+Cst Coincident s3 s4
+Cst Coincident s4 s5
+Cst Coincident s5 s0
+Cst Distance s0 s4 -> D
+Cst Distance s5 s1 -> Tw
+Cst Distance s5 s3 -> Bf
+Cst Distance s4 s2 -> Tf
+Name seg0 (3) MoldedFlange1
+Name seg1 (13) WebInner-
+Name seg2 (17) Flange2Inner-
+Name seg3 (19) Flange2Toe-
+Name seg4 (22) MoldedFlange2
+Name seg5 (12) WebInner+
+CloseSketch
+DesignTable ../data/DT_HWO_EA.txt
+End

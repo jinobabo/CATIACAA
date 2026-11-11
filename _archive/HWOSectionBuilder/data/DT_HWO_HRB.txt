@@ -1,0 +1,4 @@
+Section size	PartNumber	D	Bf	A	CatalogName	ProfileType
+50x25	HWO-HRB-50x25	25	50	981.7	HWO	HalfRound
+60x30	HWO-HRB-60x30	30	60	1413.7	HWO	HalfRound
+75x37.5	HWO-HRB-75x37.5	37.5	75	2208.9	HWO	HalfRound

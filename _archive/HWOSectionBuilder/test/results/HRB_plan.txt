@@ -1,0 +1,58 @@
+Shape HRB (Half Round Bar, ProfileType HalfRound) level GeometryOnly, row 50x25
+  parm D = 25
+  parm Bf = 50
+  parm A = 981.7
+  parm CatalogName = HWO
+  parm ProfileType = HalfRound
+  seg0 line key MoldedFlange1(3)
+  seg1 line key Outer(23)
+  seg2 line key Outer(23)
+  seg3 line key Outer(23)
+  seg4 line key Outer(23)
+  seg5 line key Outer(23)
+  seg6 line key Outer(23)
+  seg7 line key Outer(23)
+  seg8 line key Outer(23)
+  seg9 line key Outer(23)
+  seg10 line key Outer(23)
+  seg11 line key Outer(23)
+  seg12 line key Outer(23)
+  WARN GeometryOnly: half round / half oval approximated by 12 lines; replace by an arc / half ellipse by hand
+
+--- builder calls ---
+Begin HRB
+Parm D = 25 mm
+Parm Bf = 50 mm
+Parm A = 981.7 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'HalfRound'
+OpenSketch xy
+Line0 (0,0)-(50,0)
+Line1 (50,0)-(49.1481,6.47048)
+Line2 (49.1481,6.47048)-(46.6506,12.5)
+Line3 (46.6506,12.5)-(42.6777,17.6777)
+Line4 (42.6777,17.6777)-(37.5,21.6506)
+Line5 (37.5,21.6506)-(31.4705,24.1481)
+Line6 (31.4705,24.1481)-(25,25)
+Line7 (25,25)-(18.5295,24.1481)
+Line8 (18.5295,24.1481)-(12.5,21.6506)
+Line9 (12.5,21.6506)-(7.32233,17.6777)
+Line10 (7.32233,17.6777)-(3.34936,12.5)
+Line11 (3.34936,12.5)-(0.851854,6.47048)
+Line12 (0.851854,6.47048)-(0,0)
+Name seg0 (3) MoldedFlange1
+Name seg1 (23) Outer
+Name seg2 (23) Outer
+Name seg3 (23) Outer
+Name seg4 (23) Outer
+Name seg5 (23) Outer
+Name seg6 (23) Outer
+Name seg7 (23) Outer
+Name seg8 (23) Outer
+Name seg9 (23) Outer
+Name seg10 (23) Outer
+Name seg11 (23) Outer
+Name seg12 (23) Outer
+CloseSketch
+DesignTable ../data/DT_HWO_HRB.txt
+End

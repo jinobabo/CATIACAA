@@ -1,0 +1,2 @@
+Section size	PartNumber	D	Bf	Tw	Tf	A	CatalogName	ProfileType
+400x100x13x18	HWO-ZB-400x100x13x18	400	100	13	18	8332	HWO	Zee

@@ -1,0 +1,4 @@
+Section size	PartNumber	D	A	CatalogName	ProfileType
+16	HWO-HEX-16	16	221.7	HWO	Hexagon
+19	HWO-HEX-19	19	312.6	HWO	Hexagon
+22	HWO-HEX-22	22	419.2	HWO	Hexagon

@@ -1,0 +1,21 @@
+Shape RB (Round Bar, ProfileType RoundBar) level Full, row 9
+  parm vxm = 4.5
+  parm A = 63.6
+  parm CatalogName = HWO
+  parm ProfileType = RoundBar
+  seg0 circle key Outer(23)
+  cst Radius s0 -> vxm
+
+--- builder calls ---
+Begin RB
+Parm vxm = 4.5 mm
+Parm A = 63.6 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'RoundBar'
+OpenSketch xy
+Circle0 c(4.5,4.5) r4.5
+Cst Radius s0 -> vxm
+Name seg0 (23) Outer
+CloseSketch
+DesignTable ../data/DT_HWO_RB.txt
+End

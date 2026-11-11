@@ -1,0 +1,19 @@
+shape,level,rows,row,parms,segs,csts,bound,formulas,selfcheck,report_lines
+FB,Full,100,75x7,5,4,10,2,0,100/100 OK,28
+BP,GeometryOnly,41,100x6,4,8,0,0,0,41/41 OK,26
+JB,GeometryOnly,9,400x12,4,8,0,0,0,9/9 OK,26
+EA,Full,12,75x75x6,7,6,16,4,0,12/12 OK,40
+UA,Full,13,200x90x9x14,7,6,16,4,0,13/13 OK,40
+L2,Full,27,350x150x10x15x15,8,8,22,6,0,27/27 OK,51
+L3,Full,27,350x150x10x15x15,8,6,16,4,0,27/27 OK,42
+TR,Full,27,350x150x10x15,8,8,22,6,1,27/27 OK,53
+TW,Full,27,350x150x10x15,8,8,22,6,1,27/27 OK,53
+ZB,Full,1,400x100x13x18,7,8,22,6,0,1/1 OK,50
+RB,Full,20,9,4,1,1,1,0,20/20 OK,12
+HRB,GeometryOnly,3,50x25,5,13,0,0,0,3/3 OK,37
+HOB,GeometryOnly,3,50x25,5,13,0,0,0,3/3 OK,37
+SQ,Full,3,16,5,4,10,2,0,3/3 OK,28
+HEX,Partial,3,16,4,6,9,1,0,3/3 OK,31
+OCT,Partial,3,16,4,8,13,1,0,3/3 OK,39
+STP,Full,28,10.5x1.7,6,2,3,2,1,28/28 OK,19
+RTU,Full,54,30x20x1.2,6,8,22,6,0,54/54 OK,50

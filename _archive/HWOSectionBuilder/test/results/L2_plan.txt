@@ -1,0 +1,76 @@
+Shape L2 (Built-up L2, ProfileType Angle) level Full, row 350x150x10x15x15
+  parm D = 350
+  parm Bf = 150
+  parm Tw = 10
+  parm Tf = 15
+  parm C = 15
+  parm A = 5600
+  parm CatalogName = HWO
+  parm ProfileType = Angle
+  seg0 line key MoldedFlange1(3)
+  seg1 line key WebInner-(13)
+  seg2 line key Flange2Inner-(17)
+  seg3 line key Flange2Toe-(19)
+  seg4 line key MoldedFlange2(22)
+  seg5 line key Flange2Toe+(18)
+  seg6 line key Flange2Inner+(16)
+  seg7 line key WebInner+(12)
+  cst Distance s0 s4 -> D
+  cst Distance s7 s1 -> Tw
+  cst Distance s4 s2 -> Tf
+  cst Distance s4 s6 -> Tf
+  cst Distance s5 s3 -> Bf
+  cst Distance s5 s7 -> C
+
+--- builder calls ---
+Begin L2
+Parm D = 350 mm
+Parm Bf = 150 mm
+Parm Tw = 10 mm
+Parm Tf = 15 mm
+Parm C = 15 mm
+Parm A = 5600 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'Angle'
+OpenSketch xy
+Line0 (0,0)-(10,0)
+Line1 (10,0)-(10,335)
+Line2 (10,335)-(135,335)
+Line3 (135,335)-(135,350)
+Line4 (135,350)-(-15,350)
+Line5 (-15,350)-(-15,335)
+Line6 (-15,335)-(0,335)
+Line7 (0,335)-(0,0)
+Cst Horizontal s0
+Cst Vertical s1
+Cst Horizontal s2
+Cst Vertical s3
+Cst Horizontal s4
+Cst Vertical s5
+Cst Horizontal s6
+Cst Vertical s7
+Cst Coincident s0 s1
+Cst Coincident s1 s2
+Cst Coincident s2 s3
+Cst Coincident s3 s4
+Cst Coincident s4 s5
+Cst Coincident s5 s6
+Cst Coincident s6 s7
+Cst Coincident s7 s0
+Cst Distance s0 s4 -> D
+Cst Distance s7 s1 -> Tw
+Cst Distance s4 s2 -> Tf
+Cst Distance s4 s6 -> Tf
+Cst Distance s5 s3 -> Bf
+Cst Distance s5 s7 -> C
+Name seg0 (3) MoldedFlange1
+Name seg1 (13) WebInner-
+Name seg2 (17) Flange2Inner-
+Name seg3 (19) Flange2Toe-
+Name seg4 (22) MoldedFlange2
+Name seg5 (18) Flange2Toe+
+Name seg6 (16) Flange2Inner+
+Name seg7 (12) WebInner+
+CloseSketch
+DesignTable ../data/DT_HWO_L2.txt
+End

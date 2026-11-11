@@ -1,0 +1,6 @@
+HWOSectionHeader.HWOSectionCheckHdr.Title     = "HWO Section - Check (no creation)";
+HWOSectionHeader.HWOSectionCheckHdr.ShortHelp = "Read DT_HWO_<SHAPE>.txt, build the sketch plan, self-check it and write an SVG preview";
+HWOSectionHeader.HWOSectionCheckHdr.Help      = "Nothing is created. Files in %HWO_SECTION_WORKDIR% (else %TEMP%): HWO_Section_<SHAPE>_plan.txt / _plan.svg / _check_report.csv";
+HWOSectionHeader.HWOSectionBuildHdr.Title     = "HWO Section - Build in active section";
+HWOSectionHeader.HWOSectionBuildHdr.ShortHelp = "Fill the opened Structure Section: parameters, constrained sketch, Section keys, Design Table link";
+HWOSectionHeader.HWOSectionBuildHdr.Help      = "Open the empty Structure Section (Section Standard = HWO) and activate its 3D part first. Simplified Representation, Anchor Points and Resolve Items stay manual";

@@ -1,0 +1,55 @@
+Shape OCT (Octagon Bar, ProfileType Octagon) level Partial, row 16
+  parm D = 16
+  parm A = 212.1
+  parm CatalogName = HWO
+  parm ProfileType = Octagon
+  seg0 line key MoldedFlange1(3)
+  seg1 line key Outer(23)
+  seg2 line key Outer(23)
+  seg3 line key Outer(23)
+  seg4 line key Outer(23)
+  seg5 line key Outer(23)
+  seg6 line key Outer(23)
+  seg7 line key Outer(23)
+  cst Distance s0 s4 -> D
+  WARN Partial: only D (across flats) is driven; regular polygon equal-length / angle constraints to add by hand
+
+--- builder calls ---
+Begin OCT
+Parm D = 16 mm
+Parm A = 212.1 mm2
+Parm CatalogName = 'HWO'
+Parm ProfileType = 'Octagon'
+OpenSketch xy
+Line0 (4.68629,0)-(11.3137,0)
+Line1 (11.3137,0)-(16,4.68629)
+Line2 (16,4.68629)-(16,11.3137)
+Line3 (16,11.3137)-(11.3137,16)
+Line4 (11.3137,16)-(4.68629,16)
+Line5 (4.68629,16)-(1.77636e-15,11.3137)
+Line6 (1.77636e-15,11.3137)-(0,4.68629)
+Line7 (0,4.68629)-(4.68629,0)
+Cst Horizontal s0
+Cst Vertical s2
+Cst Horizontal s4
+Cst Vertical s6
+Cst Coincident s0 s1
+Cst Coincident s1 s2
+Cst Coincident s2 s3
+Cst Coincident s3 s4
+Cst Coincident s4 s5
+Cst Coincident s5 s6
+Cst Coincident s6 s7
+Cst Coincident s7 s0
+Cst Distance s0 s4 -> D
+Name seg0 (3) MoldedFlange1
+Name seg1 (23) Outer
+Name seg2 (23) Outer
+Name seg3 (23) Outer
+Name seg4 (23) Outer
+Name seg5 (23) Outer
+Name seg6 (23) Outer
+Name seg7 (23) Outer
+CloseSketch
+DesignTable ../data/DT_HWO_OCT.txt
+End
