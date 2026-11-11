@@ -1,4 +1,4 @@
-// mock_builder_test.cpp (v03) — runs HWOCataBuilderCAA::Build on every BuildScript of a file (default: all 24,381
+// mock_builder_test.cpp (v03, v04: gUIActive hook) — runs HWOCataBuilderCAA::Build on every BuildScript of a file (default: all 24,381
 // components) against recording stubs. Checks the builder logic: every token / formula input resolves to a
 // parameter, every operation produces its CATIA features, counts per feature type. Not the real CATIA behaviour.
 #include "HWOCataBuilderCAA.h"
@@ -16,9 +16,11 @@ struct Rec { long lengths = 0, reals = 0, angles = 0, strings = 0, formulas = 0,
              assoc = 0, published = 0, nullInputs = 0; } R;
 unsigned long CATBaseUnknown::Release() { return 0; }
 HRESULT CATReturnError(CATError*) { return E_FAIL; }
-void CATPathElement::InitToLeafElement() {}
-CATBaseUnknown* CATPathElement::NextFatherElement() { return NULL; }
-CATFrmEditor* CATFrmEditor::GetCurrentEditor() { return NULL; }
+// v04: gUIActive = true simulates a UI-active 3D Part (used by mock_cmd_test.cpp); default as v03 (no editor)
+bool gUIActive = false; static int gPathStep = 0;
+void CATPathElement::InitToLeafElement() { gPathStep = 0; }
+CATBaseUnknown* CATPathElement::NextFatherElement() { return gUIActive && gPathStep++ == 0 ? &gObj : NULL; }
+CATFrmEditor* CATFrmEditor::GetCurrentEditor() { static CATFrmEditor e; return gUIActive ? &e : NULL; }
 CATPathElement CATFrmEditor::GetUIActiveObject() { return CATPathElement(); }
 HRESULT CATIPLMNavOccurrence::GetRelatedReference(CATIPLMNavReference*&) { return E_FAIL; }
 void CATIAlias::SetAlias(const CATUnicodeString&) {}

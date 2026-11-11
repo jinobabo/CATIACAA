@@ -1,0 +1,6 @@
+// HWOCataSelectDlg.CATNls (v04) — titles of the selection dialog controls [E] resource key pattern <Dialog>.<Control>.Title
+HWOCataSelectDlg.Title          = "Catalogue -> Native Part";
+HWOCataSelectDlg.LblDir.Title   = "Directory";
+HWOCataSelectDlg.LblCat.Title   = "Catalogue";
+HWOCataSelectDlg.LblRow.Title   = "Component";
+HWOCataSelectDlg.LblInfo.Title  = "Files";

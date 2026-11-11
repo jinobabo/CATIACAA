@@ -140,9 +140,31 @@ struct CATCommand : CATBaseUnknown { CATCommand(CATCommand*, const char*); virtu
 typedef void (CATCommand::*CATCommandMethod)(CATCommand*, CATNotification*, CATCommandClientData);
 #define CATDeclareClass static int _dummyClass
 #define CATCreateClass(c) int c::_dummyClass = 0
-struct CATDlgWindow {};
-enum { CATDlgWndModal, CATDlgShow, CATDlgHide, CATDlgNfyInformation };
-struct CATDlgFile { CATDlgFile(CATDlgWindow*, const char*, int); void SetFilterStrings(CATUnicodeString*, CATUnicodeString*, int); void SetTitle(const char*);
-  CATNotification* GetDiaOKNotification(); CATNotification* GetDiaCANCELNotification(); void SetVisibility(int); void GetSelection(CATUnicodeString&); void RequestDelayedDestruction(); };
-struct CATDlgNotify { CATDlgNotify(CATDlgWindow*, const char*, int); int DisplayBlocked(const CATUnicodeString&, const CATUnicodeString&); void RequestDelayedDestruction(); };
+// v04: Dialog classes per refman Dialog framework pages (CATDialog, CATDlgDialog, CATDlgFile, CATDlgCombo, CATDlgLabel, CATDlgEditor)
+struct CATString { CATString(const char*); };
+typedef unsigned long CATULong; typedef CATULong CATDlgStyle;
+enum : CATULong { CATDlgWndModal = 1, CATDlgShow, CATDlgHide, CATDlgNfyInformation, CATDlgFolderChooser = 0x100, CATDlgWndBtnOKCancel = 0x200,
+  CATDlgGridLayout = 0x400 /*[E]*/, CATDlgCmbDropDown = 0x800, CATDlgEdtReadOnly = 0x1000, CATDlgEdtMultiline = 0x2000 };
+enum : unsigned int { CATGRID_LEFT = 1 /*[E]*/, CATGRID_4SIDES = 15 /*[E]*/ };
+struct CATDialog : CATCommand { CATDialog(); void SetTitle(const CATUnicodeString&); void SetVisibility(CATULong);
+  void SetGridConstraints(short, short, short, short, unsigned int); };
+struct CATDlgWindow : CATDialog {};
+struct CATDlgDialog : CATDialog { CATDlgDialog(CATDialog*, const CATString&, CATDlgStyle = 0);
+  CATNotification* GetDiaOKNotification(); CATNotification* GetDiaCANCELNotification(); };
+struct CATDlgFile : CATDialog { CATDlgFile(CATDialog*, const CATString&, CATDlgStyle = 0); void SetFilterStrings(CATUnicodeString*, CATUnicodeString*, int);
+  CATNotification* GetDiaOKNotification(); CATNotification* GetDiaCANCELNotification(); void GetSelection(CATUnicodeString&);
+  void SetDirectory(const CATUnicodeString&); void GetDirectory(CATUnicodeString&); };
+struct CATDlgCombo : CATDialog { CATDlgCombo(CATDialog*, const CATString&, CATDlgStyle = 0); void SetLine(const CATUnicodeString&, int = -1, CATULong = 0);
+  void ClearLine(); void SetSelect(int, int = 1); int GetSelect(); CATNotification* GetComboSelectNotification(); void SetVisibleTextWidth(int); };
+struct CATDlgLabel : CATDialog { CATDlgLabel(CATDialog*, const CATString&, CATDlgStyle = 0); };
+struct CATDlgEditor : CATDialog { CATDlgEditor(CATDialog*, const CATString&, CATDlgStyle = 0); void SetText(const CATUnicodeString&, int = 0); void SetVisibleTextHeight(int); };
+struct CATDlgNotify : CATDialog { CATDlgNotify(CATDialog*, const CATString&, CATDlgStyle); int DisplayBlocked(const CATUnicodeString&, const CATUnicodeString&); };
+// System CATLib.h [C]
+enum CATLibStatus { CATLibSuccess, CATLibError };
+#define CATMaxPathSize 1024
+struct CATDirectory { void *h; };
+struct CATDirectoryEntry { char name[CATMaxPathSize]; };
+CATLibStatus CATOpenDirectory(const char*, CATDirectory*);
+CATLibStatus CATReadDirectory(CATDirectory*, CATDirectoryEntry*, int*);
+CATLibStatus CATCloseDirectory(CATDirectory*);
 struct CATApplicationFrame { static CATApplicationFrame* GetFrame(); CATDlgWindow* GetMainWindow(); };

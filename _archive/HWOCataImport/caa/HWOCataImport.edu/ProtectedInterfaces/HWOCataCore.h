@@ -1,5 +1,5 @@
 // =====================================================================
-// HWOCataCore.h  (HWO Catalogue Migration v03) — CAA-independent core
+// HWOCataCore.h  (HWO Catalogue Migration v03, unchanged in v04 — folder loading is in HWOCataFolder.h) — CAA-independent core
 //
 //   AVEVA Paragon catalogue DATAL  ->  numeric Feature Plan       (HWOCata::Plan*)
 //                                  ->  parametric BuildScript     (HWOCata::Build*)

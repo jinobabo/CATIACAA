@@ -1,0 +1,94 @@
+HWOCataImport v04 — test log (2026-11-11, Linux g++ 13, refman stubs)
+Test folder: 9 Paragon catalogue DATAL in sub-folders (ATTA BEND ELBO FLAN INST REDU TEE VALV VTWA) + 5485_pipe_cata-list.xlsx + readme.txt + sub/spec.txt (NEW SPEC) + sub/deeper/design.datal (NEW PIPE)
+
+== 1. console folder scan: hwo_cata <dir> --scan --plan --build
+Directory: <test folder>
+Files: 13  read: 9  skipped: 4  categories: 9  components: 541
+
+Read
+  ATTA/HSTD-PIPE-ATTA-SWF-P5337S-SLEB.txt  1 category, 52 components
+  BEND/HSTD_PIPE_CATA_ANSI_BEND.txt  1 category, 45 components
+  ELBO/HSTD-PIPE-ELBO-SWF-P5332S(VAR).txt  1 category, 48 components
+  FLAN/HSTD-PIPE-FLAN-BWD-B16.5-WN-RTJ.txt  1 category, 45 components
+  INST/VBPUSA2AT-STDUSE.txt  1 category, 9 components
+  REDU/HSTD-PIPE-REDU-SWF-P5339S.txt  1 category, 111 components
+  TEE/HSTD-PIPE-TEE-BWD-B16.9.txt  1 category, 183 components
+  VALV/HSTD-PIPE-VALV-FLAN-P5106S.txt  1 category, 30 components
+  VTWA/HSTD-PIPE-VENDOR-MTH-VTWA-MTH-RCPL4.txt  1 category, 18 components
+
+Skipped
+  5485_pipe_cata-list.xlsx  (file type)
+  readme.txt  (not an AVEVA catalogue)
+  sub/deeper/design.datal  (design DATAL (PIPE/BRANCH))
+  sub/spec.txt  (spec DATAL (not a catalogue))
+
+Categories
+  ATTA | HSTD-PIPE-ATTA-SWF-P5337S-SLEB.txt | /HSTD-PIPE-ATTA-SWF-P5337S-SLEB (52)
+  BEND | HSTD_PIPE_CATA_ANSI_BEND.txt | /HSTD_PIPE_CATA_ANSI_BEND (45)
+  ELBO | HSTD-PIPE-ELBO-SWF-P5332S(VAR).txt | /HSTD-PIPE-ELBO-SWF-P5332S(VAR) (48)
+  FLAN | HSTD-PIPE-FLAN-BWD-B16.5-WN-RTJ.txt | /HSTD-PIPE-FLAN-BWD-B16.5-WN-RTJ (45)
+  INST | VBPUSA2AT-STDUSE.txt | /VBPUSA2AT-STDUSE (9)
+  REDU | HSTD-PIPE-REDU-SWF-P5339S.txt | /HSTD-PIPE-REDU-SWF-P5339S (111)
+  TEE | HSTD-PIPE-TEE-BWD-B16.9.txt | /HSTD-PIPE-TEE-BWD-B16.9 (183)
+  VALV | HSTD-PIPE-VALV-FLAN-P5106S.txt | /HSTD-PIPE-VALV-FLAN-P5106S (30)
+  VTWA | HSTD-PIPE-VENDOR-MTH-VTWA-MTH-RCPL4.txt | /HSTD-PIPE-VENDOR-MTH-VTWA-MTH-RCPL4 (18)
+plan: components 541  with errors 0
+build: components 541  with errors 0  formulas 20827
+
+== 2. parity with the Python reference (tools/paragon.py, tools/build_all.py) on the same 9 files
+Feature Plan: Python 541 / C++ folder 541 components, identical per component: True (file order = sorted relative path)
+BuildScript: Python 541 / C++ folder 541 components, identical per component: True (file order = sorted relative path)
+
+== 3. option sub-folders off: hwo_cata <dir> --nosub --scan
+warning: no Paragon catalogue category found
+Directory: <test folder>
+Files: 12  read: 0  skipped: 12  categories: 0  components: 0
+
+== 4. CAA stub compile
+STUB CHECK OK (HWOCataBuilderCAA + HWOCataImportCmd + HWOCataSelectDlg)
+
+== 5. builder mock on the 541 BuildScripts from the folder
+components 541  build OK 541  with remarks 0  failed 0  (catalogue errors 0, builder errors 0)
+script ops: PAD 2486 POCKET 0 SHAFT 444 GROOVE 0 LOFT 9 SPHERE 60 | P-points 3268 connectors 1283 | VAR 20827
+CATIA calls: Pad 2486 Pocket 0 Shaft 444 Groove 0 GSD-Loft 9 GSD-Sphere 60 CloseSurface 69 | AxisSystem 3328 Port 1283
+Knowledge: Formula 49212 Rule 0 inputs 63262 (null 0) | Length 73060 Real 78303 Angle 240 String 706 | published 76231
+GSD: Point 15616 Direction 4860 Line 4860 Circle 1930 Plane 2486 Polyline 1018
+MOCK BUILD PASS
+
+== 6. command flow mock (directory dialog -> folder -> selection dialog -> build / check)
+1) native part: Activate -> directory dialog
+  [ok] directory chooser style (CATDlgFolderChooser)
+  [ok] selection dialog opened after the directory was read
+   families in the Catalogue combo: 9, components 541, files read 9, skipped 4
+  [ok] one combo line per family
+  [ok] component combo = (automatic) + rows of the family
+   selected: FLAN | HSTD-PIPE-FLAN-BWD-B16.5-WN-RTJ.txt | /HSTD-PIPE-FLAN-BWD-B16.5-WN-RTJ (45) / (automatic)
+---- result text ----
+Directory: <test folder>
+DATAL: <test folder>/FLAN/HSTD-PIPE-FLAN-BWD-B16.5-WN-RTJ.txt
+Category: /HSTD-PIPE-FLAN-BWD-B16.5-WN-RTJ  GTYP FLAN  rows 45
+Rows with DATAL errors: 0
+Formula structures: 1 (main structure covers 45 of 45 rows)
+Component: /PFSADSGGS-15  parameters 14  formulas 10  P-points 4  operations 3
+BUILD OK
+Parameters 24  Formulas 31  Rules 0
+Points 11  Axis systems 4  Connectors 0
+Pad 2  Pocket 0  Shaft 1  Groove 0  Loft 0  Sphere 0  Close surface 0
+NOTE  P1 FASG: connector not created (part is not a piping part)
+NOTE  P2 BWD: connector not created (part is not a piping part)
+NOTE  not modelled (AVEVA representation only): LINE drawing symbol line
+NOTE  not modelled (AVEVA representation only): LINE drawing symbol line
+Design table rows: 45 (current /PFSADSGGS-15)
+---------------------
+  [ok] builder ran in the UI-active part
+  [ok] design table of the family
+  [ok] report names the directory
+2) catalogue check on the same directory
+  [ok] check command reports directly (no selection dialog)
+  [ok] folder check report
+   Total: 9 families, 541 components, 0 with DATAL errors, 1 families need more than one part
+3) directory without catalogue
+  [ok] clear message, no dialog
+4) remembered directory for the next run
+  [ok] SetDirectory(last directory)
+MOCK COMMAND PASS

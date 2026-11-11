@@ -1,7 +1,10 @@
 // hwo_cata — console driver of HWOCataCore (no CAA)
-//   hwo_cata <DATAL file|folder> [--plan out.plan] [--build out.build] [--one <category> <component>]
+//   hwo_cata <DATAL file|directory> [--scan] [--nosub] [--plan out.plan] [--build out.build] [--one <category> <component>]
+//   v04: a directory is read the same way as the CATIA command "AVEVA catalogue -> native part" (HWOCataFolder):
+//        sub-folders, *.txt *.datal *.dat *.mac, only Paragon catalogue / referenced-set files are loaded.
+//   --scan prints the folder report (files read / skipped with reason / categories).
 #include "HWOCataCore.h"
-#include <algorithm>
+#include "HWOCataFolder.h"
 #include <cstdio>
 #include <cstring>
 #include <dirent.h>
@@ -9,33 +12,37 @@
 #include <string>
 #include <vector>
 
-static void Walk(const std::string &d, std::vector<std::string> &out)
+static bool PosixList(const std::string &d, std::vector<HWOCata::DirEntry> &out)
 {
-  DIR *dp = opendir(d.c_str()); if (!dp) return;
+  DIR *dp = opendir(d.c_str()); if (!dp) return false;
   struct dirent *e;
   while ((e = readdir(dp)))
   {
     std::string n = e->d_name; if (n == "." || n == "..") continue;
-    std::string p = d + "/" + n; struct stat st;
-    if (stat(p.c_str(), &st) != 0) continue;
-    if (S_ISDIR(st.st_mode)) Walk(p, out);
-    else { std::string l = n; for (size_t i = 0; i < l.size(); i++) l[i] = (char)tolower(l[i]); if (l.size() > 4 && l.compare(l.size() - 4, 4, ".txt") == 0) out.push_back(p); }
+    struct stat st; HWOCata::DirEntry x; x.name = n;
+    x.isDir = stat((d + "/" + n).c_str(), &st) == 0 && S_ISDIR(st.st_mode);
+    out.push_back(x);
   }
   closedir(dp);
+  return true;
 }
 static bool Write(const char *path, const std::string &s) { FILE *f = fopen(path, "wb"); if (!f) return false; fwrite(s.data(), 1, s.size(), f); fclose(f); return true; }
 
 int main(int argc, char **argv)
 {
-  if (argc < 2) { fprintf(stderr, "usage: hwo_cata <file|folder> [--plan out] [--build out] [--one cat comp]\n"); return 2; }
-  std::string src = argv[1]; std::vector<std::string> paths; struct stat st;
-  if (stat(src.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) Walk(src, paths); else paths.push_back(src);
-  std::sort(paths.begin(), paths.end());
-  HWOCata::Catalogue cat;
-  if (!HWOCata::LoadFiles(paths, cat)) fprintf(stderr, "warning: some files could not be read\n");
+  if (argc < 2) { fprintf(stderr, "usage: hwo_cata <file|directory> [--scan] [--nosub] [--plan out] [--build out] [--one cat comp]\n"); return 2; }
+  std::string src = argv[1]; struct stat st;
+  HWOCata::FolderOptions opt;
+  for (int i = 2; i < argc; i++) if (!strcmp(argv[i], "--nosub")) opt.recursive = false;
+  HWOCata::FolderLoad load;
+  bool ok = (stat(src.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) ? HWOCata::LoadFolder(src, PosixList, opt, load)
+                                                                 : HWOCata::LoadFileList(std::vector<std::string>(1, src), load);
+  if (!ok) fprintf(stderr, "warning: no Paragon catalogue category found\n");
+  const HWOCata::Catalogue &cat = load.cat;
   for (int i = 2; i < argc; i++)
   {
-    if (!strcmp(argv[i], "--plan") && i + 1 < argc)
+    if (!strcmp(argv[i], "--scan")) fputs(HWOCata::FolderReport(load).c_str(), stdout);
+    else if (!strcmp(argv[i], "--plan") && i + 1 < argc)
     {
       std::vector<HWOCata::Component> comps; HWOCata::PlanAll(cat, comps);
       Write(argv[++i], HWOCata::DumpPlan(comps));

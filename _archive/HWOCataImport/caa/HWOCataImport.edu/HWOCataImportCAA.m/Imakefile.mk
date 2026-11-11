@@ -1,4 +1,4 @@
-# HWOCataImportCAA.m — Imakefile.mk (v03). Module names from refman "your Imakefile.mk should include the module: ..." [C]
+# HWOCataImportCAA.m — Imakefile.mk (v04). Module names from refman "your Imakefile.mk should include the module: ..." [C]
 BUILT_OBJECT_TYPE = SHARED LIBRARY
 LINK_WITH = \
   JS0GROUP JS0FM                \
@@ -18,4 +18,4 @@ LINK_WITH = \
   CATDialogEngine               \
   DI0PANV2                      \
   CATMathematics
-# [E] JS0GROUP/JS0FM (System) and DI0PANV2 (Dialog: CATDlgFile/CATDlgNotify) : verify names in RADE (same as HWOSfdImport v05).
+# [E] JS0GROUP/JS0FM (System, also CATLib.h directory functions) and DI0PANV2 (Dialog: CATDlgFile/CATDlgNotify/CATDlgDialog/CATDlgCombo/CATDlgEditor/CATDlgLabel [C]) : verify names in RADE (same as HWOSfdImport v05).
