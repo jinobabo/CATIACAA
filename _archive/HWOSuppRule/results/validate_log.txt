@@ -1,0 +1,2 @@
+0 error(s)
+exported 1 area(s), 10 catalogue rows to ../../results/export_AAAA_to_BBBB.hsr

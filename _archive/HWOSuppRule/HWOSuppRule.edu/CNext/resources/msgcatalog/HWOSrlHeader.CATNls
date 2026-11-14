@@ -1,0 +1,3 @@
+// HWOSrlHeader.CATNls (OUT-223 v01)
+HWOSrlHeader.HWOSrlHdr.Title     = "Support Design Rules";
+HWOSrlHeader.HWOSrlHdr.ShortHelp = "Area based pipe / tray support rules: Support Area, Ancillary Selection, Ancillary Type (Common / Specific), Profile Selection, Support Type & Size, Export / Import, Excel, Practice";

@@ -1,0 +1,33 @@
+HWOSrlCore self test
+  OK   profile /SEA60X6.SS400 -> L 60x60x6
+  OK   profile /SCH42X42X2.7 -> C 42x42x2.7
+  OK   Create area MACH-TEST
+  OK   Create refused: duplicate name / Min > Max
+  OK   ▶ adds 2 catalogue ancillaries, refuses unknown
+  OK   Apply Common types (all specs)
+  OK   Apply refused when a type is not in the selection
+  OK   Apply Specific rule S11 / SW
+  OK   Apply Support Type & Size A (600 / 1000)
+  OK   Type & Size refused: Max Height not ascending
+  OK   Resolve 80A H700 -> UBLTA1-MG / PSM-A02 / SEA75X6 (Common)
+  OK   Resolve S11/SW 50A -> Specific STRPA3-MHG
+  OK   Resolve S11/FW 50A -> Common (system not in Specific)
+  OK   Rule miss: height above last Max Height -> warning, no modeling
+  OK   Rule miss: N/D outside area bore range
+  OK   Rule miss: no ancillary type for N/D 65
+  OK   Validate: no error, warnings for N/D rows not covered
+  OK   hsr write -> read -> write identical
+  OK   Export AAAA->BBBB with area rename and linked catalogue rows
+  OK   Import into empty ship
+  OK   Import again, mode skip -> 0
+  OK   Import again, mode rename -> M2-TEST_IMP
+  OK   Excel XML has Type & Size sheet and rows
+  OK   Practice HTML generated
+  OK   Apply tray Type & Size
+  OK   Resolve tray W450 -> TRCL-A, row 600
+  OK   read sample book
+  sample: 3 areas, 13 catalogue rows, validate errors 0, warnings 0
+  OK   sample book validates without error
+  OK   sample: 150A C21/SW H750 type A -> UBLTA1-MG, bucket 800
+  OK   sample: 90A row Unset (as on the p15 screen) -> rule miss
+30 OK, 0 FAIL
