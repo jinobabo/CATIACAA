@@ -1,0 +1,5 @@
+// HWOSmdHeader.CATNls (OUT-224 v01)
+HWOSmdHeader.HWOSmdCreateHdr.Title     = "Support Modeling System";
+HWOSmdHeader.HWOSmdCreateHdr.ShortHelp = "Rule based pipe / cable tray support: pick Cp1, Cp2 ..., main frame, options → support from the OUT-223 area rule";
+HWOSmdHeader.HWOSmdFollowHdr.Title     = "Support Follow";
+HWOSmdHeader.HWOSmdFollowHdr.ShortHelp = "Supports whose pipes / trays moved, were rerouted or resized follow them (all supports, or the selected ones)";

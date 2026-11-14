@@ -1,0 +1,1 @@
+STUB CHECK OK (HWOSmdCatia + SddNav + CreateDlg + Cmd + UpdateActor)

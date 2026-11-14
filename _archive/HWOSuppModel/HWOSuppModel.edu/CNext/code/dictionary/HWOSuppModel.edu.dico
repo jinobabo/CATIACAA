@@ -1,0 +1,4 @@
+# HWOSuppModel.edu.dico (OUT-224 v01)
+HWOSmdAddin   CATIAfrGeneralWksAddin   libHWOSmdCAA
+# Native follow (PLM update actor). Activate when HWO's SUPP PLM type exists (Rule기반 Support 모델링 p1). [E] late type name
+# HWO_SUPP     CATIPLMUpdateActor       libHWOSmdCAA

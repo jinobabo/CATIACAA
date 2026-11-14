@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HWOSuppModel.edu prerequisites (OUT-224 v01). Framework names = refman framework folders [C]. Tag syntax [E]. -->
+<Framework>
+  <Prerequisite name="HWOSuppRule"                 access="Protected"/>   <!-- OUT-223: rule book core (HWOSrlCore) -->
+  <Prerequisite name="System"                      access="Public"/>
+  <Prerequisite name="Mathematics"                 access="Public"/>
+  <Prerequisite name="ObjectModelerSystem"         access="Public"/>
+  <Prerequisite name="ObjectModelerBase"           access="Public"/>
+  <Prerequisite name="VisualizationInterfaces"     access="Public"/>
+  <Prerequisite name="Dialog"                      access="Public"/>
+  <Prerequisite name="DialogEngine"                access="Public"/>
+  <Prerequisite name="AfrFoundation"               access="Public"/>
+  <Prerequisite name="AfrInterfaces"               access="Public"/>
+  <Prerequisite name="KnowledgeInterfaces"         access="Public"/>
+  <Prerequisite name="CATPLMComponentInterfaces"   access="Public"/>
+  <Prerequisite name="ProductStructureInterfaces"  access="Public"/>
+  <Prerequisite name="PLMModelerBaseInterfaces"    access="Public"/>
+  <Prerequisite name="DataCommonProtocolUse"       access="Public"/>
+  <Prerequisite name="CATMecModLiveUseItf"         access="Public"/>
+  <Prerequisite name="CATMecModUseItf"             access="Public"/>
+  <Prerequisite name="CATGSMUseItf"                access="Public"/>
+  <Prerequisite name="CATStrUseItf"                access="Public"/>
+  <Prerequisite name="CATPipeTubeDesignUseItf"     access="Public"/>
+  <Prerequisite name="CATPLMUpdateUseItf"          access="Public"/>
+  <Prerequisite name="CAAStructureDetDesign"       access="Public"/>   <!-- CAADoc sample services (CAASddNavigationServices, CAASddModelServices) as HWOStairGen v02 -->
+</Framework>

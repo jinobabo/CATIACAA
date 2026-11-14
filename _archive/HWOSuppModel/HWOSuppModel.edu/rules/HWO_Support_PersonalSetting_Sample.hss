@@ -1,0 +1,18 @@
+# HWO support Personal Setting (.hss) — Rule기반 Support 모델링 자동화_R1 p14 (values from the screen example)
+Zone=122UM
+Code=PM
+Index=1
+IndexMax=999
+Append=0
+Infill=1
+Area=MACH-GEN-STD-R0
+Tolerance=6
+FlgGapH=10
+FlgGapV=75
+MinSnipOffset=25
+MinSnipSize=10
+BracingAngle=30
+BracingProportion=1
+BracingOffset=0.3
+PipeClear=50
+MaxBand=1500

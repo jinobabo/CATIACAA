@@ -1,0 +1,74 @@
+HWOSmdCore self test (5 runs)
+  OK   create A (portal) by volume FW..LO
+122UM-PM-001  NEW  area MACH-GEN-STD-R0  main A / PSM-A01  span 925  height 855  members 3  ancillaries 3
+   P-FW-101: UBLTA1-MG (UBLT-J-A1-MG) at 12000,2000,854.85
+   P-SW-102: UBLTA1-MG (UBLT-J-A1-MG) at 12000,2300,854.85
+   P-LO-103: UBLTA1-MG (UBLT-J-A1-MG-TL4) at 12000,2600,854.85
+   122UM-PM-001_SPAN /SEA75X6.SS400 L=924.7 holes 6
+   122UM-PM-001_LEG1 /SEA75X6.SS400 L=779.9
+   122UM-PM-001_LEG2 /SEA75X6.SS400 L=779.9
+   note: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+   note: rule: COMMON UBLTA1-MG / PSM-A01 / span /SEA75X6.SS400 / leg /SEA75X6.SS400 / H≤1000.0
+  OK   name Zone-Code-001 (Personal Setting p14)
+  OK   3 runs in the volume (FW, SW, LO) → 3 ancillaries / relates
+  OK   span top = lowest run bottom (LO 50A BOP 854.85)
+  OK   leg = span bottom → deck
+  OK   2 holes per U-bolt in the span (Frame–Ancillary 체결 Hole)
+  OK   profile pad at each leg foot (1st option Profile Pad)
+  OK   SW 21 mm above the span reported, FW 0.6 mm within tolerance
+  OK   rule miss (90A Unset) → warning, NOT modeled
+  OK   support text write → read → write identical
+  OK   no run changed → NeedsFollow false
+  OK   pipes moved → NeedsFollow true (PLM update actor OutOfDate)
+     122UM-PM-001: FOLLOWED (anchor moved 250.0 mm, height 854.9 → 854.9)
+     122UM-PM-001: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+  OK   move +250 Y → FOLLOWED, name kept
+  OK   span moved 250 in Y, leg length unchanged
+  OK   after Follow the relate is in sync
+     122UM-PM-001: RESIZED (anchor moved 120.0 mm, height 854.9 → 974.9)
+     122UM-PM-001: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+  OK   lift +120 → legs +120 (foot stays on the deck)
+  OK   lift → RESIZED / RETYPED
+     122UM-PM-001: P-FW-101 was rerouted (node count changed) — anchor = nearest point to the old station
+     122UM-PM-001: UPTODATE (anchor moved 0.0 mm, height 854.9 → 854.9)
+     122UM-PM-001: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+  OK   reroute FW with one more node → nearest station, support stays
+     122UM-PM-001: RESIZED (anchor moved 40.0 mm, height 854.9 → 854.9)
+     122UM-PM-001: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+  OK   FW 80A → 150A → support re-designed
+     122UM-PM-001: RUN_LOST (anchor moved 0.0 mm, height 854.9 → 855.5)
+     122UM-PM-001: run P-LO-103 lost — its ancillary and holes were removed
+     122UM-PM-001: run P-SW-102 is 20.4 mm above the span (shoe / sub frame needed)
+  OK   LO deleted → RUN_LOST, its U-bolt and 2 holes removed
+     122UM-PM-001: FOLLOWED (anchor moved 0.0 mm, height 854.9 → 854.9)
+     122UM-PM-001: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+  OK   pipes rotated 20° in plan → support frame rotated 20°
+     122UM-PM-001: RULE MISS P-FW-101: height 3355 above the last Max Height 3000 (A)
+     122UM-PM-001: RULE MISS P-SW-102: height 3355 above the last Max Height 3000 (A)
+     122UM-PM-001: RULE MISS P-LO-103: height 3355 above the last Max Height 3000 (A)
+     122UM-PM-001: support NOT modeled (Rule기반 Support 모델링 p16) — model it manually or extend the area rule
+     122UM-PM-001: moved rigidly (2502.0 mm, 0.0 deg) — the new position misses the area rule, check it
+  OK   height beyond rule → RIGID_RULE_WARN, legs stretched to the deck
+  OK   all pipes deleted → ORPHAN (support kept, flagged)
+  OK   tray support B from the ceiling, tray clamp from the tray rule
+122UM-PU-001  NEW  area MACH-GEN-STD-R0  main B / PSM-B01  span 650  height 950  members 3  ancillaries 1
+   T-EL-201: TRCL-B-MG (TRCL-J-B-MG) at 13000,5000,2650
+   122UM-PU-001_SPAN /SCH100X50X5.SS400 L=650 holes 2
+   122UM-PU-001_LEG1 /SCH100X50X5.SS400 L=1050
+   122UM-PU-001_LEG2 /SCH100X50X5.SS400 L=1050
+   note: rule: TRAY TRCL-B-MG / PSM-B01 / span /SCH100X50X5.SS400 / leg /SCH100X50X5.SS400 / H≤1000.0
+  OK   tray bottom = span top, legs from the span up to the ceiling
+     122UM-PU-001: RESIZED (anchor moved 360.6 mm, height 950.0 → 1150.0)
+  OK   tray moved down 200 / side 300 → hanger legs +200, frame follows
+  OK   K: span + 1 leg + brace (Bracing Angle / Offset p14)
+122UM-PM-002  NEW  area MACH-GEN-STD-R0  main K / PSM-K01  span 604  height 855  members 3  ancillaries 2
+   P-FW-101: UBLTA1-MG (UBLT-J-A1-MG) at 12000,2000,855.45
+   P-SW-102: UBLTA1-MG (UBLT-J-A1-MG) at 12000,2300,855.45
+   122UM-PM-002_SPAN /SEA75X6.SS400 L=603.7 holes 4
+   122UM-PM-002_LEG1 /SEA75X6.SS400 L=780.5
+   122UM-PM-002_BRACE1 /SEA75X6.SS400 L=444.7
+   note: run P-SW-102 is 20.4 mm above the span (shoe / sub frame needed)
+   note: rule: COMMON UBLTA1-MG / PSM-K01 / span /SEA75X6.SS400 / leg /SEA75X6.SS400 / H≤1000.0
+  OK   Infill → 002
+  OK   Append → 004
+29 OK, 0 FAIL
