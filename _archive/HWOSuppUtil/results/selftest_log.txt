@@ -1,0 +1,48 @@
+HWOSutCore self test
+  OK   base support A (OUT-224 Design)
+     122UM-PM-001: moved 500 along the pipe
+  OK   Move 500 along the pipe (Pvol = pipe) → re-designed at X+500, same name
+     122UM-PM-001: moved 100 normal to the pipe (Pvol) — ancillaries keep their pipes, check with Update Relate
+  OK   Pvol = normal to pipe, Move 100 → rigid lateral move
+     122UM-PM-002: copy of 122UM-PM-001 at 1000
+     122UM-PM-003: copy of 122UM-PM-001 at 2000
+     122UM-PM-004: copy of 122UM-PM-001 at 3000
+  OK   Multiple Copy 3 × 1000 → 002..004 at +1000/+2000/+3000
+     122UM-PM-002: flipped about the centre (leg on the other side)
+  OK   Flip Center on K → leg moved to the other side
+  OK   Flip Center on a portal (symmetric) refused
+     122UM-PM-002: flipped about the edge (w = -132)
+  OK   Flip Edge → mirrored about the leg, ancillaries detached
+  OK   Modify Profile: span size (manual, recorded)
+  OK   Profile 길이조정: LEG1 end −50
+  OK   Fitting HOLE added (S150 Ø18)
+  OK   Fitting HOLE deleted
+  OK   Profile Split at 400 → SPAN + SPANB
+  OK   Profile Merge back → one span, same length
+  OK   Mirror (회전) Copy of LEG1
+  OK   Stiffener: refused on an angle span (H-BEAM only)
+  OK   Stiffener on an H-BEAM span: 2 plates at the leg joints (t = 6 auto)
+  OK   No-Paint FITT symbol on the angle leg
+  OK   No-Paint FITT deleted
+     122UM-PM-001: FOLLOWED (anchor moved 200.0 mm, height 854.9 → 854.9)
+     122UM-PM-001: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+  OK   pipes moved 200 → Follow keeps the manual size and the shortened leg (edits replayed)
+  OK   User Selection: SW → UBLTA1-MHG (Rule과 무관하게 연결)
+  OK   Design Rule 연결 → back to rule ancillaries
+  OK   Ancillary 1개 삭제 (LO)
+  OK   Insert Ancillary (LO back)
+  OK   STRU 단위 Ancillary 모두 삭제 (holes removed too)
+  OK   Design Rule 연결 after delete-all → 3 again
+  OK   zigzag → every second ancillary flipped
+     122UM-PM-001: FOLLOWED (anchor moved 200.0 mm, height 854.9 → 854.9)
+     122UM-PM-001: run P-SW-102 is 21.0 mm above the span (shoe / sub frame needed)
+     122UM-PM-002: FOLLOWED (anchor moved 200.0 mm, height 855.5 → 855.5)
+     122UM-PM-002: run P-SW-102 is 20.4 mm above the span (shoe / sub frame needed)
+  OK   일괄 Update Relate For PSM: both supports followed the moved pipes
+  OK   One by One Update Relate (selected support only)
+  OK   Relate Pipe 불러오기: 3 pipes
+  OK   Support No. 정렬 (X descending): first support becomes 003, members renamed
+  OK   생산정보 등록 (5 items)
+  OK   설계변경 code
+  OK   BOM CSV (PA profiles / AN ancillaries)
+33 OK, 0 FAIL

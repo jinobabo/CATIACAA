@@ -1,0 +1,3 @@
+// HWOSutHeader.CATNls (OUT-225 v01)
+HWOSutHeader.HWOSutHdr.Title     = "Support Modify / Utilities";
+HWOSutHeader.HWOSutHdr.ShortHelp = "Move / Copy / Flip / Pvol, profile size, length, hole, lug, split / merge, Ancillary Manager, Update Relate, numbering, production info, BOM, design change, stiffener, no-paint";

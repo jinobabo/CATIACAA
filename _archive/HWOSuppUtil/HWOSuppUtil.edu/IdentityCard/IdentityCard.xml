@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HWOSuppUtil.edu prerequisites (OUT-225 v01). Tag syntax [E]. -->
+<Framework>
+  <Prerequisite name="HWOSuppRule"                 access="Protected"/>   <!-- OUT-223 rule book core -->
+  <Prerequisite name="HWOSuppModel"                access="Protected"/>   <!-- OUT-224 support core + CAA layer (HWOSmdCatia) -->
+  <Prerequisite name="System"                      access="Public"/>
+  <Prerequisite name="Dialog"                      access="Public"/>
+  <Prerequisite name="DialogEngine"                access="Public"/>
+  <Prerequisite name="AfrFoundation"               access="Public"/>
+  <Prerequisite name="AfrInterfaces"               access="Public"/>
+  <Prerequisite name="CATPLMComponentInterfaces"   access="Public"/>
+  <Prerequisite name="CATMecModUseItf"             access="Public"/>
+</Framework>
