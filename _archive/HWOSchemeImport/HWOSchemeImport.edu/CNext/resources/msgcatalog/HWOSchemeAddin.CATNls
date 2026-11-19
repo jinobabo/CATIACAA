@@ -1,0 +1,4 @@
+HWOSchemeTlb.Title      = "HWO AM Scheme";
+HWOSchemeCheckStr.Title = "Scheme Check";
+HWOSchemeSfdStr.Title   = "Scheme to SFD";
+HWOSchemeSddStr.Title   = "Scheme to SDD";

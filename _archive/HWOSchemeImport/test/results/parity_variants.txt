@@ -1,0 +1,25 @@
+# subset / approx / rules variants (24 runs) - JS demo v24 core vs C++ core
+all      approx=1 rules=yes panels 13 ok 12 ghosts 9 slots 186 withRule 91     | numbers compared 12500, max rel diff 4.21e-16, differences 0
+all      approx=1 rules=no  panels 13 ok 12 ghosts 9 slots 186 withRule 0      | numbers compared 12500, max rel diff 4.21e-16, differences 0
+all      approx=0 rules=yes panels 13 ok 4 ghosts 1 slots 0 withRule 0         | numbers compared 2648, max rel diff 4.21e-16, differences 0
+all      approx=0 rules=no  panels 13 ok 4 ghosts 1 slots 0 withRule 0         | numbers compared 2648, max rel diff 4.21e-16, differences 0
+no_tt1a  approx=1 rules=yes panels 9 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 1336, max rel diff 0, differences 0
+no_tt1a  approx=1 rules=no  panels 9 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 1336, max rel diff 0, differences 0
+no_tt1a  approx=0 rules=yes panels 9 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 45, max rel diff 0, differences 0
+no_tt1a  approx=0 rules=no  panels 9 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 45, max rel diff 0, differences 0
+s232     approx=1 rules=yes panels 2 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 912, max rel diff 0, differences 0
+s232     approx=1 rules=no  panels 2 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 912, max rel diff 0, differences 0
+s232     approx=0 rules=yes panels 2 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 912, max rel diff 0, differences 0
+s232     approx=0 rules=no  panels 2 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 912, max rel diff 0, differences 0
+floors   approx=1 rules=yes panels 4 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 1311, max rel diff 0, differences 0
+floors   approx=1 rules=no  panels 4 ok 1 ghosts 0 slots 0 withRule 0          | numbers compared 1311, max rel diff 0, differences 0
+floors   approx=0 rules=yes panels 4 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 20, max rel diff 0, differences 0
+floors   approx=0 rules=no  panels 4 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 20, max rel diff 0, differences 0
+one      approx=1 rules=yes panels 1 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 5, max rel diff 0, differences 0
+one      approx=1 rules=no  panels 1 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 5, max rel diff 0, differences 0
+one      approx=0 rules=yes panels 1 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 5, max rel diff 0, differences 0
+one      approx=0 rules=no  panels 1 ok 0 ghosts 0 slots 0 withRule 0          | numbers compared 5, max rel diff 0, differences 0
+no000    approx=1 rules=yes panels 12 ok 9 ghosts 8 slots 186 withRule 91      | numbers compared 8955, max rel diff 4.21e-16, differences 0
+no000    approx=1 rules=no  panels 12 ok 9 ghosts 8 slots 186 withRule 0       | numbers compared 8955, max rel diff 4.21e-16, differences 0
+no000    approx=0 rules=yes panels 12 ok 3 ghosts 1 slots 0 withRule 0         | numbers compared 2518, max rel diff 4.21e-16, differences 0
+no000    approx=0 rules=no  panels 12 ok 3 ghosts 1 slots 0 withRule 0         | numbers compared 2518, max rel diff 4.21e-16, differences 0

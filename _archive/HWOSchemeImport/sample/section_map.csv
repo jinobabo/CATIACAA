@@ -1,0 +1,13 @@
+# AM section label (scheme PRO=) , CATIA Structure section name (catalog) — default = label without spaces [E]. Fill with the HWO section catalog names.
+AM_LABEL,CATIA_SECTION
+FB 100x12,FB100x12
+FB 150x12,FB150x12
+FB 150x15,FB150x15
+FB 225x15,FB225x15
+FB 250x15,FB250x15
+FB 300x17,FB300x17
+FB 350x21.5,FB350x21.5
+FB 400x55,FB400x55
+T 478x200x12x28,T478x200x12x28
+T 600x200x12.5x25,T600x200x12.5x25
+T 625x200x12.5x25,T625x200x12.5x25

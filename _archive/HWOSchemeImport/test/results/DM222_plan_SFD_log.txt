@@ -1,0 +1,369 @@
+BEGIN target=SFD
+PL1 plane Z=0.0 (HWO_REF_Z=0.0)
+PL2 plane X=75400.0 (HWO_REF_X=75400.0)
+PL3 plane Y=100.0 (HWO_REF_Y=100.0)
+PL4 plane X=95850.0 (HWO_REF_X=95850.0)
+PL5 plane n(-0.3, 1.0, 0.0) d=-9062.0 (HWO_REF_N(-262.0,965.1,0.0)=-9062.0)
+PN6 panel 222-000 support PL1 limits [PL2+ PL3+ PL4- PL5-] t=20 AH32 throw Zm
+PL7 plane Y=12110.0 (HWO_REF_Y=12110.0)
+PL8 plane X=85709.9 (HWO_REF_X=85709.9)
+   plates PN6 cuts[ PL7 PL8 ] -> 5 plate(s)
+   ST9 stiffener BL1A·LP1 on PN6 T625x200x12.5x25 (75400.0, 920.0, 0.0)->(95850.0, 920.0, 0.0) web Zp catStrWebSideRight
+   ST10 stiffener BL1A·LP2 on PN6 T625x200x12.5x25 (75400.0, 1840.0, 0.0)->(95850.0, 1840.0, 0.0) web Zp catStrWebSideRight
+   ST11 stiffener BL1A·LP3 on PN6 T625x200x12.5x25 (75400.0, 2760.0, 0.0)->(95850.0, 2760.0, 0.0) web Zp catStrWebSideRight
+   ST12 stiffener BL1A·LP4 on PN6 T625x200x12.5x25 (75400.0, 3680.0, 0.0)->(95850.0, 3680.0, 0.0) web Zp catStrWebSideRight
+   ST13 stiffener BL1A·LP5 on PN6 T625x200x12.5x25 (75400.0, 4600.0, 0.0)->(95850.0, 4600.0, 0.0) web Zp catStrWebSideRight
+   ST14 stiffener BL1A·LP6 on PN6 T625x200x12.5x25 (75400.0, 5520.0, 0.0)->(95850.0, 5520.0, 0.0) web Zp catStrWebSideRight
+   ST15 stiffener BL7A on PN6 T625x200x12.5x25 (75400.0, 6440.0, 0.0)->(95850.0, 6440.0, 0.0) web Zp catStrWebSideRight
+   ST16 stiffener BL8A on PN6 T625x200x12.5x25 (75400.0, 7360.0, 0.0)->(95850.0, 7360.0, 0.0) web Zp catStrWebSideRight
+   ST17 stiffener BL9A on PN6 T625x200x12.5x25 (75400.0, 8280.0, 0.0)->(95850.0, 8280.0, 0.0) web Zp catStrWebSideRight
+   ST18 stiffener BL10A on PN6 T625x200x12.5x25 (75400.0, 9200.0, 0.0)->(95850.0, 9200.0, 0.0) web Zp catStrWebSideRight
+   ST19 stiffener ST11 on PN6 T625x200x12.5x25 (94490.0, 10120.0, 0.0)->(95850.0, 10364.9, 0.0) web Zp catStrWebSideRight
+   ST20 stiffener BL11B·LP11 on PN6 T625x200x12.5x25 (95850.0, 10120.0, 0.0)->(94490.0, 10120.0, 0.0) web Zp catStrWebSideLeft
+   ST21 stiffener BL11B·LP13 on PN6 T625x200x12.5x25 (95850.0, 11960.0, 0.0)->(94490.0, 11960.0, 0.0) web Zp catStrWebSideLeft
+   ST22 stiffener BL11B·LP14 on PN6 T625x200x12.5x25 (95850.0, 12880.0, 0.0)->(94490.0, 12880.0, 0.0) web Zp catStrWebSideLeft
+   ST23 stiffener BL11B·LP15 on PN6 T625x200x12.5x25 (95850.0, 13800.0, 0.0)->(94490.0, 13800.0, 0.0) web Zp catStrWebSideLeft
+   ST24 stiffener BL11B·LP16 on PN6 T625x200x12.5x25 (95850.0, 14720.0, 0.0)->(94490.0, 14720.0, 0.0) web Zp catStrWebSideLeft
+   ST25 stiffener ST13 on PN6 T625x200x12.5x25 (94490.0, 11960.0, 0.0)->(95850.0, 12204.9, 0.0) web Zp catStrWebSideRight
+   ST26 stiffener ST14 on PN6 T625x200x12.5x25 (94490.0, 12880.0, 0.0)->(95850.0, 13124.9, 0.0) web Zp catStrWebSideRight
+   ST27 stiffener ST15 on PN6 T625x200x12.5x25 (94490.0, 13800.0, 0.0)->(95850.0, 14044.9, 0.0) web Zp catStrWebSideRight
+   ST28 stiffener ST1 on PN6 FB250x15 (80122.0, 7533.2, 0.0)->(80122.0, 6440.0, 0.0) web Zp catStrWebSideLeft
+   ST29 stiffener ST2 on PN6 FB250x15 (85232.0, 8453.2, 0.0)->(85232.0, 7360.0, 0.0) web Zp catStrWebSideLeft
+   ST30 stiffener ST3 on PN6 FB250x15 (90342.0, 9373.2, 0.0)->(90342.0, 8280.0, 0.0) web Zp catStrWebSideLeft
+   ST31 stiffener ST4 on PN6 FB150x12 (77567.0, 6440.0, 0.0)->(77567.0, 5520.0, 0.0) web Zp catStrWebSideLeft
+   ST32 stiffener ST5 on PN6 FB150x12 (82677.0, 7360.0, 0.0)->(82677.0, 6440.0, 0.0) web Zp catStrWebSideLeft
+   ST33 stiffener BL17B on PN6 T625x200x12.5x25 (95850.0, 15640.0, 0.0)->(94490.0, 15640.0, 0.0) web Zp catStrWebSideLeft
+   opening HE200*100_1 on PN6 contour 18 pts
+   opening HE200*100_2 on PN6 contour 18 pts
+   opening HE200*100_3 on PN6 contour 18 pts
+   opening HE200*100_4 on PN6 contour 18 pts
+   opening HE200*100_5 on PN6 contour 18 pts
+   opening HE200*100_6 on PN6 contour 18 pts
+   opening HE200*100_7 on PN6 contour 18 pts
+   opening HE200*100_8 on PN6 contour 18 pts
+   opening HE200*100_9 on PN6 contour 18 pts
+   opening HE200*100_10 on PN6 contour 18 pts
+   opening HE200*100_11 on PN6 contour 18 pts
+   opening HE200*100_12 on PN6 contour 18 pts
+   opening HE200*100_13 on PN6 contour 18 pts
+   opening HE200*100_14 on PN6 contour 18 pts
+   opening HE200*100_15 on PN6 contour 18 pts
+   opening HE200*100_16 on PN6 contour 18 pts
+   opening HE200*100_17 on PN6 contour 18 pts
+   opening HE200*100_18 on PN6 contour 18 pts
+   opening HE200*100_19 on PN6 contour 18 pts
+   opening HE200*100_20 on PN6 contour 18 pts
+   opening HE200*100_21 on PN6 contour 18 pts
+   opening HE200*100_22 on PN6 contour 18 pts
+   opening HE200*100_23 on PN6 contour 18 pts
+   opening HE200*100_24 on PN6 contour 18 pts
+   opening HE200*100_25 on PN6 contour 18 pts
+   opening HE200*100_26 on PN6 contour 18 pts
+   opening HE200*100_27 on PN6 contour 18 pts
+   opening HE200*100_28 on PN6 contour 18 pts
+   opening HE200*100_29 on PN6 contour 18 pts
+   opening HE200*100_30 on PN6 contour 18 pts
+   opening HE200*100_31 on PN6 contour 18 pts
+   opening HE200*100_32 on PN6 contour 18 pts
+   opening HE200*100_33 on PN6 contour 18 pts
+   opening HE200*100_34 on PN6 contour 18 pts
+   opening HE200*100_35 on PN6 contour 18 pts
+   opening HE200*100_36 on PN6 contour 18 pts
+   opening HE200*100_37 on PN6 contour 18 pts
+   opening HE200*100_38 on PN6 contour 18 pts
+   opening HE200*100_39 on PN6 contour 18 pts
+   opening HE200*100_40 on PN6 contour 18 pts
+   opening HE200*100_41 on PN6 contour 18 pts
+   opening HE200*100_42 on PN6 contour 18 pts
+   opening HE200*100_43 on PN6 contour 18 pts
+   opening HE200*100_44 on PN6 contour 18 pts
+   opening HE200*100_45 on PN6 contour 18 pts
+   opening HE200*100_46 on PN6 contour 18 pts
+   opening HE200*100_47 on PN6 contour 18 pts
+   opening HE200*100_48 on PN6 contour 18 pts
+   opening HE200*100_49 on PN6 contour 18 pts
+   opening HE200*100_50 on PN6 contour 18 pts
+   opening HE200*100_51 on PN6 contour 18 pts
+   opening HE200*100_52 on PN6 contour 18 pts
+   opening HE200*100_53 on PN6 contour 18 pts
+   opening HE200*100_54 on PN6 contour 18 pts
+   opening HE200*100_55 on PN6 contour 18 pts
+   opening HE200*100_56 on PN6 contour 18 pts
+   opening HE200*100_57 on PN6 contour 18 pts
+   opening HE200*100_58 on PN6 contour 18 pts
+   opening HE200*100_59 on PN6 contour 18 pts
+   opening HE200*100_60 on PN6 contour 18 pts
+   opening HE200*100_61 on PN6 contour 18 pts
+   opening HE200*100_62 on PN6 contour 18 pts
+   opening HE200*100_63 on PN6 contour 18 pts
+   opening HE200*100_64 on PN6 contour 18 pts
+   opening HE200*100_65 on PN6 contour 18 pts
+   opening HE200*100_66 on PN6 contour 18 pts
+   opening HE200*100_67 on PN6 contour 18 pts
+   opening HE200*100_68 on PN6 contour 18 pts
+   opening HE200*100_69 on PN6 contour 18 pts
+   opening HE200*100_70 on PN6 contour 18 pts
+   opening HE200*100_71 on PN6 contour 18 pts
+   opening HE200*100_72 on PN6 contour 18 pts
+   opening HE200*100_73 on PN6 contour 18 pts
+   opening HE200*100_74 on PN6 contour 18 pts
+   opening HE200*100_75 on PN6 contour 18 pts
+   opening HE200*100_76 on PN6 contour 18 pts
+   opening HE200*100_77 on PN6 contour 18 pts
+   opening HE200*100_78 on PN6 contour 18 pts
+   opening HE200*100_79 on PN6 contour 18 pts
+   opening HOT900*600*200*8*108_80 on PN6 contour 18 pts
+   opening HOT900*600*200*8*108_81 on PN6 contour 18 pts
+PL34 plane Z=3000.0 (HWO_REF_Z=3000.0)
+PL35 plane n(0.2, 1.0, 0.0) d=5877.4 (HWO_REF_N(177.2,984.2,0.0)=5877.4)
+PN36 panel 232-TT1A support PL34 limits [PL2+ PL35+ PL4- PL3-] t=20 AH36 throw Zp
+PL37 plane Y=-2925.0 (HWO_REF_Y=-2925.0)
+PL38 plane Y=-4960.0 (HWO_REF_Y=-4960.0)
+PL39 plane Y=-7460.0 (HWO_REF_Y=-7460.0)
+   plates PN36 cuts[ PL37 PL38 PL39 ] -> 4 plate(s)
+   ST40 stiffener BL1C·LP-1 on PN36 T600x200x12.5x25 (75400.0, -920.0, 3000.0)->(95850.0, -920.0, 3000.0) web Zm catStrWebSideLeft
+   ST41 stiffener BL1C·LP-2 on PN36 T600x200x12.5x25 (75400.0, -1840.0, 3000.0)->(95850.0, -1840.0, 3000.0) web Zm catStrWebSideLeft
+   ST42 stiffener BL1C·LP-3 on PN36 T600x200x12.5x25 (75400.0, -2760.0, 3000.0)->(95850.0, -2760.0, 3000.0) web Zm catStrWebSideLeft
+   ST43 stiffener BL1C·LP-4 on PN36 T600x200x12.5x25 (75400.0, -3680.0, 3000.0)->(95850.0, -3680.0, 3000.0) web Zm catStrWebSideLeft
+   ST44 stiffener BL1C·LP-5 on PN36 T600x200x12.5x25 (75400.0, -4600.0, 3000.0)->(95850.0, -4600.0, 3000.0) web Zm catStrWebSideLeft
+   ST45 stiffener BL1C·LP-6 on PN36 T600x200x12.5x25 (75400.0, -5520.0, 3000.0)->(95850.0, -5520.0, 3000.0) web Zm catStrWebSideLeft
+   ST46 stiffener ST11 on PN36 T600x200x12.5x25 (75400.0, -6683.1, 3000.0)->(94490.0, -10120.0, 3000.0) web Zm catStrWebSideLeft
+   ST47 stiffener ST1 on PN36 FB350x21.5 (76034.0, -5520.0, 3000.0)->(76034.0, -6797.2, 3000.0) web Zm catStrWebSideRight
+   ST48 stiffener BL7C on PN36 T600x200x12.5x25 (76034.0, -6440.0, 3000.0)->(95850.0, -6440.0, 3000.0) web Zm catStrWebSideLeft
+   ST49 stiffener ST2 on PN36 FB350x21.5 (81144.0, -6440.0, 3000.0)->(81144.0, -7717.2, 3000.0) web Zm catStrWebSideRight
+   ST50 stiffener BL8C on PN36 T600x200x12.5x25 (81144.0, -7360.0, 3000.0)->(95850.0, -7360.0, 3000.0) web Zm catStrWebSideLeft
+   ST51 stiffener ST3 on PN36 FB350x21.5 (86254.0, -7360.0, 3000.0)->(86254.0, -8637.2, 3000.0) web Zm catStrWebSideRight
+   ST52 stiffener BL9C on PN36 T600x200x12.5x25 (86254.0, -8280.0, 3000.0)->(95850.0, -8280.0, 3000.0) web Zm catStrWebSideLeft
+   ST53 stiffener ST4 on PN36 FB350x21.5 (91364.0, -8280.0, 3000.0)->(91364.0, -9557.2, 3000.0) web Zm catStrWebSideRight
+   ST54 stiffener BL10C on PN36 T600x200x12.5x25 (91364.0, -9200.0, 3000.0)->(95850.0, -9200.0, 3000.0) web Zm catStrWebSideLeft
+   ST55 stiffener BL11E on PN36 T600x200x12.5x25 (94490.0, -10120.0, 3000.0)->(95850.0, -10120.0, 3000.0) web Zm catStrWebSideLeft
+   ST56 stiffener ST5 on PN36 FB300x17 (80122.0, -6440.0, 3000.0)->(80122.0, -7533.2, 3000.0) web Zm catStrWebSideRight
+   ST57 stiffener ST6 on PN36 FB300x17 (85232.0, -7360.0, 3000.0)->(85232.0, -8453.2, 3000.0) web Zm catStrWebSideRight
+   ST58 stiffener ST7 on PN36 FB300x17 (90342.0, -8280.0, 3000.0)->(90342.0, -9373.2, 3000.0) web Zm catStrWebSideRight
+   ST59 stiffener FR69.5 on PN36 FB100x12 (86765.0, -1840.0, 3000.0)->(86765.0, -2760.0, 3000.0) web Zm catStrWebSideRight
+   ST60 stiffener ST12 on PN36 FB150x12 (86457.0, -2760.0, 3000.0)->(86457.0, -3680.0, 3000.0) web Zm catStrWebSideRight
+   ST61 stiffener ST13 on PN36 FB150x12 (86457.0, -3680.0, 3000.0)->(86457.0, -4600.0, 3000.0) web Zm catStrWebSideRight
+   ST62 stiffener ST14 on PN36 FB150x12 (87227.0, -3680.0, 3000.0)->(87227.0, -2760.0, 3000.0) web Zm catStrWebSideLeft
+   ST63 stiffener ST15 on PN36 FB150x12 (87227.0, -4600.0, 3000.0)->(87227.0, -3680.0, 3000.0) web Zm catStrWebSideLeft
+   ST64 stiffener ST16 on PN36 FB150x12 (76545.0, -920.0, 3000.0)->(76545.0, -1840.0, 3000.0) web Zm catStrWebSideRight
+   ST65 stiffener ST18 on PN36 FB150x12 (86765.0, -920.0, 3000.0)->(86765.0, -1840.0, 3000.0) web Zm catStrWebSideRight
+   ST66 stiffener ST21 on PN36 FB150x12 (81815.0, -920.0, 3000.0)->(81815.0, -1840.0, 3000.0) web Zm catStrWebSideRight
+   ST67 stiffener ST20 on PN36 FB150x12 (89950.0, -1840.0, 3000.0)->(89950.0, -2760.0, 3000.0) web Zm catStrWebSideRight
+   ST68 stiffener ST19 on PN36 FB150x15 (80552.0, -1840.0, 3000.0)->(80552.0, -2760.0, 3000.0) web Zm catStrWebSideRight
+   ST69 stiffener ST17 on PN36 FB150x15 (80552.0, -920.0, 3000.0)->(80552.0, -1840.0, 3000.0) web Zm catStrWebSideRight
+   opening HE200*100_1 on PN36 contour 18 pts
+   opening HE200*100_2 on PN36 contour 18 pts
+   opening HE200*100_3 on PN36 contour 18 pts
+   opening HE200*100_4 on PN36 contour 18 pts
+   opening HE200*100_5 on PN36 contour 18 pts
+   opening HE200*100_6 on PN36 contour 18 pts
+   opening HE200*100_7 on PN36 contour 18 pts
+   opening HE200*100_8 on PN36 contour 18 pts
+   opening HE200*100_9 on PN36 contour 18 pts
+   opening HE200*100_10 on PN36 contour 18 pts
+   opening HE200*100_11 on PN36 contour 18 pts
+   opening HE200*100_12 on PN36 contour 18 pts
+   opening HE200*100_13 on PN36 contour 18 pts
+   opening HE200*100_14 on PN36 contour 18 pts
+   opening HE200*100_15 on PN36 contour 18 pts
+   opening HE200*100_16 on PN36 contour 18 pts
+   opening HE200*100_17 on PN36 contour 18 pts
+   opening HE200*100_18 on PN36 contour 18 pts
+   opening HE200*100_19 on PN36 contour 18 pts
+   opening HE200*100_20 on PN36 contour 18 pts
+   opening HE200*100_21 on PN36 contour 18 pts
+   opening HE200*100_22 on PN36 contour 18 pts
+   opening HE200*100_23 on PN36 contour 18 pts
+   opening HE200*100_24 on PN36 contour 18 pts
+   opening HE200*100_25 on PN36 contour 18 pts
+   opening HE200*100_26 on PN36 contour 18 pts
+   opening HE200*100_27 on PN36 contour 18 pts
+   opening HOT900*600*200*8*108_28 on PN36 contour 18 pts
+PL70 plane Y=0.0 (HWO_REF_Y=0.0)
+PN71 panel 232-GR0A support PL70 limits [PL2+ PL1+ PL4- PL34-] t=11.5 AH32 throw 
+   plates PN71 cuts[ ] -> 1 plate(s)
+   ST72 stiffener ST1 on PN71 T478x200x12x28 (75400.0, 0.0, 980.0)->(95850.0, 0.0, 980.0) web Ym catStrWebSideRight
+   ST73 stiffener ST2 on PN71 T478x200x12x28 (75400.0, 0.0, 1980.0)->(95850.0, 0.0, 1980.0) web Ym catStrWebSideRight
+   opening HE150*75_1 on PN71 contour 18 pts
+   opening HE150*75_2 on PN71 contour 18 pts
+   opening HE150*75_3 on PN71 contour 18 pts
+   opening HE150*75_4 on PN71 contour 18 pts
+   opening HE150*75_5 on PN71 contour 18 pts
+   opening HE150*75_6 on PN71 contour 18 pts
+   opening HE150*75_7 on PN71 contour 18 pts
+   opening HE150*75_8 on PN71 contour 18 pts
+PL74 plane X=84210.0 (HWO_REF_X=84210.0)
+PL75 plane Y=11040.0 (HWO_REF_Y=11040.0)
+PN76 panel 222-FR69A support PL74 limits [PL1+ PL75- PL34- PL70+] t=20 AH32 throw Xp
+PL77 plane Y=6090.0 (HWO_REF_Y=6090.0)
+   plates PN76 cuts[ PL77 ] -> 4 plate(s)
+   ST78 stiffener SL5 on PN76 FB225x15 (84210.0, 4600.0, 625.0)->(84210.0, 4600.0, 2400.0) web Xm catStrWebSideLeft
+   ST79 stiffener SL6 on PN76 FB225x15 (84210.0, 5520.0, 625.0)->(84210.0, 5520.0, 2400.0) web Xm catStrWebSideLeft
+   ST80 stiffener SL1 on PN76 FB225x15 (84210.0, 920.0, 625.0)->(84210.0, 920.0, 2400.0) web Xm catStrWebSideLeft
+   ST81 stiffener SL2 on PN76 FB225x15 (84210.0, 1840.0, 625.0)->(84210.0, 1840.0, 2400.0) web Xm catStrWebSideLeft
+   ST82 stiffener SL3 on PN76 FB225x15 (84210.0, 2760.0, 625.0)->(84210.0, 2760.0, 2400.0) web Xm catStrWebSideLeft
+   ST83 stiffener SL4 on PN76 FB225x15 (84210.0, 3680.0, 625.0)->(84210.0, 3680.0, 2400.0) web Xm catStrWebSideLeft
+   ST84 stiffener SL7 on PN76 FB225x15 (84210.0, 6440.0, 625.0)->(84210.0, 6440.0, 2400.0) web Xm catStrWebSideLeft
+   ST85 stiffener SL8 on PN76 FB225x15 (84210.0, 7360.0, 625.0)->(84210.0, 7360.0, 2400.0) web Xm catStrWebSideLeft
+   ST86 stiffener ST11 on PN76 FB225x15 (84210.0, 10120.0, 0.0)->(84210.0, 8269.2, 2400.0) web Xm catStrWebSideLeft
+   ST87 stiffener 경계3+1150 on PN76 FB100x12 (84210.0, 0.0, 1850.0)->(84210.0, 920.0, 1850.0) web Xm catStrWebSideRight
+   ST88 stiffener 1500·1500 on PN76 FB100x12 (84210.0, 1840.0, 1500.0)->(84210.0, 2760.0, 1500.0) web Xm catStrWebSideRight
+   ST89 stiffener 1500·1500 on PN76 FB100x12 (84210.0, 2760.0, 1500.0)->(84210.0, 3680.0, 1500.0) web Xm catStrWebSideRight
+   ST90 stiffener 1500·1500 on PN76 FB100x12 (84210.0, 3680.0, 1500.0)->(84210.0, 4600.0, 1500.0) web Xm catStrWebSideRight
+   ST91 stiffener 1500·1500 on PN76 FB100x12 (84210.0, 6440.0, 1500.0)->(84210.0, 7360.0, 1500.0) web Xm catStrWebSideRight
+   ST92 stiffener slant on PN76 FB100x12 (84210.0, 5520.0, 806.0)->(84210.0, 4638.0, 415.8) web Xm catStrWebSideLeft
+   ST93 stiffener 경계3+1465 on PN76 FB100x12 (84210.0, 8936.3, 1535.0)->(84210.0, 7360.0, 1535.0) web Xm catStrWebSideLeft
+   ST94 stiffener 1500 on PN76 FB100x12 (84210.0, 4600.0, 1500.0)->(84210.0, 5520.0, 1500.0) web Xm catStrWebSideRight
+   ST95 stiffener 경계3+1150 on PN76 FB100x12 (84210.0, 920.0, 1850.0)->(84210.0, 1840.0, 1850.0) web Xm catStrWebSideRight
+   opening D100_1 on PN76 contour 24 pts
+   opening D100_2 on PN76 contour 24 pts
+   opening D100_3 on PN76 contour 24 pts
+   opening D100_4 on PN76 contour 24 pts
+   opening D100_5 on PN76 contour 24 pts
+   opening D100_6 on PN76 contour 24 pts
+   opening D100_7 on PN76 contour 24 pts
+   opening HOR850*200*310_8 on PN76 contour 18 pts
+   opening HO700*500_9 on PN76 contour 18 pts
+   opening D75_10 on PN76 contour 24 pts
+PL96 plane n(0.0, -0.2, 1.0) d=-2801.6 (HWO_REF_N(0.0,-207.9,978.1)=-2801.6)
+PL97 plane Y=20240.0 (HWO_REF_Y=20240.0)
+PL98 plane n(0.0, -0.2, 1.0) d=1037.3 (HWO_REF_N(0.0,-173.6,984.8)=1037.3)
+PN99 panel 222-FR69B support PL74 limits [PL1+ PL96+ PL97- PL98- PL75+] t=21 AH32 throw Xp
+   plates PN99 cuts[ ] -> 3 plate(s)
+   ST100 stiffener ST13 on PN99 FB225x15 (84210.0, 11960.0, 0.0)->(84210.0, 11960.0, 3162.2) web Xm catStrWebSideLeft
+   ST101 stiffener ST14 on PN99 FB225x15 (84210.0, 12880.0, 0.0)->(84210.0, 12880.0, 3324.4) web Xm catStrWebSideLeft
+   ST102 stiffener ST15 on PN99 FB225x15 (84210.0, 13800.0, 69.1)->(84210.0, 13800.0, 3486.7) web Xm catStrWebSideLeft
+   ST103 stiffener ST17 on PN99 FB225x15 (84210.0, 15640.0, 460.2)->(84210.0, 15640.0, 3811.1) web Xm catStrWebSideLeft
+   ST104 stiffener ST18 on PN99 FB225x15 (84210.0, 16560.0, 655.7)->(84210.0, 16560.0, 3973.3) web Xm catStrWebSideLeft
+   ST105 stiffener ST16 on PN99 FB225x15 (84210.0, 14720.0, 264.6)->(84210.0, 14720.0, 3648.9) web Xm catStrWebSideLeft
+   ST106 stiffener 1465 on PN99 FB100x12 (84210.0, 11960.0, 1465.0)->(84210.0, 12880.0, 1465.0) web Xm catStrWebSideLeft
+   ST107 stiffener slant on PN99 FB100x12 (84210.0, 12880.0, 806.0)->(84210.0, 11998.0, 415.8) web Xm catStrWebSideLeft
+   ST108 flange FLA1 on PN99 FB225x15 (84210.0, 20240.0, 1437.9)->(84210.0, 20240.0, 4622.2) web Xp catStrWebCenter
+   opening HOR850*200*310_1 on PN99 contour 18 pts
+   opening D100_2 on PN99 contour 24 pts
+   opening D100_3 on PN99 contour 24 pts
+   opening D100_4 on PN99 contour 24 pts
+   opening D100_5 on PN99 contour 24 pts
+PL109 plane X=89320.0 (HWO_REF_X=89320.0)
+PL110 plane n(0.0, -0.2, 1.0) d=-3090.2 (HWO_REF_N(0.0,-207.9,978.1)=-3090.2)
+PN111 panel 222-FR70B support PL109 limits [PL1+ PL110+ PL97- PL98- PL75+] t=20 AH32 throw Xp
+   plates PN111 cuts[ ] -> 3 plate(s)
+   ST112 stiffener ST13 on PN111 FB225x15 (89320.0, 11960.0, 0.0)->(89320.0, 11960.0, 3162.2) web Xm catStrWebSideLeft
+   ST113 stiffener ST14 on PN111 FB225x15 (89320.0, 12880.0, 0.0)->(89320.0, 12880.0, 3324.4) web Xm catStrWebSideLeft
+   ST114 stiffener ST15 on PN111 FB225x15 (89320.0, 13800.0, 0.0)->(89320.0, 13800.0, 3486.7) web Xm catStrWebSideLeft
+   ST115 stiffener ST16 on PN111 FB225x15 (89320.0, 14720.0, 0.0)->(89320.0, 14720.0, 3648.9) web Xm catStrWebSideLeft
+   ST116 stiffener ST17 on PN111 FB225x15 (89320.0, 15640.0, 165.2)->(89320.0, 15640.0, 3811.1) web Xm catStrWebSideLeft
+   ST117 stiffener ST18 on PN111 FB225x15 (89320.0, 16560.0, 360.7)->(89320.0, 16560.0, 3973.3) web Xm catStrWebSideLeft
+   ST118 stiffener 1465 on PN111 FB100x12 (89320.0, 11960.0, 1465.0)->(89320.0, 12880.0, 1465.0) web Xm catStrWebSideLeft
+   ST119 stiffener slant on PN111 FB100x12 (89320.0, 12880.0, 806.0)->(89320.0, 11998.0, 415.8) web Xm catStrWebSideLeft
+   ST120 flange FLA1 on PN111 FB225x15 (89320.0, 20240.0, 1142.9)->(89320.0, 20240.0, 4622.2) web Xp catStrWebCenter
+   opening HOR850*200*310_1 on PN111 contour 18 pts
+   opening D100_2 on PN111 contour 24 pts
+   opening D100_3 on PN111 contour 24 pts
+   opening D100_4 on PN111 contour 24 pts
+   opening D100_5 on PN111 contour 24 pts
+PL121 plane n(0.0, 0.8, -0.6) d=768.6 (HWO_REF_N(0.0,799.8,-600.2)=768.6)
+PL122 plane n(0.0, 0.8, -0.7) d=336.4 (HWO_REF_N(0.0,758.6,-651.6)=336.4)
+PL123 plane n(0.0, 0.7, -0.7) d=-75.5 (HWO_REF_N(0.0,714.0,-700.2)=-75.5)
+PL124 plane n(0.0, -0.7, 0.7) d=465.4 (HWO_REF_N(0.0,-666.3,745.7)=465.4)
+PL125 plane n(0.0, -0.6, 0.8) d=831.5 (HWO_REF_N(0.0,-615.8,787.9)=831.5)
+PL126 plane n(0.0, -0.6, 0.8) d=1172.4 (HWO_REF_N(0.0,-562.5,826.8)=1172.4)
+PL127 plane n(0.0, -0.5, 0.9) d=1486.4 (HWO_REF_N(0.0,-506.8,862.0)=1486.4)
+PL128 plane n(0.0, -0.4, 0.9) d=1772.3 (HWO_REF_N(0.0,-448.9,893.6)=1772.3)
+PL129 plane n(0.0, -0.4, 0.9) d=2028.8 (HWO_REF_N(0.0,-389.1,921.2)=2028.8)
+PL130 plane n(0.0, -0.3, 0.9) d=2218.2 (HWO_REF_N(0.0,-337.8,941.2)=2218.2)
+PL131 plane n(0.0, 0.9, -0.3) d=920.0 (HWO_REF_N(0.0,939.6,-342.4)=920.0)
+PL132 plane n(0.0, 0.8, -0.6) d=-115.6 (HWO_REF_N(0.0,809.2,-587.6)=-115.6)
+PL133 plane n(0.0, -0.6, 0.8) d=1116.4 (HWO_REF_N(0.0,-621.3,783.6)=1116.4)
+PL134 plane n(0.0, -0.4, 0.9) d=2031.1 (HWO_REF_N(0.0,-387.6,921.8)=2031.1)
+PL135 plane n(0.0, -0.3, 1.0) d=2370.4 (HWO_REF_N(0.0,-280.6,959.8)=2370.4)
+PL136 plane n(0.0, 1.0, -0.2) d=1161.9 (HWO_REF_N(0.0,971.2,-238.2)=1161.9)
+PL137 plane Y=1940.0 (HWO_REF_Y=1940.0)
+PL138 plane n(0.0, 1.0, 0.1) d=5135.3 (HWO_REF_N(0.0,994.6,103.8)=5135.3)
+PN139 panel 222-FR70C support PL109 limits [PL121- PL122- PL123- PL124+ PL125+ PL126+ PL127+ PL128+ PL129+ PL130+ PL131+ PL132+ PL133- PL134+ PL135+ PL136+ PL137+ PL34+ PL138-] concave t=22 AH32 throw Xp
+PL140 plane Y=3530.0 (HWO_REF_Y=3530.0)
+   plates PN139 cuts[ PL140 ] -> 2 plate(s)
+   ST141 flange FLA1 on PN139 FB400x55 (89320.0, 4650.0, 4915.8)->(89320.0, 4537.6, 4766.0) web Xp catStrWebCenter
+   ST142 flange FLA2 on PN139 FB400x55 (89320.0, 4537.6, 4766.0)->(89320.0, 4322.9, 4516.1) web Xp catStrWebCenter
+   ST143 flange FLA3 on PN139 FB400x55 (89320.0, 4322.9, 4516.1)->(89320.0, 4092.2, 4280.8) web Xp catStrWebCenter
+   ST144 flange FLA4 on PN139 FB400x55 (89320.0, 4092.2, 4280.8)->(89320.0, 3846.4, 4061.2) web Xp catStrWebCenter
+   ST145 flange FLA5 on PN139 FB400x55 (89320.0, 3846.4, 4061.2)->(89320.0, 3586.8, 3858.3) web Xp catStrWebCenter
+   ST146 flange FLA6 on PN139 FB400x55 (89320.0, 3586.8, 3858.3)->(89320.0, 3314.3, 3673.0) web Xp catStrWebCenter
+   ST147 flange FLA7 on PN139 FB400x55 (89320.0, 3314.3, 3673.0)->(89320.0, 3030.3, 3505.9) web Xp catStrWebCenter
+   ST148 flange FLA8 on PN139 FB400x55 (89320.0, 3030.3, 3505.9)->(89320.0, 2735.8, 3358.0) web Xp catStrWebCenter
+   ST149 flange FLA9 on PN139 FB400x55 (89320.0, 2735.8, 3358.0)->(89320.0, 2432.2, 3229.8) web Xp catStrWebCenter
+   ST150 flange FLA10 on PN139 FB400x55 (89320.0, 2432.2, 3229.8)->(89320.0, 2114.5, 3115.7) web Xp catStrWebCenter
+   ST151 flange FLA11 on PN139 FB400x55 (89320.0, 2114.5, 3115.7)->(89320.0, 2109.4, 3101.7) web Xp catStrWebCenter
+   ST152 flange FLA12 on PN139 FB400x55 (89320.0, 2109.4, 3101.7)->(89320.0, 2101.4, 3090.7) web Xp catStrWebCenter
+   ST153 flange FLA13 on PN139 FB400x55 (89320.0, 2101.4, 3090.7)->(89320.0, 2090.8, 3082.3) web Xp catStrWebCenter
+   ST154 flange FLA14 on PN139 FB400x55 (89320.0, 2090.8, 3082.3)->(89320.0, 2078.2, 3077.0) web Xp catStrWebCenter
+   ST155 flange FLA15 on PN139 FB400x55 (89320.0, 2078.2, 3077.0)->(89320.0, 1941.2, 3037.0) web Xp catStrWebCenter
+   ST156 flange FLA16 on PN139 FB400x55 (89320.0, 1941.2, 3037.0)->(89320.0, 1940.0, 3032.3) web Xp catStrWebCenter
+   ST157 flange FLA17 on PN139 FB400x55 (89320.0, 1940.0, 3032.3)->(89320.0, 1940.0, 3000.0) web Xp catStrWebCenter
+PL158 plane X=94430.0 (HWO_REF_X=94430.0)
+PL159 plane n(0.0, -0.2, 1.0) d=-3378.6 (HWO_REF_N(0.0,-207.9,978.1)=-3378.6)
+PN160 panel 222-FR71B support PL158 limits [PL1+ PL159+ PL97- PL98- PL75+] t=20 AH32 throw Xp
+   plates PN160 cuts[ ] -> 2 plate(s)
+   ST161 stiffener ST13 on PN160 FB225x15 (94430.0, 11960.0, 0.0)->(94430.0, 11960.0, 3162.2) web Xm catStrWebSideLeft
+   ST162 stiffener ST14 on PN160 FB225x15 (94430.0, 12880.0, 0.0)->(94430.0, 12880.0, 3324.4) web Xm catStrWebSideLeft
+   ST163 stiffener ST15 on PN160 FB225x15 (94430.0, 13800.0, 0.0)->(94430.0, 13800.0, 3486.7) web Xm catStrWebSideLeft
+   ST164 stiffener ST16 on PN160 FB225x15 (94430.0, 14720.0, 0.0)->(94430.0, 14720.0, 3648.9) web Xm catStrWebSideLeft
+   ST165 stiffener ST17 on PN160 FB225x15 (94430.0, 15640.0, 0.0)->(94430.0, 15640.0, 3811.1) web Xm catStrWebSideLeft
+   ST166 stiffener ST18 on PN160 FB225x15 (94430.0, 16560.0, 65.9)->(94430.0, 16560.0, 3973.3) web Xm catStrWebSideLeft
+   ST167 stiffener 1465 on PN160 FB100x12 (94430.0, 11960.0, 1465.0)->(94430.0, 12880.0, 1465.0) web Xm catStrWebSideLeft
+   ST168 flange FLA1 on PN160 FB225x15 (94430.0, 20240.0, 848.1)->(94430.0, 20240.0, 4622.2) web Xp catStrWebCenter
+   opening HOR850*200*310_1 on PN160 contour 18 pts
+   opening D100_2 on PN160 contour 24 pts
+   opening D100_3 on PN160 contour 24 pts
+   opening D100_4 on PN160 contour 24 pts
+   opening D100_5 on PN160 contour 24 pts
+PL169 plane n(0.0, 0.8, -0.7) d=1034.3 (HWO_REF_N(0.0,758.6,-651.6)=1034.3)
+PL170 plane n(0.0, 0.7, -0.7) d=581.4 (HWO_REF_N(0.0,714.0,-700.2)=581.4)
+PL171 plane n(0.0, -0.7, 0.7) d=-147.6 (HWO_REF_N(0.0,-666.3,745.7)=-147.6)
+PL172 plane n(0.0, -0.6, 0.8) d=265.0 (HWO_REF_N(0.0,-615.8,787.9)=265.0)
+PL173 plane n(0.0, -0.6, 0.8) d=654.9 (HWO_REF_N(0.0,-562.5,826.8)=654.9)
+PL174 plane n(0.0, -0.5, 0.9) d=1020.1 (HWO_REF_N(0.0,-506.8,862.0)=1020.1)
+PL175 plane n(0.0, -0.4, 0.9) d=1359.3 (HWO_REF_N(0.0,-449.0,893.6)=1359.3)
+PL176 plane n(0.0, -0.4, 0.9) d=1670.8 (HWO_REF_N(0.0,-389.1,921.2)=1670.8)
+PL177 plane n(0.0, -0.3, 0.9) d=1907.4 (HWO_REF_N(0.0,-337.8,941.2)=1907.4)
+PL178 plane n(0.0, 0.9, -0.3) d=1784.3 (HWO_REF_N(0.0,939.6,-342.4)=1784.3)
+PL179 plane n(0.0, 0.8, -0.6) d=628.8 (HWO_REF_N(0.0,809.2,-587.6)=628.8)
+PL180 plane n(0.0, -0.6, 0.8) d=544.8 (HWO_REF_N(0.0,-621.3,783.6)=544.8)
+PL181 plane n(0.0, -0.4, 0.9) d=1674.6 (HWO_REF_N(0.0,-387.6,921.8)=1674.6)
+PL182 plane n(0.0, -0.3, 1.0) d=2112.2 (HWO_REF_N(0.0,-280.6,959.8)=2112.2)
+PL183 plane n(0.0, 1.0, -0.2) d=2053.6 (HWO_REF_N(0.0,971.1,-238.7)=2053.6)
+PL184 plane Y=2860.0 (HWO_REF_Y=2860.0)
+PL185 plane n(0.0, 1.0, 0.1) d=5848.4 (HWO_REF_N(0.0,992.3,123.6)=5848.4)
+PN186 panel 222-FR71C support PL158 limits [PL169- PL170- PL171+ PL172+ PL173+ PL174+ PL175+ PL176+ PL177+ PL178+ PL179+ PL180- PL181+ PL182+ PL183+ PL184+ PL34+ PL185-] concave t=26.5 AH36 throw Xp
+   plates PN186 cuts[ ] -> 1 plate(s)
+   ST187 flange FLA1 on PN186 FB400x55 (94430.0, 5320.0, 4605.9)->(94430.0, 5242.9, 4516.1) web Xp catStrWebCenter
+   ST188 flange FLA2 on PN186 FB400x55 (94430.0, 5242.9, 4516.1)->(94430.0, 5012.1, 4280.8) web Xp catStrWebCenter
+   ST189 flange FLA3 on PN186 FB400x55 (94430.0, 5012.1, 4280.8)->(94430.0, 4766.4, 4061.2) web Xp catStrWebCenter
+   ST190 flange FLA4 on PN186 FB400x55 (94430.0, 4766.4, 4061.2)->(94430.0, 4506.8, 3858.3) web Xp catStrWebCenter
+   ST191 flange FLA5 on PN186 FB400x55 (94430.0, 4506.8, 3858.3)->(94430.0, 4234.3, 3673.0) web Xp catStrWebCenter
+   ST192 flange FLA6 on PN186 FB400x55 (94430.0, 4234.3, 3673.0)->(94430.0, 3950.3, 3505.9) web Xp catStrWebCenter
+   ST193 flange FLA7 on PN186 FB400x55 (94430.0, 3950.3, 3505.9)->(94430.0, 3655.8, 3358.0) web Xp catStrWebCenter
+   ST194 flange FLA8 on PN186 FB400x55 (94430.0, 3655.8, 3358.0)->(94430.0, 3352.2, 3229.8) web Xp catStrWebCenter
+   ST195 flange FLA9 on PN186 FB400x55 (94430.0, 3352.2, 3229.8)->(94430.0, 3034.5, 3115.7) web Xp catStrWebCenter
+   ST196 flange FLA10 on PN186 FB400x55 (94430.0, 3034.5, 3115.7)->(94430.0, 3029.4, 3101.7) web Xp catStrWebCenter
+   ST197 flange FLA11 on PN186 FB400x55 (94430.0, 3029.4, 3101.7)->(94430.0, 3021.4, 3090.7) web Xp catStrWebCenter
+   ST198 flange FLA12 on PN186 FB400x55 (94430.0, 3021.4, 3090.7)->(94430.0, 3010.8, 3082.3) web Xp catStrWebCenter
+   ST199 flange FLA13 on PN186 FB400x55 (94430.0, 3010.8, 3082.3)->(94430.0, 2998.2, 3077.0) web Xp catStrWebCenter
+   ST200 flange FLA14 on PN186 FB400x55 (94430.0, 2998.2, 3077.0)->(94430.0, 2861.2, 3037.0) web Xp catStrWebCenter
+   ST201 flange FLA15 on PN186 FB400x55 (94430.0, 2861.2, 3037.0)->(94430.0, 2860.0, 3032.3) web Xp catStrWebCenter
+   ST202 flange FLA16 on PN186 FB400x55 (94430.0, 2860.0, 3032.3)->(94430.0, 2860.0, 3000.0) web Xp catStrWebCenter
+PL203 plane X=82160.0 (HWO_REF_X=82160.0)
+PL204 plane Z=2650.0 (HWO_REF_Z=2650.0)
+PL205 plane Y=2760.0 (HWO_REF_Y=2760.0)
+PL206 plane Y=1840.0 (HWO_REF_Y=1840.0)
+PN207 panel 222-TT1A-B1B support PL203 limits [PL204+ PL205- PL34- PL206+] t=20 A throw Xp
+   plates PN207 cuts[ ] -> 1 plate(s)
+PL208 plane X=86270.0 (HWO_REF_X=86270.0)
+PN209 panel 222-TT1A-B1C support PL208 limits [PL204+ PL205- PL34- PL206+] t=20 A throw Xp
+   plates PN209 cuts[ ] -> 1 plate(s)
+PL210 plane X=80405.0 (HWO_REF_X=80405.0)
+PL211 plane Z=1980.0 (HWO_REF_Z=1980.0)
+PL212 plane Y=920.0 (HWO_REF_Y=920.0)
+PN213 panel 222-TT1A-B2 support PL210 limits [PL34- PL70+ PL211+ PL212-] t=20 A throw Xp
+   plates PN213 cuts[ ] -> 2 plate(s)
+END commit

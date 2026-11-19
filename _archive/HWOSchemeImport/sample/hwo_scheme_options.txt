@@ -1,0 +1,10 @@
+# HWO Scheme import options (key=value)
+includeAssumed=false      # mirrored / copied assumption panels (demo "가정")
+skipApprox=false          # skip panels that use the approximate hull or name rules
+openings=true
+flanges=true
+slots=                    # empty = SDD on / SFD off
+endcuts=                  # empty = SDD on / SFD off (only codes mapped in endcut_map.csv)
+msiThrowToMsiSide=true    # plate thickness towards the MSI side (222-000 bottom shell: MSI=BOT -> -Z)
+invertAnchor=false        # flip catStrWebSideLeft/Right if the first CATIA run shows the web on the wrong side of the moulded line
+tol=0.5

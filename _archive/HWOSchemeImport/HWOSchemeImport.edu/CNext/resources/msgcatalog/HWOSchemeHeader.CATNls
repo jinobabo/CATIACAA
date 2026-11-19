@@ -1,0 +1,6 @@
+HWOSchemeHeader.HWOSchemeCheckHdr.Title     = "Scheme Check";
+HWOSchemeHeader.HWOSchemeCheckHdr.ShortHelp = "Read an AM Hull Scheme folder, resolve the panels and write report / build spec / plan (nothing created)";
+HWOSchemeHeader.HWOSchemeSfdHdr.Title       = "Scheme to SFD";
+HWOSchemeHeader.HWOSchemeSfdHdr.ShortHelp   = "Create SFD panels, plates, stiffeners and openings in the UI-active SFD 3D Part";
+HWOSchemeHeader.HWOSchemeSddHdr.Title       = "Scheme to SDD";
+HWOSchemeHeader.HWOSchemeSddHdr.ShortHelp   = "Create SDD panels, plates, stiffeners, openings, slots and endcuts in the current SDD assembly";

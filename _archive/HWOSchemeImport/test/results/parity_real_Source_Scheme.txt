@@ -1,0 +1,4 @@
+approx=1 rules=yes panels 13 ok 12 ghosts 9 slots 186 withRule 91 | numbers compared 12500, max rel diff 4.21e-16, differences 0
+approx=1 rules=no  panels 13 ok 12 ghosts 9 slots 186 withRule 0 | numbers compared 12500, max rel diff 4.21e-16, differences 0
+approx=0 rules=yes panels 13 ok 4 ghosts 1 slots 0 withRule 0 | numbers compared 2648, max rel diff 4.21e-16, differences 0
+approx=0 rules=no  panels 13 ok 4 ghosts 1 slots 0 withRule 0 | numbers compared 2648, max rel diff 4.21e-16, differences 0

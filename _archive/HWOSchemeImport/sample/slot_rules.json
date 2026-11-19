@@ -1,0 +1,145 @@
+{
+ "STB*-7": {
+  "rule": {
+   "fam": "O",
+   "model": "lobe",
+   "webClear": 0,
+   "flangeLow": 50,
+   "flangeTop": 50,
+   "flangeL": 129,
+   "flangeR": 49.5,
+   "r": 63,
+   "c": 0,
+   "drain": null,
+   "open": {
+    "side": -1,
+    "du": -329,
+    "vTop": 535
+   },
+   "lobe": {
+    "ends": {
+     "1": {
+      "du": -3.1,
+      "dv": -24.5,
+      "r": 50.2
+     }
+    },
+    "apex": {
+     "u": -39.7,
+     "dv": 50
+    },
+    "oc": {
+     "r": 94.7,
+     "dvS": 30
+    }
+   }
+  },
+  "fam": "HWO_SLOT_OO",
+  "src": "REV 5485-222-FR70B-A · 222-TT1B ST14",
+  "dev": {
+   "max": 11.08682357541451,
+   "mean": 0.8501170475726874
+  },
+  "prof": "T 600x200x12.5x25"
+ },
+ "TG%-8": {
+  "rule": {
+   "fam": "O",
+   "model": "lobe",
+   "webClear": 0,
+   "flangeLow": 50,
+   "flangeTop": 50,
+   "flangeL": 129,
+   "flangeR": 49.5,
+   "r": 63,
+   "c": 0,
+   "drain": {
+    "side": 1,
+    "R": 69,
+    "uc": 88,
+    "vc": 82,
+    "um": 106,
+    "vw": 100
+   },
+   "open": {
+    "side": -1,
+    "du": -329,
+    "vTop": 560
+   },
+   "lobe": {
+    "ends": {
+     "1": {
+      "du": -3.1,
+      "dv": -24.5,
+      "r": 50.2
+     }
+    },
+    "apex": {
+     "u": -39.7,
+     "dv": 50
+    },
+    "oc": {
+     "r": 94.7,
+     "dvS": 30
+    }
+   }
+  },
+  "fam": "HWO_SLOT_ODO",
+  "src": "REV 5485-222-FR70B-A · DMHULL L140",
+  "dev": {
+   "max": 11.086823575414533,
+   "mean": 1.0303360491765308
+  },
+  "prof": "T 625x200x12.5x25"
+ },
+ "STB%-7": {
+  "rule": {
+   "fam": "O",
+   "model": "lobe",
+   "webClear": 0,
+   "flangeLow": 50,
+   "flangeTop": 50,
+   "flangeL": 129,
+   "flangeR": 49.5,
+   "r": 63,
+   "c": 0,
+   "drain": {
+    "side": 1,
+    "R": 69,
+    "uc": 88,
+    "vc": 82,
+    "um": 106,
+    "vw": 100
+   },
+   "open": {
+    "side": -1,
+    "du": -329,
+    "vTop": 560
+   },
+   "lobe": {
+    "ends": {
+     "1": {
+      "du": -3.1,
+      "dv": -24.5,
+      "r": 50.2
+     }
+    },
+    "apex": {
+     "u": -39.7,
+     "dv": 50
+    },
+    "oc": {
+     "r": 94.7,
+     "dvS": 30
+    }
+   }
+  },
+  "fam": "HWO_SLOT_ODO",
+  "src": "REV 5485-222-FR70B-A · DMHULL L150",
+  "dev": {
+   "max": 11.086823575414533,
+   "mean": 1.0303360491765308
+  },
+  "prof": "T 625x200x12.5x25"
+ }
+}
