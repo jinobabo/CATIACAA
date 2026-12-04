@@ -1,0 +1,33 @@
+259 cases
+cases 259 (model ok 215, NG 44) · numbers compared 1222536 · max rel diff 2.09e-14 · differences 0
+bulk : plates 23, longitudinals 172, members 20 | Z_deck/Wmin 0.69, Z_bot/Wmin 1.23
+Plan MS: ref planes 166, cylinders 2, contours 60 | panels 43 (long. 23, webs/floors 20, face plates 0) | longitudinals 172, side frames 30 | openings 40
+Deleted (previous, same tag): 0
+Reference planes: 166 OK / 0 failed
+Cylinder + contours: 62 OK / 0 failed
+Panels: 43 OK / 0 failed
+Stiffeners (longitudinals + side frames): 202 OK / 0 failed
+Openings: 40 OK / 0 failed
+Skipped (dependency): 0
+checks: all passed
+plan checks: passed 215, NG models 44, failed 0
+container : plates 37, longitudinals 194, members 5 | Z_deck/Wmin 0.62, Z_bot/Wmin 1.10
+Plan MS: ref planes 115, cylinders 2, contours 140 | panels 47 (long. 37, webs/floors 10, face plates 0) | longitudinals 194, side frames 0 | openings 130
+Deleted (previous, same tag): 0
+Reference planes: 115 OK / 0 failed
+Cylinder + contours: 142 OK / 0 failed
+Panels: 47 OK / 0 failed
+Stiffeners (longitudinals + side frames): 194 OK / 0 failed
+Openings: 130 OK / 0 failed
+Skipped (dependency): 0
+checks: all passed
+tanker : plates 25, longitudinals 227, members 10 | Z_deck/Wmin 1.16, Z_bot/Wmin 1.39
+Plan MS: ref planes 127, cylinders 2, contours 95 | panels 45 (long. 25, webs/floors 15, face plates 5) | longitudinals 227, side frames 0 | openings 80
+Deleted (previous, same tag): 0
+Reference planes: 127 OK / 0 failed
+Cylinder + contours: 97 OK / 0 failed
+Panels: 45 OK / 0 failed
+Stiffeners (longitudinals + side frames): 227 OK / 0 failed
+Openings: 80 OK / 0 failed
+Skipped (dependency): 0
+checks: all passed

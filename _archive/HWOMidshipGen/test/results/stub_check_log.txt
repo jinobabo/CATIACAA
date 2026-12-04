@@ -1,0 +1,1 @@
+STUB CHECK OK (HWOMidshipGen v01 : bridge, builder, command/dialog)

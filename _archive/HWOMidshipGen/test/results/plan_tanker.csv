@@ -1,0 +1,577 @@
+kind,index,name,detail
+plane,0,MS_X110250,n=(1.00 0.00 0.00) d=110250.00 axis=0
+plane,1,MS_X132750,n=(1.00 0.00 0.00) d=132750.00 axis=0
+plane,2,MS_Z0,n=(0.00 0.00 1.00) d=-0.00 axis=2
+plane,3,MS_Y-19400,n=(0.00 1.00 0.00) d=-19400.00 axis=1
+plane,4,MS_Y19400,n=(0.00 1.00 0.00) d=19400.00 axis=1
+plane,5,MS_Z2600,n=(0.00 0.00 1.00) d=2600.00 axis=2
+plane,6,MS_Y22000,n=(0.00 1.00 0.00) d=22000.00 axis=1
+plane,7,MS_Z21000,n=(0.00 0.00 1.00) d=21000.00 axis=2
+plane,8,MS_Y-22000,n=(0.00 1.00 0.00) d=-22000.00 axis=1
+plane,9,MS_Z2300,n=(0.00 0.00 1.00) d=2300.00 axis=2
+plane,10,MS_Y-16900,n=(0.00 1.00 0.00) d=-16900.00 axis=1
+plane,11,MS_Y16900,n=(0.00 1.00 0.00) d=16900.00 axis=1
+plane,12,MS_P001,n=(0.00 0.71 -0.71) d=10323.76 axis=-1
+plane,13,MS_P002,n=(0.00 0.71 0.71) d=13576.45 axis=-1
+plane,14,MS_P003,n=(0.00 0.71 0.71) d=17536.25 axis=-1
+plane,15,MS_P004,n=(0.00 0.71 0.71) d=-10323.76 axis=-1
+plane,16,MS_P005,n=(0.00 0.71 -0.71) d=-13576.45 axis=-1
+plane,17,MS_P006,n=(0.00 0.71 -0.71) d=-17536.25 axis=-1
+plane,18,MS_Y19700,n=(0.00 1.00 0.00) d=19700.00 axis=1
+plane,19,MS_Z5100,n=(0.00 0.00 1.00) d=5100.00 axis=2
+plane,20,MS_Y-19700,n=(0.00 1.00 0.00) d=-19700.00 axis=1
+plane,21,MS_Y0,n=(0.00 1.00 0.00) d=-0.00 axis=1
+plane,22,MS_Z0,n=(0.00 0.00 1.00) d=0.00 axis=2
+plane,23,MS_Y4500,n=(0.00 1.00 0.00) d=4500.00 axis=1
+plane,24,MS_Y-4500,n=(0.00 1.00 0.00) d=-4500.00 axis=1
+plane,25,MS_Y9000,n=(0.00 1.00 0.00) d=9000.00 axis=1
+plane,26,MS_Y-9000,n=(0.00 1.00 0.00) d=-9000.00 axis=1
+plane,27,MS_Y13500,n=(0.00 1.00 0.00) d=13500.00 axis=1
+plane,28,MS_Y-13500,n=(0.00 1.00 0.00) d=-13500.00 axis=1
+plane,29,MS_Z9600,n=(0.00 0.00 1.00) d=9600.00 axis=2
+plane,30,MS_Z14100,n=(0.00 0.00 1.00) d=14100.00 axis=2
+plane,31,MS_Z18600,n=(0.00 0.00 1.00) d=18600.00 axis=2
+plane,32,MS_Y-18900,n=(0.00 1.00 0.00) d=-18900.00 axis=1
+plane,33,MS_Y-18000,n=(0.00 1.00 0.00) d=-18000.00 axis=1
+plane,34,MS_Y-17100,n=(0.00 1.00 0.00) d=-17100.00 axis=1
+plane,35,MS_Y-16200,n=(0.00 1.00 0.00) d=-16200.00 axis=1
+plane,36,MS_Y-15300,n=(0.00 1.00 0.00) d=-15300.00 axis=1
+plane,37,MS_Y-14400,n=(0.00 1.00 0.00) d=-14400.00 axis=1
+plane,38,MS_Y-12600,n=(0.00 1.00 0.00) d=-12600.00 axis=1
+plane,39,MS_Y-11700,n=(0.00 1.00 0.00) d=-11700.00 axis=1
+plane,40,MS_Y-10800,n=(0.00 1.00 0.00) d=-10800.00 axis=1
+plane,41,MS_Y-9900,n=(0.00 1.00 0.00) d=-9900.00 axis=1
+plane,42,MS_Y-8100,n=(0.00 1.00 0.00) d=-8100.00 axis=1
+plane,43,MS_Y-7200,n=(0.00 1.00 0.00) d=-7200.00 axis=1
+plane,44,MS_Y-6300,n=(0.00 1.00 0.00) d=-6300.00 axis=1
+plane,45,MS_Y-5400,n=(0.00 1.00 0.00) d=-5400.00 axis=1
+plane,46,MS_Y-3600,n=(0.00 1.00 0.00) d=-3600.00 axis=1
+plane,47,MS_Y-2700,n=(0.00 1.00 0.00) d=-2700.00 axis=1
+plane,48,MS_Y-1800,n=(0.00 1.00 0.00) d=-1800.00 axis=1
+plane,49,MS_Y-900,n=(0.00 1.00 0.00) d=-900.00 axis=1
+plane,50,MS_Y900,n=(0.00 1.00 0.00) d=900.00 axis=1
+plane,51,MS_Y1800,n=(0.00 1.00 0.00) d=1800.00 axis=1
+plane,52,MS_Y2700,n=(0.00 1.00 0.00) d=2700.00 axis=1
+plane,53,MS_Y3600,n=(0.00 1.00 0.00) d=3600.00 axis=1
+plane,54,MS_Y5400,n=(0.00 1.00 0.00) d=5400.00 axis=1
+plane,55,MS_Y6300,n=(0.00 1.00 0.00) d=6300.00 axis=1
+plane,56,MS_Y7200,n=(0.00 1.00 0.00) d=7200.00 axis=1
+plane,57,MS_Y8100,n=(0.00 1.00 0.00) d=8100.00 axis=1
+plane,58,MS_Y9900,n=(0.00 1.00 0.00) d=9900.00 axis=1
+plane,59,MS_Y10800,n=(0.00 1.00 0.00) d=10800.00 axis=1
+plane,60,MS_Y11700,n=(0.00 1.00 0.00) d=11700.00 axis=1
+plane,61,MS_Y12600,n=(0.00 1.00 0.00) d=12600.00 axis=1
+plane,62,MS_Y14400,n=(0.00 1.00 0.00) d=14400.00 axis=1
+plane,63,MS_Y15300,n=(0.00 1.00 0.00) d=15300.00 axis=1
+plane,64,MS_Y16200,n=(0.00 1.00 0.00) d=16200.00 axis=1
+plane,65,MS_Y17100,n=(0.00 1.00 0.00) d=17100.00 axis=1
+plane,66,MS_Y18000,n=(0.00 1.00 0.00) d=18000.00 axis=1
+plane,67,MS_Y18900,n=(0.00 1.00 0.00) d=18900.00 axis=1
+plane,68,MS_Y-21600,n=(0.00 1.00 0.00) d=-21600.00 axis=1
+plane,69,MS_Y-20700,n=(0.00 1.00 0.00) d=-20700.00 axis=1
+plane,70,MS_Y-19800,n=(0.00 1.00 0.00) d=-19800.00 axis=1
+plane,71,MS_Y19800,n=(0.00 1.00 0.00) d=19800.00 axis=1
+plane,72,MS_Y20700,n=(0.00 1.00 0.00) d=20700.00 axis=1
+plane,73,MS_Y21600,n=(0.00 1.00 0.00) d=21600.00 axis=1
+plane,74,MS_P007,n=(0.00 0.95 0.31) d=19253.94 axis=-1
+plane,75,MS_P008,n=(0.00 0.81 0.59) d=17223.17 axis=-1
+plane,76,MS_P009,n=(0.00 0.59 0.81) d=13506.48 axis=-1
+plane,77,MS_P010,n=(0.00 0.31 0.95) d=8467.68 axis=-1
+plane,78,MS_P011,n=(0.00 0.95 -0.31) d=-19253.94 axis=-1
+plane,79,MS_P012,n=(0.00 0.81 -0.59) d=-17223.17 axis=-1
+plane,80,MS_P013,n=(0.00 0.59 -0.81) d=-13506.48 axis=-1
+plane,81,MS_P014,n=(0.00 0.31 -0.95) d=-8467.68 axis=-1
+plane,82,MS_Z3600,n=(0.00 0.00 1.00) d=3600.00 axis=2
+plane,83,MS_Z4500,n=(0.00 0.00 1.00) d=4500.00 axis=2
+plane,84,MS_Z5400,n=(0.00 0.00 1.00) d=5400.00 axis=2
+plane,85,MS_Z6300,n=(0.00 0.00 1.00) d=6300.00 axis=2
+plane,86,MS_Z7200,n=(0.00 0.00 1.00) d=7200.00 axis=2
+plane,87,MS_Z8100,n=(0.00 0.00 1.00) d=8100.00 axis=2
+plane,88,MS_Z9000,n=(0.00 0.00 1.00) d=9000.00 axis=2
+plane,89,MS_Z9900,n=(0.00 0.00 1.00) d=9900.00 axis=2
+plane,90,MS_Z10800,n=(0.00 0.00 1.00) d=10800.00 axis=2
+plane,91,MS_Z11700,n=(0.00 0.00 1.00) d=11700.00 axis=2
+plane,92,MS_Z12600,n=(0.00 0.00 1.00) d=12600.00 axis=2
+plane,93,MS_Z13500,n=(0.00 0.00 1.00) d=13500.00 axis=2
+plane,94,MS_Z14400,n=(0.00 0.00 1.00) d=14400.00 axis=2
+plane,95,MS_Z15300,n=(0.00 0.00 1.00) d=15300.00 axis=2
+plane,96,MS_Z16200,n=(0.00 0.00 1.00) d=16200.00 axis=2
+plane,97,MS_Z17100,n=(0.00 0.00 1.00) d=17100.00 axis=2
+plane,98,MS_Z18000,n=(0.00 0.00 1.00) d=18000.00 axis=2
+plane,99,MS_Z18900,n=(0.00 0.00 1.00) d=18900.00 axis=2
+plane,100,MS_Z19800,n=(0.00 0.00 1.00) d=19800.00 axis=2
+plane,101,MS_Z20700,n=(0.00 0.00 1.00) d=20700.00 axis=2
+plane,102,MS_P015,n=(0.00 0.71 0.71) d=14476.45 axis=-1
+plane,103,MS_P016,n=(0.00 0.71 0.71) d=15376.45 axis=-1
+plane,104,MS_P017,n=(0.00 0.71 0.71) d=16276.45 axis=-1
+plane,105,MS_P018,n=(0.00 0.71 0.71) d=17176.45 axis=-1
+plane,106,MS_P019,n=(0.00 0.71 -0.71) d=-14476.45 axis=-1
+plane,107,MS_P020,n=(0.00 0.71 -0.71) d=-15376.45 axis=-1
+plane,108,MS_P021,n=(0.00 0.71 -0.71) d=-16276.45 axis=-1
+plane,109,MS_P022,n=(0.00 0.71 -0.71) d=-17176.45 axis=-1
+plane,110,MS_Z2700,n=(0.00 0.00 1.00) d=2700.00 axis=2
+plane,111,MS_FR125,n=(1.00 0.00 0.00) d=112500.00 axis=0
+plane,112,MS_FR130,n=(1.00 0.00 0.00) d=117000.00 axis=0
+plane,113,MS_FR135,n=(1.00 0.00 0.00) d=121500.00 axis=0
+plane,114,MS_FR140,n=(1.00 0.00 0.00) d=126000.00 axis=0
+plane,115,MS_FR145,n=(1.00 0.00 0.00) d=130500.00 axis=0
+plane,116,MS_Z18992,n=(0.00 0.00 1.00) d=18992.25 axis=2
+plane,117,MS_X112400,n=(1.00 0.00 0.00) d=112400.00 axis=0
+plane,118,MS_X112600,n=(1.00 0.00 0.00) d=112600.00 axis=0
+plane,119,MS_X116900,n=(1.00 0.00 0.00) d=116900.00 axis=0
+plane,120,MS_X117100,n=(1.00 0.00 0.00) d=117100.00 axis=0
+plane,121,MS_X121400,n=(1.00 0.00 0.00) d=121400.00 axis=0
+plane,122,MS_X121600,n=(1.00 0.00 0.00) d=121600.00 axis=0
+plane,123,MS_X125900,n=(1.00 0.00 0.00) d=125900.00 axis=0
+plane,124,MS_X126100,n=(1.00 0.00 0.00) d=126100.00 axis=0
+plane,125,MS_X130400,n=(1.00 0.00 0.00) d=130400.00 axis=0
+plane,126,MS_X130600,n=(1.00 0.00 0.00) d=130600.00 axis=0
+cylinder,0,MS_BLG-P_CYL,c=(121500.00 19400.00 2600.00) r=2600.00 len=11750.00+11750.00
+cylinder,1,MS_BLG-S_CYL,c=(121500.00 -19400.00 2600.00) r=2600.00 len=11750.00+11750.00
+contour,0,MS_TW-FR125-P_C,points=19
+contour,1,MS_TW-FR125-P_MH01_C,points=20
+contour,2,MS_TW-FR125-P_MH02_C,points=20
+contour,3,MS_TW-FR125-P_MH03_C,points=20
+contour,4,MS_TW-FR125-P_MH04_C,points=20
+contour,5,MS_TW-FR125-P_MH05_C,points=20
+contour,6,MS_TW-FR125-P_MH06_C,points=20
+contour,7,MS_TW-FR125-P_MH07_C,points=20
+contour,8,MS_TW-FR125-P_MH08_C,points=20
+contour,9,MS_TW-FR125-S_C,points=19
+contour,10,MS_TW-FR125-S_MH01_C,points=20
+contour,11,MS_TW-FR125-S_MH02_C,points=20
+contour,12,MS_TW-FR125-S_MH03_C,points=20
+contour,13,MS_TW-FR125-S_MH04_C,points=20
+contour,14,MS_TW-FR125-S_MH05_C,points=20
+contour,15,MS_TW-FR125-S_MH06_C,points=20
+contour,16,MS_TW-FR125-S_MH07_C,points=20
+contour,17,MS_TW-FR125-S_MH08_C,points=20
+contour,18,MS_TW-FR130-P_C,points=19
+contour,19,MS_TW-FR130-P_MH01_C,points=20
+contour,20,MS_TW-FR130-P_MH02_C,points=20
+contour,21,MS_TW-FR130-P_MH03_C,points=20
+contour,22,MS_TW-FR130-P_MH04_C,points=20
+contour,23,MS_TW-FR130-P_MH05_C,points=20
+contour,24,MS_TW-FR130-P_MH06_C,points=20
+contour,25,MS_TW-FR130-P_MH07_C,points=20
+contour,26,MS_TW-FR130-P_MH08_C,points=20
+contour,27,MS_TW-FR130-S_C,points=19
+contour,28,MS_TW-FR130-S_MH01_C,points=20
+contour,29,MS_TW-FR130-S_MH02_C,points=20
+contour,30,MS_TW-FR130-S_MH03_C,points=20
+contour,31,MS_TW-FR130-S_MH04_C,points=20
+contour,32,MS_TW-FR130-S_MH05_C,points=20
+contour,33,MS_TW-FR130-S_MH06_C,points=20
+contour,34,MS_TW-FR130-S_MH07_C,points=20
+contour,35,MS_TW-FR130-S_MH08_C,points=20
+contour,36,MS_TW-FR135-P_C,points=19
+contour,37,MS_TW-FR135-P_MH01_C,points=20
+contour,38,MS_TW-FR135-P_MH02_C,points=20
+contour,39,MS_TW-FR135-P_MH03_C,points=20
+contour,40,MS_TW-FR135-P_MH04_C,points=20
+contour,41,MS_TW-FR135-P_MH05_C,points=20
+contour,42,MS_TW-FR135-P_MH06_C,points=20
+contour,43,MS_TW-FR135-P_MH07_C,points=20
+contour,44,MS_TW-FR135-P_MH08_C,points=20
+contour,45,MS_TW-FR135-S_C,points=19
+contour,46,MS_TW-FR135-S_MH01_C,points=20
+contour,47,MS_TW-FR135-S_MH02_C,points=20
+contour,48,MS_TW-FR135-S_MH03_C,points=20
+contour,49,MS_TW-FR135-S_MH04_C,points=20
+contour,50,MS_TW-FR135-S_MH05_C,points=20
+contour,51,MS_TW-FR135-S_MH06_C,points=20
+contour,52,MS_TW-FR135-S_MH07_C,points=20
+contour,53,MS_TW-FR135-S_MH08_C,points=20
+contour,54,MS_TW-FR140-P_C,points=19
+contour,55,MS_TW-FR140-P_MH01_C,points=20
+contour,56,MS_TW-FR140-P_MH02_C,points=20
+contour,57,MS_TW-FR140-P_MH03_C,points=20
+contour,58,MS_TW-FR140-P_MH04_C,points=20
+contour,59,MS_TW-FR140-P_MH05_C,points=20
+contour,60,MS_TW-FR140-P_MH06_C,points=20
+contour,61,MS_TW-FR140-P_MH07_C,points=20
+contour,62,MS_TW-FR140-P_MH08_C,points=20
+contour,63,MS_TW-FR140-S_C,points=19
+contour,64,MS_TW-FR140-S_MH01_C,points=20
+contour,65,MS_TW-FR140-S_MH02_C,points=20
+contour,66,MS_TW-FR140-S_MH03_C,points=20
+contour,67,MS_TW-FR140-S_MH04_C,points=20
+contour,68,MS_TW-FR140-S_MH05_C,points=20
+contour,69,MS_TW-FR140-S_MH06_C,points=20
+contour,70,MS_TW-FR140-S_MH07_C,points=20
+contour,71,MS_TW-FR140-S_MH08_C,points=20
+contour,72,MS_TW-FR145-P_C,points=19
+contour,73,MS_TW-FR145-P_MH01_C,points=20
+contour,74,MS_TW-FR145-P_MH02_C,points=20
+contour,75,MS_TW-FR145-P_MH03_C,points=20
+contour,76,MS_TW-FR145-P_MH04_C,points=20
+contour,77,MS_TW-FR145-P_MH05_C,points=20
+contour,78,MS_TW-FR145-P_MH06_C,points=20
+contour,79,MS_TW-FR145-P_MH07_C,points=20
+contour,80,MS_TW-FR145-P_MH08_C,points=20
+contour,81,MS_TW-FR145-S_C,points=19
+contour,82,MS_TW-FR145-S_MH01_C,points=20
+contour,83,MS_TW-FR145-S_MH02_C,points=20
+contour,84,MS_TW-FR145-S_MH03_C,points=20
+contour,85,MS_TW-FR145-S_MH04_C,points=20
+contour,86,MS_TW-FR145-S_MH05_C,points=20
+contour,87,MS_TW-FR145-S_MH06_C,points=20
+contour,88,MS_TW-FR145-S_MH07_C,points=20
+contour,89,MS_TW-FR145-S_MH08_C,points=20
+contour,90,MS_DT-FR125-W_C,points=4
+contour,91,MS_DT-FR130-W_C,points=4
+contour,92,MS_DT-FR135-W_C,points=4
+contour,93,MS_DT-FR140-W_C,points=4
+contour,94,MS_DT-FR145-W_C,points=4
+panel,0,MS_BOT,long grp=bot t=16.50 mat=AH36 support=MS_Z0 throw=-1 limits=MS_X110250+|MS_X132750-|MS_Y-19400+|MS_Y19400-
+panel,1,MS_BLG-P,long grp=bilge t=16.50 mat=AH36 support=MS_BLG-P_CYL throw=1 limits=MS_X110250+|MS_X132750-|MS_Y19400+|MS_Z2600-
+panel,2,MS_BLG-S,long grp=bilge t=16.50 mat=AH36 support=MS_BLG-S_CYL throw=1 limits=MS_X110250+|MS_X132750-|MS_Y-19400-|MS_Z2600-
+panel,3,MS_SID-P,long grp=side t=13.50 mat=AH32 support=MS_Y22000 throw=1 limits=MS_X110250+|MS_X132750-|MS_Z2600+|MS_Z21000-
+panel,4,MS_SID-S,long grp=side t=13.50 mat=AH32 support=MS_Y-22000 throw=-1 limits=MS_X110250+|MS_X132750-|MS_Z2600+|MS_Z21000-
+panel,5,MS_DCK,long grp=deck t=15.50 mat=AH36 support=MS_Z21000 throw=1 limits=MS_X110250+|MS_X132750-|MS_Y-22000+|MS_Y22000-
+panel,6,MS_IB,long grp=ib t=15.50 mat=AH32 support=MS_Z2300 throw=1 limits=MS_X110250+|MS_X132750-|MS_Y-16900+|MS_Y16900-
+panel,7,MS_HOP-P,long grp=hop t=13.00 mat=AH32 support=MS_P001 throw=-1 limits=MS_X110250+|MS_X132750-|MS_P002+|MS_P003-
+panel,8,MS_HOP-S,long grp=hop t=13.00 mat=AH32 support=MS_P004 throw=1 limits=MS_X110250+|MS_X132750-|MS_P005-|MS_P006+
+panel,9,MS_INS-P,long grp=is t=12.50 mat=AH32 support=MS_Y19700 throw=-1 limits=MS_X110250+|MS_X132750-|MS_Z5100+|MS_Z21000-
+panel,10,MS_INS-S,long grp=is t=12.50 mat=AH32 support=MS_Y-19700 throw=1 limits=MS_X110250+|MS_X132750-|MS_Z5100+|MS_Z21000-
+panel,11,MS_LBH,long grp=lb t=12.00 mat=AH32 support=MS_Y0 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z2300+|MS_Z21000-
+panel,12,MS_GIR-CL,long grp=gir t=12.50 mat=AH32 support=MS_Y0 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z0+|MS_Z2300-
+panel,13,MS_GIR-1-P,long grp=gir t=12.50 mat=AH32 support=MS_Y4500 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z0+|MS_Z2300-
+panel,14,MS_GIR-1-S,long grp=gir t=12.50 mat=AH32 support=MS_Y-4500 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z0+|MS_Z2300-
+panel,15,MS_GIR-2-P,long grp=gir t=12.50 mat=AH32 support=MS_Y9000 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z0+|MS_Z2300-
+panel,16,MS_GIR-2-S,long grp=gir t=12.50 mat=AH32 support=MS_Y-9000 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z0+|MS_Z2300-
+panel,17,MS_GIR-3-P,long grp=gir t=12.50 mat=AH32 support=MS_Y13500 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z0+|MS_Z2300-
+panel,18,MS_GIR-3-S,long grp=gir t=12.50 mat=AH32 support=MS_Y-13500 throw=centre limits=MS_X110250+|MS_X132750-|MS_Z0+|MS_Z2300-
+panel,19,MS_STR-1-P,long grp=str t=11.00 mat=AH32 support=MS_Z9600 throw=centre limits=MS_X110250+|MS_X132750-|MS_Y19700+|MS_Y22000-
+panel,20,MS_STR-1-S,long grp=str t=11.00 mat=AH32 support=MS_Z9600 throw=centre limits=MS_X110250+|MS_X132750-|MS_Y-19700-|MS_Y-22000+
+panel,21,MS_STR-2-P,long grp=str t=11.00 mat=AH32 support=MS_Z14100 throw=centre limits=MS_X110250+|MS_X132750-|MS_Y19700+|MS_Y22000-
+panel,22,MS_STR-2-S,long grp=str t=11.00 mat=AH32 support=MS_Z14100 throw=centre limits=MS_X110250+|MS_X132750-|MS_Y-19700-|MS_Y-22000+
+panel,23,MS_STR-3-P,long grp=str t=11.00 mat=AH32 support=MS_Z18600 throw=centre limits=MS_X110250+|MS_X132750-|MS_Y19700+|MS_Y22000-
+panel,24,MS_STR-3-S,long grp=str t=11.00 mat=AH32 support=MS_Z18600 throw=centre limits=MS_X110250+|MS_X132750-|MS_Y-19700-|MS_Y-22000+
+panel,25,MS_TW-FR125-P,trans grp=web t=11.00 mat=AH32 support=MS_FR125 throw=centre limits=contour:MS_TW-FR125-P_C
+panel,26,MS_TW-FR125-S,trans grp=web t=11.00 mat=AH32 support=MS_FR125 throw=centre limits=contour:MS_TW-FR125-S_C
+panel,27,MS_TW-FR130-P,trans grp=web t=11.00 mat=AH32 support=MS_FR130 throw=centre limits=contour:MS_TW-FR130-P_C
+panel,28,MS_TW-FR130-S,trans grp=web t=11.00 mat=AH32 support=MS_FR130 throw=centre limits=contour:MS_TW-FR130-S_C
+panel,29,MS_TW-FR135-P,trans grp=web t=11.00 mat=AH32 support=MS_FR135 throw=centre limits=contour:MS_TW-FR135-P_C
+panel,30,MS_TW-FR135-S,trans grp=web t=11.00 mat=AH32 support=MS_FR135 throw=centre limits=contour:MS_TW-FR135-S_C
+panel,31,MS_TW-FR140-P,trans grp=web t=11.00 mat=AH32 support=MS_FR140 throw=centre limits=contour:MS_TW-FR140-P_C
+panel,32,MS_TW-FR140-S,trans grp=web t=11.00 mat=AH32 support=MS_FR140 throw=centre limits=contour:MS_TW-FR140-S_C
+panel,33,MS_TW-FR145-P,trans grp=web t=11.00 mat=AH32 support=MS_FR145 throw=centre limits=contour:MS_TW-FR145-P_C
+panel,34,MS_TW-FR145-S,trans grp=web t=11.00 mat=AH32 support=MS_FR145 throw=centre limits=contour:MS_TW-FR145-S_C
+panel,35,MS_DT-FR125-W,trans grp=web t=11.00 mat=AH32 support=MS_FR125 throw=centre limits=contour:MS_DT-FR125-W_C
+panel,36,MS_DT-FR125-F,flange grp=web t=20.00 mat=AH32 support=MS_Z18992 throw=1 limits=MS_X112400+|MS_X112600-|MS_Y-19700+|MS_Y19700-
+panel,37,MS_DT-FR130-W,trans grp=web t=11.00 mat=AH32 support=MS_FR130 throw=centre limits=contour:MS_DT-FR130-W_C
+panel,38,MS_DT-FR130-F,flange grp=web t=20.00 mat=AH32 support=MS_Z18992 throw=1 limits=MS_X116900+|MS_X117100-|MS_Y-19700+|MS_Y19700-
+panel,39,MS_DT-FR135-W,trans grp=web t=11.00 mat=AH32 support=MS_FR135 throw=centre limits=contour:MS_DT-FR135-W_C
+panel,40,MS_DT-FR135-F,flange grp=web t=20.00 mat=AH32 support=MS_Z18992 throw=1 limits=MS_X121400+|MS_X121600-|MS_Y-19700+|MS_Y19700-
+panel,41,MS_DT-FR140-W,trans grp=web t=11.00 mat=AH32 support=MS_FR140 throw=centre limits=contour:MS_DT-FR140-W_C
+panel,42,MS_DT-FR140-F,flange grp=web t=20.00 mat=AH32 support=MS_Z18992 throw=1 limits=MS_X125900+|MS_X126100-|MS_Y-19700+|MS_Y19700-
+panel,43,MS_DT-FR145-W,trans grp=web t=11.00 mat=AH32 support=MS_FR145 throw=centre limits=contour:MS_DT-FR145-W_C
+panel,44,MS_DT-FR145-F,flange grp=web t=20.00 mat=AH32 support=MS_Z18992 throw=1 limits=MS_X130400+|MS_X130600-|MS_Y-19700+|MS_Y19700-
+stiffener,0,MS_L-BOT-01,long panel=MS_BOT second=MS_Y-18900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,1,MS_L-BOT-02,long panel=MS_BOT second=MS_Y-18000 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,2,MS_L-BOT-03,long panel=MS_BOT second=MS_Y-17100 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,3,MS_L-BOT-04,long panel=MS_BOT second=MS_Y-16200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,4,MS_L-BOT-05,long panel=MS_BOT second=MS_Y-15300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,5,MS_L-BOT-06,long panel=MS_BOT second=MS_Y-14400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,6,MS_L-BOT-07,long panel=MS_BOT second=MS_Y-12600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,7,MS_L-BOT-08,long panel=MS_BOT second=MS_Y-11700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,8,MS_L-BOT-09,long panel=MS_BOT second=MS_Y-10800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,9,MS_L-BOT-10,long panel=MS_BOT second=MS_Y-9900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,10,MS_L-BOT-11,long panel=MS_BOT second=MS_Y-8100 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,11,MS_L-BOT-12,long panel=MS_BOT second=MS_Y-7200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,12,MS_L-BOT-13,long panel=MS_BOT second=MS_Y-6300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,13,MS_L-BOT-14,long panel=MS_BOT second=MS_Y-5400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,14,MS_L-BOT-15,long panel=MS_BOT second=MS_Y-3600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,15,MS_L-BOT-16,long panel=MS_BOT second=MS_Y-2700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,16,MS_L-BOT-17,long panel=MS_BOT second=MS_Y-1800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,17,MS_L-BOT-18,long panel=MS_BOT second=MS_Y-900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,18,MS_L-BOT-19,long panel=MS_BOT second=MS_Y900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,19,MS_L-BOT-20,long panel=MS_BOT second=MS_Y1800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,20,MS_L-BOT-21,long panel=MS_BOT second=MS_Y2700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,21,MS_L-BOT-22,long panel=MS_BOT second=MS_Y3600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,22,MS_L-BOT-23,long panel=MS_BOT second=MS_Y5400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,23,MS_L-BOT-24,long panel=MS_BOT second=MS_Y6300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,24,MS_L-BOT-25,long panel=MS_BOT second=MS_Y7200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,25,MS_L-BOT-26,long panel=MS_BOT second=MS_Y8100 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,26,MS_L-BOT-27,long panel=MS_BOT second=MS_Y9900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,27,MS_L-BOT-28,long panel=MS_BOT second=MS_Y10800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,28,MS_L-BOT-29,long panel=MS_BOT second=MS_Y11700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,29,MS_L-BOT-30,long panel=MS_BOT second=MS_Y12600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,30,MS_L-BOT-31,long panel=MS_BOT second=MS_Y14400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,31,MS_L-BOT-32,long panel=MS_BOT second=MS_Y15300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,32,MS_L-BOT-33,long panel=MS_BOT second=MS_Y16200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,33,MS_L-BOT-34,long panel=MS_BOT second=MS_Y17100 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,34,MS_L-BOT-35,long panel=MS_BOT second=MS_Y18000 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,35,MS_L-BOT-36,long panel=MS_BOT second=MS_Y18900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,36,MS_L-IB-01,long panel=MS_IB second=MS_Y-16200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,37,MS_L-IB-02,long panel=MS_IB second=MS_Y-15300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,38,MS_L-IB-03,long panel=MS_IB second=MS_Y-14400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,39,MS_L-IB-04,long panel=MS_IB second=MS_Y-12600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,40,MS_L-IB-05,long panel=MS_IB second=MS_Y-11700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,41,MS_L-IB-06,long panel=MS_IB second=MS_Y-10800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,42,MS_L-IB-07,long panel=MS_IB second=MS_Y-9900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,43,MS_L-IB-08,long panel=MS_IB second=MS_Y-8100 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,44,MS_L-IB-09,long panel=MS_IB second=MS_Y-7200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,45,MS_L-IB-10,long panel=MS_IB second=MS_Y-6300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,46,MS_L-IB-11,long panel=MS_IB second=MS_Y-5400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,47,MS_L-IB-12,long panel=MS_IB second=MS_Y-3600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,48,MS_L-IB-13,long panel=MS_IB second=MS_Y-2700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,49,MS_L-IB-14,long panel=MS_IB second=MS_Y-1800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,50,MS_L-IB-15,long panel=MS_IB second=MS_Y-900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,51,MS_L-IB-16,long panel=MS_IB second=MS_Y900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,52,MS_L-IB-17,long panel=MS_IB second=MS_Y1800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,53,MS_L-IB-18,long panel=MS_IB second=MS_Y2700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,54,MS_L-IB-19,long panel=MS_IB second=MS_Y3600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,55,MS_L-IB-20,long panel=MS_IB second=MS_Y5400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,56,MS_L-IB-21,long panel=MS_IB second=MS_Y6300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,57,MS_L-IB-22,long panel=MS_IB second=MS_Y7200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,58,MS_L-IB-23,long panel=MS_IB second=MS_Y8100 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,59,MS_L-IB-24,long panel=MS_IB second=MS_Y9900 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,60,MS_L-IB-25,long panel=MS_IB second=MS_Y10800 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,61,MS_L-IB-26,long panel=MS_IB second=MS_Y11700 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,62,MS_L-IB-27,long panel=MS_IB second=MS_Y12600 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,63,MS_L-IB-28,long panel=MS_IB second=MS_Y14400 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,64,MS_L-IB-29,long panel=MS_IB second=MS_Y15300 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,65,MS_L-IB-30,long panel=MS_IB second=MS_Y16200 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,66,MS_L-DCK-01,long panel=MS_DCK second=MS_Y-21600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,67,MS_L-DCK-02,long panel=MS_DCK second=MS_Y-20700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,68,MS_L-DCK-03,long panel=MS_DCK second=MS_Y-19800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,69,MS_L-DCK-04,long panel=MS_DCK second=MS_Y-18900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,70,MS_L-DCK-05,long panel=MS_DCK second=MS_Y-18000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,71,MS_L-DCK-06,long panel=MS_DCK second=MS_Y-17100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,72,MS_L-DCK-07,long panel=MS_DCK second=MS_Y-16200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,73,MS_L-DCK-08,long panel=MS_DCK second=MS_Y-15300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,74,MS_L-DCK-09,long panel=MS_DCK second=MS_Y-14400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,75,MS_L-DCK-10,long panel=MS_DCK second=MS_Y-13500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,76,MS_L-DCK-11,long panel=MS_DCK second=MS_Y-12600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,77,MS_L-DCK-12,long panel=MS_DCK second=MS_Y-11700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,78,MS_L-DCK-13,long panel=MS_DCK second=MS_Y-10800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,79,MS_L-DCK-14,long panel=MS_DCK second=MS_Y-9900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,80,MS_L-DCK-15,long panel=MS_DCK second=MS_Y-9000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,81,MS_L-DCK-16,long panel=MS_DCK second=MS_Y-8100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,82,MS_L-DCK-17,long panel=MS_DCK second=MS_Y-7200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,83,MS_L-DCK-18,long panel=MS_DCK second=MS_Y-6300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,84,MS_L-DCK-19,long panel=MS_DCK second=MS_Y-5400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,85,MS_L-DCK-20,long panel=MS_DCK second=MS_Y-4500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,86,MS_L-DCK-21,long panel=MS_DCK second=MS_Y-3600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,87,MS_L-DCK-22,long panel=MS_DCK second=MS_Y-2700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,88,MS_L-DCK-23,long panel=MS_DCK second=MS_Y-1800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,89,MS_L-DCK-24,long panel=MS_DCK second=MS_Y-900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Yp
+stiffener,90,MS_L-DCK-25,long panel=MS_DCK second=MS_Y900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,91,MS_L-DCK-26,long panel=MS_DCK second=MS_Y1800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,92,MS_L-DCK-27,long panel=MS_DCK second=MS_Y2700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,93,MS_L-DCK-28,long panel=MS_DCK second=MS_Y3600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,94,MS_L-DCK-29,long panel=MS_DCK second=MS_Y4500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,95,MS_L-DCK-30,long panel=MS_DCK second=MS_Y5400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,96,MS_L-DCK-31,long panel=MS_DCK second=MS_Y6300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,97,MS_L-DCK-32,long panel=MS_DCK second=MS_Y7200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,98,MS_L-DCK-33,long panel=MS_DCK second=MS_Y8100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,99,MS_L-DCK-34,long panel=MS_DCK second=MS_Y9000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,100,MS_L-DCK-35,long panel=MS_DCK second=MS_Y9900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,101,MS_L-DCK-36,long panel=MS_DCK second=MS_Y10800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,102,MS_L-DCK-37,long panel=MS_DCK second=MS_Y11700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,103,MS_L-DCK-38,long panel=MS_DCK second=MS_Y12600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,104,MS_L-DCK-39,long panel=MS_DCK second=MS_Y13500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,105,MS_L-DCK-40,long panel=MS_DCK second=MS_Y14400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,106,MS_L-DCK-41,long panel=MS_DCK second=MS_Y15300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,107,MS_L-DCK-42,long panel=MS_DCK second=MS_Y16200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,108,MS_L-DCK-43,long panel=MS_DCK second=MS_Y17100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,109,MS_L-DCK-44,long panel=MS_DCK second=MS_Y18000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,110,MS_L-DCK-45,long panel=MS_DCK second=MS_Y18900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,111,MS_L-DCK-46,long panel=MS_DCK second=MS_Y19800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,112,MS_L-DCK-47,long panel=MS_DCK second=MS_Y20700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,113,MS_L-DCK-48,long panel=MS_DCK second=MS_Y21600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Zm flange=Ym
+stiffener,114,MS_L-BLG-P-01,long panel=MS_BLG-P second=MS_P007 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,115,MS_L-BLG-P-02,long panel=MS_BLG-P second=MS_P008 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,116,MS_L-BLG-P-03,long panel=MS_BLG-P second=MS_P009 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Ym flange=-
+stiffener,117,MS_L-BLG-P-04,long panel=MS_BLG-P second=MS_P010 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Ym flange=-
+stiffener,118,MS_L-BLG-S-01,long panel=MS_BLG-S second=MS_P011 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,119,MS_L-BLG-S-02,long panel=MS_BLG-S second=MS_P012 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zp flange=-
+stiffener,120,MS_L-BLG-S-03,long panel=MS_BLG-S second=MS_P013 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Yp flange=-
+stiffener,121,MS_L-BLG-S-04,long panel=MS_BLG-S second=MS_P014 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Yp flange=-
+stiffener,122,MS_L-SID-P-01,long panel=MS_SID-P second=MS_Z3600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,123,MS_L-SID-P-02,long panel=MS_SID-P second=MS_Z4500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,124,MS_L-SID-P-03,long panel=MS_SID-P second=MS_Z5400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,125,MS_L-SID-P-04,long panel=MS_SID-P second=MS_Z6300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,126,MS_L-SID-P-05,long panel=MS_SID-P second=MS_Z7200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,127,MS_L-SID-P-06,long panel=MS_SID-P second=MS_Z8100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,128,MS_L-SID-P-07,long panel=MS_SID-P second=MS_Z9000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,129,MS_L-SID-P-08,long panel=MS_SID-P second=MS_Z9900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,130,MS_L-SID-P-09,long panel=MS_SID-P second=MS_Z10800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,131,MS_L-SID-P-10,long panel=MS_SID-P second=MS_Z11700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,132,MS_L-SID-P-11,long panel=MS_SID-P second=MS_Z12600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,133,MS_L-SID-P-12,long panel=MS_SID-P second=MS_Z13500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,134,MS_L-SID-P-13,long panel=MS_SID-P second=MS_Z14400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,135,MS_L-SID-P-14,long panel=MS_SID-P second=MS_Z15300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,136,MS_L-SID-P-15,long panel=MS_SID-P second=MS_Z16200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,137,MS_L-SID-P-16,long panel=MS_SID-P second=MS_Z17100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,138,MS_L-SID-P-17,long panel=MS_SID-P second=MS_Z18000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,139,MS_L-SID-P-18,long panel=MS_SID-P second=MS_Z18900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,140,MS_L-SID-P-19,long panel=MS_SID-P second=MS_Z19800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,141,MS_L-SID-P-20,long panel=MS_SID-P second=MS_Z20700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,142,MS_L-SID-S-01,long panel=MS_SID-S second=MS_Z3600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,143,MS_L-SID-S-02,long panel=MS_SID-S second=MS_Z4500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,144,MS_L-SID-S-03,long panel=MS_SID-S second=MS_Z5400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,145,MS_L-SID-S-04,long panel=MS_SID-S second=MS_Z6300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,146,MS_L-SID-S-05,long panel=MS_SID-S second=MS_Z7200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,147,MS_L-SID-S-06,long panel=MS_SID-S second=MS_Z8100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,148,MS_L-SID-S-07,long panel=MS_SID-S second=MS_Z9000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,149,MS_L-SID-S-08,long panel=MS_SID-S second=MS_Z9900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,150,MS_L-SID-S-09,long panel=MS_SID-S second=MS_Z10800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,151,MS_L-SID-S-10,long panel=MS_SID-S second=MS_Z11700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,152,MS_L-SID-S-11,long panel=MS_SID-S second=MS_Z12600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,153,MS_L-SID-S-12,long panel=MS_SID-S second=MS_Z13500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,154,MS_L-SID-S-13,long panel=MS_SID-S second=MS_Z14400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,155,MS_L-SID-S-14,long panel=MS_SID-S second=MS_Z15300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,156,MS_L-SID-S-15,long panel=MS_SID-S second=MS_Z16200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,157,MS_L-SID-S-16,long panel=MS_SID-S second=MS_Z17100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,158,MS_L-SID-S-17,long panel=MS_SID-S second=MS_Z18000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,159,MS_L-SID-S-18,long panel=MS_SID-S second=MS_Z18900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,160,MS_L-SID-S-19,long panel=MS_SID-S second=MS_Z19800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,161,MS_L-SID-S-20,long panel=MS_SID-S second=MS_Z20700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,162,MS_L-INS-P-01,long panel=MS_INS-P second=MS_Z5400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,163,MS_L-INS-P-02,long panel=MS_INS-P second=MS_Z6300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,164,MS_L-INS-P-03,long panel=MS_INS-P second=MS_Z7200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,165,MS_L-INS-P-04,long panel=MS_INS-P second=MS_Z8100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,166,MS_L-INS-P-05,long panel=MS_INS-P second=MS_Z9000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,167,MS_L-INS-P-06,long panel=MS_INS-P second=MS_Z9900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,168,MS_L-INS-P-07,long panel=MS_INS-P second=MS_Z10800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,169,MS_L-INS-P-08,long panel=MS_INS-P second=MS_Z11700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,170,MS_L-INS-P-09,long panel=MS_INS-P second=MS_Z12600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,171,MS_L-INS-P-10,long panel=MS_INS-P second=MS_Z13500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,172,MS_L-INS-P-11,long panel=MS_INS-P second=MS_Z14400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,173,MS_L-INS-P-12,long panel=MS_INS-P second=MS_Z15300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,174,MS_L-INS-P-13,long panel=MS_INS-P second=MS_Z16200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,175,MS_L-INS-P-14,long panel=MS_INS-P second=MS_Z17100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,176,MS_L-INS-P-15,long panel=MS_INS-P second=MS_Z18000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,177,MS_L-INS-P-16,long panel=MS_INS-P second=MS_Z18900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,178,MS_L-INS-P-17,long panel=MS_INS-P second=MS_Z19800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,179,MS_L-INS-P-18,long panel=MS_INS-P second=MS_Z20700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,180,MS_L-INS-S-01,long panel=MS_INS-S second=MS_Z5400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,181,MS_L-INS-S-02,long panel=MS_INS-S second=MS_Z6300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,182,MS_L-INS-S-03,long panel=MS_INS-S second=MS_Z7200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,183,MS_L-INS-S-04,long panel=MS_INS-S second=MS_Z8100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,184,MS_L-INS-S-05,long panel=MS_INS-S second=MS_Z9000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,185,MS_L-INS-S-06,long panel=MS_INS-S second=MS_Z9900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,186,MS_L-INS-S-07,long panel=MS_INS-S second=MS_Z10800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,187,MS_L-INS-S-08,long panel=MS_INS-S second=MS_Z11700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,188,MS_L-INS-S-09,long panel=MS_INS-S second=MS_Z12600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,189,MS_L-INS-S-10,long panel=MS_INS-S second=MS_Z13500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,190,MS_L-INS-S-11,long panel=MS_INS-S second=MS_Z14400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,191,MS_L-INS-S-12,long panel=MS_INS-S second=MS_Z15300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,192,MS_L-INS-S-13,long panel=MS_INS-S second=MS_Z16200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,193,MS_L-INS-S-14,long panel=MS_INS-S second=MS_Z17100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,194,MS_L-INS-S-15,long panel=MS_INS-S second=MS_Z18000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,195,MS_L-INS-S-16,long panel=MS_INS-S second=MS_Z18900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,196,MS_L-INS-S-17,long panel=MS_INS-S second=MS_Z19800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,197,MS_L-INS-S-18,long panel=MS_INS-S second=MS_Z20700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Ym flange=Zm
+stiffener,198,MS_L-HOP-P-01,long panel=MS_HOP-P second=MS_P015 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,199,MS_L-HOP-P-02,long panel=MS_HOP-P second=MS_P016 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,200,MS_L-HOP-P-03,long panel=MS_HOP-P second=MS_P017 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,201,MS_L-HOP-P-04,long panel=MS_HOP-P second=MS_P018 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,202,MS_L-HOP-S-01,long panel=MS_HOP-S second=MS_P019 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,203,MS_L-HOP-S-02,long panel=MS_HOP-S second=MS_P020 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,204,MS_L-HOP-S-03,long panel=MS_HOP-S second=MS_P021 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,205,MS_L-HOP-S-04,long panel=MS_HOP-S second=MS_P022 limits=MS_X110250|MS_X132750 section=T450x12+150x20 web=Zm flange=-
+stiffener,206,MS_L-LBH-01,long panel=MS_LBH second=MS_Z2700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,207,MS_L-LBH-02,long panel=MS_LBH second=MS_Z3600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,208,MS_L-LBH-03,long panel=MS_LBH second=MS_Z4500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,209,MS_L-LBH-04,long panel=MS_LBH second=MS_Z5400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,210,MS_L-LBH-05,long panel=MS_LBH second=MS_Z6300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,211,MS_L-LBH-06,long panel=MS_LBH second=MS_Z7200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,212,MS_L-LBH-07,long panel=MS_LBH second=MS_Z8100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,213,MS_L-LBH-08,long panel=MS_LBH second=MS_Z9000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,214,MS_L-LBH-09,long panel=MS_LBH second=MS_Z9900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,215,MS_L-LBH-10,long panel=MS_LBH second=MS_Z10800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,216,MS_L-LBH-11,long panel=MS_LBH second=MS_Z11700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,217,MS_L-LBH-12,long panel=MS_LBH second=MS_Z12600 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,218,MS_L-LBH-13,long panel=MS_LBH second=MS_Z13500 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,219,MS_L-LBH-14,long panel=MS_LBH second=MS_Z14400 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,220,MS_L-LBH-15,long panel=MS_LBH second=MS_Z15300 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,221,MS_L-LBH-16,long panel=MS_LBH second=MS_Z16200 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,222,MS_L-LBH-17,long panel=MS_LBH second=MS_Z17100 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,223,MS_L-LBH-18,long panel=MS_LBH second=MS_Z18000 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,224,MS_L-LBH-19,long panel=MS_LBH second=MS_Z18900 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,225,MS_L-LBH-20,long panel=MS_LBH second=MS_Z19800 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+stiffener,226,MS_L-LBH-21,long panel=MS_LBH second=MS_Z20700 limits=MS_X110250|MS_X132750 section=HP430x17 web=Yp flange=Zm
+opening,0,MS_TW-FR125-P_MH01,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH01_C
+opening,1,MS_TW-FR125-P_MH02,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH02_C
+opening,2,MS_TW-FR125-P_MH03,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH03_C
+opening,3,MS_TW-FR125-P_MH04,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH04_C
+opening,4,MS_TW-FR125-P_MH05,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH05_C
+opening,5,MS_TW-FR125-P_MH06,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH06_C
+opening,6,MS_TW-FR125-P_MH07,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH07_C
+opening,7,MS_TW-FR125-P_MH08,panel=MS_TW-FR125-P contour=MS_TW-FR125-P_MH08_C
+opening,8,MS_TW-FR125-S_MH01,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH01_C
+opening,9,MS_TW-FR125-S_MH02,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH02_C
+opening,10,MS_TW-FR125-S_MH03,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH03_C
+opening,11,MS_TW-FR125-S_MH04,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH04_C
+opening,12,MS_TW-FR125-S_MH05,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH05_C
+opening,13,MS_TW-FR125-S_MH06,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH06_C
+opening,14,MS_TW-FR125-S_MH07,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH07_C
+opening,15,MS_TW-FR125-S_MH08,panel=MS_TW-FR125-S contour=MS_TW-FR125-S_MH08_C
+opening,16,MS_TW-FR130-P_MH01,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH01_C
+opening,17,MS_TW-FR130-P_MH02,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH02_C
+opening,18,MS_TW-FR130-P_MH03,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH03_C
+opening,19,MS_TW-FR130-P_MH04,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH04_C
+opening,20,MS_TW-FR130-P_MH05,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH05_C
+opening,21,MS_TW-FR130-P_MH06,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH06_C
+opening,22,MS_TW-FR130-P_MH07,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH07_C
+opening,23,MS_TW-FR130-P_MH08,panel=MS_TW-FR130-P contour=MS_TW-FR130-P_MH08_C
+opening,24,MS_TW-FR130-S_MH01,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH01_C
+opening,25,MS_TW-FR130-S_MH02,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH02_C
+opening,26,MS_TW-FR130-S_MH03,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH03_C
+opening,27,MS_TW-FR130-S_MH04,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH04_C
+opening,28,MS_TW-FR130-S_MH05,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH05_C
+opening,29,MS_TW-FR130-S_MH06,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH06_C
+opening,30,MS_TW-FR130-S_MH07,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH07_C
+opening,31,MS_TW-FR130-S_MH08,panel=MS_TW-FR130-S contour=MS_TW-FR130-S_MH08_C
+opening,32,MS_TW-FR135-P_MH01,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH01_C
+opening,33,MS_TW-FR135-P_MH02,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH02_C
+opening,34,MS_TW-FR135-P_MH03,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH03_C
+opening,35,MS_TW-FR135-P_MH04,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH04_C
+opening,36,MS_TW-FR135-P_MH05,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH05_C
+opening,37,MS_TW-FR135-P_MH06,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH06_C
+opening,38,MS_TW-FR135-P_MH07,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH07_C
+opening,39,MS_TW-FR135-P_MH08,panel=MS_TW-FR135-P contour=MS_TW-FR135-P_MH08_C
+opening,40,MS_TW-FR135-S_MH01,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH01_C
+opening,41,MS_TW-FR135-S_MH02,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH02_C
+opening,42,MS_TW-FR135-S_MH03,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH03_C
+opening,43,MS_TW-FR135-S_MH04,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH04_C
+opening,44,MS_TW-FR135-S_MH05,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH05_C
+opening,45,MS_TW-FR135-S_MH06,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH06_C
+opening,46,MS_TW-FR135-S_MH07,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH07_C
+opening,47,MS_TW-FR135-S_MH08,panel=MS_TW-FR135-S contour=MS_TW-FR135-S_MH08_C
+opening,48,MS_TW-FR140-P_MH01,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH01_C
+opening,49,MS_TW-FR140-P_MH02,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH02_C
+opening,50,MS_TW-FR140-P_MH03,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH03_C
+opening,51,MS_TW-FR140-P_MH04,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH04_C
+opening,52,MS_TW-FR140-P_MH05,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH05_C
+opening,53,MS_TW-FR140-P_MH06,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH06_C
+opening,54,MS_TW-FR140-P_MH07,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH07_C
+opening,55,MS_TW-FR140-P_MH08,panel=MS_TW-FR140-P contour=MS_TW-FR140-P_MH08_C
+opening,56,MS_TW-FR140-S_MH01,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH01_C
+opening,57,MS_TW-FR140-S_MH02,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH02_C
+opening,58,MS_TW-FR140-S_MH03,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH03_C
+opening,59,MS_TW-FR140-S_MH04,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH04_C
+opening,60,MS_TW-FR140-S_MH05,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH05_C
+opening,61,MS_TW-FR140-S_MH06,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH06_C
+opening,62,MS_TW-FR140-S_MH07,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH07_C
+opening,63,MS_TW-FR140-S_MH08,panel=MS_TW-FR140-S contour=MS_TW-FR140-S_MH08_C
+opening,64,MS_TW-FR145-P_MH01,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH01_C
+opening,65,MS_TW-FR145-P_MH02,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH02_C
+opening,66,MS_TW-FR145-P_MH03,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH03_C
+opening,67,MS_TW-FR145-P_MH04,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH04_C
+opening,68,MS_TW-FR145-P_MH05,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH05_C
+opening,69,MS_TW-FR145-P_MH06,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH06_C
+opening,70,MS_TW-FR145-P_MH07,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH07_C
+opening,71,MS_TW-FR145-P_MH08,panel=MS_TW-FR145-P contour=MS_TW-FR145-P_MH08_C
+opening,72,MS_TW-FR145-S_MH01,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH01_C
+opening,73,MS_TW-FR145-S_MH02,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH02_C
+opening,74,MS_TW-FR145-S_MH03,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH03_C
+opening,75,MS_TW-FR145-S_MH04,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH04_C
+opening,76,MS_TW-FR145-S_MH05,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH05_C
+opening,77,MS_TW-FR145-S_MH06,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH06_C
+opening,78,MS_TW-FR145-S_MH07,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH07_C
+opening,79,MS_TW-FR145-S_MH08,panel=MS_TW-FR145-S contour=MS_TW-FR145-S_MH08_C

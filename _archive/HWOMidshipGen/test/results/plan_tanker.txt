@@ -1,0 +1,10 @@
+tanker : plates 25, longitudinals 227, members 10 | Z_deck/Wmin 1.16, Z_bot/Wmin 1.39
+Plan MS: ref planes 127, cylinders 2, contours 95 | panels 45 (long. 25, webs/floors 15, face plates 5) | longitudinals 227, side frames 0 | openings 80
+Deleted (previous, same tag): 0
+Reference planes: 127 OK / 0 failed
+Cylinder + contours: 97 OK / 0 failed
+Panels: 45 OK / 0 failed
+Stiffeners (longitudinals + side frames): 227 OK / 0 failed
+Openings: 80 OK / 0 failed
+Skipped (dependency): 0
+checks: all passed

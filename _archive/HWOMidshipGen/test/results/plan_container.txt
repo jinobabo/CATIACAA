@@ -1,0 +1,10 @@
+container : plates 37, longitudinals 194, members 5 | Z_deck/Wmin 0.62, Z_bot/Wmin 1.10
+Plan MS: ref planes 115, cylinders 2, contours 140 | panels 47 (long. 37, webs/floors 10, face plates 0) | longitudinals 194, side frames 0 | openings 130
+Deleted (previous, same tag): 0
+Reference planes: 115 OK / 0 failed
+Cylinder + contours: 142 OK / 0 failed
+Panels: 47 OK / 0 failed
+Stiffeners (longitudinals + side frames): 194 OK / 0 failed
+Openings: 130 OK / 0 failed
+Skipped (dependency): 0
+checks: all passed

@@ -1,0 +1,3 @@
+HWOMidHeader.HWOMidHdr.Title     = "Midship SFD (parametric)";
+HWOMidHeader.HWOMidHdr.ShortHelp = "Create or regenerate a parametric midship model (SFD panels, longitudinals, webs / floors, openings, side frames)";
+HWOMidHeader.HWOMidHdr.Help      = "Activate the SFD 3D part. Main dimensions -> plate systems, longitudinals, transverse webs / floors with manholes, side frames. Select an object of an existing midship first to edit it. Side files in %HWO_MID_WORKDIR% (else %TEMP%)";
