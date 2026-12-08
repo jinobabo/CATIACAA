@@ -1,0 +1,13 @@
+﻿severity,code,object,message,line
+ERROR,E010,m1,id 중복,54
+ERROR,E011,S:2/WALL,"참조 대상 없음: localRef=""nosuch"" (BarSection)",47
+ERROR,E031,S:2/WALL,단면 정의 없음: nosuch,47
+WARN,W080,PrincipalParticulars,BlockCoefficient = 0 (미입력),
+WARN,W070,Material E,"grade 속성 ""A""이 이름 ""E""과 다름 → 3DX 재질 매핑은 name 기준 권장",51
+WARN,W061,WALL_EMPTY,Panel에 Plate가 없습니다,46
+WARN,W060,(2 / 2 panels),functionType이 UNDEFINED → Panel 분류는 Description으로 합니다,
+WARN,W032,S:2/WALL,Inclination/WebDirection 없음 → 방향 기본값 필요,47
+WARN,W033,S:2/WALL,재질 참조 없음,47
+WARN,W052,O:2/DECK_A,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (RR2000X1000X200),43
+INFO,I062,WALL_EMPTY,Description 없음 → 분류 불가 (기본: SFD Plate),46
+INFO,I091,Pillar,1개 — v01에서 해석하지 않음 (v02 이후),

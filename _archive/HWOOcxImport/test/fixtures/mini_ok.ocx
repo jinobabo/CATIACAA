@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- synthetic OCX 3.1.0 fixture (not HWO data) -->
+<ocx:ocxXML schemaVersion="3.1.0" xmlns:ocx="https://3docx.org/fileadmin//ocx_schema//V310//OCX_Schema.xsd">
+  <ocx:Header name="MINI" originating_system="Test" application_version="1" time_stamp="2026-12-08T08:00:00+09:00"/>
+  <ocx:Vessel id="v1" name="MINI/A" ocx:GUIDRef="g-v1">
+    <ocx:DistanceTolerance numericvalue="1" unit="Umm"/>
+    <ocx:PrincipalParticulars><ocx:Lpp numericvalue="100" unit="Um"/><ocx:BlockCoefficient numericvalue="0" unit="UDimless"/></ocx:PrincipalParticulars>
+    <ocx:CoordinateSystem id="cs" isGlobal="true"><ocx:XRefPlanes><ocx:RefPlane id="FR0" name="X0"><ocx:ReferenceLocation numericvalue="0" unit="Um"/></ocx:RefPlane><ocx:RefPlane id="FR1" name="X10"><ocx:ReferenceLocation numericvalue="10" unit="Um"/></ocx:RefPlane></ocx:XRefPlanes></ocx:CoordinateSystem>
+    <ocx:Panel id="p1" name="DECK_A" ocx:GUIDRef="g-p1" ocx:functionType="UNDEFINED: Miscellaneous" ocx:tightness="WaterTight">
+      <ocx:Description>General &amp; Deck</ocx:Description>
+      <ocx:LimitedBy><ocx:GridRef localRef="FR0" ocx:refType="ocx:ReferencePlane"/><ocx:GridRef localRef="FR1" ocx:refType="ocx:ReferencePlane"/></ocx:LimitedBy>
+      <ocx:ComposedOf>
+        <ocx:Plate id="pl1" name="P:1/DECK_A" ocx:GUIDRef="g-pl1">
+          <ocx:PhysicalProperties><ocx:DryWeight numericvalue="7536" unit="UKg"/><ocx:CenterOfGravity coordinates="5 0 20" unit="Um"/></ocx:PhysicalProperties>
+          <ocx:NetArea numericvalue="96" unit="Um2"/>
+          <ocx:OuterContour><ocx:CompositeCurve3D id="c1">
+            <ocx:Line3D id="l1"><ocx:StartPoint coordinates="0 -5 20" unit="Um"/><ocx:EndPoint coordinates="10 -5 20" unit="Um"/></ocx:Line3D>
+            <ocx:Line3D id="l2"><ocx:StartPoint coordinates="10 -5 20" unit="Um"/><ocx:EndPoint coordinates="10 5 20" unit="Um"/></ocx:Line3D>
+            <ocx:Line3D id="l3"><ocx:StartPoint coordinates="10 5 20" unit="Um"/><ocx:EndPoint coordinates="0 5 20" unit="Um"/></ocx:Line3D>
+            <ocx:Line3D id="l4"><ocx:StartPoint coordinates="0 5 20" unit="Um"/><ocx:EndPoint coordinates="0 -5 20" unit="Um"/></ocx:Line3D>
+          </ocx:CompositeCurve3D></ocx:OuterContour>
+          <ocx:PlateMaterial localRef="m1" ocx:refType="ocx:Material"><ocx:Thickness numericvalue="0.01" unit="Um"/></ocx:PlateMaterial>
+        </ocx:Plate>
+        <ocx:Bracket id="b1" name="B:1/DECK_A" ocx:functionType="BRACKET">
+          <ocx:PlateMaterial localRef="m1" ocx:refType="ocx:Material"><ocx:Thickness numericvalue="12" unit="Umm"/></ocx:PlateMaterial>
+          <ocx:OuterContour><ocx:NURBS3D id="n1"><ocx:ControlPtList>
+            <ocx:ControlPoint coordinates="1 0 20" unit="Um"/><ocx:ControlPoint coordinates="1.4 0 20" unit="Um"/><ocx:ControlPoint coordinates="1 0 19.7" unit="Um"/><ocx:ControlPoint coordinates="1 0 20" unit="Um"/>
+          </ocx:ControlPtList></ocx:NURBS3D></ocx:OuterContour>
+          <ocx:UnboundedGeometry><ocx:Plane3D id="pb1"><ocx:Origin coordinates="1 0 20" unit="Um"/><ocx:Normal direction="0 1 0"/></ocx:Plane3D></ocx:UnboundedGeometry>
+        </ocx:Bracket>
+      </ocx:ComposedOf>
+      <ocx:StiffenedBy>
+        <ocx:Stiffener id="s1" name="S:1/DECK_A">
+          <ocx:TraceLine><ocx:CompositeCurve3D id="t1"><ocx:Line3D id="tl1"><ocx:StartPoint coordinates="0 0 20" unit="Um"/><ocx:EndPoint coordinates="10 0 20" unit="Um"/></ocx:Line3D></ocx:CompositeCurve3D></ocx:TraceLine>
+          <ocx:MaterialRef localRef="m1" ocx:refType="ocx:Material"/>
+          <ocx:SectionRef localRef="sec1" ocx:refType="ocx:BarSection"/>
+          <ocx:Inclination><ocx:WebDirection direction="0 0 -1"/><ocx:FlangeDirection direction="0 -1 0"/><ocx:Position coordinates="0 0 20" unit="Um"/></ocx:Inclination>
+        </ocx:Stiffener>
+      </ocx:StiffenedBy>
+      <ocx:SplitBy><ocx:Seam id="se1" name="V:1/DECK_A"><ocx:TraceLine><ocx:CompositeCurve3D id="t2"><ocx:Line3D id="tl2"><ocx:StartPoint coordinates="5 -5 20" unit="Um"/><ocx:EndPoint coordinates="5 5 20" unit="Um"/></ocx:Line3D></ocx:CompositeCurve3D></ocx:TraceLine></ocx:Seam></ocx:SplitBy>
+      <ocx:CutBy>
+        <ocx:Hole2DContour id="h1" name="O:1/DECK_A"><ocx:HoleRef localRef="hd1" ocx:refType="ocx:Hole2D"/><ocx:Transformation><ocx:Origin coordinates="3 2 20" unit="Um"/><ocx:PrimaryAxis direction="1 0 0"/><ocx:SecondaryAxis direction="0 1 0"/></ocx:Transformation></ocx:Hole2DContour>
+        <ocx:Hole2DContour id="h2" name="O:2/DECK_A"><ocx:HoleRef localRef="hd1" ocx:refType="ocx:Hole2D"/><ocx:Transformation><ocx:Origin coordinates="30 2 20" unit="Um"/><ocx:PrimaryAxis direction="1 0 0"/><ocx:SecondaryAxis direction="0 1 0"/></ocx:Transformation></ocx:Hole2DContour>
+      </ocx:CutBy>
+    </ocx:Panel>
+    <ocx:Panel id="p2" name="WALL_EMPTY" ocx:functionType="UNDEFINED: Miscellaneous" ocx:tightness="NonTight">
+      <ocx:StiffenedBy><ocx:Stiffener id="s2" name="S:2/WALL"><ocx:TraceLine><ocx:CompositeCurve3D id="t3"><ocx:Line3D id="tl3"><ocx:StartPoint coordinates="0 0 0" unit="Um"/><ocx:EndPoint coordinates="0 0 1" unit="Um"/></ocx:Line3D></ocx:CompositeCurve3D></ocx:TraceLine><ocx:SectionRef localRef="nosuch" ocx:refType="ocx:BarSection"/></ocx:Stiffener></ocx:StiffenedBy>
+    </ocx:Panel>
+  </ocx:Vessel>
+  <ocx:ClassCatalogue id="cat">
+    <ocx:Material id="m1" name="E" ocx:grade="A"/>
+    <ocx:BarSection id="sec1" name="200X12 FB"><ocx:FlatBar><ocx:Height numericvalue="0.2" unit="Um"/><ocx:Width numericvalue="12" unit="Umm"/></ocx:FlatBar></ocx:BarSection>
+    <ocx:Hole2D id="hd1" name="RR2000X1000X200"><ocx:RectangularHole id="rh"><ocx:Height numericvalue="1" unit="Um"/><ocx:Width numericvalue="2" unit="Um"/><ocx:FilletRadius numericvalue="0.2" unit="Um"/></ocx:RectangularHole></ocx:Hole2D>
+    <ocx:Material id="m1" name="DUP"/>
+  </ocx:ClassCatalogue>
+  <ocx:Pillar id="pi1"/>
+</ocx:ocxXML>

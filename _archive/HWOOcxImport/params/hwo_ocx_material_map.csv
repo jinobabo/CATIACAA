@@ -1,0 +1,7 @@
+# hwo_ocx_material_map.csv - OCX material name -> 3DEXPERIENCE material (empty = do not set). Copy to %HWO_OCX_CONFIG%.
+ocx_name,3dx_material
+A,
+B,
+D,
+AH32,
+E,

@@ -1,0 +1,21 @@
+# hwo_ocx_sfd_options.txt - OCX -> SFD Plates (v02; v03, v04 keys at the end). Copy to %HWO_OCX_CONFIG%. Missing keys keep the default.
+prefix      = OCX_         # name prefix of created panels / planes / sketches (regeneration deletes this prefix)
+category    = SldPanel     # default SFD panel category (HWOStairGen R2026x value)
+# desc: <OCX Panel Description> = <SFD category name of your Data Setup>   (examples, uncomment after checking the names)
+# desc: General Deck = Deck
+# desc: Tight Wall = Bulkhead
+contourTol  = 5            # mm  plate outline simplification (sketch lines)
+planeTol    = 0.5          # mm  coplanar plates share one support plane
+throwSign   = 0            # 0 = SFD default, 1 / -1 = thickness along + / - support normal (axis planes)
+includeCurved = 0          # 1 = curved / knuckled plates on their best-fit plane (approximation)
+maxPlates   = 0            # 0 = all (the dialog overrides)
+# v03
+includeBrackets = 1        # 1 = OCX Brackets as flat SFD panels (dialog overrides)
+bracketCategory =          # empty = same category as plates; else an SFD category of your Data Setup
+splitKinked = 1            # 1 = knuckled plate -> one panel per flat facet (dialog overrides)
+approxTol   = 15           # mm  planar deviation up to this -> best-fit plane (e.g. cambered deck)
+facetTol    = 1            # mm  point-to-facet distance when splitting
+maxFacets   = 4            # more facets needed -> treated as curved (skipped unless includeCurved=1)
+# v04
+includeOpenings = 1        # 1 = OCX openings: inside a plate -> SFD Opening on the panel (v05); across the plate edge -> notch (dialog overrides)
+holeTol     = 2            # mm  chord error of circles / fillets / half-circle ends

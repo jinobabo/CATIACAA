@@ -1,0 +1,2 @@
+ocx_check_san (ASan+UBSan) on syn_small.ocx (17.5 MB) and mini_ok.ocx:
+sanitizer findings: 0

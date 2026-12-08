@@ -1,0 +1,6 @@
+// 대화상자 제목 (HWOOcxCheckCmd::ShowResult 객체 이름). 제목줄·요약줄·파일줄은 코드에서 설정합니다.
+Title = "HWO OCX 검사";
+Tabs.PgSummary.Title = "요약";
+Tabs.PgIssues.Title  = "이슈";
+Tabs.PgObjects.Title = "객체";
+Tabs.PgPanels.Title  = "Panel";

@@ -1,0 +1,4 @@
+PARITY OK  fixtures/mini_ok.ocx  (10 lines identical)
+#counts panels=2 plates=1 brackets=1 stiffeners=2 edges=0 seams=1 holes=2 materials=2 sections=1 holedefs=1 refplanes=2 refs=9 ok=1
+PARITY OK  /tmp/syn_small.ocx  (2401 lines identical)
+#counts panels=300 plates=300 brackets=300 stiffeners=1200 edges=0 seams=0 holes=300 materials=1 sections=1 holedefs=1 refplanes=0 refs=3300 ok=1

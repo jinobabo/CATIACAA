@@ -1,0 +1,6 @@
+HWOOcxHeader.HWOOcxCheckHdr.Title     = "OCX Check";
+HWOOcxHeader.HWOOcxCheckHdr.ShortHelp = "Read an OCX hull-structure file and check it (no model change)";
+HWOOcxHeader.HWOOcxCheckHdr.Help      = "Select an OCX file (any extension, e.g. .ocx .3docx .xml .doc). Reads panels, plates, stiffeners, brackets, seams and openings, checks references, geometry, thickness, area / weight and opening placement. Report files in %HWO_OCX_WORKDIR% (else %TEMP%\HWO_OCX).";
+HWOOcxHeader.HWOOcxSfdHdr.Title     = "OCX -> SFD Plates";
+HWOOcxHeader.HWOOcxSfdHdr.ShortHelp = "Create SFD panels (plates) from an OCX file in the UI-active SFD 3D part";
+HWOOcxHeader.HWOOcxSfdHdr.Help      = "Activate the SFD 3D part, select an OCX file, filter by Description / name, OK. One SFD panel per OCX plate: shared support plane + contour sketch limit. Objects named OCX_*, set HWO_OCX_<vessel>. Result CSV in %HWO_OCX_WORKDIR% (else %TEMP%\HWO_OCX).";

@@ -1,0 +1,5 @@
+#===========================================================================
+# HWOOcxImport.dico (v01.1-R2026x) - same lines as HWOStairGen.dico (built and run on R2026x)
+#===========================================================================
+HWOOcxAddin   CATIWorkbenchAddin       libHWOOcxCAA
+HWOOcxAddin   CATIAfrGeneralWksAddin   libHWOOcxCAA

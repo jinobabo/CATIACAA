@@ -1,0 +1,16 @@
+v03 plan_verify (real H2597_A, 2026-12-08)
+  facet OCX_A_DKUP_BX1_Y4_P_P1_F1: 4 pts, 5.008 m2
+  facet OCX_A_DKUP_BX1_Y4_P_P1_F2: 4 pts, 5.166 m2
+  facet OCX_A_DKUP_BX1_Y4_S_P1_F1: 4 pts, 5.008 m2
+  facet OCX_A_DKUP_BX1_Y4_S_P1_F2: 4 pts, 5.166 m2
+  P:P1/A_DKUP_BX1_Y4_P: facets total 10.174 m2 (OCX OuterContour projected 9.791 m2)
+  P:P1/A_DKUP_BX1_Y4_S: facets total 10.174 m2 (OCX OuterContour projected 9.791 m2)
+items 857 (brackets 447, facets 4, approx 1) · max point-to-support 0.17 mm (OCX_A_APBHD_B_5R0M67P41U) · approx max 12.6 mm · max area change 1.658% (OCX_A_Z4.4_BKT4_P_P1) · self-intersecting 0 (already in OCX: 0)
+
+L knuckle -> 2 facets                          PASS
+trough -> 3 facets                             PASS
+cylinder patch -> rejected                     PASS
+flat plate -> no split                         PASS
+U channel, maxFacets 2 -> rejected             PASS
+U channel 90 deg -> rejected                   PASS
+ALL PASS

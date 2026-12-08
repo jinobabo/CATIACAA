@@ -1,0 +1,30 @@
+v04 plan_verify (real H2597_A, 2026-12-08)
+  facet OCX_A_DKUP_BX1_Y4_P_P1_F1: 4 pts, 5.008 m2
+  facet OCX_A_DKUP_BX1_Y4_P_P1_F2: 4 pts, 5.166 m2
+  facet OCX_A_DKUP_BX1_Y4_S_P1_F1: 4 pts, 5.008 m2
+  facet OCX_A_DKUP_BX1_Y4_S_P1_F2: 4 pts, 5.166 m2
+  net area OCX_A_DKSG_P6: plan 87.859 OCX 73.784 (19.1%)
+  net area OCX_A_DKSG_4WEB1_X2_S_P1: plan 30.683 OCX 16.536 (85.6%)
+  net area OCX_A_DKSG_4WEB1_X2_P_P1: plan 30.683 OCX 16.536 (85.6%)
+  net area OCX_A_DKSG_2WB1_X1_S_P1: plan 19.785 OCX 15.262 (29.6%)
+  net area OCX_A_DKSG_2WB1_X1_P_P1: plan 19.785 OCX 15.262 (29.6%)
+openings: holes 513, notches 32, not placed 0 · plates with openings 167 · net-area error median 0.053% · >1% 5 · >3% 5 · worst 85.56% (OCX_A_DKSG_4WEB1_X2_S_P1)
+  P:P1/A_DKUP_BX1_Y4_P: facets total 10.174 m2 (OCX OuterContour projected 9.791 m2)
+  P:P1/A_DKUP_BX1_Y4_S: facets total 10.174 m2 (OCX OuterContour projected 9.791 m2)
+items 857 (brackets 447, facets 4, approx 1) · max point-to-support 0.17 mm (OCX_A_APBHD_B_5R0M67P41U) · approx max 12.6 mm · max area change 1.658% (OCX_A_Z4.4_BKT4_P_P1) · self-intersecting 0 (already in OCX: 0)
+
+L knuckle -> 2 facets                          PASS
+trough -> 3 facets                             PASS
+cylinder patch -> rejected                     PASS
+flat plate -> no split                         PASS
+U channel, maxFacets 2 -> rejected             PASS
+U channel 90 deg -> rejected                   PASS
+notch: 10x10 - edge 4x2 -> 96                  PASS
+slot across: 2 parts, 80                       PASS
+inner hole: no crossing                        PASS
+collinear edge -> degenerate                   PASS
+concave U plate - edge notch -> 71             PASS
+RR2700X1500X200 area (0.2%)                    PASS
+500X700 obround area + W on x, H on y          PASS
+D500 area (0.3%)                               PASS
+ALL PASS

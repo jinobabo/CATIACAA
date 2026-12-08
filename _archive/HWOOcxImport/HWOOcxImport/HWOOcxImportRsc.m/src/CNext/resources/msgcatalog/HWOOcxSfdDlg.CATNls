@@ -1,0 +1,11 @@
+// HWOOcxSfdCmd dialog (object names of HWOOcxSfdCmd::BuildDialog)
+Title = "HWO OCX -> SFD Plates";
+SelFrame.Title = "Selection";
+SelFrame.DescLbl.Title = "Panel Description";
+SelFrame.NameLbl.Title = "Name contains";
+SelFrame.MaxLbl.Title = "Max plates (0 = all)";
+SelFrame.ModeLbl.Title = "Plate limit";
+OptFrame.Title = "Options";
+OptFrame.OptDelete.Title = "Delete previous OCX_ objects and set first";
+OptFrame.OptCurved.Title = "Include curved plates (best-fit plane, approximation)";
+OptFrame.OptDry.Title = "Plan only (write CSV, create nothing)";

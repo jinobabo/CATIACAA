@@ -1,0 +1,2 @@
+syn_big.ocx (gen_synth.py 3000) : 176,704,361 bytes, 21,000 objects, 1.8 M control points
+read+check+4 files : 1.93 s, max RSS 132 MB (g++ -O2, cloud container)

@@ -1,0 +1,6 @@
+// dialog titles (object names of HWOOcxCheckCmd::ShowResult). Dynamic texts (title, header line, file line) are set in code.
+Title = "HWO OCX Check";
+Tabs.PgSummary.Title = "Summary";
+Tabs.PgIssues.Title  = "Issues";
+Tabs.PgObjects.Title = "Objects";
+Tabs.PgPanels.Title  = "Panels";

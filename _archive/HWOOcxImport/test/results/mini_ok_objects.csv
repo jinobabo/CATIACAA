@@ -1,0 +1,8 @@
+﻿no,type,id,name,panel,description,thickness_mm,section,material,points,net_area_m2,outer_area_m2,openings,dry_weight_kg,flat_or_straight,status,target_3dx(proposal),line
+1,Plate,pl1,P:1/DECK_A,DECK_A,General & Deck,10.0,,DUP,5,96.000,100.000,1,7536.0,flat,INFO,SFD Plate (평면 Support),13
+2,Bracket,b1,B:1/DECK_A,DECK_A,General & Deck,12.0,,DUP,4,,0.060,,,flat,INFO,SDD Bracket (Sketch-based Plate),24
+3,Stiffener,s1,S:1/DECK_A,DECK_A,General & Deck,,200X12 FB,DUP,2,,,,,straight,INFO,SFD Stiffener (SurfSurf),33
+4,Seam,se1,V:1/DECK_A,DECK_A,General & Deck,,,,2,,,,,,INFO,SFD Seam (Plate Split),40
+5,Hole2DContour,h1,O:1/DECK_A,DECK_A,General & Deck,,RR2000X1000X200,,0,,,,,,INFO,SFD Opening (표준 형상),42
+6,Hole2DContour,h2,O:2/DECK_A,DECK_A,General & Deck,,RR2000X1000X200,,0,,,,,,WARN,SFD Opening (표준 형상),43
+7,Stiffener,s2,S:2/WALL,WALL_EMPTY,,,nosuch,,2,,,,,straight,ERROR,생성 불가 (오류),47

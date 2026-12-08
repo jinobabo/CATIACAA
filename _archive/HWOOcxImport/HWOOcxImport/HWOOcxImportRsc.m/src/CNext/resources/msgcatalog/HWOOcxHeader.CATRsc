@@ -1,0 +1,3 @@
+// Icons of the HWO OCX Import command headers (v02-R2026x)
+HWOOcxHeader.HWOOcxCheckHdr.Icon.Normal = "I_HWOOcxCheck" ;
+HWOOcxHeader.HWOOcxSfdHdr.Icon.Normal   = "I_HWOOcxSfd" ;

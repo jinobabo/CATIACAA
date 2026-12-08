@@ -1,0 +1,27 @@
+PASS  valid: self-closing, single/double quotes
+PASS  BOM, PI, comment ending --->(lenient), DOCTYPE with subset
+PASS  entities (incl. Korean code point) + CDATA
+PASS  mismatched end tag -> error
+PASS  EOF inside element -> error
+PASS  unknown entity -> error
+PASS  unquoted attribute -> error
+PASS  duplicate attribute -> error
+PASS  second root -> error
+PASS  empty input -> error
+PASS  unterminated comment -> error
+PASS  unterminated CDATA -> error
+PASS  text before root -> error
+PASS  1e-3
+PASS  -0.5
+PASS  .5
+PASS  5.
+PASS  1E+2
+PASS  -14.37073
+PASS  '1,5' rejected (not a decimal comma)
+PASS  'abc' rejected
+PASS  SplitWords
+PASS  non-OCX root rejected
+PASS  ocxXML with foreign namespace rejected
+PASS  OCX 2.8.6 (dnvgl ns) accepted
+PASS  every truncation of mini_ok.ocx -> clean parse error
+ALL TESTS PASSED (0 failed)

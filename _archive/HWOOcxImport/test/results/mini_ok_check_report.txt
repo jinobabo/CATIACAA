@@ -1,0 +1,49 @@
+﻿HWO OCX Check v01 — 결과 보고
+======================================================
+파일      : fixtures/mini_ok.ocx
+크기/시간 : 5,860 bytes · 읽기 0.00 s
+스키마    : 3.1.0 (https://3docx.org/fileadmin//ocx_schema//V310//OCX_Schema.xsd)
+작성 CAD  : Test 1
+작성 시각 : 2026-12-08T08:00:00+09:00
+선박      : MINI/A
+주요 치수 : BlockCoefficient 0.00 · Lpp 100.00 m
+
+[1] 객체 수
+  Panel 2 · Plate 1 · Stiffener 2 · Bracket 1 · EdgeReinforcement 0 · Seam 1 · Opening 2
+  Library: Material 2 · BarSection 1 · Hole2D 1 · RefPlane 2 (X 2 / Y 0 / Z 0)
+  범위(m): X 0.00 ~ 10.00 · Y -5.00 ~ 5.00 · Z 0.00 ~ 20.00
+  DryWeight 합계: 7.5 t (Plate 7.5 · Stiffener 0.0 · Bracket 0.0 · Edge 0.0)
+
+[2] Panel 분류 (Description · WaterTight)
+  (없음) 1
+  General & Deck 1 (WT 1)
+
+[3] 판 · 보강재 · Opening
+  Plate: 평판 1 · 곡판/꺾인 판 0 (평면 허용 5 mm)
+  두께(mm): 10.0×1
+  Stiffener/Edge: 직선 2 · 곡선 0
+  단면 사용 상위: 200X12 FB ×1, nosuch ×1
+  Opening: 2 중 판 위 배치 확인 1 · 표준 형상 2
+
+[4] 검사 결과: ERROR 3 · WARN 7 · INFO 2
+  E010 ×1  예) id 중복
+  E011 ×1  예) 참조 대상 없음: localRef="nosuch" (BarSection)
+  E031 ×1  예) 단면 정의 없음: nosuch
+  I062 ×1  예) Description 없음 → 분류 불가 (기본: SFD Plate)
+  I091 ×1  예) 1개 — v01에서 해석하지 않음 (v02 이후)
+  W032 ×1  예) Inclination/WebDirection 없음 → 방향 기본값 필요
+  W033 ×1  예) 재질 참조 없음
+  W052 ×1  예) Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (RR2000X1000X200)
+  W060 ×1  예) functionType이 UNDEFINED → Panel 분류는 Description으로 합니다
+  W061 ×1  예) Panel에 Plate가 없습니다
+  W070 ×1  예) grade 속성 "A"이 이름 "E"과 다름 → 3DX 재질 매핑은 name 기준 권장
+  W080 ×1  예) BlockCoefficient = 0 (미입력)
+
+[5] 3DEXPERIENCE 생성 준비도 (v02 제안, Assumption)
+  SDD Bracket (Sketch-based Plate) : 1
+  SFD Opening (표준 형상) : 2
+  SFD Plate (평면 Support) : 1
+  SFD Seam (Plate Split) : 1
+  SFD Stiffener (SurfSurf) : 1
+  생성 불가 (오류) : 1
+  → 오류 없는 객체 6 / 7 (85.7%)

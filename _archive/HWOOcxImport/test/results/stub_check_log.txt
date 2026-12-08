@@ -1,0 +1,1 @@
+STUB CHECK OK (HWOOcxImport v01 : HWOOcxCheckCmd, Linux + _WIN32 paths)

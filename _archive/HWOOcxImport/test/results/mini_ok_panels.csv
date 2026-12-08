@@ -1,0 +1,3 @@
+﻿no,id,name,description,functionType,tightness,plates,brackets,stiffeners,edge_reinf,seams,openings,openings_placed,dry_weight_kg,worst_status,line
+1,p1,DECK_A,General & Deck,UNDEFINED: Miscellaneous,WaterTight,1,1,1,0,1,2,1,7536.0,WARN,9
+2,p2,WALL_EMPTY,,UNDEFINED: Miscellaneous,NonTight,0,0,1,0,0,0,0,0.0,ERROR,46
