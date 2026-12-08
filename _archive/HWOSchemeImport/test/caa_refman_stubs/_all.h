@@ -220,7 +220,8 @@ typedef void (CATCommand::*CATCommandMethod)(CATCommand*, CATNotification*, CATC
 #define CATCreateClass(c) int c::_dummyClass = 0
 struct CATDlgWindow {};
 enum { CATDlgWndModal, CATDlgShow, CATDlgHide, CATDlgNfyInformation };
-struct CATDlgFile { CATDlgFile(CATDlgWindow*, const char*, int); void SetFilterStrings(CATUnicodeString*, CATUnicodeString*, int); void SetTitle(const char*);
+class CATString { public: CATString(const char* = 0) {} };
+struct CATDlgFile { CATDlgFile(CATDlgWindow*, const char*, int); void SetFilterStrings(CATUnicodeString*, CATString*, int); void SetTitle(const char*);
   CATNotification* GetDiaOKNotification(); CATNotification* GetDiaCANCELNotification(); void SetVisibility(int); void GetSelection(CATUnicodeString&); void RequestDelayedDestruction(); };
 struct CATDlgNotify { CATDlgNotify(CATDlgWindow*, const char*, int); int DisplayBlocked(const CATUnicodeString&, const CATUnicodeString&); void RequestDelayedDestruction(); };
 struct CATApplicationFrame { static CATApplicationFrame* GetFrame(); CATDlgWindow* GetMainWindow(); };
@@ -240,4 +241,11 @@ struct CATIStrUseDetailFeature : CATBaseUnknown { HRESULT InitByName(const CATUn
 struct CATUnicodeStringUtf8Ext {};
 #ifndef CATImplementClass
 #define CATImplementClass(a,b,c,d) static int _hwo_impl_##a = 0
+#endif
+// v02.4 stub additions
+#ifndef HWO_STUB_V024
+#define HWO_STUB_V024
+enum CATStrOpeningExtrusionMode { catStrOpeningExtrusionUndefined, catStrOpeningExtrusionNormal };
+class CATIStrUseOpeningExtrusionMngt : public CATBaseUnknown { public: virtual HRESULT SetExtrusionMode(CATStrOpeningExtrusionMode) = 0; };
+typedef Var<CATIStrUseOpeningExtrusionMngt> CATIStrUseOpeningExtrusionMngt_var;
 #endif

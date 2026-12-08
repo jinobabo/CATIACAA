@@ -27,6 +27,7 @@ class HWOSchApiBridge
 public:
   // "Xp" "Xm" "Yp" "Ym" "Zp" "Zm" -> StrGlobalOrientation_* ; "" -> StrUnknownOrientation
   static CATStrOrientation Orient(const std::string &iName);
+  static const CATUnicodeString &LastOpeningStep();   // v02.4 diagnostics
 
   // ---- SFD ------------------------------------------------------------------
   // panel on iSupport limited by iLimits (one plane per boundary edge).

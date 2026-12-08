@@ -1,4 +1,11 @@
-# HWOSchemeImport CAA v02.3 — 보강재 실패 진단 (2026-12-08)
+# HWOSchemeImport CAA v02.4 — 실패 객체 정리 · 이름 · Opening 진단 (2026-12-08)
+
+## v02.4 (v02.3 실행: 232-TT1A)
+- Confirmed: 보강재 30개 전부 `SetSectionName` 실패 = 단면 이름이 이 환경 Structure 카탈로그에 없음 (T600x200x12.5x25 ×12, FB150x12 ×8, FB350x21.5 ×4, FB300x17 ×3, FB150x15 ×2, FB100x12 ×1)
+- 실패한 보강재가 StiffenerSet에 빈 객체로 남던 것 → 실패 시 보강재와 trace 선 삭제
+- 이름 깨짐(BL1C·LP-1 → 쨌) → UTF-8로 이름 지정
+- Opening 28개 `AddOpening3D` 실패 → 실패 단계 표시, 3-인자 SetIntersectingElement(1-인자는 R421 이후 deprecated), ExtrusionMode Normal, 실패 시 Opening·윤곽선 삭제
+
 
 ## v02.3 (v02.2 첫 CATIA 실행: 232-TT1A)
 - 빌드·실행 성공: SFD 패널 1 · 판 4 생성. 보강재 58개 전부 `CreateStiffenerOnCurve` E_FAIL (어느 단계인지 표시 없음)

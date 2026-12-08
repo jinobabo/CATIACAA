@@ -409,7 +409,7 @@ static HRESULT ApplyStiffenerSpec(const CATBaseUnknown_var &iStf, const HWOSfdSt
   if (FAILED(spSec->SetSectionName(sec))) return E_FAIL;
   CATUnicodeString anchor = iSpec.anchorPoint.GetLengthInChar() ? iSpec.anchorPoint : CATUnicodeString("catStrWebCenter");
   g_stfStep = "SetAnchorPoint("; g_stfStep += anchor; g_stfStep += ")";
-  if (FAILED(spSec->SetAnchorPoint(anchor))) g_stfWarn = g_stfStep + " failed";   // v02.3: non-blocking
+  if (FAILED(spSec->SetAnchorPoint(anchor))) { g_stfWarn = g_stfStep; g_stfWarn += " failed"; }   // v02.3: non-blocking
   CATBaseUnknown_var spNoCtx;
   CATStrOrientation web = iSpec.webOrientation;                   // StrGlobalOrientation_* [C enum]
   CATStrOrientation flg = iSpec.flangeOrientation;                // L/T/HP flange side; FB -> Unknown
@@ -734,6 +734,21 @@ HRESULT HWOSfdApiBridge::EndTransaction(HWOSfdBridgeContext &ioCtx, int iCommit)
   }
   ioCtx.createdObjects.RemoveAll();
   ioCtx.transactionOpen = 0;
+  return hr;
+}
+
+HRESULT HWOSfdApiBridge::DeleteObject(HWOSfdBridgeContext &ioCtx, const CATBaseUnknown_var &iObject)
+{
+  if (!iObject) return S_FALSE;
+  CATIUseEntity_var spEnt = iObject;
+  if (!spEnt) return E_FAIL;
+  CATBoolean canDel = FALSE;
+  HRESULT hr = E_FAIL;
+  if (SUCCEEDED(DataCommonProtocolServices::CanDelete(spEnt, canDel)) && canDel) hr = DataCommonProtocolServices::Delete(spEnt);
+  CATListValCATBaseUnknown_var keep;                                         // forget it (no second delete at rollback)
+  for (int i = 1; i <= ioCtx.createdObjects.Size(); i++)
+    if (ioCtx.createdObjects[i] != iObject) keep.Append(ioCtx.createdObjects[i]);
+  ioCtx.createdObjects = keep;
   return hr;
 }
 

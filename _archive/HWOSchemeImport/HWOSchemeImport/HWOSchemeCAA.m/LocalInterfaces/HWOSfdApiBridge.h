@@ -138,6 +138,8 @@ public:
                                     const CATListOfCATUnicodeString &iNames, const CATListOfCATUnicodeString &iValues);
   static HRESULT BeginTransaction(HWOSfdBridgeContext &ioCtx);
   static HRESULT EndTransaction(HWOSfdBridgeContext &ioCtx, int iCommit);
+  // v02.4: delete one object created in this run (failed stiffener / opening / trace), DataCommonProtocolServices [C]
+  static HRESULT DeleteObject(HWOSfdBridgeContext &ioCtx, const CATBaseUnknown_var &iObject);
   static HRESULT Update(HWOSfdBridgeContext &ioCtx, const CATBaseUnknown_var &iObject);
   static HRESULT GetBoundingBoxMm(const CATBaseUnknown_var &iObject, double oLow[3], double oHigh[3]);
 };

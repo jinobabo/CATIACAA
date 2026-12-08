@@ -16,6 +16,9 @@
 #include "CATIStrUseEndcutMngt.h"
 #include "CATIStrUseMaterialMngt.h"
 #include "CATIStrUseOpening3DObject.h"
+#include "CATIPLMNavOccurrence.h"
+#include "CATStrUseOpeningExtrusionMode.h"
+#include "CATIStrUseOpeningExtrusionMngt.h"
 #include "CATIStrUseOpeningMngt.h"
 #include "CATIStrUsePanelLimitMngt.h"
 #include "CATIStrUsePanelSurf.h"
@@ -144,19 +147,29 @@ HRESULT HWOSchApiBridge::CreateClosedContour(HWOSfdBridgeContext &ioCtx, const s
   return UpdateObj(oContour);
 }
 
+static CATUnicodeString g_opStep;
+const CATUnicodeString &HWOSchApiBridge::LastOpeningStep() { return g_opStep; }
+
 HRESULT HWOSchApiBridge::AddOpening3D(HWOSfdBridgeContext &ioCtx, const CATBaseUnknown_var &iPanel,
                                       const CATIMmiMechanicalFeature_var &iContour, const CATUnicodeString &iName,
                                       CATIMmiMechanicalFeature_var &oOpening)
 {
-  oOpening = NULL_var;
+  oOpening = NULL_var; g_opStep = "QI CATIStrUseOpeningMngt(panel)";
   CATIStrUseOpeningMngt_var spMgt = iPanel; if (!spMgt || !iContour) return E_FAIL;    // [C] Panel/Plate implement it
   CATStrOpeningCreationMode mode = catStrOpening3DObject;
+  g_opStep = "AddOpening(3DObject)";
   if (FAILED(spMgt->AddOpening(oOpening, mode)) || !oOpening) return E_FAIL;          // [C]
   Track(ioCtx, oOpening);
+  g_opStep = "QI CATIStrUseOpening3DObject";
   CATIStrUseOpening3DObject_var sp3D = oOpening; if (!sp3D) return E_FAIL;
   CATIMmiMechanicalFeature_var spC = iContour;
-  if (FAILED(sp3D->SetIntersectingElement(spC))) return E_FAIL;                        // [C] closed wire -> contour
+  CATIPLMNavOccurrence_var spNo1, spNo2;                                                // v02.4: 3-argument form (1-arg deprecated R421)
+  g_opStep = "SetIntersectingElement(closed polyline)";
+  if (FAILED(sp3D->SetIntersectingElement(spC, spNo1, spNo2))) return E_FAIL;          // [C] closed wire -> contour
+  CATIStrUseOpeningExtrusionMngt_var spEx = oOpening;
+  if (!!spEx) spEx->SetExtrusionMode(catStrOpeningExtrusionNormal);                     // [E] projected on the molded form
   Name(oOpening, iName);
+  g_opStep = "Update(opening)";
   return UpdateObj(oOpening);
 }
 

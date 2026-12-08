@@ -5,7 +5,7 @@
 
 using namespace hwosch;
 
-static CATUnicodeString U(const std::string& s) { return CATUnicodeString(s.c_str()); }
+static CATUnicodeString U(const std::string& s) { CATUnicodeString u; u.BuildFromUTF8(s.c_str(), s.size()); return u; }   // v02.4: names are UTF-8 (BL1C·LP-1 was garbled)
 static std::string Hr(HRESULT hr, const char* what) { char b[200]; std::snprintf(b, sizeof b, "%s failed (hr=0x%08lX)", what, (unsigned long)hr); return b; }
 static int AxIdx(char a) { return a == 'X' ? 0 : a == 'Y' ? 1 : 2; }
 
@@ -104,7 +104,11 @@ bool HWOSchSfdBuilderCAA::Stiffener(const std::string& pid, const StiffReq& s, s
   if (FAILED(hr) || !spLine) { msg = Hr(hr, "CreateRefLine"); return false; }
   CATBaseUnknown_var spStf;
   hr = HWOSfdApiBridge::CreateStiffenerOnCurve(ctx_, it->second, spLine, StiffSpec(s), spStf);
-  if (FAILED(hr) || !spStf) { msg = Hr(hr, "CreateStiffenerOnCurve") + " at " + std::string(HWOSfdApiBridge::LastStiffenerStep().ConvertToChar()) + " (section " + s.section + ")"; return false; }
+  if (FAILED(hr) || !spStf) {
+    msg = Hr(hr, "CreateStiffenerOnCurve") + " at " + std::string(HWOSfdApiBridge::LastStiffenerStep().ConvertToChar()) + " (section " + s.section + ")";
+    HWOSfdApiBridge::DeleteObject(ctx_, spStf);                                   // v02.4: no empty stiffener left in StiffenerSet
+    CATBaseUnknown_var spL = spLine; HWOSfdApiBridge::DeleteObject(ctx_, spL);
+    return false; }
   if (HWOSfdApiBridge::LastStiffenerWarning().GetLengthInChar() > 0) msg = std::string("warning: ") + HWOSfdApiBridge::LastStiffenerWarning().ConvertToChar();
   stiffs_[id] = spStf; return true;
 }
@@ -116,7 +120,10 @@ bool HWOSchSfdBuilderCAA::Opening(const std::string& pid, const OpeningReq& o, s
   HRESULT hr = HWOSchApiBridge::CreateClosedContour(ctx_, Flat(o.contour), U("HWO_HOLE_" + o.name), spC);
   if (FAILED(hr)) { msg = Hr(hr, "CreateClosedContour"); return false; }
   hr = HWOSchApiBridge::AddOpening3D(ctx_, it->second, spC, U(o.name), spOp);
-  if (FAILED(hr)) { msg = Hr(hr, "AddOpening3D"); return false; }
+  if (FAILED(hr)) {
+    msg = Hr(hr, "AddOpening3D") + " at " + std::string(HWOSchApiBridge::LastOpeningStep().ConvertToChar());
+    CATBaseUnknown_var spO = spOp, spCt = spC; HWOSfdApiBridge::DeleteObject(ctx_, spO); HWOSfdApiBridge::DeleteObject(ctx_, spCt);   // v02.4
+    return false; }
   return true;
 }
 
