@@ -6,6 +6,7 @@
 #include "CATDlgNotify.h"
 #include "CATApplicationFrame.h"
 #include "CATUnicodeString.h"
+#include "CATString.h"
 #include "CATCreateExternalObject.h"
 #include <algorithm>
 #include <cstdio>
@@ -44,7 +45,8 @@ CATStatusChangeRC HWOSchemeCmd::Activate(CATCommand*, CATNotification*)
     CATApplicationFrame* pFrame = CATApplicationFrame::GetFrame();
     if (!pFrame) { RequestDelayedDestruction(); return CATStatusChangeRCCompleted; }
     _pFileDlg = new CATDlgFile(pFrame->GetMainWindow(), "HWOSchemeFile", CATDlgWndModal);
-    CATUnicodeString filter[] = { "AM Hull Scheme (*.sch)" }, ext[] = { "*.sch" };
+    CATUnicodeString filter[] = { "AM Hull Scheme (*.sch)" };
+    CATString        ext[]    = { CATString("*.sch") };                         // v02.2: SetFilterStrings(CATUnicodeString*, CATString*, int) [C] build log
     _pFileDlg->SetFilterStrings(filter, ext, 1);
     _pFileDlg->SetTitle(Title().c_str());
     AddAnalyseNotificationCB(_pFileDlg, _pFileDlg->GetDiaOKNotification(), (CATCommandMethod)&HWOSchemeCmd::OnFileOK, NULL);

@@ -1,4 +1,8 @@
-# HWOSchemeImport CAA v02.1 — v02 첫 빌드 오류 수정 (2026-12-08)
+# HWOSchemeImport CAA v02.2 — 빌드 오류 수정 (2026-12-08)
+
+## v02.2 (v02.1 빌드 결과)
+- 13개 소스 중 12개 컴파일 성공 (SFD·SDD 브리지, 코어 전부). 오류 1개: HWOSchemeCmd.cpp(48) `CATDlgFile::SetFilterStrings` 둘째 인자가 CATString 배열 → 수정 (OCX 명령과 같은 형태)
+
 
 데모 `HWO_AM_Hull_Scheme_to_SFD_Demo_v24_CATIA-UI`의 CAA 판입니다. v01(2026-11-19)은 Scheme 해석 C++ 코어가 데모와 같음을 확인했지만 **RADE 빌드를 한 번도 하지 않았고**, 오늘 OCX 작업에서 실패가 확인된 옛 구조였습니다. v02는 실제 R2026x에서 빌드·실행된 HWOStairGen / HWOOcxImport 구조로 옮긴 판입니다.
 
