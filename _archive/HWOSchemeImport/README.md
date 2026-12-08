@@ -1,8 +1,13 @@
-# HWOSchemeImport CAA v02 — AM Hull Scheme(.sch) → SFD / SDD (R2026x 빌드용, 2026-12-08)
+# HWOSchemeImport CAA v02.1 — v02 첫 빌드 오류 수정 (2026-12-08)
 
 데모 `HWO_AM_Hull_Scheme_to_SFD_Demo_v24_CATIA-UI`의 CAA 판입니다. v01(2026-11-19)은 Scheme 해석 C++ 코어가 데모와 같음을 확인했지만 **RADE 빌드를 한 번도 하지 않았고**, 오늘 OCX 작업에서 실패가 확인된 옛 구조였습니다. v02는 실제 R2026x에서 빌드·실행된 HWOStairGen / HWOOcxImport 구조로 옮긴 판입니다.
 
-## 1. v01 → v02 변경
+## 0. v02.1 (v02 첫 RADE 빌드 결과, 2026-12-08)
+- v02 빌드: 모든 CAA 파일이 `CATListOfCATIMmiMechanicalFeature.h`(없는 헤더)에서 컴파일 중단 → DLL 없음 → 아이콘 안 보임
+- 수정: `CATLISTV_CATIMmiMechanicalFeature.h` (OCX/StairGen에서 빌드된 이름), `CATSddPanelLimitDetailLevel.h` → `CATSddUsePanelLimitDetailLevel.h` (refman enum 페이지), `CATListOfDouble.h`는 SRS 선택 컴파일 안으로
+- 나머지 헤더: 빌드된 코드에 없는 것 36개를 refman 페이지의 "included in the file"과 대조 — 위 2개 외 불일치 없음
+- 빌드 bat: 컴파일 실패해도 "BUILD DONE"이 나오던 문제 → 이전 DLL을 먼저 지우고, DLL이 없으면 `[ERROR] BUILD FAILED`
+
 | 항목 | v01 | v02 (근거) |
 |---|---|---|
 | 프레임워크 | `HWOSchemeImport.edu` + 코어 DLL 따로 | `HWOSchemeImport` · 코어(순수 C++)를 `HWOSchemeCAA.m` 한 DLL에 합침 — 코어에 export 선언이 없어 따로 두면 링크 실패 (StairGen과 같은 해결) |

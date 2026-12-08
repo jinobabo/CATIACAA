@@ -30,7 +30,7 @@
 #include "CATICkeParmFactory.h"                // KnowledgeItf
 #include "CATStrUseOrientation.h"              // CATStrOrientation
 #include "CATLISTV_CATBaseUnknown.h"           // System
-#include "CATListOfCATIMmiMechanicalFeature.h" // [E] header name of CATLISTV(CATIMmiMechanicalFeature_var)
+#include "CATLISTV_CATIMmiMechanicalFeature.h"   // CATMecModLiveUseItf (R2026x; v02 build: CATListOfCATIMmiMechanicalFeature.h does not exist)
 
 // ---------------------------------------------------------------------
 // Context resolved once per command run (GetActiveSfdRoot)

@@ -68,7 +68,6 @@
 #include "CATStrUseSectionOrientationMode.h"   // catStrNormalToPlate
 #include "CATStrUsePlateOffsetMode.h"          // catStrPlateOffset ...
 #include "CATStrUseWebAnchorPointOffsetMode.h" // catStrPlateFace
-#include "CATListOfDouble.h"
 
 #include "CATIStrUsePlate.h"
 #include "CATIStrUseProfileSurfSurf.h"
@@ -80,6 +79,7 @@
 // v02-R2026x: the SRS grid interfaces (CATSrsUseItf) are not in the installed refman and their link module is unknown
 //   -> compiled only with /DHWO_WITH_SRS (and the SRS module added to LINK_WITH). Default: GSD reference planes only.
 #ifdef HWO_WITH_SRS
+#include "CATListOfDouble.h"
 #include "CATISrsUseGridSet.h"
 #include "CATISrsUseGridFace.h"
 #include "CATISrsUseCoordinateConverter.h"

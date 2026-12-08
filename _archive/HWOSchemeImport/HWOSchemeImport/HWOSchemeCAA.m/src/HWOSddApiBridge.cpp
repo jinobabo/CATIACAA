@@ -22,7 +22,7 @@
 #include "CATISddUseStiffener.h"
 #include "CATISddUsePlatesMngt.h"              // SetCuttingElements / Run           [C] REF
 #include "CATISddUsePanelLimitDetailMngt.h"    // SetLimitDetailLevel                [C] REF
-#include "CATSddPanelLimitDetailLevel.h"       // catSddPanelLimitCoarseLevel        [C] REF enum
+#include "CATSddUsePanelLimitDetailLevel.h"    // catSddPanelLimitCoarseLevel  [C] refman enum page: header CATSddUsePanelLimitDetailLevel.h
 // ---- shared structure interfaces -------------------------------------------
 #include "CATIStrUsePanelSurf.h"
 #include "CATIStrUsePanelLimitMngt.h"
