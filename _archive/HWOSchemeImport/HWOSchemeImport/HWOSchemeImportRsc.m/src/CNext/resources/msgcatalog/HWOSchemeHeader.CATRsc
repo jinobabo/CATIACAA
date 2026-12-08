@@ -1,0 +1,4 @@
+// Icons of the HWO AM Scheme command headers (v02-R2026x)
+HWOSchemeHeader.HWOSchemeCheckHdr.Icon.Normal = "I_HWOSchemeCheck" ;
+HWOSchemeHeader.HWOSchemeSfdHdr.Icon.Normal   = "I_HWOSchemeSfd" ;
+HWOSchemeHeader.HWOSchemeSddHdr.Icon.Normal   = "I_HWOSchemeSdd" ;

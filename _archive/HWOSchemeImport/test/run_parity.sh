@@ -1,9 +1,9 @@
 #!/bin/sh
 # run_parity.sh <schemeDir> [configDir=../sample]
-#   C++ core (HWOSchemeCore) vs demo v24 JS core (ref/scheme_core.js + ref/slot_param.js) on the same scheme folder:
+#   C++ core (HWOSchBase/Resolver/SlotJson/Planner in HWOSchemeCAA.m) vs demo v24 JS core (ref/scheme_core.js + ref/slot_param.js) on the same scheme folder:
 #   approx on/off x slot rules on/off. Needs g++ (C++14), node, python3.
 D=$(cd "$(dirname "$0")" && pwd); R="$D/.."; S="$1"; C="${2:-$R/sample}"; T=$(mktemp -d)
-g++ -std=c++14 -O2 -I"$R/HWOSchemeImport.edu/ProtectedInterfaces" "$R"/HWOSchemeImport.edu/HWOSchemeCore.m/src/*.cpp "$D/scheme_check_main.cpp" -o "$T/sc" || exit 1
+g++ -std=c++14 -O2 -I"$R/HWOSchemeImport/ProtectedInterfaces" "$R"/HWOSchemeImport/HWOSchemeCAA.m/src/HWOSchBase.cpp "$R"/HWOSchemeImport/HWOSchemeCAA.m/src/HWOSchResolver.cpp "$R"/HWOSchemeImport/HWOSchemeCAA.m/src/HWOSchSlotJson.cpp "$R"/HWOSchemeImport/HWOSchemeCAA.m/src/HWOSchPlanner.cpp "$D/scheme_check_main.cpp" -o "$T/sc" || exit 1
 rc=0
 for ap in 1 0; do for rl in "$C/slot_rules.json" -; do
   APPROX=$ap node "$R/ref/js_ref.js" "$S" "$C" "$rl" "$T/js.json" > /dev/null || exit 1

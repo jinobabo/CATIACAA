@@ -238,3 +238,6 @@ struct CATIStrUseSlot : CATBaseUnknown { HRESULT SetPenetratingProfile(const CAT
 struct CATIStrUseEndcutMngt : CATBaseUnknown { HRESULT AddEndcut(const CATStrProfileExtremity, CATIMmiMechanicalFeature_var&); }; typedef Var<CATIStrUseEndcutMngt> CATIStrUseEndcutMngt_var;
 struct CATIStrUseDetailFeature : CATBaseUnknown { HRESULT InitByName(const CATUnicodeString&); HRESULT SetType(const CATUnicodeString&); }; typedef Var<CATIStrUseDetailFeature> CATIStrUseDetailFeature_var;
 struct CATUnicodeStringUtf8Ext {};
+#ifndef CATImplementClass
+#define CATImplementClass(a,b,c,d) static int _hwo_impl_##a = 0
+#endif
