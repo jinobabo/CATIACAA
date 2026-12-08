@@ -1,4 +1,11 @@
-# HWOSchemeImport CAA v02.2 — 빌드 오류 수정 (2026-12-08)
+# HWOSchemeImport CAA v02.3 — 보강재 실패 진단 (2026-12-08)
+
+## v02.3 (v02.2 첫 CATIA 실행: 232-TT1A)
+- 빌드·실행 성공: SFD 패널 1 · 판 4 생성. 보강재 58개 전부 `CreateStiffenerOnCurve` E_FAIL (어느 단계인지 표시 없음)
+- 실패 메시지에 실패한 CAA 단계 표시 (AddStiffener / SetType / GetDelimitedSupport / SetReference / SetCurve / **SetSectionName(이름)** …)
+- 방향 Unknown(FB의 Flange 등)은 SetWeb/FlangeOrientation을 호출하지 않음 (OCX에서 Unknown 호출 실패 확인), Anchor·각도·방향·재질 실패는 경고로만
+- 유력 원인 (Estimate): 단면 이름(T600x200x12.5x25, FB350x21.5 …)이 이 환경의 Structure 단면 카탈로그에 없음 — HWO 단면 카탈로그(2026-11-11 설계)는 CATIA에 아직 미배포
+
 
 ## v02.2 (v02.1 빌드 결과)
 - 13개 소스 중 12개 컴파일 성공 (SFD·SDD 브리지, 코어 전부). 오류 1개: HWOSchemeCmd.cpp(48) `CATDlgFile::SetFilterStrings` 둘째 인자가 CATString 배열 → 수정 (OCX 명령과 같은 형태)

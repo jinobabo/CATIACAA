@@ -293,8 +293,8 @@ static HRESULT ApplySddStiffenerSpec(const HWOSddObject &iStf, const HWOSfdStiff
   if (FAILED(spSec->SetAnchorPoint(anchor))) return E_FAIL;
   CATBaseUnknown_var spNoOcc;                                                  // UC: NULL_var target occurrence
   CATStrOrientation web = iSpec.webOrientation, flg = iSpec.flangeOrientation;
-  if (FAILED(spSec->SetWebOrientation(web, spNoOcc))) return E_FAIL;
-  if (FAILED(spSec->SetFlangeOrientation(flg, spNoOcc))) return E_FAIL;
+  if (web != StrUnknownOrientation) spSec->SetWebOrientation(web, spNoOcc);      // v02.3: Unknown not sent, failure non-blocking (see SFD)
+  if (flg != StrUnknownOrientation) spSec->SetFlangeOrientation(flg, spNoOcc);
   if (FAILED(spSec->SetAngleMode(catStrNormalToPlate))) return E_FAIL;
   CATStrWebAnchorPointOffsetMode offMode = catStrPlateFace;
   spSec->SetWebAnchorPointOffsetMode(offMode);

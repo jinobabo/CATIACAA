@@ -104,7 +104,8 @@ bool HWOSchSfdBuilderCAA::Stiffener(const std::string& pid, const StiffReq& s, s
   if (FAILED(hr) || !spLine) { msg = Hr(hr, "CreateRefLine"); return false; }
   CATBaseUnknown_var spStf;
   hr = HWOSfdApiBridge::CreateStiffenerOnCurve(ctx_, it->second, spLine, StiffSpec(s), spStf);
-  if (FAILED(hr) || !spStf) { msg = Hr(hr, "CreateStiffenerOnCurve") + " (section " + s.section + ")"; return false; }
+  if (FAILED(hr) || !spStf) { msg = Hr(hr, "CreateStiffenerOnCurve") + " at " + std::string(HWOSfdApiBridge::LastStiffenerStep().ConvertToChar()) + " (section " + s.section + ")"; return false; }
+  if (HWOSfdApiBridge::LastStiffenerWarning().GetLengthInChar() > 0) msg = std::string("warning: ") + HWOSfdApiBridge::LastStiffenerWarning().ConvertToChar();
   stiffs_[id] = spStf; return true;
 }
 

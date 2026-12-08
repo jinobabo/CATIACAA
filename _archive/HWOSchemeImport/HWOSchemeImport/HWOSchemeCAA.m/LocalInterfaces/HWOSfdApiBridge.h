@@ -85,6 +85,9 @@ struct HWOSfdPanelSpec
 class HWOSfdApiBridge
 {
 public:
+  // v02.3 diagnostics of the last CreateStiffenerOnCurve / Surf-Surf call
+  static const CATUnicodeString &LastStiffenerStep();
+  static const CATUnicodeString &LastStiffenerWarning();
   // ---- context ------------------------------------------------------
   static HRESULT GetActiveSfdRoot(HWOSfdBridgeContext &ioCtx, CATUnicodeString &oMsg);
   // v04: initialise a context on any MechanicalPart (requireSfd=0 for SRS / reference parts of an SDD assembly)

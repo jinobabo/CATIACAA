@@ -384,6 +384,13 @@ HRESULT HWOSfdApiBridge::CreatePanel(HWOSfdBridgeContext &ioCtx,
 // common stiffener settings : category/name, section, anchor, web + flange orientation,
 // angle mode, material                                  [C] UC-STF / UC-CRV, REF SectionMngt
 // =====================================================================
+// v02.3: last step of the stiffener sequence (the result window shows it; v02.2 run: every stiffener E_FAIL, step unknown)
+static CATUnicodeString g_stfStep;
+static CATUnicodeString g_stfWarn;
+const CATUnicodeString &HWOSfdApiBridge::LastStiffenerStep() { return g_stfStep; }
+const CATUnicodeString &HWOSfdApiBridge::LastStiffenerWarning() { return g_stfWarn; }
+#define HWO_STF(t) g_stfStep = CATUnicodeString(t)
+
 static HRESULT ApplyStiffenerSpec(const CATBaseUnknown_var &iStf, const HWOSfdStiffenerSpec &iSpec)
 {
   CATIStrUseCategoryMngt_var spCat = iStf;
@@ -394,25 +401,33 @@ static HRESULT ApplyStiffenerSpec(const CATBaseUnknown_var &iStf, const HWOSfdSt
   }
   SetName(iStf, iSpec.name);
 
+  HWO_STF("QI CATIStrUseSectionMngt");
   CATIStrUseSectionMngt_var spSec = iStf;
   if (!spSec) return E_FAIL;
   CATUnicodeString sec = iSpec.sectionName;                       // DB query of the section document [C]
+  g_stfStep = "SetSectionName("; g_stfStep += sec; g_stfStep += ") - section not in the Structure catalog?";
   if (FAILED(spSec->SetSectionName(sec))) return E_FAIL;
   CATUnicodeString anchor = iSpec.anchorPoint.GetLengthInChar() ? iSpec.anchorPoint : CATUnicodeString("catStrWebCenter");
-  if (FAILED(spSec->SetAnchorPoint(anchor))) return E_FAIL;       // legal values listed in REF [C]
-  CATBaseUnknown_var spNoOcc;
-  CATStrOrientation web = iSpec.webOrientation;                   // StrGlobalOrientation_* [C enum], effect [E] first run
-  if (FAILED(spSec->SetWebOrientation(web, spNoOcc))) return E_FAIL;
-  CATStrOrientation flg = iSpec.flangeOrientation;                // v03: L/T/HP flange side; FB -> Unknown
-  if (FAILED(spSec->SetFlangeOrientation(flg, spNoOcc))) return E_FAIL;
-  if (FAILED(spSec->SetAngleMode(catStrNormalToPlate))) return E_FAIL;
+  g_stfStep = "SetAnchorPoint("; g_stfStep += anchor; g_stfStep += ")";
+  if (FAILED(spSec->SetAnchorPoint(anchor))) g_stfWarn = g_stfStep + " failed";   // v02.3: non-blocking
+  CATBaseUnknown_var spNoCtx;
+  CATStrOrientation web = iSpec.webOrientation;                   // StrGlobalOrientation_* [C enum]
+  CATStrOrientation flg = iSpec.flangeOrientation;                // L/T/HP flange side; FB -> Unknown
+  // v02.3: Unknown orientations are not sent (OCX run 2026-12-08: SetThrowOrientation(Unknown) fails), failures = warnings
+  HWO_STF("SetWebOrientation");
+  if (web != StrUnknownOrientation && FAILED(spSec->SetWebOrientation(web, spNoCtx))) g_stfWarn = "SetWebOrientation failed";
+  HWO_STF("SetFlangeOrientation");
+  if (flg != StrUnknownOrientation && FAILED(spSec->SetFlangeOrientation(flg, spNoCtx))) g_stfWarn = "SetFlangeOrientation failed";
+  HWO_STF("SetAngleMode(NormalToPlate)");
+  if (FAILED(spSec->SetAngleMode(catStrNormalToPlate))) g_stfWarn = "SetAngleMode failed";
   CATStrWebAnchorPointOffsetMode offMode = catStrPlateFace;       // anchor offset measured from the plate face [C] UC-STF
   spSec->SetWebAnchorPointOffsetMode(offMode);
 
   if (iSpec.material.GetLengthInChar() > 0)
   {
     CATIStrUseMaterialMngt_var spMat = iStf;
-    if (!spMat || FAILED(spMat->SetMaterial(iSpec.material))) return E_FAIL;
+    HWO_STF("SetMaterial");
+    if (!spMat || FAILED(spMat->SetMaterial(iSpec.material))) g_stfWarn = "material not set";   // v02.3: non-blocking
   }
   return S_OK;
 }
@@ -426,23 +441,29 @@ HRESULT HWOSfdApiBridge::CreateStiffenerOnCurve(HWOSfdBridgeContext &ioCtx,
                                                 const HWOSfdStiffenerSpec &iSpec,
                                                 CATBaseUnknown_var &oStiffener)
 {
-  oStiffener = NULL_var;
+  oStiffener = NULL_var; g_stfWarn = "";
+  HWO_STF("QI CATIStrUseStiffenerMngt(panel)");
   CATIStrUseStiffenerMngt_var spStfMngt = iPanel;
   if (!spStfMngt || !iTrace) return E_FAIL;
+  HWO_STF("AddStiffener");
   if (FAILED(spStfMngt->AddStiffener(oStiffener)) || !oStiffener) return E_FAIL;   // under panel StiffenerSet
   Track(ioCtx, oStiffener);
 
   CATIStrUseProfileType_var spType = oStiffener;
+  HWO_STF("SetType(catStrProfileCrv)");
   if (!spType || FAILED(spType->SetType(catStrProfileCrv))) return E_FAIL;
 
   CATIStrUsePlate_var spPanelPlate = iPanel;                      // DMS mandatory as reference [C]
   CATIMmiMechanicalFeature_var spDMS;
+  HWO_STF("GetDelimitedSupport(panel)");
   if (!spPanelPlate || FAILED(spPanelPlate->GetDelimitedSupport(spDMS)) || !spDMS) return E_FAIL;
 
   CATIStrUseProfileCrv_var spCrv = oStiffener;
   if (!spCrv) return E_FAIL;
+  HWO_STF("ProfileCrv SetReference(DMS)");
   if (FAILED(spCrv->SetReference(spDMS))) return E_FAIL;
   CATIMmiMechanicalFeature_var spTrace = iTrace;
+  HWO_STF("ProfileCrv SetCurve(trace)");
   if (FAILED(spCrv->SetCurve(spTrace))) return E_FAIL;
 
   return ApplyStiffenerSpec(oStiffener, iSpec);   // length = trace extremities (no explicit limits)
