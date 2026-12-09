@@ -1,4 +1,26 @@
-# HWOMidshipGen CAA v02.2-R2026x — Midship SFD 파라메트릭 생성 (2026-12-09)
+# HWOMidshipGen CAA v02.3-R2026x — Midship SFD 파라메트릭 생성 (2026-12-09)
+
+## v02.3 (v02.2 실행 결과 반영, 2026-12-09 13:47)
+**v02.2 실행 결과**: 빌지 1/4 원호는 정상적으로 생성됐습니다.
+
+**문제**: Hopper(빌지) 부위의 Web에 구멍이 하나도 없었습니다. 실제 Hopper Web에는 경사판에 평행한 큰 Lightening hole이 있어야 합니다(사용자 도면).
+- 원인: 데모 코어는 이중저 Bay와 이중 선측에만 Manhole을 만듭니다. Hopper와 Topside 탱크 영역의 구멍은 처음부터 없었습니다.
+
+**수정 (플래너, `tankHoles=1`, 기본값 켜짐)**: Hopper·Topside 탱크 영역마다 **모서리가 둥근 삼각형 Lightening hole(LH)**을 Opening으로 추가합니다.
+- **구멍 모양**: 경계 부재선마다 여유 m(가장 깊은 종통재 높이 + 0.25 m, 최소 0.6 m)만큼 안쪽으로 들어온 반평면들을 교차해서 만듭니다.
+  - Lower hopper: Hopper 경사판 아래, 선측(이중 선측이면 내측판) 안쪽, Hopper 시작점 바깥쪽, 선저판 위, 빌지 원 안쪽
+  - Topside: 경사판 위, 갑판 아래, 선측 안쪽, 해치 측면 바깥쪽
+- **모서리**: R ≤ 0.5 m로 둥글게 처리합니다. 면적이 0.6 m² 미만이거나 폭이 0.6 m 미만이면 만들지 않습니다.
+- **이름**: `<Web>_LH01`, `_LH02` …
+- **계산 코어**: 데모 코어는 바꾸지 않았습니다. 그래서 parity 결과가 그대로이며, 단면 계산값(Web 면적 등)에도 이 구멍은 반영되지 않습니다.
+- **끄는 방법**: `hwo_mid_options.txt`에서 `tankHoles=0`으로 바꾸면 데모와 같은 동작으로 돌아갑니다.
+- **검증**:
+  - 전체 모델 215개 통과. LH 1,960개(154개 모델)
+  - 새 검사 항목: Opening이 Web 윤곽과 교차하지 않음, 같은 Web의 Opening끼리 겹치지 않음, LH가 모든 종통재(Web 높이 + 100 mm)와 떨어져 있음
+  - parity 차이 0건, ASan/UBSan 0건, stub 컴파일 OK
+  - 그림: `test/results/HWOMidshipGen_v02.3_web_holes.png`
+- **Preset별 개수**: Bulk carrier 20개(Hopper와 Topside, 각 Web Frame P/S), Tanker 10개(Hopper), Container 0개(Hopper 없음)
+
 
 ## v02.2 (v02.1 첫 CATIA 실행 결과 반영, 2026-12-09 13:10, Tanker)
 **실행 결과**: 기준 평면 127개, Sketch 95개, Panel 45개, Opening 80개는 모두 성공했습니다. 종통재 225개는 단면 이름 때문에 실패했습니다(4절 참고). 두께 방향 경고가 16건 있었습니다.
@@ -24,7 +46,7 @@
 - **v02 빌드 결과**: 8개 소스 가운데 7개가 컴파일에 성공했습니다(Addin, Bridge, BuilderCAA, Core, Planner, Files, 라이선스). `HWOMidCmd.cpp`만 `CATGRID_LEFT` / `CATGRID_4SIDES` 미선언 오류(C2065) 때문에 실패했고, 그래서 DLL이 생기지 않아 Action Bar에 아이콘이 나타나지 않았습니다.
 - **수정**: `#include "CATDlgGridConstraints.h"`를 추가했습니다(OCX 명령에서 빌드된 것과 같은 include). `CATString.h`도 명시적으로 include했습니다.
 - **스텁 검사 보완**: 스텁에서 `CATGRID_*`는 이제 `CATDlgGridConstraints.h`를 통해서만 정의됩니다. 그래서 include가 빠지면 클라우드 검사에서도 오류가 납니다(include를 빼고 오류가 나는 것, 넣고 통과하는 것을 모두 확인했습니다).
-- **그 밖의 내용**: v02와 같습니다(코어 변경 없음 → parity와 계획 검사 결과도 같음). 빌드는 `Build_HWOMidshipGen_v02.2.bat`로 합니다.
+- **그 밖의 내용**: v02와 같습니다(코어 변경 없음 → parity와 계획 검사 결과도 같음). 빌드는 `Build_HWOMidshipGen_v02.3.bat`로 합니다.
 
 
 기준 데모: `OUTPUT/DEMO/HWO_SFD_Midship_Parametric_Demo_v01_CATIA-UI.html`
@@ -84,7 +106,7 @@ v02는 이 코드를 **실제로 빌드·실행에 성공한 R2026x 구조**(HWO
 
 ## 3. 빌드 · 실행
 1. **설정 폴더**: `C:\Claude\OUTPUT\TECHNICAL\HWOMidshipGen_params`에 파일 3개가 있습니다.
-2. **빌드**: CATIA를 종료하고 `Build_HWOMidshipGen_v02.2.bat`를 실행합니다. 로그 끝에 `[OK] HWOMidshipCAA.dll`이 나오면 성공입니다.
+2. **빌드**: CATIA를 종료하고 `Build_HWOMidshipGen_v02.3.bat`를 실행합니다. 로그 끝에 `[OK] HWOMidshipCAA.dll`이 나오면 성공입니다.
 3. **CATIA 실행**: 처음 한 번은 `Run_CATIA_HWO_R2026x_Midship.bat rtv`로 실행합니다.
    1. SFD 3D Part를 열고 활성화합니다.
    2. Action Bar **HWO Midship** › **Midship SFD**를 누릅니다.

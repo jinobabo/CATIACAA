@@ -1,1 +1,2 @@
 plan checks: passed 215, NG models 44, failed 0
+tank lightening holes: 1960 in 154 of 215 valid models

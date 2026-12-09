@@ -1,10 +1,11 @@
 bulk : plates 23, longitudinals 172, members 20 | Z_deck/Wmin 0.69, Z_bot/Wmin 1.23
-Plan MS: ref planes 166, cylinders 2, contours 60 | panels 43 (long. 23, webs/floors 20, face plates 0) | longitudinals 172, side frames 30 | openings 40
+Plan MS: ref planes 166, cylinders 2, contours 80 | panels 43 (long. 23, webs/floors 20, face plates 0) | longitudinals 172, side frames 30 | openings 60
+tank lightening holes : 20
 Deleted (previous, same tag): 0
 Reference planes: 166 OK / 0 failed
-Cylinder + contours: 62 OK / 0 failed
+Cylinder + contours: 82 OK / 0 failed
 Panels: 43 OK / 0 failed
 Stiffeners (longitudinals + side frames): 202 OK / 0 failed
-Openings: 40 OK / 0 failed
+Openings: 60 OK / 0 failed
 Skipped (dependency): 0
 checks: all passed

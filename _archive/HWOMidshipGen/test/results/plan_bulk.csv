@@ -172,61 +172,81 @@ contour,1,MS_TW-FR159-P_MH01_C,points=20
 contour,2,MS_TW-FR159-P_MH02_C,points=20
 contour,3,MS_TW-FR159-P_MH03_C,points=20
 contour,4,MS_TW-FR159-P_MH04_C,points=20
-contour,5,MS_TW-FR159-S_C,points=17
-contour,6,MS_TW-FR159-S_MH01_C,points=20
-contour,7,MS_TW-FR159-S_MH02_C,points=20
-contour,8,MS_TW-FR159-S_MH03_C,points=20
-contour,9,MS_TW-FR159-S_MH04_C,points=20
-contour,10,MS_TW-FR159-T1-P_C,points=3
-contour,11,MS_TW-FR159-T1-S_C,points=3
-contour,12,MS_TW-FR162-P_C,points=17
-contour,13,MS_TW-FR162-P_MH01_C,points=20
-contour,14,MS_TW-FR162-P_MH02_C,points=20
-contour,15,MS_TW-FR162-P_MH03_C,points=20
-contour,16,MS_TW-FR162-P_MH04_C,points=20
-contour,17,MS_TW-FR162-S_C,points=17
-contour,18,MS_TW-FR162-S_MH01_C,points=20
-contour,19,MS_TW-FR162-S_MH02_C,points=20
-contour,20,MS_TW-FR162-S_MH03_C,points=20
-contour,21,MS_TW-FR162-S_MH04_C,points=20
-contour,22,MS_TW-FR162-T1-P_C,points=3
-contour,23,MS_TW-FR162-T1-S_C,points=3
-contour,24,MS_TW-FR165-P_C,points=17
-contour,25,MS_TW-FR165-P_MH01_C,points=20
-contour,26,MS_TW-FR165-P_MH02_C,points=20
-contour,27,MS_TW-FR165-P_MH03_C,points=20
-contour,28,MS_TW-FR165-P_MH04_C,points=20
-contour,29,MS_TW-FR165-S_C,points=17
-contour,30,MS_TW-FR165-S_MH01_C,points=20
-contour,31,MS_TW-FR165-S_MH02_C,points=20
-contour,32,MS_TW-FR165-S_MH03_C,points=20
-contour,33,MS_TW-FR165-S_MH04_C,points=20
-contour,34,MS_TW-FR165-T1-P_C,points=3
-contour,35,MS_TW-FR165-T1-S_C,points=3
-contour,36,MS_TW-FR168-P_C,points=17
-contour,37,MS_TW-FR168-P_MH01_C,points=20
-contour,38,MS_TW-FR168-P_MH02_C,points=20
-contour,39,MS_TW-FR168-P_MH03_C,points=20
-contour,40,MS_TW-FR168-P_MH04_C,points=20
-contour,41,MS_TW-FR168-S_C,points=17
-contour,42,MS_TW-FR168-S_MH01_C,points=20
-contour,43,MS_TW-FR168-S_MH02_C,points=20
-contour,44,MS_TW-FR168-S_MH03_C,points=20
-contour,45,MS_TW-FR168-S_MH04_C,points=20
-contour,46,MS_TW-FR168-T1-P_C,points=3
-contour,47,MS_TW-FR168-T1-S_C,points=3
-contour,48,MS_TW-FR171-P_C,points=17
-contour,49,MS_TW-FR171-P_MH01_C,points=20
-contour,50,MS_TW-FR171-P_MH02_C,points=20
-contour,51,MS_TW-FR171-P_MH03_C,points=20
-contour,52,MS_TW-FR171-P_MH04_C,points=20
-contour,53,MS_TW-FR171-S_C,points=17
-contour,54,MS_TW-FR171-S_MH01_C,points=20
-contour,55,MS_TW-FR171-S_MH02_C,points=20
-contour,56,MS_TW-FR171-S_MH03_C,points=20
-contour,57,MS_TW-FR171-S_MH04_C,points=20
-contour,58,MS_TW-FR171-T1-P_C,points=3
-contour,59,MS_TW-FR171-T1-S_C,points=3
+contour,5,MS_TW-FR159-P_LH01_C,points=50
+contour,6,MS_TW-FR159-S_C,points=17
+contour,7,MS_TW-FR159-S_MH01_C,points=20
+contour,8,MS_TW-FR159-S_MH02_C,points=20
+contour,9,MS_TW-FR159-S_MH03_C,points=20
+contour,10,MS_TW-FR159-S_MH04_C,points=20
+contour,11,MS_TW-FR159-S_LH01_C,points=50
+contour,12,MS_TW-FR159-T1-P_C,points=3
+contour,13,MS_TW-FR159-T1-P_LH01_C,points=21
+contour,14,MS_TW-FR159-T1-S_C,points=3
+contour,15,MS_TW-FR159-T1-S_LH01_C,points=21
+contour,16,MS_TW-FR162-P_C,points=17
+contour,17,MS_TW-FR162-P_MH01_C,points=20
+contour,18,MS_TW-FR162-P_MH02_C,points=20
+contour,19,MS_TW-FR162-P_MH03_C,points=20
+contour,20,MS_TW-FR162-P_MH04_C,points=20
+contour,21,MS_TW-FR162-P_LH01_C,points=50
+contour,22,MS_TW-FR162-S_C,points=17
+contour,23,MS_TW-FR162-S_MH01_C,points=20
+contour,24,MS_TW-FR162-S_MH02_C,points=20
+contour,25,MS_TW-FR162-S_MH03_C,points=20
+contour,26,MS_TW-FR162-S_MH04_C,points=20
+contour,27,MS_TW-FR162-S_LH01_C,points=50
+contour,28,MS_TW-FR162-T1-P_C,points=3
+contour,29,MS_TW-FR162-T1-P_LH01_C,points=21
+contour,30,MS_TW-FR162-T1-S_C,points=3
+contour,31,MS_TW-FR162-T1-S_LH01_C,points=21
+contour,32,MS_TW-FR165-P_C,points=17
+contour,33,MS_TW-FR165-P_MH01_C,points=20
+contour,34,MS_TW-FR165-P_MH02_C,points=20
+contour,35,MS_TW-FR165-P_MH03_C,points=20
+contour,36,MS_TW-FR165-P_MH04_C,points=20
+contour,37,MS_TW-FR165-P_LH01_C,points=50
+contour,38,MS_TW-FR165-S_C,points=17
+contour,39,MS_TW-FR165-S_MH01_C,points=20
+contour,40,MS_TW-FR165-S_MH02_C,points=20
+contour,41,MS_TW-FR165-S_MH03_C,points=20
+contour,42,MS_TW-FR165-S_MH04_C,points=20
+contour,43,MS_TW-FR165-S_LH01_C,points=50
+contour,44,MS_TW-FR165-T1-P_C,points=3
+contour,45,MS_TW-FR165-T1-P_LH01_C,points=21
+contour,46,MS_TW-FR165-T1-S_C,points=3
+contour,47,MS_TW-FR165-T1-S_LH01_C,points=21
+contour,48,MS_TW-FR168-P_C,points=17
+contour,49,MS_TW-FR168-P_MH01_C,points=20
+contour,50,MS_TW-FR168-P_MH02_C,points=20
+contour,51,MS_TW-FR168-P_MH03_C,points=20
+contour,52,MS_TW-FR168-P_MH04_C,points=20
+contour,53,MS_TW-FR168-P_LH01_C,points=50
+contour,54,MS_TW-FR168-S_C,points=17
+contour,55,MS_TW-FR168-S_MH01_C,points=20
+contour,56,MS_TW-FR168-S_MH02_C,points=20
+contour,57,MS_TW-FR168-S_MH03_C,points=20
+contour,58,MS_TW-FR168-S_MH04_C,points=20
+contour,59,MS_TW-FR168-S_LH01_C,points=50
+contour,60,MS_TW-FR168-T1-P_C,points=3
+contour,61,MS_TW-FR168-T1-P_LH01_C,points=21
+contour,62,MS_TW-FR168-T1-S_C,points=3
+contour,63,MS_TW-FR168-T1-S_LH01_C,points=21
+contour,64,MS_TW-FR171-P_C,points=17
+contour,65,MS_TW-FR171-P_MH01_C,points=20
+contour,66,MS_TW-FR171-P_MH02_C,points=20
+contour,67,MS_TW-FR171-P_MH03_C,points=20
+contour,68,MS_TW-FR171-P_MH04_C,points=20
+contour,69,MS_TW-FR171-P_LH01_C,points=50
+contour,70,MS_TW-FR171-S_C,points=17
+contour,71,MS_TW-FR171-S_MH01_C,points=20
+contour,72,MS_TW-FR171-S_MH02_C,points=20
+contour,73,MS_TW-FR171-S_MH03_C,points=20
+contour,74,MS_TW-FR171-S_MH04_C,points=20
+contour,75,MS_TW-FR171-S_LH01_C,points=50
+contour,76,MS_TW-FR171-T1-P_C,points=3
+contour,77,MS_TW-FR171-T1-P_LH01_C,points=21
+contour,78,MS_TW-FR171-T1-S_C,points=3
+contour,79,MS_TW-FR171-T1-S_LH01_C,points=21
 panel,0,MS_BOT,long grp=bot t=18.50 mat=AH36 support=MS_Z0 throw=-1 limits=MS_X133875+|MS_X146625-|MS_Y-20500+|MS_Y20500-
 panel,1,MS_BLG-P,long grp=bilge t=18.50 mat=AH36 support=MS_BLG-P_CYL throw=1 limits=MS_X133875+|MS_X146625-|MS_Y20500+|MS_Z2000-
 panel,2,MS_BLG-S,long grp=bilge t=18.50 mat=AH36 support=MS_BLG-S_CYL throw=1 limits=MS_X133875+|MS_X146625-|MS_Y-20500-|MS_Z2000-
@@ -476,39 +496,59 @@ opening,0,MS_TW-FR159-P_MH01,panel=MS_TW-FR159-P contour=MS_TW-FR159-P_MH01_C
 opening,1,MS_TW-FR159-P_MH02,panel=MS_TW-FR159-P contour=MS_TW-FR159-P_MH02_C
 opening,2,MS_TW-FR159-P_MH03,panel=MS_TW-FR159-P contour=MS_TW-FR159-P_MH03_C
 opening,3,MS_TW-FR159-P_MH04,panel=MS_TW-FR159-P contour=MS_TW-FR159-P_MH04_C
-opening,4,MS_TW-FR159-S_MH01,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH01_C
-opening,5,MS_TW-FR159-S_MH02,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH02_C
-opening,6,MS_TW-FR159-S_MH03,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH03_C
-opening,7,MS_TW-FR159-S_MH04,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH04_C
-opening,8,MS_TW-FR162-P_MH01,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH01_C
-opening,9,MS_TW-FR162-P_MH02,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH02_C
-opening,10,MS_TW-FR162-P_MH03,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH03_C
-opening,11,MS_TW-FR162-P_MH04,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH04_C
-opening,12,MS_TW-FR162-S_MH01,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH01_C
-opening,13,MS_TW-FR162-S_MH02,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH02_C
-opening,14,MS_TW-FR162-S_MH03,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH03_C
-opening,15,MS_TW-FR162-S_MH04,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH04_C
-opening,16,MS_TW-FR165-P_MH01,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH01_C
-opening,17,MS_TW-FR165-P_MH02,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH02_C
-opening,18,MS_TW-FR165-P_MH03,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH03_C
-opening,19,MS_TW-FR165-P_MH04,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH04_C
-opening,20,MS_TW-FR165-S_MH01,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH01_C
-opening,21,MS_TW-FR165-S_MH02,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH02_C
-opening,22,MS_TW-FR165-S_MH03,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH03_C
-opening,23,MS_TW-FR165-S_MH04,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH04_C
-opening,24,MS_TW-FR168-P_MH01,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH01_C
-opening,25,MS_TW-FR168-P_MH02,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH02_C
-opening,26,MS_TW-FR168-P_MH03,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH03_C
-opening,27,MS_TW-FR168-P_MH04,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH04_C
-opening,28,MS_TW-FR168-S_MH01,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH01_C
-opening,29,MS_TW-FR168-S_MH02,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH02_C
-opening,30,MS_TW-FR168-S_MH03,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH03_C
-opening,31,MS_TW-FR168-S_MH04,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH04_C
-opening,32,MS_TW-FR171-P_MH01,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH01_C
-opening,33,MS_TW-FR171-P_MH02,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH02_C
-opening,34,MS_TW-FR171-P_MH03,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH03_C
-opening,35,MS_TW-FR171-P_MH04,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH04_C
-opening,36,MS_TW-FR171-S_MH01,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH01_C
-opening,37,MS_TW-FR171-S_MH02,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH02_C
-opening,38,MS_TW-FR171-S_MH03,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH03_C
-opening,39,MS_TW-FR171-S_MH04,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH04_C
+opening,4,MS_TW-FR159-P_LH01,panel=MS_TW-FR159-P contour=MS_TW-FR159-P_LH01_C
+opening,5,MS_TW-FR159-S_MH01,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH01_C
+opening,6,MS_TW-FR159-S_MH02,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH02_C
+opening,7,MS_TW-FR159-S_MH03,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH03_C
+opening,8,MS_TW-FR159-S_MH04,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_MH04_C
+opening,9,MS_TW-FR159-S_LH01,panel=MS_TW-FR159-S contour=MS_TW-FR159-S_LH01_C
+opening,10,MS_TW-FR159-T1-P_LH01,panel=MS_TW-FR159-T1-P contour=MS_TW-FR159-T1-P_LH01_C
+opening,11,MS_TW-FR159-T1-S_LH01,panel=MS_TW-FR159-T1-S contour=MS_TW-FR159-T1-S_LH01_C
+opening,12,MS_TW-FR162-P_MH01,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH01_C
+opening,13,MS_TW-FR162-P_MH02,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH02_C
+opening,14,MS_TW-FR162-P_MH03,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH03_C
+opening,15,MS_TW-FR162-P_MH04,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_MH04_C
+opening,16,MS_TW-FR162-P_LH01,panel=MS_TW-FR162-P contour=MS_TW-FR162-P_LH01_C
+opening,17,MS_TW-FR162-S_MH01,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH01_C
+opening,18,MS_TW-FR162-S_MH02,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH02_C
+opening,19,MS_TW-FR162-S_MH03,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH03_C
+opening,20,MS_TW-FR162-S_MH04,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_MH04_C
+opening,21,MS_TW-FR162-S_LH01,panel=MS_TW-FR162-S contour=MS_TW-FR162-S_LH01_C
+opening,22,MS_TW-FR162-T1-P_LH01,panel=MS_TW-FR162-T1-P contour=MS_TW-FR162-T1-P_LH01_C
+opening,23,MS_TW-FR162-T1-S_LH01,panel=MS_TW-FR162-T1-S contour=MS_TW-FR162-T1-S_LH01_C
+opening,24,MS_TW-FR165-P_MH01,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH01_C
+opening,25,MS_TW-FR165-P_MH02,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH02_C
+opening,26,MS_TW-FR165-P_MH03,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH03_C
+opening,27,MS_TW-FR165-P_MH04,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_MH04_C
+opening,28,MS_TW-FR165-P_LH01,panel=MS_TW-FR165-P contour=MS_TW-FR165-P_LH01_C
+opening,29,MS_TW-FR165-S_MH01,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH01_C
+opening,30,MS_TW-FR165-S_MH02,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH02_C
+opening,31,MS_TW-FR165-S_MH03,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH03_C
+opening,32,MS_TW-FR165-S_MH04,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_MH04_C
+opening,33,MS_TW-FR165-S_LH01,panel=MS_TW-FR165-S contour=MS_TW-FR165-S_LH01_C
+opening,34,MS_TW-FR165-T1-P_LH01,panel=MS_TW-FR165-T1-P contour=MS_TW-FR165-T1-P_LH01_C
+opening,35,MS_TW-FR165-T1-S_LH01,panel=MS_TW-FR165-T1-S contour=MS_TW-FR165-T1-S_LH01_C
+opening,36,MS_TW-FR168-P_MH01,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH01_C
+opening,37,MS_TW-FR168-P_MH02,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH02_C
+opening,38,MS_TW-FR168-P_MH03,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH03_C
+opening,39,MS_TW-FR168-P_MH04,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_MH04_C
+opening,40,MS_TW-FR168-P_LH01,panel=MS_TW-FR168-P contour=MS_TW-FR168-P_LH01_C
+opening,41,MS_TW-FR168-S_MH01,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH01_C
+opening,42,MS_TW-FR168-S_MH02,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH02_C
+opening,43,MS_TW-FR168-S_MH03,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH03_C
+opening,44,MS_TW-FR168-S_MH04,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_MH04_C
+opening,45,MS_TW-FR168-S_LH01,panel=MS_TW-FR168-S contour=MS_TW-FR168-S_LH01_C
+opening,46,MS_TW-FR168-T1-P_LH01,panel=MS_TW-FR168-T1-P contour=MS_TW-FR168-T1-P_LH01_C
+opening,47,MS_TW-FR168-T1-S_LH01,panel=MS_TW-FR168-T1-S contour=MS_TW-FR168-T1-S_LH01_C
+opening,48,MS_TW-FR171-P_MH01,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH01_C
+opening,49,MS_TW-FR171-P_MH02,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH02_C
+opening,50,MS_TW-FR171-P_MH03,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH03_C
+opening,51,MS_TW-FR171-P_MH04,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_MH04_C
+opening,52,MS_TW-FR171-P_LH01,panel=MS_TW-FR171-P contour=MS_TW-FR171-P_LH01_C
+opening,53,MS_TW-FR171-S_MH01,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH01_C
+opening,54,MS_TW-FR171-S_MH02,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH02_C
+opening,55,MS_TW-FR171-S_MH03,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH03_C
+opening,56,MS_TW-FR171-S_MH04,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_MH04_C
+opening,57,MS_TW-FR171-S_LH01,panel=MS_TW-FR171-S contour=MS_TW-FR171-S_LH01_C
+opening,58,MS_TW-FR171-T1-P_LH01,panel=MS_TW-FR171-T1-P contour=MS_TW-FR171-T1-P_LH01_C
+opening,59,MS_TW-FR171-T1-S_LH01,panel=MS_TW-FR171-T1-S contour=MS_TW-FR171-T1-S_LH01_C

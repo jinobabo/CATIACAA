@@ -24,6 +24,7 @@ namespace hwo { namespace mid {
 struct PlanOptions {
     std::string tag;                         // object name prefix, e.g. MS  ->  MS_BOT, MS_SS-BOT-01 ...
     bool stiffeners, transverse, openings, sideFrames;   // sideFrames = side frames (single side) + deck transverses
+    bool tankHoles;                          // v02.3 : lightening holes in the lower hopper / topside tank part of the webs (not in the demo)
     std::string plateThrow;                  // away | toward | unknown   (relative to the stiffener side)
     std::string anchor;                      // stiffener anchor point (CAA legal value), default catStrWebCenter
     std::string hpFlange;                    // cl | down | none  (HP bulb side; T / FB symmetric -> Unknown)

@@ -95,6 +95,38 @@ int main(int argc, char** argv)
         const Contour &h = P.contours[o.contour], &c = P.contours[P.panels[o.panel].contour];
         for (size_t k = 0; k < h.xyzMm.size(); k += 3) Check(InPoly2(h.xyzMm[k + 1], h.xyzMm[k + 2], c.xyzMm), "opening inside web " + o.name);
     }
+    // v02.3 : openings do not cross their web contour nor each other; tank lightening holes clear of every longitudinal
+    {
+        auto Seg = [](double ay, double az, double by, double bz, double cy, double cz, double dy, double dz) {
+            auto cr = [](double oy, double oz, double py, double pz, double qy, double qz) { return (py - oy) * (qz - oz) - (pz - oz) * (qy - oy); };
+            double d1 = cr(cy, cz, dy, dz, ay, az), d2 = cr(cy, cz, dy, dz, by, bz), d3 = cr(ay, az, by, bz, cy, cz), d4 = cr(ay, az, by, bz, dy, dz);
+            return ((d1 > 0) != (d2 > 0)) && ((d3 > 0) != (d4 > 0)); };
+        auto Cross = [&](const std::vector<double>& A, const std::vector<double>& B) {
+            size_t na = A.size() / 3, nb = B.size() / 3;
+            for (size_t i = 0; i < na; i++) for (size_t k = 0; k < nb; k++) {
+                size_t i2 = (i + 1) % na, k2 = (k + 1) % nb;
+                if (Seg(A[3*i+1], A[3*i+2], A[3*i2+1], A[3*i2+2], B[3*k+1], B[3*k+2], B[3*k2+1], B[3*k2+2])) return true; }
+            return false; };
+        int nLH = 0;
+        for (size_t a = 0; a < P.openings.size(); a++) {
+            const OpeningReq& o = P.openings[a]; const Contour& h = P.contours[o.contour];
+            Check(!Cross(h.xyzMm, P.contours[P.panels[o.panel].contour].xyzMm), "opening does not cross its web " + o.name);
+            for (size_t b = a + 1; b < P.openings.size(); b++) if (P.openings[b].panel == o.panel) {
+                const Contour& g = P.contours[P.openings[b].contour];
+                Check(!Cross(h.xyzMm, g.xyzMm) && !InPoly2(g.xyzMm[1], g.xyzMm[2], h.xyzMm) && !InPoly2(h.xyzMm[1], h.xyzMm[2], g.xyzMm), "openings apart " + o.name + " / " + P.openings[b].name);
+            }
+            if (o.name.find("_LH") == std::string::npos) continue;
+            nLH++;
+            for (auto& st : M.stiffs) for (auto& q : st.list) {        // web of the longitudinal (plate -> toe) + 100 mm clear
+                double hh = st.P.h / 1000 + 0.1, ay = q.y * 1000, az = q.z * 1000, by = (q.y + q.ny * hh) * 1000, bz = (q.z + q.nz * hh) * 1000;
+                bool hit = InPoly2(ay, az, h.xyzMm) || InPoly2(by, bz, h.xyzMm);
+                size_t n = h.xyzMm.size() / 3;
+                for (size_t i = 0; i < n && !hit; i++) { size_t i2 = (i + 1) % n; hit = Seg(ay, az, by, bz, h.xyzMm[3*i+1], h.xyzMm[3*i+2], h.xyzMm[3*i2+1], h.xyzMm[3*i2+2]); }
+                Check(!hit, "lightening hole clear of longitudinal " + st.id + " / " + o.name);
+            }
+        }
+        std::cout << "tank lightening holes : " << nLH << "\n";
+    }
     // v02: every contour carries its sketch support plane = the panel / web plane, and lies on it
     for (size_t i = 0; i < P.contours.size(); i++) {
         const Contour& c = P.contours[i];

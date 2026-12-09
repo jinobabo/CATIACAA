@@ -4,6 +4,7 @@
 #include "HWOMidPlanner.h"
 #include "HWOMidCore.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -11,7 +12,7 @@
 
 namespace hwo { namespace mid {
 
-PlanOptions::PlanOptions() : tag("MS"), stiffeners(true), transverse(true), openings(true), sideFrames(true),
+PlanOptions::PlanOptions() : tag("MS"), stiffeners(true), transverse(true), openings(true), sideFrames(true), tankHoles(true),
     plateThrow("away"), anchor("catStrWebCenter"), hpFlange("cl") {}
 std::string PlanOptions::Section(const std::string& d) const { std::map<std::string, std::string>::const_iterator it = sectionMap.find(d); return it == sectionMap.end() ? d : it->second; }
 std::string PlanOptions::Material(const std::string& d) const { std::map<std::string, std::string>::const_iterator it = materialMap.find(d); return it == materialMap.end() ? d : it->second; }
@@ -20,6 +21,132 @@ std::string PlanOptions::Category(const std::string& g) const { std::map<std::st
 namespace {
 long long Rnd(double v) { return (long long)std::floor(v + 0.5); }
 std::string I2(int i) { char b[16]; std::snprintf(b, sizeof b, "%02d", i); return b; }
+
+// ------------------------------------------------------------------ v02.3 : tank lightening holes (port side, m)
+//   The demo core only pierces the double-bottom bays and the double side. Real hopper / topside tank webs carry a large
+//   lightening hole parallel to the sloping plate (user drawing 2026-12-09). Built here, outside the core, so the core
+//   stays identical to the demo (parity) :
+//     region = convex intersection of half-planes  (each boundary plate moved inward by margin m = deepest longitudinal + 0.25 m)
+//     lower hopper : below the hopper slope, inboard of the side (ySide), outboard of the hopper toe (yHS), above the bottom,
+//                    inside the bilge circle (tangents every 22.5 deg)
+//     topside      : above the topside slope, below the deck, inboard of the side, outboard of the hatch side (yTE)
+//     corners rounded (fillet, radius <= 0.5 m) ; hole dropped when too small (area < 0.6 m2 or width < 0.6 m)
+Poly ClipHalf(const Poly& P, double a, double b, double c)            // keep a*y + b*z <= c
+{
+    Poly o; const size_t n = P.size();
+    for (size_t i = 0; i < n; i++) {
+        const Pt &p = P[i], &q = P[(i + 1) % n];
+        double fp = a * p[0] + b * p[1] - c, fq = a * q[0] + b * q[1] - c;
+        if (fp <= 0) o.push_back(p);
+        if ((fp < 0 && fq > 0) || (fp > 0 && fq < 0)) { double t = fp / (fp - fq); o.push_back({ p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]) }); }
+    }
+    Poly r;                                                              // drop duplicate points
+    for (size_t i = 0; i < o.size(); i++) if (r.empty() || std::hypot(o[i][0] - r.back()[0], o[i][1] - r.back()[1]) > 1e-6) r.push_back(o[i]);
+    if (r.size() > 1 && std::hypot(r[0][0] - r.back()[0], r[0][1] - r.back()[1]) < 1e-6) r.pop_back();
+    return r;
+}
+double PolyArea2(const Poly& P) { double a = 0; for (size_t i = 0; i < P.size(); i++) { const Pt &p = P[i], &q = P[(i + 1) % P.size()]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
+double MinWidth(const Poly& P)                                         // convex : min over edges of the max distance to that edge
+{
+    double w = 1e9;
+    for (size_t i = 0; i < P.size(); i++) {
+        const Pt &p = P[i], &q = P[(i + 1) % P.size()]; double l = std::hypot(q[0] - p[0], q[1] - p[1]); if (l < 1e-9) continue;
+        double d = 0; for (size_t k = 0; k < P.size(); k++) d = std::max(d, std::fabs((q[0] - p[0]) * (P[k][1] - p[1]) - (q[1] - p[1]) * (P[k][0] - p[0])) / l);
+        w = std::min(w, d);
+    }
+    return w;
+}
+Poly Fillet(const Poly& P, double rMax, int nSeg)                      // convex CCW polygon, rounded corners
+{
+    const size_t n = P.size(); Poly o;
+    for (size_t i = 0; i < n; i++) {
+        const Pt &v = P[i], &a = P[(i + n - 1) % n], &b = P[(i + 1) % n];
+        double la = std::hypot(a[0] - v[0], a[1] - v[1]), lb = std::hypot(b[0] - v[0], b[1] - v[1]);
+        double ua[2] = { (a[0] - v[0]) / la, (a[1] - v[1]) / la }, ub[2] = { (b[0] - v[0]) / lb, (b[1] - v[1]) / lb };
+        double th = std::acos(std::max(-1.0, std::min(1.0, ua[0] * ub[0] + ua[1] * ub[1])));     // interior angle
+        if (th > 3.1316) { o.push_back(v); continue; }                                            // ~straight : no fillet
+        double tn = std::tan(th / 2), t = std::min(rMax / tn, 0.45 * std::min(la, lb)), r = t * tn;
+        Pt s = { v[0] + ua[0] * t, v[1] + ua[1] * t }, e = { v[0] + ub[0] * t, v[1] + ub[1] * t };
+        double bis[2] = { ua[0] + ub[0], ua[1] + ub[1] }, bl = std::hypot(bis[0], bis[1]); bis[0] /= bl; bis[1] /= bl;
+        double dc = r / std::sin(th / 2); Pt c = { v[0] + bis[0] * dc, v[1] + bis[1] * dc };
+        double a0 = std::atan2(s[1] - c[1], s[0] - c[0]), a1 = std::atan2(e[1] - c[1], e[0] - c[0]);
+        double sw = a1 - a0; while (sw > 3.14159265358979) sw -= 2 * 3.14159265358979; while (sw < -3.14159265358979) sw += 2 * 3.14159265358979;
+        for (int k = 0; k <= nSeg; k++) { double ang = a0 + sw * k / nSeg; o.push_back({ c[0] + r * std::cos(ang), c[1] + r * std::sin(ang) }); }
+    }
+    return o;
+}
+// keep the side of line p->q away from the plate : (P - p) . n >= m, n = unit normal of p->q pointing into the tank (nIn)
+Poly KeepInside(const Poly& P, const Pt& p, const Pt& nIn, double m)
+{
+    return ClipHalf(P, -nIn[0], -nIn[1], -(nIn[0] * p[0] + nIn[1] * p[1] + m));
+}
+std::vector<Poly> TankHoles(const Model& M)
+{
+    const Geo& g = M.geo; std::vector<Poly> out;
+    double hMax = 0; for (size_t i = 0; i < M.stiffs.size(); i++) hMax = std::max(hMax, M.stiffs[i].P.h / 1000);
+    const double m = std::max(0.6, hMax + 0.25), big = 1e3;
+    auto finish = [&](Poly P) {
+        if (P.size() < 3) return;
+        if (PolyArea2(P) < 0) std::reverse(P.begin(), P.end());
+        if (PolyArea2(P) < 0.6 || MinWidth(P) < 0.6) return;
+        out.push_back(Fillet(P, std::min(0.5, 0.2 * MinWidth(P)), 6));
+    };
+    if (g.hop) {                                                         // lower hopper tank
+        Pt a = { g.yHS, g.hDB }, b = { g.ySide, g.zHT }; double l = std::hypot(b[0] - a[0], b[1] - a[1]);
+        Pt nIn = { (b[1] - a[1]) / l, -(b[0] - a[0]) / l };              // below / outboard of the slope = into the tank
+        Poly P = { { g.yHS, -big }, { big, -big }, { big, big }, { g.yHS, big } };
+        P = KeepInside(P, a, nIn, m);
+        P = ClipHalf(P, -1, 0, -(g.yHS + m));                            // outboard of the hopper toe
+        P = ClipHalf(P, 1, 0, g.ySide - m);                              // inboard of the side (inner side when double side)
+        P = ClipHalf(P, 0, -1, -m);                                      // above the bottom
+        if (g.R > m) for (int k = 0; k <= 4; k++) {                      // inside the bilge circle (radius R - m)
+            double t = -3.14159265358979 / 2 + k * 3.14159265358979 / 8, cy = g.B2 - g.R, cz = g.R;
+            P = ClipHalf(P, std::cos(t), std::sin(t), std::cos(t) * cy + std::sin(t) * cz + (g.R - m));
+        }
+        finish(P);
+    }
+    if (g.top) {                                                         // topside tank
+        Pt a = { g.ySide, g.zTL }, b = { g.yTE, g.D }; double l = std::hypot(b[0] - a[0], b[1] - a[1]);
+        Pt nIn = { (b[1] - a[1]) / l, -(b[0] - a[0]) / l };              // above / outboard of the slope = into the tank
+        Poly P = { { g.yTE, -big }, { big, -big }, { big, big }, { g.yTE, big } };
+        P = KeepInside(P, a, nIn, m);
+        P = ClipHalf(P, 0, 1, g.D - m);                                  // below the deck
+        P = ClipHalf(P, 1, 0, g.ySide - m);                              // inboard of the side
+        P = ClipHalf(P, -1, 0, -(g.yTE + m));                            // outboard of the hatch side
+        finish(P);
+    }
+    return out;
+}
+bool PtInPoly(double y, double z, const Poly& P)
+{
+    bool in = false;
+    for (size_t i = 0, j = P.size() - 1; i < P.size(); j = i++)
+        if (((P[i][1] > z) != (P[j][1] > z)) && (y < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0])) in = !in;
+    return in;
+}
+bool SegCross(const Pt& a, const Pt& b, const Pt& c, const Pt& d)
+{
+    auto cr = [](const Pt& o, const Pt& p, const Pt& q) { return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]); };
+    double d1 = cr(c, d, a), d2 = cr(c, d, b), d3 = cr(a, b, c), d4 = cr(a, b, d);
+    return ((d1 > 0) != (d2 > 0)) && ((d3 > 0) != (d4 > 0));
+}
+bool PolyCross(const Poly& A, const Poly& B)
+{
+    for (size_t i = 0; i < A.size(); i++) for (size_t k = 0; k < B.size(); k++)
+        if (SegCross(A[i], A[(i + 1) % A.size()], B[k], B[(k + 1) % B.size()])) return true;
+    return false;
+}
+// hole fits in the ring : inside the outer contour, no crossing with it, clear of the existing holes
+bool HoleFits(const Poly& H, const PolyWithHoles& ring)
+{
+    for (size_t i = 0; i < H.size(); i++) if (!PtInPoly(H[i][0], H[i][1], ring.c)) return false;
+    if (PolyCross(H, ring.c)) return false;
+    for (size_t k = 0; k < ring.h.size(); k++) {
+        if (PolyCross(H, ring.h[k])) return false;
+        if (PtInPoly(ring.h[k][0][0], ring.h[k][0][1], H) || PtInPoly(H[0][0], H[0][1], ring.h[k])) return false;
+    }
+    return true;
+}
 
 struct Planner {
     const Model& M; const PlanOptions& O; MidPlan P;
@@ -172,6 +299,7 @@ struct Planner {
 
     void Transverse()
     {
+        std::vector<Poly> tank; if (O.openings && O.tankHoles) tank = TankHoles(M);   // v02.3 (port side)
         for (size_t k = 0; k < M.members.size(); k++) {
             const Member& m = M.members[k]; if (m.grp != "web") continue;
             const double x = m.x * 1000;
@@ -185,6 +313,16 @@ struct Planner {
                     if (O.openings) for (size_t h = 0; h < m.polys[i].h.size(); h++) {
                         OpeningReq o; o.name = N(r.id + "_MH" + I2((int)h + 1)); o.panel = pi; o.contour = AddContour(o.name + "_C", m.polys[i].h[h], x);
                         P.openings.push_back(o);
+                    }
+                    if (O.openings && O.tankHoles) {                                // v02.3 : hopper / topside lightening holes
+                        int nLH = 0;
+                        for (size_t t = 0; t < tank.size(); t++) {
+                            Poly H = tank[t];
+                            if (i % 2) { for (size_t q = 0; q < H.size(); q++) H[q][0] = -H[q][0]; std::reverse(H.begin(), H.end()); }
+                            if (!HoleFits(H, m.polys[i])) continue;                  // not in this ring (e.g. topside ring)
+                            OpeningReq o; o.name = N(r.id + "_LH" + I2(++nLH)); o.panel = pi; o.contour = AddContour(o.name + "_C", H, x);
+                            P.openings.push_back(o);
+                        }
                     }
                 }
             } else if (O.sideFrames && m.boxes.size() == 2) {                       // deck transverse : web + face plate
@@ -270,7 +408,7 @@ bool LoadOptionsText(const std::string& text, PlanOptions& O)
         n++;
         if (k == "tag") O.tag = v; else if (k == "stiffeners") O.stiffeners = B(v); else if (k == "transverse") O.transverse = B(v);
         else if (k == "openings") O.openings = B(v); else if (k == "sideFrames") O.sideFrames = B(v); else if (k == "plateThrow") O.plateThrow = v;
-        else if (k == "anchor") O.anchor = v; else if (k == "hpFlange") O.hpFlange = v;
+        else if (k == "anchor") O.anchor = v; else if (k == "hpFlange") O.hpFlange = v; else if (k == "tankHoles") O.tankHoles = B(v);
         else if (k.compare(0, 8, "section.") == 0) O.sectionMap[k.substr(8)] = v;
         else if (k.compare(0, 9, "material.") == 0) O.materialMap[k.substr(9)] = v;
         else if (k.compare(0, 9, "category.") == 0) O.categoryMap[k.substr(9)] = v;
@@ -282,7 +420,7 @@ std::string OptionsToText(const PlanOptions& O)
 {
     std::ostringstream o;
     o << "tag=" << O.tag << "\nstiffeners=" << O.stiffeners << "\ntransverse=" << O.transverse << "\nopenings=" << O.openings << "\nsideFrames=" << O.sideFrames
-      << "\nplateThrow=" << O.plateThrow << "\nanchor=" << O.anchor << "\nhpFlange=" << O.hpFlange << "\n";
+      << "\ntankHoles=" << O.tankHoles << "\nplateThrow=" << O.plateThrow << "\nanchor=" << O.anchor << "\nhpFlange=" << O.hpFlange << "\n";
     return o.str();
 }
 

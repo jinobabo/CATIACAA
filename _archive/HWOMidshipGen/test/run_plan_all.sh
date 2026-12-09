@@ -13,10 +13,10 @@ for line in open("cases.txt"):
 flush()
 PY
 for f in "$T"/*.txt; do
-  out=$(./plan_main "$f" - 2>&1); rc=$?
+  out=$(./plan_main "$f" - 2>&1); rc=$?; echo "$out" | grep "tank lightening" >> "$T/lh.txt"
   if echo "$out" | grep -q "checks: all passed"; then pass=$((pass+1));
   elif [ $rc -ne 0 ] && echo "$out" | grep -q "checks:"; then fail=$((fail+1)); echo "FAILED $(basename "$f")"; echo "$out" | grep -i fail | head -3;
   else ng=$((ng+1)); fi
 done
-echo "plan checks: passed $pass, NG models $ng, failed $fail"
+echo "plan checks: passed $pass, NG models $ng, failed $fail"; awk -F": " "{n++; s+=\$2; if(\$2>0)k++} END{print \"tank lightening holes: \" s \" in \" k \" of \" n \" valid models\"}" "$T/lh.txt"
 rm -rf "$T"
