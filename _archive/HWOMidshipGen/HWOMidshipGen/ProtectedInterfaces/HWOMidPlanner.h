@@ -42,7 +42,11 @@ struct RefPlane {
     int axis;                                // 0 X (frame) 1 Y (long.) 2 Z (deck) -1 inclined  -> SRS hook (v02)
     double posMm;                            // d along the axis when axis >= 0
 };
-struct RefCylinder { std::string name; double c[3], axis[3]; double rMm, len1Mm, len2Mm; };
+struct RefCylinder { std::string name; double c[3], axis[3]; double rMm, len1Mm, len2Mm;
+                     // v02.2 : bilge arc actually used by the plate, angles in the frame plane measured from +Y toward +Z,
+                     //         counter-clockwise from a0 to a1 (port -90 -> 0, starboard 180 -> 270). CAA builds THIS arc as the
+                     //         panel support (sketch arc + extrude) instead of the full cylinder (v02.1 run: plate not cut)
+                     double a0Deg = 0, a1Deg = 90; };
 struct Contour { std::string name; std::vector<double> xyzMm; int plane; Contour() : plane(-1) {} };   // closed contour, x y z triples;
                                                                          // plane = planar support (v02: sketch on it), -1 = none
 

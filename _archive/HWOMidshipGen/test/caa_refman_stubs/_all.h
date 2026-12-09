@@ -105,6 +105,7 @@ struct CATIGSMUsePolyline : CATBaseUnknown { HRESULT InsertElement(CATIMmiMechan
 //   CreateCylinder(iCenter, iSpecDir, iRadius, iLength1, iLength2, iOrientation) -> CATIGSMUseCylinder_var
 struct CATIGSMUseDirection : CATBaseUnknown {}; typedef Var<CATIGSMUseDirection> CATIGSMUseDirection_var;
 struct CATIGSMUseCylinder : CATBaseUnknown {}; typedef Var<CATIGSMUseCylinder> CATIGSMUseCylinder_var;
+struct CATIGSMUseExtrude : CATBaseUnknown {}; typedef Var<CATIGSMUseExtrude> CATIGSMUseExtrude_var;   // v02.2 [C]
 struct CATIGSMUseFactory : CATBaseUnknown {
   CATIGSMUsePlaneEquation_var CreatePlane(CATICkeParm_var, CATICkeParm_var, CATICkeParm_var, CATICkeParm_var);
   CATIGSMUsePointCoord_var CreatePoint(CATICkeParm_var, CATICkeParm_var, CATICkeParm_var);
@@ -112,7 +113,8 @@ struct CATIGSMUseFactory : CATBaseUnknown {
   CATIGSMUsePolyline_var CreatePolyline(); CATIGSMUsePoint_var CreatePoint(double*);
   CATIGSMUseDirection_var CreateDirection(CATICkeParm_var, CATICkeParm_var, CATICkeParm_var);
   CATIGSMUseDirection_var CreateDirection(CATIMmiMechanicalFeature_var);   // v02 [C] line | plane
-  CATIGSMUseCylinder_var CreateCylinder(CATIMmiMechanicalFeature_var, CATIGSMUseDirection_var, CATICkeParm_var, CATICkeParm_var, CATICkeParm_var, CATBoolean); };
+  CATIGSMUseCylinder_var CreateCylinder(CATIMmiMechanicalFeature_var, CATIGSMUseDirection_var, CATICkeParm_var, CATICkeParm_var, CATICkeParm_var, CATBoolean);
+  CATIGSMUseExtrude_var CreateExtrude(CATIMmiMechanicalFeature_var, CATIGSMUseDirection_var, CATICkeParm_var, CATICkeParm_var, CATBoolean); };   // v02.2 [C]
 typedef Var<CATIGSMUseFactory> CATIGSMUseFactory_var;
 struct CATIGSMUseProceduralView : CATBaseUnknown { HRESULT InsertInProceduralView(const CATIMmiMechanicalFeature_var& = NULL_var, CATBoolean = TRUE, const CATIMmiMechanicalFeature_var& = NULL_var); }; typedef Var<CATIGSMUseProceduralView> CATIGSMUseProceduralView_var;
 // ---- CATStrUseItf enums --------------------------------------------------
@@ -296,7 +298,8 @@ struct CATISktUseSketch : CATBaseUnknown { HRESULT GetAxisData(double*, double*,
 struct CATISktUseSketchEditor : CATBaseUnknown { HRESULT OpenEdition(int = 0); HRESULT CloseEdition(int = 0, int = 0); }; typedef Var<CATISktUseSketchEditor> CATISktUseSketchEditor_var;
 struct CATISktUse2DPoint : CATBaseUnknown {}; typedef Var<CATISktUse2DPoint> CATISktUse2DPoint_var;
 struct CATISktUse2DCurve : CATBaseUnknown { HRESULT SetStartPoint(const CATISktUse2DPoint_var&); HRESULT SetEndPoint(const CATISktUse2DPoint_var&); }; typedef Var<CATISktUse2DCurve> CATISktUse2DCurve_var;
-struct CATISktUse2DWFFactory : CATBaseUnknown { CATISktUse2DPoint_var CreatePoint(const double*); CATISktUse2DCurve_var CreateLine(const double*, const double*); }; typedef Var<CATISktUse2DWFFactory> CATISktUse2DWFFactory_var;
+struct CATISktUse2DWFFactory : CATBaseUnknown { CATISktUse2DPoint_var CreatePoint(const double*); CATISktUse2DCurve_var CreateLine(const double*, const double*);
+  CATIMmiMechanicalFeature_var CreateCircle(const double*, const double, const double, const double); }; typedef Var<CATISktUse2DWFFactory> CATISktUse2DWFFactory_var;   // v02.2 CreateCircle = [C] arc, radians
 struct CATIMmiUseBasicInsertion : CATBaseUnknown { HRESULT InsertInside(const CATIMmiMechanicalFeature_var&); }; typedef Var<CATIMmiUseBasicInsertion> CATIMmiUseBasicInsertion_var;
 enum CATStrOpeningLimitsMode { catStrOpeningLimitsUndef, catStrOpeningLimitsThrough, catStrOpeningLimitsUpTo };
 enum CATStrOpeningExtrusionMode { catStrOpeningExtrusionNormal, catStrOpeningExtrusionDirectional };

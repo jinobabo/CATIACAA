@@ -91,6 +91,7 @@ struct Planner {
                 double sg = p.side == "S" ? -1 : 1, yc = sg * (g.B2 - g.R) * 1000, zc = g.R * 1000, half = (x1 - x0) / 2 + 500;
                 RefCylinder c; c.name = N(p.id + "_CYL"); c.c[0] = (x0 + x1) / 2; c.c[1] = yc; c.c[2] = zc; c.axis[0] = 1; c.axis[1] = 0; c.axis[2] = 0;
                 c.rMm = g.R * 1000; c.len1Mm = half; c.len2Mm = half;
+                c.a0Deg = sg > 0 ? -90 : 180; c.a1Deg = sg > 0 ? 0 : 270;     // v02.2 : quarter between bottom and side tangent points
                 P.cylinders.push_back(c); r.supportCylinder = (int)P.cylinders.size() - 1;
                 r.limits.push_back(Plane(0, 1, 0, yc, sg > 0 ? +1 : -1));     // outboard of the bilge centre
                 r.limits.push_back(Plane(0, 0, 1, zc, -1));                    // below the bilge centre
@@ -239,7 +240,7 @@ std::string PlanCsv(const MidPlan& p)
     for (size_t i = 0; i < p.planes.size(); i++) { const RefPlane& r = p.planes[i];
         o << "plane," << i << "," << r.name << ",n=(" << F2(r.n[0]) << " " << F2(r.n[1]) << " " << F2(r.n[2]) << ") d=" << F2(r.dMm) << " axis=" << r.axis << "\n"; }
     for (size_t i = 0; i < p.cylinders.size(); i++) { const RefCylinder& c = p.cylinders[i];
-        o << "cylinder," << i << "," << c.name << ",c=(" << F2(c.c[0]) << " " << F2(c.c[1]) << " " << F2(c.c[2]) << ") r=" << F2(c.rMm) << " len=" << F2(c.len1Mm) << "+" << F2(c.len2Mm) << "\n"; }
+        o << "cylinder," << i << "," << c.name << ",c=(" << F2(c.c[0]) << " " << F2(c.c[1]) << " " << F2(c.c[2]) << ") r=" << F2(c.rMm) << " len=" << F2(c.len1Mm) << "+" << F2(c.len2Mm) << " arc=" << F2(c.a0Deg) << ".." << F2(c.a1Deg) << "\n"; }
     for (size_t i = 0; i < p.contours.size(); i++) o << "contour," << i << "," << p.contours[i].name << ",points=" << p.contours[i].xyzMm.size() / 3 << "\n";
     for (size_t i = 0; i < p.panels.size(); i++) { const PanelReq& r = p.panels[i];
         o << "panel," << i << "," << r.name << "," << r.kind << " grp=" << r.grp << " t=" << F2(r.tMm) << " mat=" << r.material

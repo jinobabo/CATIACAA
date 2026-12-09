@@ -1,10 +1,30 @@
-# HWOMidshipGen CAA v02.1-R2026x — Midship SFD 파라메트릭 생성 (2026-12-09)
+# HWOMidshipGen CAA v02.2-R2026x — Midship SFD 파라메트릭 생성 (2026-12-09)
+
+## v02.2 (v02.1 첫 CATIA 실행 결과 반영, 2026-12-09 13:10, Tanker)
+**실행 결과**: 기준 평면 127개, Sketch 95개, Panel 45개, Opening 80개는 모두 성공했습니다. 종통재 225개는 단면 이름 때문에 실패했습니다(4절 참고). 두께 방향 경고가 16건 있었습니다.
+
+**문제: 빌지 판이 1/4로 잘리지 않고 원통 전체로 생성됨**
+- **원인**: Panel의 Support가 **원통 전체**였습니다. 이것을 원통 축을 지나는 두 평면(`MS_Y19400`, `MS_Z2600`)으로 자르도록 Limit를 줬는데, SFD가 이 두 Limit로 원통을 자르지 못했습니다. 축을 지나는 평면은 닫힌 원통면을 두 직선에서 만나기만 하므로 영역이 나뉘지 않은 것으로 [D] 판단합니다.
+- **수정**: Support를 **1/4 원호면** 자체로 바꿨습니다.
+  1. 빌지 중심(X)에 GSD 평면을 만듭니다.
+  2. 그 평면 위에 Sketch를 만들고, 원호를 그립니다(`CATISktUse2DWFFactory::CreateCircle(center, r, start, end)` [C], 라디안).
+  3. 이 Sketch를 X 방향으로 Extrude합니다(`CATIGSMUseFactory::CreateExtrude` [C]).
+- **Limit**: 빌지 Panel의 Limit는 앞뒤 Frame 평면 2개만 남겼습니다. Y/Z 평면은 원호면의 가장자리에만 닿으므로 보내지 않습니다.
+- **원호 범위**: 플래너가 원호 각도를 지정합니다(`RefCylinder.a0Deg/a1Deg`). Port는 −90→0°, Starboard는 180→270°입니다.
+- **Sketch 축 처리**: CATIA가 Sketch의 H/V 축을 어떻게 잡든(회전·반전 포함) 같은 원호가 나오도록 계산합니다.
+- **검증 추가**:
+  - 계획 검사: 원호 양 끝점 = 판 끝점, 원호 중간점 = 판 중간점, 원호 = 90°. 215/215 통과했고, 각도를 일부러 틀리게 넣으면 실패하는 것도 확인했습니다.
+  - Sketch 축 무작위 4,000개 매핑 검사: 실패 0건(`test/arc_mapping_test.py`).
+  - stub 컴파일 통과, parity 차이 0건.
+- **v02.1 방식으로 되돌리기**: `HWO_MID_BILGE=cylinder`
+- **다음에 확인할 점 [E]**: Extrude 방향이 + 쪽만이어도 len1/len2를 같은 값으로 주므로 범위는 맞습니다. 빌지 판 두께 방향은 아직 확인하지 않았습니다(두께 방향 경고 16건과 함께 E4로 확인).
+
 
 ## v02.1 (v02 첫 RADE 빌드 결과, 2026-12-09 11:42)
 - **v02 빌드 결과**: 8개 소스 가운데 7개가 컴파일에 성공했습니다(Addin, Bridge, BuilderCAA, Core, Planner, Files, 라이선스). `HWOMidCmd.cpp`만 `CATGRID_LEFT` / `CATGRID_4SIDES` 미선언 오류(C2065) 때문에 실패했고, 그래서 DLL이 생기지 않아 Action Bar에 아이콘이 나타나지 않았습니다.
 - **수정**: `#include "CATDlgGridConstraints.h"`를 추가했습니다(OCX 명령에서 빌드된 것과 같은 include). `CATString.h`도 명시적으로 include했습니다.
 - **스텁 검사 보완**: 스텁에서 `CATGRID_*`는 이제 `CATDlgGridConstraints.h`를 통해서만 정의됩니다. 그래서 include가 빠지면 클라우드 검사에서도 오류가 납니다(include를 빼고 오류가 나는 것, 넣고 통과하는 것을 모두 확인했습니다).
-- **그 밖의 내용**: v02와 같습니다(코어 변경 없음 → parity와 계획 검사 결과도 같음). 빌드는 `Build_HWOMidshipGen_v02.1.bat`로 합니다.
+- **그 밖의 내용**: v02와 같습니다(코어 변경 없음 → parity와 계획 검사 결과도 같음). 빌드는 `Build_HWOMidshipGen_v02.2.bat`로 합니다.
 
 
 기준 데모: `OUTPUT/DEMO/HWO_SFD_Midship_Parametric_Demo_v01_CATIA-UI.html`
@@ -64,7 +84,7 @@ v02는 이 코드를 **실제로 빌드·실행에 성공한 R2026x 구조**(HWO
 
 ## 3. 빌드 · 실행
 1. **설정 폴더**: `C:\Claude\OUTPUT\TECHNICAL\HWOMidshipGen_params`에 파일 3개가 있습니다.
-2. **빌드**: CATIA를 종료하고 `Build_HWOMidshipGen_v02.1.bat`를 실행합니다. 로그 끝에 `[OK] HWOMidshipCAA.dll`이 나오면 성공입니다.
+2. **빌드**: CATIA를 종료하고 `Build_HWOMidshipGen_v02.2.bat`를 실행합니다. 로그 끝에 `[OK] HWOMidshipCAA.dll`이 나오면 성공입니다.
 3. **CATIA 실행**: 처음 한 번은 `Run_CATIA_HWO_R2026x_Midship.bat rtv`로 실행합니다.
    1. SFD 3D Part를 열고 활성화합니다.
    2. Action Bar **HWO Midship** › **Midship SFD**를 누릅니다.
@@ -90,7 +110,7 @@ Midship 데모 단면(`FB150x12`, `HP200x10`~`HP430x17`, `T350x11+125x16`~`T700x
 | E4 | 두께 방향 | 두께가 보강재 쪽으로 붙음 | `HWO_MID_THROW_SIGN=-1` (0 = 보내지 않음) |
 | E5 | 웹 윤곽 Limit | 웹 Panel `PlatesMngt::Run` 실패 | `HWO_MID_WEB_CONCAVE=1`, 그래도 실패하면 `HWO_MID_CONTOUR=polyline` |
 | E6/E7 | 단면·재질 이름 | `SetSectionName(...)` / 재질 경고 | 4절의 map 파일 |
-| E8 | 빌지 원통 | `CreateDirection` / `CreateCylinder` 실패 | (평면 방향 대체 경로가 자동으로 실행됨) |
+| E8 | 빌지 원호면 | `bilge arc surface at ...` 실패 | `HWO_MID_BILGE=cylinder` (v02.1 원통 방식) |
 | E10 | 종통재 Web/Flange 방향 | 방향이 반대 | 경고 확인 후 `hwo_mid_options.txt`의 `hpFlange` |
 | E11 | Opening | `opening at ...` | `HWO_MID_OPENING_MODE=2` (3D Object만) |
 | E12 | 재생성 삭제 | 이전 객체가 남음 | 보고서의 `Deleted` 개수 |

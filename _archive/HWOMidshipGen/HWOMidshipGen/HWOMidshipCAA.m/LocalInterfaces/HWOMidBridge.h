@@ -1,5 +1,5 @@
 ﻿// =====================================================================
-// HWOMidBridge.h  -  v02-R2026x (SFD = Structure Functional Design)
+// HWOMidBridge.h  -  v02.2-R2026x (SFD = Structure Functional Design)
 //   Thin layer over the published CAA interfaces used by the midship builder.
 //
 //   v02 = v01 API + the fixes confirmed by CATIA runs of the sister packages (2026-12-08):
@@ -86,6 +86,9 @@ public:
                              const CATUnicodeString &iName, CATIMmiMechanicalFeature_var &oPlane);           // [R] OCX
   static HRESULT CreateCylinder(HWOMidContext &ioCtx, const double iCenterMm[3], const double iAxis[3], double iRadiusMm,
                                 double iLen1Mm, double iLen2Mm, const CATUnicodeString &iName, CATIMmiMechanicalFeature_var &oCyl);
+  // v02.2 : bilge quarter as a surface = sketch arc on a frame plane at iC[0] + extrude along X (default bilge support)
+  static HRESULT CreateBilgeArcSurface(HWOMidContext &ioCtx, const double iC[3], double iRadiusMm, double iA0Deg, double iA1Deg,
+                                       double iLen1Mm, double iLen2Mm, const CATUnicodeString &iName, CATIMmiMechanicalFeature_var &oSurf);
   static HRESULT CreateClosedPolyline(HWOMidContext &ioCtx, const std::vector<double> &iXyzMm, const CATUnicodeString &iName,
                                       CATIMmiMechanicalFeature_var &oPolyline);
   // v02 : closed contour as a sketch ON iSupport (2D coordinates in the sketch axis read back with GetAxisData)

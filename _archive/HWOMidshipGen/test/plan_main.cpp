@@ -1,4 +1,4 @@
-// plan_main.cpp - offline check of the creation plan (no CATIA)
+﻿// plan_main.cpp - offline check of the creation plan (no CATIA)
 //   plan_main <preset|spec.txt> [options.txt] [out.csv]
 //   1. builds the model with the C++ core, 2. plans, 3. runs the console builder through BuildMidship,
 //   4. checks the plan geometry (support / limits / traces / contours) and prints the counts.
@@ -71,6 +71,17 @@ int main(int argc, char** argv)
             }
             double my = (a[0] + b[0]) / 2 * 1000, mz = (a[1] + b[1]) / 2 * 1000;
             if (r.supportCylinder >= 0) { size_t k = pl->pts.size() / 2; my = pl->pts[k][0] * 1000; mz = pl->pts[k][1] * 1000; }
+            if (r.supportCylinder >= 0) {                        // v02.2 : the arc support ends exactly at the plate end points
+                const RefCylinder& cy = P.cylinders[r.supportCylinder];
+                double d0 = cy.a0Deg * M_PI / 180, d1 = cy.a1Deg * M_PI / 180;
+                double sy = cy.c[1] + cy.rMm * std::cos(d0), sz = cy.c[2] + cy.rMm * std::sin(d0), ey = cy.c[1] + cy.rMm * std::cos(d1), ez = cy.c[2] + cy.rMm * std::sin(d1);
+                double fy = a[0] * 1000, fz = a[1] * 1000, ly = b[0] * 1000, lz = b[1] * 1000;
+                bool same = std::hypot(sy - fy, sz - fz) < 1 && std::hypot(ey - ly, ez - lz) < 1, swap = std::hypot(sy - ly, sz - lz) < 1 && std::hypot(ey - fy, ez - fz) < 1;
+                Check(same || swap, "bilge arc ends = plate end points " + r.name);
+                double am = (d0 + d1) / 2, cmy = cy.c[1] + cy.rMm * std::cos(am), cmz = cy.c[2] + cy.rMm * std::sin(am);
+                Check(std::hypot(cmy - my, cmz - mz) < 0.02 * cy.rMm, "bilge arc mid = plate mid " + r.name);
+                Check(std::fabs(std::fabs(cy.a1Deg - cy.a0Deg) - 90) < 1e-9, "bilge arc = quarter " + r.name);
+            }
             for (auto& L : r.limits) Check(Ev(P.planes[L.plane], xm, my, mz) * L.side > tol, "mid point inside limits " + r.name + " / " + P.planes[L.plane].name);
             for (auto& L : r.limits) { double e1 = Ev(P.planes[L.plane], xm, a[0] * 1000, a[1] * 1000) * L.side, e2 = Ev(P.planes[L.plane], xm, b[0] * 1000, b[1] * 1000) * L.side;
                 Check(e1 > -1e-6 && e2 > -1e-6, "end points not cut by " + P.planes[L.plane].name + " on " + r.name); }

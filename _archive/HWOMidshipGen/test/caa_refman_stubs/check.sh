@@ -10,4 +10,4 @@ for h in $(grep -ho '#include "[A-Za-z_0-9]*\.h"' $SRC $M/LocalInterfaces/*.h | 
 done
 # v02.1: per-header stubs where the real header matters (missing include -> error here as in RADE, v02 build C2065)
 printf '#include "_all.h"\nconst unsigned int CATGRID_LEFT = 1, CATGRID_RIGHT = 2, CATGRID_4SIDES = 15;\n' > "$T/CATDlgGridConstraints.h"
-g++ -std=c++14 -Wall -Wno-unused-variable -fsyntax-only -I"$T" -I"$B/ProtectedInterfaces" -I"$M/LocalInterfaces" $SRC && echo "STUB CHECK OK (HWOMidshipGen v02.1 : bridge, builder, command/dialog)"
+g++ -std=c++14 -Wall -Wno-unused-variable -fsyntax-only -I"$T" -I"$B/ProtectedInterfaces" -I"$M/LocalInterfaces" $SRC && echo "STUB CHECK OK (HWOMidshipGen v02.2 : bridge, builder, command/dialog)"

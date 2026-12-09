@@ -1,0 +1,1 @@
+angle mapping: 4000 random sketch axes (incl. mirrored), failures 0

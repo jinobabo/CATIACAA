@@ -21,6 +21,7 @@
 #include "CATIGSMUsePoint.h"
 #include "CATIGSMUseDirection.h"
 #include "CATIGSMUseCylinder.h"
+#include "CATIGSMUseExtrude.h"                 // v02.2 bilge arc surface
 #include "CATICkeParm.h"                       // KnowledgeItf
 #include "CATISfdUseFunctionFactory.h"         // CATStrUseItf
 #include "CATISfdUsePanel.h"
@@ -368,6 +369,84 @@ HRESULT HWOMidBridge::CreateContourSketch(HWOMidContext &ioCtx, const CATIMmiMec
   SetName(oSketch, iName);
   HWO_STEP("Update(sketch)");
   return UpdateObj(oSketch);
+}
+
+// =====================================================================
+// v02.2 : bilge support = quarter arc only (v02.1 run: SFD panel on the FULL cylinder, limited by the two planes through
+//         the axis, came out uncut = whole cylinder). Here the support itself is the quarter :
+//   GSD plane X = centre  ->  sketch on it [R]  ->  sketch arc CreateCircle(centre, r, start, end) [C]
+//   (radians, 0 <= start < 2pi, start < end < 4pi, refman CATISktUse2DWFFactory)  ->  CreateExtrude(sketch, direction of the
+//   plane = X, len1, len2) [C] (lengths as cylinder, run OK)  ->  panel support ; panel limits = the two frame planes only.
+//   iA0Deg -> iA1Deg counter-clockwise in the frame plane, angles from +Y toward +Z (planner RefCylinder).
+// =====================================================================
+static double Norm2Pi(double a) { const double t = 2 * 3.14159265358979323846; while (a < 0) a += t; while (a >= t) a -= t; return a; }
+
+HRESULT HWOMidBridge::CreateBilgeArcSurface(HWOMidContext &ioCtx, const double c[3], double r, double iA0Deg, double iA1Deg,
+                                            double len1, double len2, const CATUnicodeString &iName, CATIMmiMechanicalFeature_var &oSurf)
+{
+  oSurf = NULL_var;
+  if (!ioCtx.spGSMFactory || !ioCtx.spParmFactory || r <= 0) return E_INVALIDARG;
+  CATUnicodeString pn = iName; pn += CATUnicodeString("_Pln");
+  CATIMmiMechanicalFeature_var spPln;
+  HWO_STEP("CreatePlane(bilge centre X)");
+  if (FAILED(CreatePlane(ioCtx, 1, 0, 0, c[0], pn, spPln)) || !spPln) return E_FAIL;
+
+  HWO_STEP("CreateSketch(bilge)");
+  CATISktUseSketchFactory_var spFact = ioCtx.spContainer;
+  if (!spFact) return E_FAIL;
+  CATBaseUnknown_var spSup = spPln;
+  CATIMmiMechanicalFeature_var spSketch = spFact->CreateSketch(spSup);
+  if (!spSketch) return E_FAIL;
+  Track(ioCtx, spSketch);
+  CATIMmiUseBasicInsertion_var spIns = spSketch;
+  if (!!spIns && !!ioCtx.spRefSet) spIns->InsertInside(ioCtx.spRefSet);
+  CATUnicodeString sn = iName; sn += CATUnicodeString("_Arc");
+  SetName(spSketch, sn);
+
+  HWO_STEP("GetAxisData(bilge)");
+  CATISktUseSketch_var spSk = spSketch;
+  if (!spSk) return E_FAIL;
+  double o[3] = { 0, 0, 0 }, h[3] = { 0, 0, 0 }, v[3] = { 0, 0, 0 };
+  HRESULT hrAx = spSk->GetAxisData(o, h, v);
+  if (FAILED(hrAx) || (h[0] == 0 && h[1] == 0 && h[2] == 0)) { UpdateObj(spSketch); hrAx = spSk->GetAxisData(o, h, v); }
+  if (FAILED(hrAx)) return E_FAIL;
+  Unit3(h); Unit3(v);
+  const double d2r = 3.14159265358979323846 / 180.0;
+  // 3D direction at angle a (frame plane) = cos a * Y + sin a * Z  ->  sketch angle atan2(d.v, d.h)
+  double a0 = iA0Deg * d2r, a1 = iA1Deg * d2r, am = 0.5 * (a0 + a1);
+  double p0 = std::atan2(std::cos(a0) * v[1] + std::sin(a0) * v[2], std::cos(a0) * h[1] + std::sin(a0) * h[2]);
+  double p1 = std::atan2(std::cos(a1) * v[1] + std::sin(a1) * v[2], std::cos(a1) * h[1] + std::sin(a1) * h[2]);
+  double pm = std::atan2(std::cos(am) * v[1] + std::sin(am) * v[2], std::cos(am) * h[1] + std::sin(am) * h[2]);
+  double s = Norm2Pi(p0), sweep = Norm2Pi(p1 - p0);
+  if (Norm2Pi(pm - p0) > sweep) { s = Norm2Pi(p1); sweep = Norm2Pi(p0 - p1); }   // sketch axis mirrored -> arc from p1 to p0
+  double ctr[2] = { (c[0] - o[0]) * h[0] + (c[1] - o[1]) * h[1] + (c[2] - o[2]) * h[2],
+                    (c[0] - o[0]) * v[0] + (c[1] - o[1]) * v[1] + (c[2] - o[2]) * v[2] };
+
+  HWO_STEP("OpenEdition(bilge)");
+  CATISktUseSketchEditor_var spEd = spSketch;
+  CATISktUse2DWFFactory_var  sp2D = spSketch;
+  if (!spEd || !sp2D || FAILED(spEd->OpenEdition())) return E_FAIL;
+  HWO_STEP("CreateCircle(arc)");
+  CATIMmiMechanicalFeature_var spArc = sp2D->CreateCircle(ctr, r, s, s + sweep);   // [C] 2D arc
+  spEd->CloseEdition();
+  if (!spArc) return E_FAIL;
+  HWO_STEP("Update(bilge sketch)");
+  if (FAILED(UpdateObj(spSketch))) return E_FAIL;
+
+  HWO_STEP("CreateDirection(bilge)");
+  CATIGSMUseDirection_var spDir = ioCtx.spGSMFactory->CreateDirection(spPln);       // [C] normal of the frame plane = X
+  if (!spDir) return E_FAIL;
+  HWO_STEP("CreateExtrude(bilge)");
+  CATUnicodeString n1("Length1"), n2("Length2");
+  CATIGSMUseExtrude_var spEx = ioCtx.spGSMFactory->CreateExtrude(spSketch, spDir,
+      ioCtx.spParmFactory->CreateLength(n1, len1 / 1000.0), ioCtx.spParmFactory->CreateLength(n2, len2 / 1000.0), TRUE);   // [C]
+  if (!spEx) return E_FAIL;
+  oSurf = spEx;
+  if (FAILED(InsertInSet(ioCtx, oSurf))) return E_FAIL;
+  SetName(oSurf, iName);
+  Track(ioCtx, oSurf);
+  HWO_STEP("Update(bilge extrude)");
+  return UpdateObj(oSurf);
 }
 
 // =====================================================================
