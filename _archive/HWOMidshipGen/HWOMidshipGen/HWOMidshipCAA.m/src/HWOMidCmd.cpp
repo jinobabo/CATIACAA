@@ -1,5 +1,5 @@
 ﻿// =====================================================================
-// HWOMidCmd.cpp  -  v02-R2026x
+// HWOMidCmd.cpp  -  v02.1-R2026x (v02.1: CATDlgGridConstraints.h include)
 //   v02 : CATImplementClass added (CATDeclareClass alone = link error, HWOStairGen / SchemeImport v02 fix)
 //         every title set in code (OCX v02.1 run: dialog CATNls not applied -> widget names shown); Korean UTF-8 literals (/utf-8 + BOM)
 //         report : failing CAA steps and warnings with counts (HWOMidBuilderCAA::Diagnostics)
@@ -17,6 +17,8 @@
 #include "HWOMidBridge.h"
 #include "CATApplicationFrame.h"
 #include "CATDlgDialog.h"
+#include "CATDlgGridConstraints.h"            // v02.1: CATGRID_LEFT / CATGRID_4SIDES (v02 build error C2065; same include as HWOOcxSfdCmd)
+#include "CATString.h"
 #include "CATDlgFrame.h"
 #include "CATDlgTabContainer.h"
 #include "CATDlgTabPage.h"

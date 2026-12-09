@@ -1,4 +1,11 @@
-# HWOMidshipGen CAA v02-R2026x — Midship SFD 파라메트릭 생성 (2026-12-09)
+# HWOMidshipGen CAA v02.1-R2026x — Midship SFD 파라메트릭 생성 (2026-12-09)
+
+## v02.1 (v02 첫 RADE 빌드 결과, 2026-12-09 11:42)
+- **v02 빌드 결과**: 8개 소스 가운데 7개가 컴파일에 성공했습니다(Addin, Bridge, BuilderCAA, Core, Planner, Files, 라이선스). `HWOMidCmd.cpp`만 `CATGRID_LEFT` / `CATGRID_4SIDES` 미선언 오류(C2065) 때문에 실패했고, 그래서 DLL이 생기지 않아 Action Bar에 아이콘이 나타나지 않았습니다.
+- **수정**: `#include "CATDlgGridConstraints.h"`를 추가했습니다(OCX 명령에서 빌드된 것과 같은 include). `CATString.h`도 명시적으로 include했습니다.
+- **스텁 검사 보완**: 스텁에서 `CATGRID_*`는 이제 `CATDlgGridConstraints.h`를 통해서만 정의됩니다. 그래서 include가 빠지면 클라우드 검사에서도 오류가 납니다(include를 빼고 오류가 나는 것, 넣고 통과하는 것을 모두 확인했습니다).
+- **그 밖의 내용**: v02와 같습니다(코어 변경 없음 → parity와 계획 검사 결과도 같음). 빌드는 `Build_HWOMidshipGen_v02.1.bat`로 합니다.
+
 
 기준 데모: `OUTPUT/DEMO/HWO_SFD_Midship_Parametric_Demo_v01_CATIA-UI.html`
 대상: 3DEXPERIENCE R2026x **Structure Functional Design (SFD)**, UI-active SFD 3D Part
@@ -57,7 +64,7 @@ v02는 이 코드를 **실제로 빌드·실행에 성공한 R2026x 구조**(HWO
 
 ## 3. 빌드 · 실행
 1. **설정 폴더**: `C:\Claude\OUTPUT\TECHNICAL\HWOMidshipGen_params`에 파일 3개가 있습니다.
-2. **빌드**: CATIA를 종료하고 `Build_HWOMidshipGen_v02.bat`를 실행합니다. 로그 끝에 `[OK] HWOMidshipCAA.dll`이 나오면 성공입니다.
+2. **빌드**: CATIA를 종료하고 `Build_HWOMidshipGen_v02.1.bat`를 실행합니다. 로그 끝에 `[OK] HWOMidshipCAA.dll`이 나오면 성공입니다.
 3. **CATIA 실행**: 처음 한 번은 `Run_CATIA_HWO_R2026x_Midship.bat rtv`로 실행합니다.
    1. SFD 3D Part를 열고 활성화합니다.
    2. Action Bar **HWO Midship** › **Midship SFD**를 누릅니다.

@@ -249,7 +249,7 @@ typedef unsigned long CATULong; typedef long CATDlgStyle;
 struct CATString { CATString(const char*); };
 const CATDlgStyle CATDlgWndBtnOKApplyClose = 1, CATDlgGridLayout = 2, CATDlgSpnEntry = 4, CATDlgSpnDouble = 8, CATDlgCmbDropDown = 16, CATDlgLabLeft = 32;
 const CATULong CATDlgCheck = 1, CATDlgUncheck = 0, CATDlgEnable = 1, CATDlgDisable = 0;
-const unsigned int CATGRID_LEFT = 1, CATGRID_4SIDES = 15;
+// v02.1: CATGRID_* only through CATDlgGridConstraints.h (check.sh) - a missing include now fails like in RADE
 struct CATDialog : CATBaseUnknown { void SetGridConstraints(short, short, short, short, unsigned int); void SetTitle(const CATUnicodeString&);
   void SetVisibility(CATULong); void SetSensitivity(CATULong); void RequestDelayedDestruction(); };
 struct CATDlgWindow : CATDialog {};
