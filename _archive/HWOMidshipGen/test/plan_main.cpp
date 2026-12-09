@@ -84,6 +84,15 @@ int main(int argc, char** argv)
         const Contour &h = P.contours[o.contour], &c = P.contours[P.panels[o.panel].contour];
         for (size_t k = 0; k < h.xyzMm.size(); k += 3) Check(InPoly2(h.xyzMm[k + 1], h.xyzMm[k + 2], c.xyzMm), "opening inside web " + o.name);
     }
+    // v02: every contour carries its sketch support plane = the panel / web plane, and lies on it
+    for (size_t i = 0; i < P.contours.size(); i++) {
+        const Contour& c = P.contours[i];
+        Check(c.plane >= 0 && c.plane < (int)P.planes.size(), "contour has a sketch plane " + c.name);
+        if (c.plane < 0) continue;
+        for (size_t k = 0; k < c.xyzMm.size(); k += 3) Check(std::fabs(Ev(P.planes[c.plane], c.xyzMm[k], c.xyzMm[k + 1], c.xyzMm[k + 2])) < 1e-6, "contour on its sketch plane " + c.name);
+    }
+    for (auto& r : P.panels) if (r.contour >= 0) Check(P.contours[r.contour].plane == r.supportPlane, "web contour sketch plane = panel support " + r.name);
+    for (auto& o : P.openings) Check(P.contours[o.contour].plane == P.panels[o.panel].supportPlane, "opening sketch plane = panel support " + o.name);
     // stiffeners
     for (auto& s : P.stiffeners) {
         const RefPlane& sp = P.planes[s.secondPlane]; const PanelReq& pn = P.panels[s.panel];

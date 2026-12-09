@@ -1,91 +1,110 @@
-# HWO Midship SFD 생성 CAA v01 (HWOMidshipGen)
+# HWOMidshipGen CAA v02-R2026x — Midship SFD 파라메트릭 생성 (2026-12-09)
 
-작성일: 2026-12-04
 기준 데모: `OUTPUT/DEMO/HWO_SFD_Midship_Parametric_Demo_v01_CATIA-UI.html`
-대상: 3DEXPERIENCE R2026x **Structure Functional Design (SFD)**. 결과는 UI-active SFD 3D Part 안에 만들어집니다.
+대상: 3DEXPERIENCE R2026x **Structure Functional Design (SFD)**, UI-active SFD 3D Part
 
 근거 표시는 다음과 같습니다.
-- **[C]** 로컬 CAA 문서(`Source/win_b64.doc`)에서 확인한 내용
-- **[D]** 문서에서 도출한 내용
+- **[C]** 로컬 CAA 문서(`Source\win_b64.doc`)에서 확인한 내용
+- **[R]** 같은 호출을 쓴 다른 HWO 패키지(OCX v02.1~v05, SchemeImport v02.3)를 R2026x에서 실제로 빌드하거나 실행해 확인한 내용
 - **[E]** 첫 실행에서 확인해야 하는 내용
-- **[A]** 가정
 
-## 1. 결과 요약
+## 0. 왜 v02인가
+v01(2026-12-04)은 데모 계산 코어를 C++로 옮겨 결과가 데모와 같다는 것까지 확인했습니다. 하지만 **RADE 빌드는 한 번도 하지 않았습니다.** 게다가 12-08 OCX 빌드에서 실패한 옛 구조(`.edu`, `<Framework>` IdentityCard, 코어 DLL 분리)를 쓰고 있었습니다.
 
-| 항목 | 내용 |
-|---|---|
-| 명령 | 툴바 *HWO Hull Structure* › **Midship SFD** (`HWOMidCmd`) |
-| 대화상자 | 탭 4개: 주요 치수 · 구조 배치 · Scantling · 옵션. 선형 Preset, Tag를 입력하고, 실시간 요약(객체 수, Z/Wmin, NG/WARN)을 보여 줍니다. 버튼: *추정값으로 채우기*, *Scantling 자동 조정* |
-| 생성 객체 | Plate System(Panel + Plate), 종통재(Stiffener), Floor·Trans. Web(Panel), Manhole(Opening), Side Frame(Stiffener), Deck Transverse(Web + Face Plate Panel) |
-| 기준 형상 | 기하 세트 `HWO_MID_<tag>` 하나에 기준 평면, 빌지 원통, 웹 윤곽선을 모두 넣습니다. **SRS는 v02에서 연결합니다** (평면 생성 함수 1곳만 바꾸면 됨, 6절) |
-| 계산 코어 | 데모 JS 코어를 C++14로 옮겼습니다. 데모와 **결과가 같습니다**: 259개 사례에서 숫자 1,222,536개와 메시지·CSV를 비교해 **차이 0건**입니다 (`test/results/parity_and_plan_log.txt`) |
-| 생성 계획 검사 | 유효 모델 215개 전부에서 Support·Limit·Trace·Contour·Opening 위치 검사를 통과했습니다 |
-| CAA 호출 검사 | refman 시그니처 stub으로 컴파일을 통과했습니다 (`test/results/stub_check_log.txt`). **RADE 빌드와 CATIA 실행은 아직 하지 않았습니다** |
+v02는 이 코드를 **실제로 빌드·실행에 성공한 R2026x 구조**(HWOSchemeImport v02.3 / HWOOcxImport v05)로 옮겼습니다. 그리고 두 패키지의 CATIA 실행에서 확인된 수정을 모두 반영했습니다. 계산 코어와 생성 계획은 v01과 같습니다.
 
-### Preset별 생성 개수 (기본값)
-| 선형 | Panel | 종통재 | Side Frame | Opening | 기준 평면 | 윤곽선 (점 수) |
+| 항목 | v01 | v02 (근거) |
+|---|---|---|
+| 프레임워크 | `HWOMidshipGen.edu` + 코어 DLL 따로 | `HWOMidshipGen`. 코어를 `HWOMidshipCAA.m` 한 DLL에 합쳤습니다 (export 선언이 없어 따로 두면 링크 실패) [R] |
+| IdentityCard | `<Framework>` | `codeFramework` [R] |
+| dico·메시지·아이콘 | `CNext/` | 런타임 데이터 모듈 `HWOMidshipGenRsc.m` (+ CATIWorkbenchAddin 줄) [R] |
+| Add-in | MacDeclareHeader + 툴바 | DataExtension + CATCreateCommandHeader + Action Bar 고정 섹션 **HWO Midship** [R] |
+| 명령 클래스 | CATImplementClass 없음 (링크 오류) | 추가 [R] |
+| 목록 헤더 | `CATListOfCATIMmiMechanicalFeature.h` (없는 헤더) | `CATLISTV_CATIMmiMechanicalFeature.h` [R] |
+| LINK_WITH | refman 프레임워크 이름 | 빌드된 모듈 목록 + CATSketcherUseItf, `/utf-8 /wd4828 /DNOMINMAX`, 소스 BOM [R] |
+| 대화상자 글자 | CATNls에만 있음 | **코드에서 SetTitle로 지정**합니다. OCX 실행에서 CATNls가 적용되지 않아 위젯 이름이 그대로 보였기 때문입니다 [R] |
+| 판 두께 방향 | Unknown이어도 SetThrowOrientation 호출 | 방향이 있을 때만 호출하고, 실패하면 경고만 남깁니다 (Unknown이면 항상 실패) [R] |
+| 웹·플로어 윤곽, Manhole 윤곽 | GSD 닫힌 Polyline | **Frame 평면 위 Sketch**를 씁니다 (OCX에서 Panel 경계로 성공) [R]. Polyline은 옵션으로 남겼습니다 |
+| Opening | 3D Object + 1-인자 SetIntersectingElement | OutputProfile을 먼저 쓰고 실패하면 3D Object(3-인자)로 넘어갑니다. ExtrusionMode는 Normal입니다. 실패한 Opening은 RemoveOpening으로 지웁니다 (OCX v05) |
+| 보강재 | 단계 하나라도 실패하면 E_FAIL | 실패 **단계 이름을 표시**합니다. Unknown 방향은 보내지 않습니다. Anchor·각도·방향·재질 실패는 경고로만 처리합니다. 실패한 보강재는 삭제합니다 [R] |
+| 실패한 Panel | 반쯤 만든 채 남음 | 그 Panel이 만든 객체를 되돌립니다 (`HWO_MID_KEEP_FAILED=1`이면 남김) |
+| 결과 보고 | 개수만 | 실패 단계별·경고별 **개수**, 적용된 스위치를 함께 보여 줍니다 |
+| 빌드 bat | — | 이전 DLL을 먼저 지웁니다. DLL이 생기지 않으면 `[ERROR] BUILD FAILED`를 냅니다 |
+
+## 1. 기능 (v01과 같음)
+- **명령**: Action Bar *HWO Midship* › **Midship SFD**
+- **대화상자 탭**: 주요 치수 · 구조 배치 · Scantling · 옵션
+  - 선형 Preset과 Tag를 입력합니다.
+  - 실시간 요약(객체 수, Z/Wmin, NG/WARN)을 보여 줍니다.
+  - 버튼: *추정값으로 채우기*, *Scantling 자동 조정*
+- **생성 객체**: Plate System(Panel + Plate), 종통재, Floor·Trans. Web, Manhole(Opening), Side Frame, Deck Transverse(Web + Face Plate)
+- **기준 형상**: 기하 세트 `HWO_MID_<tag>` 하나에 기준 평면, 빌지 원통, 윤곽 Sketch를 넣습니다.
+- **수정(재생성)**: 기존 Midship 객체를 선택한 상태에서 명령을 실행합니다. 같은 Tag의 객체를 지우고 다시 만듭니다.
+
+| 선형 (기본값) | Panel | 종통재 | Side Frame | Opening | 기준 평면 | 윤곽 Sketch |
 |---|---|---|---|---|---|---|
-| Bulk Carrier | 43 (종방향 23, 웹·플로어 20) | 172 | 30 | 40 | 166 | 60 (1,000) |
-| Tanker | 45 (종방향 25, 웹 10, 갑판 트랜스 웹 5 + Face 5) | 227 | — | 80 | 127 | 95 (1,810) |
-| Container | 47 (종방향 37, 웹 10) | 194 | — | 130 | 115 | 140 (2,780) |
+| Bulk Carrier | 43 | 172 | 30 | 40 | 166 | 60 |
+| Tanker | 45 | 227 | — | 80 | 127 | 95 |
+| Container | 47 | 194 | — | 130 | 115 | 140 |
 
-## 2. 구조
-```
-HWOMidshipGen.edu/
-  ProtectedInterfaces/  HWOMidTypes.h  HWOMidCore.h  HWOMidPlanner.h  HWOMidFiles.h
-  HWOMidshipCore.m/     (순수 C++14, CAA 없음)
-    src/HWOMidCore.cpp     데모 CORE 이식: AutoScant · Preset · Build · SectionProps · AutoSize · BuildPlan JSON · Scantling CSV
-    src/HWOMidPlanner.cpp  모델 → CATIA 생성 계획 (평면·원통·윤곽선 / Panel·Stiffener·Opening 요청) + 실행 순서·의존성
-    src/HWOMidFiles.cpp    작업 폴더 파일 (사양, 옵션, 매핑, 결과)
-  HWOMidshipCAA.m/
-    HWOMidBridge.*       CAA 호출 (SFD Panel / Stiffener / Opening, GSD 평면·원통·Polyline)
-    HWOMidBuilderCAA.*   생성 계획 → Bridge (환경변수 스위치)
-    HWOMidCmd.*          명령 + 대화상자
-    HWOMidAddin.*        툴바 Add-in
-  CNext/  dico · CATNls(영문/Korean) · CATRsc · 아이콘 32x32
-params/   hwo_mid_options.txt · hwo_mid_section_map.csv · hwo_mid_material_map.csv
-test/     parity(JS↔C++) · plan 검사 · refman stub 검사 · 결과 파일
-ref/      midship_core_v01.js (데모에서 추출한 JS 코어, parity 기준)
-```
+## 2. 검증 (클라우드, 2026-12-09)
+- **C++ 코어 ↔ 데모 JS 코어**: 259개 사례, 숫자 1,222,536개를 비교했고 **차이 0건**입니다 (`test/results/parity_and_plan_log.txt`).
+- **생성 계획 기하 검사**: 유효 모델 **215/215 통과**, NG 모델 44개입니다 (`plan_check_all_cases.txt`).
+  - v02 추가 검사: 모든 윤곽에 Sketch 평면이 있는지, 윤곽 점이 그 평면 위에 있는지, 그 평면이 Panel Support와 같은지 확인합니다.
+- **ASan/UBSan**: 오류 0건입니다 (`sanitizer_log.txt`).
+- **refman 스텁 컴파일**: bridge, builder, command 모두 통과했습니다. v02에서 새로 쓴 CAA 호출(Sketch, OutputProfile, RemoveOpening, BasicInsertion)은 OCX v05와 **같은 형태**이며, OCX v05는 RADE 빌드에 성공했습니다.
+- **아직 하지 않은 것**: 이 패키지의 RADE 빌드와 CATIA 실행
 
 ## 3. 빌드 · 실행
-1. `HWOMidshipGen.edu`를 RADE 작업공간에 복사한 뒤 mkmk를 실행합니다. 모듈은 `HWOMidshipCore.m`과 `HWOMidshipCAA.m`입니다. 이어서 `mkCreateRuntimeView`를 실행해 리소스(CATNls, CATRsc, 아이콘)를 복사합니다.
-2. `params/`의 파일 3개를 `%HWO_MID_CONFIG%`(없으면 `%HWO_MID_WORKDIR%`, 그것도 없으면 `%TEMP%`)에 복사합니다. 그다음 **section_map의 오른쪽 열을 HWO 단면 카탈로그 이름으로** 바꿉니다.
-3. SFD 3D Part를 열고 UI-active로 만든 뒤 *Midship SFD*를 실행합니다. 값을 입력하고 Apply 또는 OK를 누릅니다.
-4. 수정할 때는 기존 Midship의 Panel이나 Stiffener, 또는 `HWO_MID_<tag>` 세트를 선택한 상태에서 다시 실행합니다. 같은 Tag의 객체를 지우고 새로 만듭니다.
-5. 결과 파일은 `%HWO_MID_WORKDIR%\HWO_MID_<tag>_{report.txt, plan.csv, buildplan.json, scantling.csv}`에 생깁니다. buildplan.json과 scantling.csv는 데모 내보내기와 형식이 같습니다.
-6. 오프라인 확인(CATIA 없이) 방법:
-   - `cd test && make && ./plan_main tanker ../params/hwo_mid_options.txt out.csv`
-   - 전체 검증: `./run_parity.sh` (node, python3, g++ 필요)
+1. **설정 폴더**: `C:\Claude\OUTPUT\TECHNICAL\HWOMidshipGen_params`에 파일 3개가 있습니다.
+2. **빌드**: CATIA를 종료하고 `Build_HWOMidshipGen_v02.bat`를 실행합니다. 로그 끝에 `[OK] HWOMidshipCAA.dll`이 나오면 성공입니다.
+3. **CATIA 실행**: 처음 한 번은 `Run_CATIA_HWO_R2026x_Midship.bat rtv`로 실행합니다.
+   1. SFD 3D Part를 열고 활성화합니다.
+   2. Action Bar **HWO Midship** › **Midship SFD**를 누릅니다.
+4. **권장 첫 시험** (작게 시작):
+   1. Bulk Carrier를 고르고 *옵션* 탭에서 **종통재·Opening·사이드 프레임을 끈 채** Apply합니다. Plate System과 Web만 만들어집니다.
+   2. 결과가 맞으면 Opening을 켭니다.
+   3. 그다음 종통재를 켭니다. 단, 단면 이름을 먼저 맞춰야 합니다 (4절).
+5. **결과 파일**: `C:\Claude\OUTPUT\ANALYSIS\Midship_Run\HWO_MID_<tag>_{report.txt, plan.csv, buildplan.json, scantling.csv}`
 
-## 4. 데모 → CATIA 객체
-| 데모 | CATIA (SFD) | 방식 |
-|---|---|---|
-| Grid: Frame System, LP, Deck Plane | 기준 평면 `MS_FR158`, `MS_Y8500`, `MS_Z2200` … | GSD 평면 Ax+By+Cz=D. 이름 규칙: X면 FR 번호, Y·Z면 mm 값 |
-| Plate System (평판) | Panel 1개당 Plate 1장 | Support = 평판 평면. Limit = 모델 끝 X 평면 2개 + 판 양 끝 평면 2개 |
-| 빌지 판 | Panel (원통 Support) | GSD 원통 (중심·반경 R·X축) + Limit Y=B/2−R, Z=R |
-| 종통재 | Stiffener SurfSurf | 첫 면 = Panel DMS. 둘째 면 = Trace를 지나고 판에 수직인 평면 (평판이면 LONG/DECK 평면). Limit = 모델 끝 X 평면 |
-| Floor·Trans. Web (+ Hopper/Topside Web) | Panel (Frame 평면) | 닫힌 Polyline 1개로 Limit. 두께는 Frame 면 중심 |
-| Manhole·Lightening hole | Opening (3D Object) | 타원 20점 닫힌 Polyline |
-| Side Frame (단일 선측) | Stiffener on 선측 Panel | 둘째 면 = Frame 평면. Limit = Hopper 상단·Topside 하단 Z 평면 |
-| Deck Transverse (이중 선체, Hatch 없음) | Web Panel + Face Plate Panel | Web은 Frame 평면 Polyline. Face는 수평 판 + 평면 Limit 4개 |
-| 단면 특성 (NA·I·Z, IACS S7 Wmin) | 대화상자 요약과 보고서 | CATIA 객체가 아님 (코어 계산값) |
+## 4. 확인된 선행 조건 — 단면 이름 (중요)
+SchemeImport v02.3 실행(232-TT1A)에서 `FB150x12` 같은 단면 이름은 **이 환경의 Structure 단면 카탈로그에 없었습니다.** 그래서 보강재 30개가 전부 `SetSectionName`에서 실패했습니다.
 
-호출 순서와 근거는 `MAPPING.md`에 정리했습니다.
+Midship 데모 단면(`FB150x12`, `HP200x10`~`HP430x17`, `T350x11+125x16`~`T700x13+200x25`)도 같은 이유로 실패할 가능성이 높습니다.
+- `hwo_mid_section_map.csv`의 오른쪽 열을 **이 환경에 실제로 있는 단면 이름**으로 바꿔 주세요.
+- 바꾸지 않으면 Panel·Web·Opening은 만들어지고, 보강재만 실패합니다. 이 경우 보고서에 `stiffener at SetSectionName(<이름>) xN`이 표시됩니다.
+- 재질도 같은 방식으로 `hwo_mid_material_map.csv`에서 맞춥니다. 재질은 실패해도 경고로만 남고 객체는 만들어집니다.
 
-## 5. 첫 실행 체크리스트 (요약, 상세는 MAPPING 4절)
-E1 BuildFromUTF8 · E2 UI-active Part/IsSFDSystem · **E3 평면 Limit의 남는 쪽(Same/Invert)** · **E4 두께 방향** · **E5 Polyline 1개 Limit (웹)** · E6 단면 이름 · E7 재질 이름 · E8 빌지 원통 법선 · E9 윤곽 점 속도 · E10 종통재 Web/Flange 방향 · E11 Opening · E12 재생성 삭제.
-대부분은 환경변수로 **재빌드 없이** 바꿔 볼 수 있습니다 (`HWO_MID_LIMIT_SIGN`, `HWO_MID_THROW_SIGN`, `HWO_MID_WEB_CONCAVE`, `HWO_MID_EXPLICIT_POINTS`, `HWO_MID_ROLLBACK`). 판 두께 규칙, Anchor, HP Bulb 방향은 `hwo_mid_options.txt`에서 바꿉니다.
+## 5. 첫 실행 체크리스트와 스위치 (재빌드 없이 `Run_..._Midship.bat`에서 `rem`을 지우면 적용)
+| # | 확인 | 증상 | 스위치 |
+|---|---|---|---|
+| E2 | UI-active Part / IsSFDSystem | 시작 메시지 | SFD 3D Part를 활성화 |
+| E3 | 평면 Limit의 남는 쪽 | 판이 모델 밖으로 남음 | `HWO_MID_LIMIT_SIGN=-1` (0 = Unknown) |
+| E4 | 두께 방향 | 두께가 보강재 쪽으로 붙음 | `HWO_MID_THROW_SIGN=-1` (0 = 보내지 않음) |
+| E5 | 웹 윤곽 Limit | 웹 Panel `PlatesMngt::Run` 실패 | `HWO_MID_WEB_CONCAVE=1`, 그래도 실패하면 `HWO_MID_CONTOUR=polyline` |
+| E6/E7 | 단면·재질 이름 | `SetSectionName(...)` / 재질 경고 | 4절의 map 파일 |
+| E8 | 빌지 원통 | `CreateDirection` / `CreateCylinder` 실패 | (평면 방향 대체 경로가 자동으로 실행됨) |
+| E10 | 종통재 Web/Flange 방향 | 방향이 반대 | 경고 확인 후 `hwo_mid_options.txt`의 `hpFlange` |
+| E11 | Opening | `opening at ...` | `HWO_MID_OPENING_MODE=2` (3D Object만) |
+| E12 | 재생성 삭제 | 이전 객체가 남음 | 보고서의 `Deleted` 개수 |
+| — | 실패한 Panel을 직접 보고 싶을 때 | — | `HWO_MID_KEEP_FAILED=1` |
 
-## 6. SRS 연결 (v02 예정)
-- 기준 평면은 모두 `HWOIMidBuilder::Plane()` 한 곳에서 만듭니다. `RefPlane`에는 이미 축(0 X / 1 Y / 2 Z)과 위치(mm)가 들어 있습니다.
-- SRS 규칙(이름 체계, 예: `CROSS.n` / `LONG.n` / `DECK.n`, Frame 번호와 Long 번호의 기준)을 알려 주시면 다음 순서로 바꿉니다.
-  1. HWOSchemeImport v01의 `LoadSrsPlanes` / `ConvertToSrs` / `FindSrsPlaneByName`으로 SRS 평면을 먼저 찾습니다.
-  2. SRS 평면이 없을 때만 GSD 평면을 만듭니다.
-- 경사 평면(Hopper·Topside 판 Support, 경사판 종통재 Trace)은 SRS에 없으므로 계속 GSD 평면으로 만듭니다.
+빌드 로그나 결과 보고서(특히 *Failure steps* 부분)를 주시면 그 내용으로 v03을 만듭니다.
 
-## 7. 한계
-- Scantling은 데모와 같은 **가정값**이며, 선급 계산이 아닙니다. 굽힘응력, 좌굴, 피로는 계산하지 않습니다.
-- Slot, Collar, Endcut, Bracket, Seam, Camber, Sheer, Bilge keel은 만들지 않습니다. 데모 범위와 같습니다.
-- 판과 판은 서로를 Limit으로 쓰지 않고 몰드선 끝 평면으로 자릅니다. 그래서 SFD 연결 정보(판↔판 Limit)는 없습니다. v02에서 "인접 Panel을 Limit으로" 옵션을 추가할 수 있습니다.
-- 모델 범위는 데모와 같이 Midship 중심 Web Frame nWeb개 구간입니다.
+## 6. 구조
+```
+HWOMidshipGen/
+  IdentityCard/IdentityCard.xml          codeFramework (SchemeImport v02.3과 같은 prerequisite)
+  ProtectedInterfaces/  HWOMidTypes.h HWOMidCore.h HWOMidPlanner.h HWOMidFiles.h
+  HWOMidshipCAA.m/      Imakefile.mk (SHARED LIBRARY, LINK_WITH = 빌드된 모듈 목록)
+    src/  HWOMidCore.cpp HWOMidPlanner.cpp HWOMidFiles.cpp   (순수 C++14 코어, v01과 같음 + Contour.plane)
+          HWOMidBridge.cpp HWOMidBuilderCAA.cpp HWOMidCmd.cpp HWOMidAddin.cpp   (CAA)
+  HWOMidshipGenRsc.m/   dico · CATNls · CATRsc · 아이콘
+params/  test/ (parity, plan_all, stub check, results)  ref/ (데모 JS 코어)  MAPPING_v01.md (객체 매핑, v01 그대로 유효)
+```
+
+## 7. 한계 (v01과 같음)
+- Scantling은 데모와 같은 가정값이며, 선급 계산이 아닙니다.
+- Slot, Collar, Endcut, Bracket, Seam은 만들지 않습니다.
+- SRS 연결은 아직 없습니다 (규칙을 받으면 `HWOMidBuilderCAA::Plane()` 한 곳에 연결합니다).
+- 판과 판은 서로를 Limit으로 쓰지 않습니다 (몰드선 끝 평면 Limit).

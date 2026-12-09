@@ -1,6 +1,6 @@
 # Offline build of the pure C++ core (no CATIA) : parity dumper + plan checker
-CORE = ../HWOMidshipGen.edu/HWOMidshipCore.m/src
-INC  = -I../HWOMidshipGen.edu/ProtectedInterfaces
+CORE = ../HWOMidshipGen/HWOMidshipCAA.m/src
+INC  = -I../HWOMidshipGen/ProtectedInterfaces
 CXX ?= g++
 FLAGS = -std=c++14 -O1 -Wall -Wextra -Wno-unused-parameter
 all: cpp_dump plan_main

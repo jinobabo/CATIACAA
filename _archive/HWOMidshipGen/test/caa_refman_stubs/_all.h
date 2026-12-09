@@ -111,6 +111,7 @@ struct CATIGSMUseFactory : CATBaseUnknown {
   CATIGSMUseLinePtPt_var CreateLine(CATIMmiMechanicalFeature_var, CATIMmiMechanicalFeature_var, CATIMmiMechanicalFeature_var);
   CATIGSMUsePolyline_var CreatePolyline(); CATIGSMUsePoint_var CreatePoint(double*);
   CATIGSMUseDirection_var CreateDirection(CATICkeParm_var, CATICkeParm_var, CATICkeParm_var);
+  CATIGSMUseDirection_var CreateDirection(CATIMmiMechanicalFeature_var);   // v02 [C] line | plane
   CATIGSMUseCylinder_var CreateCylinder(CATIMmiMechanicalFeature_var, CATIGSMUseDirection_var, CATICkeParm_var, CATICkeParm_var, CATICkeParm_var, CATBoolean); };
 typedef Var<CATIGSMUseFactory> CATIGSMUseFactory_var;
 struct CATIGSMUseProceduralView : CATBaseUnknown { HRESULT InsertInProceduralView(const CATIMmiMechanicalFeature_var& = NULL_var, CATBoolean = TRUE, const CATIMmiMechanicalFeature_var& = NULL_var); }; typedef Var<CATIGSMUseProceduralView> CATIGSMUseProceduralView_var;
@@ -270,10 +271,35 @@ struct CATDlgCheckButton : CATDialog { CATDlgCheckButton(CATDialog*, const CATSt
 
 // ---- HWOSchemeImport v01 (refman CATStrUseItf, 2026-11-19) ----------------------------------------
 enum CATStrOpeningCreationMode { catStrOpeningUndefined, catStrOpeningOutputProfile, catStrOpening3DObject, catStrOpeningStandard, catStrOpeningPartDesign, catStrOpeningSlot, catStrOpeningScallop, catStrOpeningPattern, catStrOpeningCustom };
-struct CATIStrUseOpeningMngt : CATBaseUnknown { HRESULT AddOpening(CATIMmiMechanicalFeature_var&); HRESULT AddOpening(CATIMmiMechanicalFeature_var&, CATStrOpeningCreationMode&); }; typedef Var<CATIStrUseOpeningMngt> CATIStrUseOpeningMngt_var;
+struct CATIStrUseOpeningMngt : CATBaseUnknown { HRESULT AddOpening(CATIMmiMechanicalFeature_var&); HRESULT AddOpening(CATIMmiMechanicalFeature_var&, CATStrOpeningCreationMode&); HRESULT RemoveOpening(CATIMmiMechanicalFeature_var&); }; typedef Var<CATIStrUseOpeningMngt> CATIStrUseOpeningMngt_var;
 struct CATIStrUseOpening3DObject : CATBaseUnknown { HRESULT SetIntersectingElement(const CATIMmiMechanicalFeature_var&);
   HRESULT SetIntersectingElement(const CATIMmiMechanicalFeature_var&, const CATIPLMNavOccurrence_var&, const CATIPLMNavOccurrence_var&); }; typedef Var<CATIStrUseOpening3DObject> CATIStrUseOpening3DObject_var;
 // ---- HWOMidshipGen v01 : Dialog class pages (R2026x, module DI0PANV2) ----------------------------
 struct CATDlgTabContainer : CATDialog { CATDlgTabContainer(CATDialog*, const CATString&, CATDlgStyle = 0); };
 struct CATDlgTabPage : CATDialog { CATDlgTabPage(CATDlgTabContainer*, const CATString&, CATDlgStyle = 0); };
 struct CATDlgPushButton : CATDialog { CATDlgPushButton(CATDialog*, const CATString&, CATDlgStyle = 0); CATNotification* GetPushBActivateNotification(); };
+
+// ---------------------------------------------------------------------------------------------------------
+// v02 additions : same calls as HWOOcxImport v05 / HWOSchemeImport v02.4 (compiled by RADE R2026x 2026-12-08)
+//   refman : CATSketcherUseItf interface_CATISktUse{SketchFactory,Sketch,SketchEditor,2DWFFactory,2DCurve}.htm,
+//            CATMecModUseItf CATIMmiUseBasicInsertion, CATStrUseItf CATIStrUseOpening{OutputProfile,ExtrusionMngt}.htm
+// ---------------------------------------------------------------------------------------------------------
+#ifndef Implementation
+#define Implementation 0
+#define DataExtension 1
+#define CATNull 0
+#endif
+#define CATImplementClass(C, T, B, L) static int __dummyImpl_##C = 0
+struct CATISktUseSketchFactory : CATBaseUnknown { CATIMmiMechanicalFeature_var CreateSketch(CATBaseUnknown_var&, int = 0);
+  CATIMmiMechanicalFeature_var CreateSketch(const double*, const double*, const double*, int = 0); }; typedef Var<CATISktUseSketchFactory> CATISktUseSketchFactory_var;
+struct CATISktUseSketch : CATBaseUnknown { HRESULT GetAxisData(double*, double*, double*); }; typedef Var<CATISktUseSketch> CATISktUseSketch_var;
+struct CATISktUseSketchEditor : CATBaseUnknown { HRESULT OpenEdition(int = 0); HRESULT CloseEdition(int = 0, int = 0); }; typedef Var<CATISktUseSketchEditor> CATISktUseSketchEditor_var;
+struct CATISktUse2DPoint : CATBaseUnknown {}; typedef Var<CATISktUse2DPoint> CATISktUse2DPoint_var;
+struct CATISktUse2DCurve : CATBaseUnknown { HRESULT SetStartPoint(const CATISktUse2DPoint_var&); HRESULT SetEndPoint(const CATISktUse2DPoint_var&); }; typedef Var<CATISktUse2DCurve> CATISktUse2DCurve_var;
+struct CATISktUse2DWFFactory : CATBaseUnknown { CATISktUse2DPoint_var CreatePoint(const double*); CATISktUse2DCurve_var CreateLine(const double*, const double*); }; typedef Var<CATISktUse2DWFFactory> CATISktUse2DWFFactory_var;
+struct CATIMmiUseBasicInsertion : CATBaseUnknown { HRESULT InsertInside(const CATIMmiMechanicalFeature_var&); }; typedef Var<CATIMmiUseBasicInsertion> CATIMmiUseBasicInsertion_var;
+enum CATStrOpeningLimitsMode { catStrOpeningLimitsUndef, catStrOpeningLimitsThrough, catStrOpeningLimitsUpTo };
+enum CATStrOpeningExtrusionMode { catStrOpeningExtrusionNormal, catStrOpeningExtrusionDirectional };
+struct CATIStrUseOpeningOutputProfile : CATBaseUnknown { HRESULT SetOutputProfile(const CATIMmiMechanicalFeature_var&); HRESULT SetDirection(const CATIMmiMechanicalFeature_var&);
+  HRESULT SetLimitMode(const CATStrOpeningLimitsMode&); }; typedef Var<CATIStrUseOpeningOutputProfile> CATIStrUseOpeningOutputProfile_var;
+struct CATIStrUseOpeningExtrusionMngt : CATBaseUnknown { HRESULT SetExtrusionMode(const CATStrOpeningExtrusionMode&); }; typedef Var<CATIStrUseOpeningExtrusionMngt> CATIStrUseOpeningExtrusionMngt_var;
