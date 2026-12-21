@@ -1,0 +1,5 @@
+#===========================================================================
+# HWOMidshipGen.dico (v02-R2026x) - same lines as HWOSchemeImport.dico / HWOOcxImport.dico (built and run on R2026x)
+#===========================================================================
+HWOMidAddin   CATIWorkbenchAddin       libHWOMidshipCAA
+HWOMidAddin   CATIAfrGeneralWksAddin   libHWOMidshipCAA

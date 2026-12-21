@@ -1,0 +1,6 @@
+#===========================================================================
+# HWOStairGen.dico  (v02-R2026x build)
+#===========================================================================
+#  General workshop addin : "HWO Steel Outfitting" section (Steel Stair SFD / SDD)
+HWOStairAddin   CATIWorkbenchAddin       libHWOStairCAA
+HWOStairAddin   CATIAfrGeneralWksAddin   libHWOStairCAA

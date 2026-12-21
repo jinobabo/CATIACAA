@@ -1,0 +1,9 @@
+HWOSchemeHeader.HWOSchemeCheckHdr.Title     = "Scheme Check";
+HWOSchemeHeader.HWOSchemeCheckHdr.ShortHelp = "Read an AM Hull Scheme folder, resolve the panels and write report / build spec / plan (nothing created)";
+HWOSchemeHeader.HWOSchemeSfdHdr.Title       = "Scheme to SFD";
+HWOSchemeHeader.HWOSchemeSfdHdr.ShortHelp   = "Create SFD panels, plates, stiffeners and openings in the UI-active SFD 3D Part";
+HWOSchemeHeader.HWOSchemeSddHdr.Title       = "Scheme to SDD";
+HWOSchemeHeader.HWOSchemeSddHdr.ShortHelp   = "Create SDD panels, plates, stiffeners, openings, slots and endcuts in the current SDD assembly";
+HWOSchemeHeader.HWOSchemeCheckHdr.Help = "Pick any .sch of a block folder: every .sch of that folder is read with GenTab_FR.csv / GenTab_LP.csv from %HWO_SCHEME_CONFIG%. Report, build spec and plan in %TEMP%\HWO_Scheme.";
+HWOSchemeHeader.HWOSchemeSfdHdr.Help   = "Activate the SFD 3D part first, then pick a .sch of the block folder.";
+HWOSchemeHeader.HWOSchemeSddHdr.Help   = "Open the SDD assembly (with the 3D shape HWO_SDD_Ref), then pick a .sch of the block folder.";

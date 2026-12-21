@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<codeFramework xmlns = "http://www.3ds.ic" xsi:schemaLocation = "http://www.3ds.ic ICModel.xsd" xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance">
+  <!-- HWOCAA : HWO CAA framework for 3DEXPERIENCE R2026x (root element from RADE IdentityCardXML template) -->
+  <built value = "false" osConstraint = "Darwin"/>
+
+  <prerequisite name = "System" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "SystemTS" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "SpecialAPI" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "Dialog" access = "Public"/>
+  <prerequisite name = "Mathematics" access = "Public"/>
+  <prerequisite name = "ObjectModelerBase" access = "Public"/>
+  <prerequisite name = "ObjectModelerSystem" access = "Public"/>
+  <prerequisite name = "InteractiveInterfaces" access = "Public"/>
+  <prerequisite name = "AfrFoundation" access = "Public"/>
+  <prerequisite name = "AfrInterfaces" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "AfrStandard" access = "Public"/>
+  <prerequisite name = "UIModelInterfaces" access = "Public"/>
+  <prerequisite name = "VisualizationInterfaces" access = "Public"/>
+  <prerequisite name = "VisualizationController" access = "Public"/>
+  <prerequisite name = "SGManager" access = "Public"/>
+  <prerequisite name = "VisualizationFoundation" access = "Public"/>
+  <prerequisite name = "SGInfra" access = "Public"/>
+</codeFramework>

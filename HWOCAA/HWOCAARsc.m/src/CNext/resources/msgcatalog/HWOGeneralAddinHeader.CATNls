@@ -1,0 +1,5 @@
+// Command headers of the HWO general workshop addin
+HWOGeneralAddinHeader.HWOHelloHdr.Title     = "Hello CAA" ;
+HWOGeneralAddinHeader.HWOHelloHdr.ShortHelp = "Hello CAA" ;
+HWOGeneralAddinHeader.HWOHelloHdr.Help      = "Shows a test message from the HWOCAA framework" ;
+HWOGeneralAddinHeader.HWOHelloHdr.LongHelp  = "Hello CAA\nTest command of the HWOCAA framework (R2026x)." ;

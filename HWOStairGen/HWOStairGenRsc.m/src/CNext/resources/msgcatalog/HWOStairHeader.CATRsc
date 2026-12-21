@@ -1,0 +1,3 @@
+// Icons of the HWO Steel Stair command headers (v02-R2026x)
+HWOStairHeader.HWOStairHdr.Icon.Normal    = "I_HWOStair" ;
+HWOStairHeader.HWOStairSddHdr.Icon.Normal = "I_HWOStairSdd" ;

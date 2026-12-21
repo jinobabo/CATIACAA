@@ -1,0 +1,6 @@
+#===========================================================================
+# Dictionary of HWOCAA
+#===========================================================================
+#  General workshop addin
+HWOGeneralAddin    CATIWorkbenchAddin       libHWOGeneralAddin
+HWOGeneralAddin    CATIAfrGeneralWksAddin   libHWOGeneralAddin

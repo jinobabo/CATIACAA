@@ -1,0 +1,31 @@
+# ===== CAA RADE 빌드 산출물 (mkmk가 자동 생성) =====
+# 워크스페이스 런타임 뷰
+/win_b64/
+/ToolsData/
+
+# 모듈/프레임워크별 생성 폴더
+Objects/
+ImportedInterfaces/
+LocalGenerated/
+win_b64.doc/
+**/various/win_b64/
+
+# 컴파일 산출물
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.mkDG
+*.mkb
+
+# ===== 편집기/OS 임시 파일 =====
+*.tmp
+*.bak
+~$*
+.vs/
+*.suo
+*.user
+Thumbs.db
+desktop.ini

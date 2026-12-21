@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<codeFramework xmlns = "http://www.3ds.ic" xsi:schemaLocation = "http://www.3ds.ic ICModel.xsd" xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance">
+  <!-- HWOOcxImport v02 : OCX check + OCX -> SFD plates. Prerequisites = HWOStairGen R2026x build (same SFD bridge) -->
+  <built value = "false" osConstraint = "Darwin"/>
+
+  <prerequisite name = "System" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "SystemTS" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "SpecialAPI" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "Mathematics" access = "Public"/>
+  <prerequisite name = "ObjectModelerBase" access = "Public"/>
+  <prerequisite name = "ObjectModelerSystem" access = "Public"/>
+  <prerequisite name = "Dialog" access = "Public"/>
+  <prerequisite name = "DialogEngine" access = "Public"/>
+  <prerequisite name = "InteractiveInterfaces" access = "Public"/>
+  <prerequisite name = "AfrFoundation" access = "Public"/>
+  <prerequisite name = "AfrInterfaces" access = "Public" expose = "ExposePrereq"/>
+  <prerequisite name = "AfrStandard" access = "Public"/>
+  <prerequisite name = "UIModelInterfaces" access = "Public"/>
+  <prerequisite name = "VisualizationInterfaces" access = "Public"/>
+  <prerequisite name = "VisualizationController" access = "Public"/>
+  <prerequisite name = "VisualizationFoundation" access = "Public"/>
+  <prerequisite name = "SGManager" access = "Public"/>
+  <prerequisite name = "SGInfra" access = "Public"/>
+  <prerequisite name = "KnowledgeInterfaces" access = "Public"/>
+  <prerequisite name = "DataCommonProtocolUse" access = "Public"/>
+  <prerequisite name = "GMModelInterfaces" access = "Public"/>
+  <prerequisite name = "CAT3DPhysicalRepInterfaces" access = "Public"/>
+  <prerequisite name = "CATGSMUseItf" access = "Public"/>
+  <prerequisite name = "CATSketcherUseItf" access = "Public"/>
+  <prerequisite name = "CATMecModUseItf" access = "Public"/>
+  <prerequisite name = "CATMecModLiveUseItf" access = "Public"/>
+  <prerequisite name = "CATMmrAutomationInterfaces" access = "Public"/>
+  <prerequisite name = "CATStrUseItf" access = "Public"/>
+  <prerequisite name = "CATSrsUseItf" access = "Public"/>
+  <prerequisite name = "CATPLMComponentInterfaces" access = "Public"/>
+  <prerequisite name = "CATPLMIdentificationAccess" access = "Public"/>
+  <prerequisite name = "CATPLMIntegrationAccess" access = "Public"/>
+  <prerequisite name = "CATPLMIntegrationUse" access = "Public"/>
+  <prerequisite name = "CATPLMUpdateUseItf" access = "Public"/>
+  <prerequisite name = "PLMSessionInterfaces" access = "Public"/>
+  <prerequisite name = "PLMDictionaryNavServices" access = "Public"/>
+  <prerequisite name = "ProductStructureInterfaces" access = "Public"/>
+  <prerequisite name = "ProductStructureClientIDLItf" access = "Public"/>
+</codeFramework>

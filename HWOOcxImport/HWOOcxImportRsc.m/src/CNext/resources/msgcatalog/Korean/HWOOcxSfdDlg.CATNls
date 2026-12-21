@@ -1,0 +1,11 @@
+// HWOOcxSfdCmd 대화상자
+Title = "HWO OCX → SFD 판 생성";
+SelFrame.Title = "선택";
+SelFrame.DescLbl.Title = "Panel Description";
+SelFrame.NameLbl.Title = "이름 포함";
+SelFrame.MaxLbl.Title = "최대 판 수 (0 = 전체)";
+SelFrame.ModeLbl.Title = "판 경계 방식";
+OptFrame.Title = "옵션";
+OptFrame.OptDelete.Title = "이전 OCX_ 객체와 세트를 먼저 삭제";
+OptFrame.OptCurved.Title = "곡판 포함 (근사 평면)";
+OptFrame.OptDry.Title = "계획만 (CSV만 쓰고 생성 안 함)";
