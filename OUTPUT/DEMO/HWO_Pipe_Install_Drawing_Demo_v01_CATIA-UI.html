@@ -1,0 +1,1503 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pipe Install Drawing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* CAD workbench mock-up: top bar · spec tree | 3D viewport + floating command dialog | side panel · action bar · status/prompt bar */
+:root{
+  --bg:#e7ebef; --panel:#ffffff; --panel-2:#f3f5f7; --line:#cdd4db; --fg:#1d2730; --muted:#5f6b77;
+  --sel:#d6e7f6; --sel-line:#4a8fc6; --accent:#0f6db3; --hl:#ef8a00; --hl-soft:#fdf0dc;
+  --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3; --info:#2f6fb5; --info-soft:#e3edf8;
+  --vp-top:#c7d4e2; --vp-bot:#f5f7f9; --label-bg:rgba(255,255,255,.93); --label-fg:#1d2730;
+  --bar:#ffffff; --ab:#f8f9fa; --shadow:0 6px 22px rgba(20,35,50,.18);
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:12.5px;line-height:1.4}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:11px}
+
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+
+/* ---------- top bar ---------- */
+.tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--bar);border-bottom:1px solid var(--line);min-width:0}
+.badge{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.tb .ttl{display:flex;flex-direction:column;min-width:0}
+.tb .ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .ttl span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:var(--panel-2)}
+.search input{flex:1;border:none;background:none;font:inherit;color:var(--fg);outline:none;min-width:0}
+.search:focus-within{border-color:var(--sel-line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.mock{border-color:var(--hl);color:var(--hl)}
+
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.pane{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.pane.l{border-right:1px solid var(--line)}
+.pane.r{border-left:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:600;font-size:12px}
+
+/* tree */
+.tree{overflow:auto;padding:4px 0 10px;flex:1}
+.tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;cursor:default;white-space:nowrap;border:1px solid transparent;user-select:none}
+.tn:hover{background:var(--panel-2)}
+.tn.sel{background:var(--sel);border-color:var(--sel-line)}
+.tn .cv{width:14px;flex:none;text-align:center;color:var(--muted);font-size:10px;cursor:pointer}
+.tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center}
+.tn .ti svg{width:15px;height:15px}
+.tn .tl{overflow:hidden;text-overflow:ellipsis}
+.tn .tm{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);padding-left:6px}
+.tn.off .tl{color:var(--muted);text-decoration:line-through}
+.tn.hit .tm{color:var(--warn);font-weight:600}
+.tn.empty .tl{color:var(--muted);font-style:italic}
+.i-prod{color:var(--accent)} .i-deck{color:#6b7f95} .i-space{color:#3a7f98} .i-wall{color:#2c6f8f}
+.i-folder{color:#c49a3a} .i-item{color:#b07a4a} .i-rail{color:var(--hl)} .i-piece{color:#7da63a}
+
+/* viewport */
+.vpcell{position:relative;min-width:0;min-height:0}
+#vp{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--vp-top),var(--vp-bot))}
+#vp>canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line)}
+.lb.ft{background:var(--info);color:#fff;border-color:var(--info);font-weight:600}
+.lb.sp{font-size:10px;border-color:var(--info);color:var(--info)}
+.lb.pc{background:var(--hl);color:#1b1206;border-color:var(--hl);font-weight:600}
+.lb.op{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.cut{border-color:var(--warn);color:var(--warn)}
+#triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none}
+#triad canvas{width:84px;height:84px;display:block}
+.tx{position:absolute;font-family:var(--mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.hud{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:var(--muted);pointer-events:none;text-align:right}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:var(--shadow);z-index:5}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+
+/* command dialog */
+.dlg{position:absolute;left:12px;top:12px;width:340px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:4}
+.dlg[hidden]{display:none}
+.dlg .bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--panel-2);border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.dlg .bar b{font-size:12.5px;font-weight:600;flex:1}
+.dlg .bar svg{width:16px;height:16px;color:var(--hl)}
+.x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--muted)}
+.x:hover{background:var(--line);color:var(--fg)}
+.dlg .bd{overflow:auto;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+fieldset{border:1px solid var(--line);border-radius:3px;margin:0;padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+legend{font-size:11.5px;font-weight:600;padding:0 4px;color:var(--fg)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>label:first-child{min-width:92px;color:var(--muted)}
+select,input[type=number]{font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:78px;font-family:var(--mono)}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{font-size:12px;padding:3px 9px;border:none;background:var(--panel);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--fg);font-weight:600}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font-size:12px;font-weight:500;padding:4px 12px;border-radius:2px;border:1px solid var(--line);background:var(--panel);cursor:pointer;min-width:64px}
+.btn:hover{border-color:var(--sel-line)}
+.btn.sm{padding:3px 9px;font-size:11.5px;min-width:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pick[aria-pressed="true"]{border-color:var(--hl);background:var(--hl-soft)}
+.btn.danger{color:var(--warn)}
+.btn:focus-visible,.seg button:focus-visible,.ab button:focus-visible,.tabs button:focus-visible,.x:focus-visible{outline:2px solid var(--sel-line);outline-offset:1px}
+.items{display:flex;flex-direction:column;gap:3px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:11.5px}
+.item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tag{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.item.hit{border-color:var(--warn);background:var(--warn-soft)}
+.item.hit .tag{color:var(--warn);font-weight:600}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:2px;font-size:11.5px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)} .pre.bad{background:var(--warn-soft);color:var(--warn)} .pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:7px;height:7px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.dlg .ft{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-top:1px solid var(--line);background:var(--panel-2);border-radius:0 0 4px 4px;flex-wrap:wrap}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,60%{box-shadow:0 0 0 2px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* side panel */
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.tabs button{flex:1;border:none;background:none;padding:7px 6px;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--accent);background:var(--panel)}
+.tp{overflow:auto;flex:1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.tp[hidden]{display:none}
+.tp h3{margin:0;font-size:12px;font-weight:600}
+.log{font-family:var(--mono);font-size:11px;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:2px;padding:4px 6px;background:var(--panel-2)}
+.log .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600}
+.log .pass .k{color:var(--ok)} .log .fail .k{color:var(--warn)} .log .info .k{color:var(--muted)} .log .cut .k{color:var(--warn)} .log .opp .k{color:var(--ok)}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11px;background:var(--panel-2)}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono)}
+td.deck{font-weight:600;font-family:var(--mono);vertical-align:top;border-right:1px solid var(--line)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+tr.act td{background:var(--hl-soft)}
+.req{display:flex;flex-direction:column;gap:6px}
+.req div{border:1px solid var(--line);border-radius:3px;padding:7px 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.req b{font-size:12px;font-weight:600}
+.req .hint{grid-column:1}
+.g{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:2px;grid-row:1/3;grid-column:2}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--hl-soft);color:var(--hl)} .g.ootb{background:var(--ok-soft);color:var(--ok)}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
+
+/* ---------- action bar ---------- */
+.ab{display:flex;flex-direction:column;align-items:center;background:var(--ab);border-top:1px solid var(--line);padding:4px 8px 0;min-width:0}
+.ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ab .grp{display:none;gap:2px}
+.ab .grp.on{display:flex}
+.ab .sep{width:1px;background:var(--line);margin:4px 4px}
+.ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--fg);flex:none}
+.ab .ib:hover{background:var(--panel);border-color:var(--line)}
+.ab .ib[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line)}
+.ab .ib svg{width:26px;height:26px}
+.ab .ib span{white-space:nowrap}
+.ab .secs{display:flex;gap:0;border-top:1px solid var(--line);margin-top:1px}
+.ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px}
+.ab .secs button[aria-selected="true"]{color:var(--accent);font-weight:600;border-top-color:var(--accent)}
+.c-hl{color:var(--hl)} .c-ac{color:var(--accent)} .c-wr{color:var(--warn)} .c-ok{color:var(--ok)}
+
+/* ---------- status / prompt bar ---------- */
+.sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--panel-2);border-top:1px solid var(--line);font-size:11.5px;min-width:0}
+.sb #prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb #prompt::before{content:"▸ ";color:var(--accent)}
+.sb .mode{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.sb .mode.on{border-color:var(--hl);color:var(--hl)}
+.sb .r{color:var(--muted);white-space:nowrap;font-family:var(--mono);font-size:10.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){.main{grid-template-columns:220px minmax(0,1fr) 320px}.chips .chip:not(.mock){display:none}}
+@media (max-width:980px){
+  .app{height:auto;min-height:100vh}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .vpcell{order:-1;display:flex;flex-direction:column;gap:8px}
+  #vp{position:relative;inset:auto;height:62vh;min-height:340px}
+  .dlg{position:static;width:auto;max-height:none;margin:0 12px 4px}
+  .pane.l{border-right:none;border-top:1px solid var(--line);max-height:340px}
+  .pane.r{border-left:none;border-top:1px solid var(--line)}
+  .search{display:none}
+  .sb .r.hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- additions for the pipe installation drawing demo ---------- */
+.i-pipe{color:#1f8a5b} .i-valve{color:#b23b8a} .i-sup{color:#6b7f95} .i-eq{color:#8a6a3a} .i-srs{color:#3a7f98} .i-dwg{color:var(--accent)} .i-view{color:var(--hl)}
+.vpmode{position:absolute;right:10px;top:10px;display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;z-index:3;background:var(--panel);box-shadow:var(--shadow)}
+.vpmode button{border:none;background:none;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--muted)}
+.vpmode button+button{border-left:1px solid var(--line)}
+.vpmode button[aria-pressed="true"]{background:var(--sel);color:var(--fg);font-weight:600}
+/* floating toolbar with drop-downs (on the screen, not a dialog list) */
+.ftb{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;display:flex;align-items:center;gap:6px;padding:4px 8px;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:3;flex-wrap:wrap;max-width:calc(100% - 20px)}
+.ftb .tt{display:flex;align-items:center;gap:5px;font-weight:600;font-size:11.5px;padding-right:6px;border-right:1px solid var(--line)}
+.ftb .tt svg{width:16px;height:16px;color:var(--hl)}
+.ftb label{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.ftb select{font-size:11.5px;padding:2px 4px}
+.ftb .sep{width:1px;align-self:stretch;background:var(--line)}
+.ftb .cnt{font-family:var(--mono);font-size:10.5px;color:var(--hl)}
+#dwg{position:absolute;inset:0;overflow:hidden;background:#d9dee3;display:none;cursor:grab}
+#dwg.on{display:block}
+#dwg.drag{cursor:grabbing}
+#dwg svg{width:100%;height:100%;display:block}
+.vp3{display:block}
+.dwgsel{fill:none;stroke:#ef8a00;stroke-width:.6}
+.dlg{width:360px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.chk label{display:flex;align-items:center;gap:5px;font-size:11.5px;white-space:nowrap}
+.vlist{display:flex;flex-direction:column;gap:3px}
+.vitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:11.5px;cursor:pointer}
+.vitem.act{border-color:var(--hl);background:var(--hl-soft)}
+.vitem .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vitem .tag{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.vitem .del{border:none;background:none;color:var(--warn);cursor:pointer;font-size:12px}
+pre.rule{font-family:var(--mono);font-size:10.5px;line-height:1.45;white-space:pre;overflow:auto;border:1px solid var(--line);border-radius:2px;padding:6px 8px;background:var(--panel-2);margin:0;max-height:none;flex:1}
+.g.v2{background:var(--info-soft);color:var(--info)}
+tr.clk{cursor:pointer} tr.clk:hover td{background:var(--panel-2)}
+tr.sel td{background:var(--sel)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kpi div{border:1px solid var(--line);border-radius:3px;padding:6px 8px;display:flex;flex-direction:column}
+.kpi b{font-family:var(--mono);font-size:16px}
+.kpi span{font-size:10.5px;color:var(--muted)}
+
+/* ---------- v01 assembly additions ---------- */
+.dlg{max-height:calc(100% - 70px)}
+.dlg .bar .hint{font-weight:400;margin-right:4px}
+.dlg input[type=number]{width:84px}
+#triad{left:auto;right:8px;bottom:56px}
+.hud{top:44px;bottom:auto}
+.tn.act .tl{font-weight:600;color:var(--hl)}
+.vpcell>.toast{z-index:6}
+.pre b{font-family:var(--mono)}
+.lb.pc{font-size:10px}
+@media (max-width:980px){
+  #dwg{position:relative;inset:auto;height:62vh;min-height:340px}
+  #dwg:not(.on){display:none}
+  .vpmode,.ftb{position:static;transform:none;margin:0 12px;max-width:none;box-shadow:none}
+  .vpmode{align-self:flex-start}
+  #triad{bottom:8px}
+}
+.row[hidden]{display:none!important}
+.dlg{max-height:calc(100% - 24px)}
+.ftb{left:384px;right:10px;transform:none;max-width:none;justify-content:flex-start;bottom:10px}
+#triad{top:100px;bottom:auto}
+@media (max-width:980px){ .ftb{margin:0 12px} #triad{top:auto;bottom:8px} }
+
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="tb">
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 15h6v-5h6"/><circle cx="12" cy="10" r="1.6"/></svg></div>
+  <div class="ttl"><b>배관 설치도 자동화 · Pipe Install Drawing</b><span>HWOPipeInstDwg v01 · ER Block (합성 샘플)</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Tree 검색 (예: PY104, B145)" aria-label="Tree 검색"></label>
+  <div class="chips">
+    <span class="chip">REQ <b>배관 설치도 View·라벨·심볼</b></span>
+    <span class="chip">REQ <b>3D 모델 기반 설치도</b></span>
+    <span class="chip">REQ <b>Auto. Dimension</b></span>
+    <span class="chip mock">Demo mock-up</span>
+  </div>
+</header>
+
+<div class="main">
+  <aside class="pane l" aria-label="Spec Tree">
+    <div class="ph">Tree<span class="hint" id="treeCnt"></span></div>
+    <div class="tree" id="tree" role="tree"></div>
+  </aside>
+
+  <div class="vpcell">
+    <div id="vp" class="vp3">
+      <div id="labels"></div>
+      <div id="triad"></div>
+      <div class="hud" id="hud">드래그 회전 · 휠 확대 · 우클릭 이동<br>배관·Support 클릭 선택</div>
+    </div>
+    <div id="dwg" aria-label="Drawing sheet"></div>
+    <div class="toast" id="toast2" hidden role="status"></div>
+    <div class="vpmode" role="group" aria-label="화면 전환">
+      <button id="m3d" aria-pressed="true">3D Model</button><button id="mdwg" aria-pressed="false">Drawing</button>
+    </div>
+
+    <div class="ftb" id="ftb" role="toolbar" aria-label="Install Drawing 툴바">
+      <span class="tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="12" height="7" rx="1"/><path d="M15 10.5h6M9 14v5"/></svg>Install Drawing</span>
+      <label>Text <select id="tbTH"><option>1.5</option><option selected>2.0</option><option>2.5</option><option>3.0</option></select></label>
+      <label>Box <select id="tbBox"><option value="rect" selected>Box Rect</option><option value="under">Under Line</option><option value="none">None</option></select></label>
+      <label>Leader <select id="tbLead"><option value="1" selected>On</option><option value="0">Off</option></select></label>
+      <label>방향 <select id="tbDir"><option value="H">Horizontal</option><option value="V">Vertical</option><option value="F" selected>Flow</option></select></label>
+      <label>Deck Height <select id="tbDeck"><option value="T">Top/Btm</option><option value="C" selected>Center</option><option value="N">None</option></select></label>
+      <span class="sep"></span>
+      <label>Selection <select id="tbSel"><option value="W" selected>by Window boundary</option><option value="D">by Digitize</option></select></label>
+      <span class="cnt" id="tbSelCnt" hidden></span>
+    </div>
+
+    <section class="dlg" id="dlg" aria-label="Pipe Install Drawing">
+      <div class="bar" id="dlgBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 15h6v-5h6"/></svg>
+        <b>Pipe Install Drawing</b><span class="hint" id="dlgMode"></span>
+        <button class="x" id="dlgX" aria-label="닫기">✕</button>
+      </div>
+      <div class="bd">
+        <fieldset>
+          <legend>View · Area Volume · 단면</legend>
+          <div class="row"><label>View 종류</label><div class="seg" id="typeSeg">
+            <button data-t="P" aria-pressed="true">Plan</button><button data-t="S" aria-pressed="false">Section</button><button data-t="E" aria-pressed="false">Elevation</button></div></div>
+          <div class="row"><label for="vName">View 이름</label><input id="vName" type="text" style="flex:1;font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg)"></div>
+          <div class="row" id="rDeck"><label for="selDeck">Deck</label><select id="selDeck"><option value="A">A-DECK → B-DECK (27700~30700)</option></select></div>
+          <div class="row" id="rFr"><label>X 범위 (mm)</label><input type="number" id="frFrom" step="400"><span class="hint">~</span><input type="number" id="frTo" step="400"><span class="hint mono" id="frHint"></span></div>
+          <div class="row" id="rSec"><label for="frSec">단면 위치</label><select id="frSec"></select><span class="hint">두께</span><select id="thk"><option>400</option><option selected>800</option><option>1600</option></select></div>
+          <div class="row" id="rLong"><label for="lgSec">단면 위치</label><select id="lgSec"></select><span class="hint">두께</span><select id="thkL"><option>300</option><option selected>600</option><option>1200</option></select></div>
+          <div class="row" id="rLook"><label>보는 방향</label><div class="seg" id="lookSeg"></div></div>
+          <div class="row"><label for="scale">Scale</label><select id="scale"><option value="30">1/30</option><option value="50" selected>1/50</option><option value="100">1/100</option></select></div>
+        </fieldset>
+        <fieldset>
+          <legend>Spool &amp; Support Labeling</legend>
+          <div class="chk" id="spoolChk"></div>
+          <div class="chk">
+            <label><input type="checkbox" id="oSup" checked> Support Label</label>
+            <label><input type="checkbox" id="oValve" checked> Valve No <input type="text" id="oPost" value="V" style="width:28px;font:inherit;font-size:11px;padding:1px 3px;border:1px solid var(--line);background:var(--panel);color:var(--fg)"></label>
+            <label><input type="checkbox" id="oGask" checked> Gasket Type</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Symbol</legend>
+          <div class="chk">
+            <label><input type="checkbox" id="oSec" checked> Section Mark (Pipe Up)</label>
+            <label><input type="checkbox" id="oIns" checked> Insulation Mark</label>
+            <label><input type="checkbox" id="oSlop" checked> Slop Mark</label>
+            <label>Min. Slop <select id="oSlopA"><option>1.0</option><option selected>3.0</option><option>5.0</option></select>°</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dimension · Position Ruler</legend>
+          <div class="chk">
+            <label><input type="checkbox" id="oDH" checked> 가로 치수</label>
+            <label><input type="checkbox" id="oDV" checked> 세로 치수</label>
+            <label><input type="checkbox" id="oRul" checked> FR Position Ruler</label>
+            <label>병합 간격 <select id="oGap"><option>100</option><option selected>300</option><option>600</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Sheet.1 View 목록</legend>
+          <div class="vlist" id="vlist"></div>
+        </fieldset>
+        <div id="pre" class="pre info"><span class="dot"></span><span id="preT">—</span></div>
+      </div>
+      <div class="ft">
+        <button class="btn sm" id="bNew">새 View</button>
+        <div class="btns">
+          <button class="btn primary" id="bOK">OK</button>
+          <button class="btn" id="bCancel">Cancel</button>
+          <button class="btn" id="bApply">Apply</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pane r" aria-label="결과 패널">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="res" aria-selected="true">생성 결과</button>
+      <button role="tab" data-t="list" aria-selected="false">라벨 · 치수</button>
+      <button role="tab" data-t="rule" aria-selected="false">Rule</button>
+      <button role="tab" data-t="fg" aria-selected="false">요구 대응</button>
+    </div>
+    <div class="tp" id="tp-res" role="tabpanel">
+      <div class="kpi" id="kpi"></div>
+      <h3>View별 생성 객체</h3>
+      <div class="tblw"><table><thead><tr><th>View</th><th>Item</th><th>라벨</th><th>심볼</th><th>치수 H/V</th><th>Ruler</th></tr></thead><tbody id="resT"></tbody></table></div>
+      <h3>Rule 실행 Log</h3>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="tp" id="tp-list" role="tabpanel" hidden>
+      <div class="row"><label for="listView" style="min-width:0">View</label><select id="listView" style="flex:1"></select></div>
+      <h3>라벨 · 심볼</h3>
+      <div class="tblw"><table><thead><tr><th>종류</th><th>Text</th><th>Item</th><th>각도</th></tr></thead><tbody id="txtT"></tbody></table></div>
+      <h3>설치 치수</h3>
+      <div class="tblw"><table><thead><tr><th>방향</th><th>기준면</th><th>값</th><th>Item</th></tr></thead><tbody id="dimT"></tbody></table></div>
+    </div>
+    <div class="tp" id="tp-rule" role="tabpanel" hidden>
+      <div class="row" style="justify-content:space-between"><h3>현재 설정 = CAA Rule 파일 (.hidr)</h3><button class="btn sm" id="bCopyRule">복사</button></div>
+      <p class="note">Dialog와 툴바에서 고른 값이 그대로 HWOPipeInstDwg v01의 Rule 키가 됩니다. 이 내용을 .hidr로 저장해 CATIA 명령 "Pipe install drawing"에서 선택합니다.</p>
+      <pre class="rule" id="ruleTxt"></pre>
+    </div>
+    <div class="tp" id="tp-fg" role="tabpanel" hidden>
+      <h3>데모가 보여주는 HWO 요구 항목</h3>
+      <div class="req">
+        <div><b>View 생성 · Area Volume · 단면 지정</b><span class="hint">XY/YZ/XZ 단면 + 보는 방향, Area 안 모델만 추출</span><span class="g ootb">v01</span></div>
+        <div><b>라벨 (Label/Symbol 다이얼로그 항목)</b><span class="hint">Text·Box·Leader·방향, Spool 필드, Deck Height, Support/Valve/Gasket</span><span class="g ootb">v01</span></div>
+        <div><b>심볼</b><span class="hint">Pipe Up/DN Section Mark, 관 단면, Insulation, Slop Mark</span><span class="g part">v01 (Ditto 대신 Frame Text·2D)</span></div>
+        <div><b>Position Ruler</b><span class="hint">FR 눈금 + 이름</span><span class="g ootb">v01</span></div>
+        <div><b>설치 치수 가로·세로 (Plan/Section/Elevation)</b><span class="hint">FR / LONG / DECK 기준면에서 Distance 치수</span><span class="g ootb">v01</span></div>
+        <div><b>선실 내부: Panel·장비 간 치수</b><span class="hint">구역별 Dimension 기준 상이</span><span class="g v2">v02</span></div>
+        <div><b>Bulkhead · Stiffener 실형상 기준 치수</b><span class="hint">구조 모델 면 인식 필요</span><span class="g v2">v02</span></div>
+      </div>
+      <p class="note">배관·기준면·Support 위치는 데모용 합성 데이터이며 HWO 실데이터가 아닙니다. 라벨 배치·UP/DN·Slope·치수 계산은 CAA v01 Core(HWOPidPlanner.cpp)와 같은 규칙을 JavaScript로 옮긴 것입니다.</p>
+      <p class="note">화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="ab" aria-label="Action Bar">
+  <div class="icons">
+    <div class="grp" data-g="std">
+      <button class="ib" id="abFitS" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+      <button class="ib" id="abReset" title="Sheet 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="c-wr"/></svg><span>Sheet 비우기</span></button>
+    </div>
+    <div class="grp on" data-g="pid">
+      <button class="ib" id="abDlg" aria-pressed="true" title="Pipe Install Drawing Dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 15h6v-5h6" class="c-hl" stroke-width="2.2"/></svg><span>Install Dwg</span></button>
+      <button class="ib" id="abArea" aria-pressed="true" title="3D에서 Area Volume 표시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" class="c-hl" stroke-dasharray="2.5 2"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Area 표시</span></button>
+      <button class="ib" id="abSample" title="Plan · Section · Elevation 3개 View 한 번에 생성"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1" class="c-ac"/><rect x="3" y="13" width="18" height="8" rx="1" class="c-hl"/></svg><span>P·S·E 생성</span></button>
+      <div class="sep"></div>
+      <button class="ib" id="abDig" aria-pressed="false" title="by Digitize: 3D·Tree에서 Item 선택"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 3l12 8-5 1 3 6-2 1-3-6-4 3z" class="c-ac"/></svg><span>Digitize</span></button>
+    </div>
+    <div class="grp" data-g="view">
+      <button class="ib" id="ab3d" title="3D Model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="c-ac"/></svg><span>3D Model</span></button>
+      <button class="ib" id="abDwg" title="Drawing Sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 15h7v5h-7z" class="c-ac"/></svg><span>Drawing</span></button>
+      <button class="ib" id="abIso" title="Iso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg><span>Iso</span></button>
+      <button class="ib" id="abTop" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="c-ac"/></svg><span>Top</span></button>
+      <button class="ib" id="abLook" title="현재 View 방향으로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="c-hl"/></svg><span>View 방향</span></button>
+    </div>
+    <div class="grp" data-g="rep">
+      <button class="ib" id="abRule" title="Rule(.hidr) 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4" class="c-ac"/></svg><span>Rule</span></button>
+      <button class="ib" id="abCsv" title="라벨·치수 CSV 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/><path d="M11 8l6 6M17 8l-6 6" class="c-ok"/></svg><span>CSV 복사</span></button>
+      <button class="ib" id="abFG" title="요구 대응"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="c-ok"/></svg><span>요구 대응</span></button>
+    </div>
+  </div>
+  <div class="secs" role="tablist" aria-label="Action Bar Section">
+    <button role="tab" data-s="std" aria-selected="false">Standard</button>
+    <button role="tab" data-s="pid" aria-selected="true">Install Drawing</button>
+    <button role="tab" data-s="view" aria-selected="false">View</button>
+    <button role="tab" data-s="rep" aria-selected="false">Report</button>
+  </div>
+</nav>
+
+<footer class="sb">
+  <span id="prompt">View 종류와 Area를 지정하고 Apply를 누르세요</span>
+  <span class="mode" id="mode">대기</span>
+  <span class="r hide-m" id="hudInfo"></span>
+  <span class="r">Unit mm</span>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* demo data = HWOPipeInstDwg_CAA_v01 test/sample_er_block.hmod (synthetic, not HWO data), rules/HWO_PipeInstall_Default.hidr, results/HWO_PID_plan.csv (C++ core output) */
+const HMOD_TEXT = "HMOD 1\nNAME HWO PID v01 synthetic sample (not HWO data) - ER block FR24-FR38\nPLANE X FR20 16000\nPLANE X FR21 16800\nPLANE X FR22 17600\nPLANE X FR23 18400\nPLANE X FR24 19200\nPLANE X FR25 20000\nPLANE X FR26 20800\nPLANE X FR27 21600\nPLANE X FR28 22400\nPLANE X FR29 23200\nPLANE X FR30 24000\nPLANE X FR31 24800\nPLANE X FR32 25600\nPLANE X FR33 26400\nPLANE X FR34 27200\nPLANE X FR35 28000\nPLANE X FR36 28800\nPLANE X FR37 29600\nPLANE X FR38 30400\nPLANE X FR39 31200\nPLANE X FR40 32000\nPLANE Y LONG-2 -1400\nPLANE Y LONG-1 -700\nPLANE Y LONG0 0\nPLANE Y LONG1 700\nPLANE Y LONG2 1400\nPLANE Y LONG3 2100\nPLANE Y LONG4 2800\nPLANE Y LONG5 3500\nPLANE Y LONG6 4200\nPLANE Y LONG7 4900\nPLANE Y LONG8 5600\nPLANE Y LONG9 6300\nPLANE Y LONG10 7000\nPLANE Y LONG11 7700\nPLANE Z A-DECK 27700\nPLANE Z B-DECK 30700\nITEM PIPE PY104-17-15A_R1\n  ATTR LINE PY104-17-15A\n  ATTR SYSTEM PY\n  ATTR SYSNO 104\n  ATTR SERIAL 17\n  ATTR SIZE 15\n  ATTR SPEC A\n  ATTR POSNO P01\n  ATTR MODULE M3\n  ATTR INSUL N\n  OD 21.7\n  PT 20500.0 1200.0 29400.0\n  PT 24600.0 1200.0 29400.0\n  PT 24600.0 3400.0 29400.0\n  PT 29200.0 3400.0 29400.0\nEND\nITEM PIPE LA188-4-15A_R1\n  ATTR LINE LA188-4-15A\n  ATTR SYSTEM LA\n  ATTR SYSNO 188\n  ATTR SERIAL 4\n  ATTR SIZE 15\n  ATTR SPEC A\n  ATTR POSNO P02\n  ATTR MODULE M3\n  ATTR INSUL Y\n  OD 21.7\n  PT 21000.0 2000.0 29300.0\n  PT 26800.0 2000.0 29300.0\n  PT 26800.0 2000.0 31100.0\nEND\nITEM PIPE BG001-2-40H_R1\n  ATTR LINE BG001-2-40H\n  ATTR SYSTEM BG\n  ATTR SYSNO 001\n  ATTR SERIAL 2\n  ATTR SIZE 40\n  ATTR SPEC H\n  ATTR POSNO P05\n  ATTR MODULE M3\n  ATTR INSUL N\n  OD 48.3\n  PT 22400.0 5200.0 29850.0\n  PT 22400.0 5200.0 28600.0\n  PT 25600.0 5200.0 28400.0\n  PT 25600.0 5200.0 27400.0\nEND\nITEM PIPE FW016-3-50H_R1\n  ATTR LINE FW016-3-50H\n  ATTR SYSTEM FW\n  ATTR SYSNO 016\n  ATTR SERIAL 3\n  ATTR SIZE 50\n  ATTR SPEC H\n  ATTR POSNO P07\n  ATTR MODULE M4\n  ATTR INSUL N\n  OD 60.3\n  PT 23200.0 6400.0 30100.0\n  PT 28400.0 6400.0 30100.0\nEND\nITEM PIPE GS221-1-25A_R1\n  ATTR LINE GS221-1-25A\n  ATTR SYSTEM GS\n  ATTR SYSNO 221\n  ATTR SERIAL 1\n  ATTR SIZE 25\n  ATTR SPEC A\n  ATTR POSNO P08\n  ATTR MODULE M4\n  ATTR INSUL Y\n  OD 33.4\n  PT 21600.0 4200.0 29650.0\n  PT 27600.0 4200.0 29650.0\n  PT 27600.0 4200.0 31200.0\nEND\nITEM PART V-PY104-01\n  SUB VALVE\n  ATTR TAG PY104-01\n  ATTR LINE PY104-17-15A\n  PT 23000.0 1200.0 29400.0\nEND\nITEM PART V-FW016-02\n  SUB GATE_VALVE\n  ATTR TAG FW016-02V\n  ATTR LINE FW016-3-50H\n  PT 26000.0 6400.0 30100.0\nEND\nITEM PART F-FW016-01\n  SUB FLANGE\n  ATTR GASKET P\n  ATTR LINE FW016-3-50H\n  PT 27000.0 6400.0 30100.0\nEND\nITEM SUPPORT S-B145\n  ATTR TAG B145\n  PT 23800.0 1200.0 29300.0\nEND\nITEM SUPPORT S-B155\n  ATTR TAG B155\n  PT 25600.0 3400.0 29300.0\nEND\nITEM SUPPORT S-UA45\n  ATTR TAG UA45\n  PT 25000.0 6400.0 30000.0\nEND\nITEM EQUIPMENT EQ-P01\n  SUB PUMP\n  ATTR TAG NO.1 F.W. PUMP\n  PT 27800.0 5600.0 28100.0\nEND\n";
+const HIDR_TEXT = "; =====================================================================\n; HWO Pipe Installation Drawing rule (v01)  \u2014 keys follow the HWO \"Label/Symbol for Install drawing\" dialog\n; Units: mm, absolute ship coordinates. Lines starting with ';' or '#' are comments.\n; =====================================================================\n[Project]\nName=8302\n; [E] generative-view annotation coordinates: 0 = model mm (default), 1 = sheet mm. Check once in CATIA (see README \u00a76).\nViewCoordScaled=0\n\n; ---- views (R2: Area Volume + section + look direction; R3: Plan / Section / Elevation) -------------\n; Type: P = plan (look down -Z), S = section (look along +X), E = elevation (look along +Y). Look=/Up= override.\n; Box = xmin,ymin,zmin,xmax,ymax,zmax  (area volume, only items inside are drawn)\n[View]\nName=ACC. UPP DECK PLAN (A-DECK)\nType=P\nBox=20400,-500,27700,29600,7600,30700\nScale=1/50\nSheetPos=330,330\n\n[View]\nName=SECTION A-A (FR31 LOOKING FWD)\nType=S\nBox=24400,-500,27000,25200,7600,30700\nScale=1/50\nSheetPos=330,120\n\n[View]\nName=ELEVATION B-B (LONG3 LOOKING STBD)\nType=E\nLook=0,-1,0\nBox=20400,1800,27000,29600,2400,30700\nScale=1/50\nSheetPos=700,120\n\n; ---- labels / symbols (R1) ------------------------------------------------------------------------\n[Label]\nTextHeight=2.0\nOffsetX=0\nOffsetY=0\nItalic=0\nBoxRect=1\nUnderLine=0\nLeaderLine=1\n; Direction = Horizontal | Vertical | Flow\nDirection=Flow\nSpoolLabel=1\n; order of fields; \"A+B\" glues fields without separator \u2192 PY104-17-15A\nSpoolFields=SYSTEM+SYSNO,SERIAL,SIZE+SPEC\nFieldSep=-\n; DeckHeight = Top/Btm (BOP from deck) | Center (H: centre from deck) | None\nDeckHeight=Center\nDeckHgt=0\nSupportLabel=1\nValveNo=1\nValvePostfix=V\nGasketType=1\nSectionMark=1\nInsulationMark=1\nSlopMark=1\nSlopChkAngle=3.0\nSlopDispAngle=3.0\nSlopMinDN=0\nSlopMaxDN=1000\nSlopGap=5.0\n; Selection = Window (all items in the area) | Digitize (only ids listed in Select=)\nSelection=Window\nSelect=\n\n; ---- installation dimensions + position ruler (R2, R3) -------------------------------------------\n[Dimension]\nEnable=1\nHorizontal=1\nVertical=1\n; dimension rows below / left of the area, sheet mm\nOffset=8\n; merge key points closer than this along the measured axis, model mm\nMinGap=300\nRuler=1\nRulerGap=6\nRulerAxisName=FR\n\n; ---- CATIA attribute names \u2192 label keys (extractor). [E] confirm names on the HWO piping data model. ----\n[AttrMap]\nLINE=V_LineID\nSYSTEM=V_System\nSYSNO=V_SystemNo\nSERIAL=V_Serial\nSPEC=V_Spec\nSIZE=V_NominalSize\nPOSNO=V_PosNo\nMODULE=V_Module\nINSUL=V_Insulation\nTAG=V_Tag\nGASKET=V_GasketType\n\n; ---- reference planes for dimensions / ruler -----------------------------------------------------\n; Source = SRS (CATIA Space Reference System, queried per index range) | Rule (only Plane= lines)\n; [E] SRS plane naming (CROSS./LONG./DECK.) \u2014 confirm on the HWO SRS, change the prefixes here if needed.\n[Grid]\nSource=SRS\nXSrsPrefix=CROSS.\nXShowPrefix=FR\nXRange=0,300\nYSrsPrefix=LONG.\nYShowPrefix=LONG\nYRange=-25,25\nZSrsPrefix=DECK.\nZShowPrefix=DECK\nZRange=0,15\n; extra / named planes (always used; e.g. decks with names as on the HWO drawings)\nPlane=Z,A-DECK (A/B 27700),27700\nPlane=Z,B-DECK (A/B 30700),30700\n";
+const CPP_CSV = "type,view,kind,item,text,u,v,angle,frame,leader_u,leader_v,dir,value,ref\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",LABEL,\"PY104-17-15A_R1\",\"PY104-17-15A|H:1700\",1900.0,50.0,0.0,1,1900.0,-150.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",UP,\"LA188-4-15A_R1\",\"UP\",2053.5,-1394.4,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",LABEL,\"LA188-4-15A_R1\",\"LA188-4-15A|H:1600\",-1100.0,-1350.0,0.0,1,-1100.0,-1550.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",INSUL,\"LA188-4-15A_R1\",\"INS Y\",-1100.0,-1130.0,0.0,4,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",DN,\"BG001-2-40H_R1\",\"DN\",853.5,1805.6,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",LABEL,\"BG001-2-40H_R1\",\"BG001-2-40H|H:800\",-1000.0,1850.0,0.0,1,-1000.0,1650.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",SLOPE,\"BG001-2-40H_R1\",\"SLOP 1/16\",-1000.0,1290.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",LABEL,\"FW016-3-50H_R1\",\"FW016-3-50H|H:2400\",800.0,3050.0,0.0,1,800.0,2850.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",UP,\"GS221-1-25A_R1\",\"UP\",2853.5,805.6,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",LABEL,\"GS221-1-25A_R1\",\"GS221-1-25A|H:1950\",-400.0,850.0,0.0,1,-400.0,650.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",INSUL,\"GS221-1-25A_R1\",\"INS Y\",-400.0,1070.0,0.0,4,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",VALVE,\"V-PY104-01\",\"PY104-01V\",-1911.6,-2261.6,0.0,3,-2000.0,-2350.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",VALVE,\"V-FW016-02\",\"FW016-02V\",1388.8,2638.0,0.0,3,1000.0,2850.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",GASKET,\"F-FW016-01\",\"P\",2077.8,2927.8,0.0,0,2000.0,2850.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",SUPPORT,\"S-B145\",\"B145\",-1111.6,-2261.6,0.0,5,-1200.0,-2350.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",SUPPORT,\"S-B155\",\"B155\",688.4,-61.6,0.0,5,600.0,-150.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",SUPPORT,\"S-UA45\",\"UA45\",88.4,2938.4,0.0,5,0.0,2850.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",EQUIPMENT,\"EQ-P01\",\"NO.1 F.W. PUMP\",2888.4,2138.4,0.0,1,2800.0,2050.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR26\",-4200.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR27\",-3400.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR28\",-2600.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR29\",-1800.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR30\",-1000.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR31\",-200.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR32\",600.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR33\",1400.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR34\",2200.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR35\",3000.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR36\",3800.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"ACC. UPP DECK PLAN (A-DECK)\",RULER,\"\",\"FR37\",4600.0,-6100.0,0.0,0,0.0,0.0,,,\nTEXT,\"SECTION A-A (FR31 LOOKING FWD)\",LABEL,\"PY104-17-15A_R1\",\"PY104-17-15A|H:1700\",695.6,350.0,0.0,1,1250.0,550.0,,,\nTEXT,\"SECTION A-A (FR31 LOOKING FWD)\",LABEL,\"LA188-4-15A_R1\",\"LA188-4-15A\",2061.2,325.0,0.0,1,1550.0,450.0,,,\nTEXT,\"SECTION A-A (FR31 LOOKING FWD)\",LABEL,\"BG001-2-40H_R1\",\"BG001-2-40H\",-1138.8,-500.0,0.0,1,-1650.0,-375.0,,,\nTEXT,\"SECTION A-A (FR31 LOOKING FWD)\",LABEL,\"FW016-3-50H_R1\",\"FW016-3-50H\",-2338.8,1125.0,0.0,1,-2850.0,1250.0,,,\nTEXT,\"SECTION A-A (FR31 LOOKING FWD)\",LABEL,\"GS221-1-25A_R1\",\"GS221-1-25A\",-1161.2,675.0,0.0,1,-650.0,800.0,,,\nTEXT,\"SECTION A-A (FR31 LOOKING FWD)\",SUPPORT,\"S-UA45\",\"UA45\",-2909.3,1386.0,0.0,5,-2850.0,1150.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",LABEL,\"PY104-17-15A_R1\",\"PY104-17-15A\",954.4,675.0,0.0,1,400.0,550.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",LABEL,\"LA188-4-15A_R1\",\"LA188-4-15A|H:1600\",1100.0,250.0,0.0,1,1100.0,450.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",INSUL,\"LA188-4-15A_R1\",\"INS Y\",1100.0,30.0,0.0,4,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR26\",4200.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR27\",3400.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR28\",2600.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR29\",1800.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR30\",1000.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR31\",200.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR32\",-600.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR33\",-1400.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR34\",-2200.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR35\",-3000.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR36\",-3800.0,-3500.0,0.0,0,0.0,0.0,,,\nTEXT,\"ELEVATION B-B (LONG3 LOOKING STBD)\",RULER,\"\",\"FR37\",-4600.0,-3500.0,0.0,0,0.0,0.0,,,\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"PY104-17-15A_R1\",,-4500.0,-2350.0,,,,,H,-300.0,FR26\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"LA188-4-15A_R1\",,-4000.0,-1550.0,,,,,H,200.0,FR26\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"V-PY104-01\",,-2000.0,-2350.0,,,,,H,-200.0,FR29\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"S-B145\",,-1200.0,-2350.0,,,,,H,-200.0,FR30\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"PY104-17-15A_R1\",,-400.0,-2350.0,,,,,H,-200.0,FR31\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"S-UA45\",,0.0,2850.0,,,,,H,200.0,FR31\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"V-FW016-02\",,1000.0,2850.0,,,,,H,400.0,FR32\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"LA188-4-15A_R1\",,1800.0,-1550.0,,,,,H,400.0,FR33\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"GS221-1-25A_R1\",,2600.0,650.0,,,,,H,400.0,FR34\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"FW016-3-50H_R1\",,3400.0,2850.0,,,,,H,400.0,FR35\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"PY104-17-15A_R1\",,4200.0,-150.0,,,,,H,400.0,FR36\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"PY104-17-15A_R1\",,-400.0,-2350.0,,,,,V,-200.0,LONG2\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"LA188-4-15A_R1\",,-4000.0,-1550.0,,,,,V,-100.0,LONG3\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"PY104-17-15A_R1\",,-400.0,-150.0,,,,,V,-100.0,LONG5\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"BG001-2-40H_R1\",,600.0,1650.0,,,,,V,300.0,LONG7\nDIM,\"ACC. UPP DECK PLAN (A-DECK)\",,\"FW016-3-50H_R1\",,3400.0,2850.0,,,,,V,100.0,LONG9\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"PY104-17-15A_R1\",,2350.0,550.0,,,,,H,-200.0,LONG2\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"LA188-4-15A_R1\",,1550.0,450.0,,,,,H,-100.0,LONG3\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"PY104-17-15A_R1\",,150.0,550.0,,,,,H,-100.0,LONG5\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"BG001-2-40H_R1\",,-1650.0,-375.0,,,,,H,300.0,LONG7\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"FW016-3-50H_R1\",,-2850.0,1250.0,,,,,H,100.0,LONG9\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"BG001-2-40H_R1\",,-1650.0,-375.0,,,,,V,775.0,A-DECK\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"LA188-4-15A_R1\",,1550.0,450.0,,,,,V,-1400.0,B-DECK\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"GS221-1-25A_R1\",,-650.0,800.0,,,,,V,-1050.0,B-DECK\nDIM,\"SECTION A-A (FR31 LOOKING FWD)\",,\"S-UA45\",,-2850.0,1150.0,,,,,V,-700.0,B-DECK\nDIM,\"ELEVATION B-B (LONG3 LOOKING STBD)\",,\"LA188-4-15A_R1\",,4000.0,450.0,,,,,H,200.0,FR26\nDIM,\"ELEVATION B-B (LONG3 LOOKING STBD)\",,\"PY104-17-15A_R1\",,400.0,550.0,,,,,H,-200.0,FR31\nDIM,\"ELEVATION B-B (LONG3 LOOKING STBD)\",,\"LA188-4-15A_R1\",,-1800.0,450.0,,,,,H,400.0,FR33\nDIM,\"ELEVATION B-B (LONG3 LOOKING STBD)\",,\"LA188-4-15A_R1\",,4000.0,450.0,,,,,V,-1400.0,B-DECK\nCIRCLE,\"ACC. UPP DECK PLAN (A-DECK)\",UP,,,1800.0,-1550.0,,,,,,120.0,\nCIRCLE,\"ACC. UPP DECK PLAN (A-DECK)\",DN,,,600.0,1650.0,,,,,,120.0,\nCIRCLE,\"ACC. UPP DECK PLAN (A-DECK)\",UP,,,2600.0,650.0,,,,,,120.0,\nCIRCLE,\"SECTION A-A (FR31 LOOKING FWD)\",CUT,,,2350.0,550.0,,,,,,60.0,\nCIRCLE,\"SECTION A-A (FR31 LOOKING FWD)\",CUT,,,150.0,550.0,,,,,,60.0,\nCIRCLE,\"SECTION A-A (FR31 LOOKING FWD)\",CUT,,,1550.0,450.0,,,,,,60.0,\nCIRCLE,\"SECTION A-A (FR31 LOOKING FWD)\",CUT,,,-1650.0,-375.0,,,,,,60.0,\nCIRCLE,\"SECTION A-A (FR31 LOOKING FWD)\",CUT,,,-2850.0,1250.0,,,,,,60.0,\nCIRCLE,\"SECTION A-A (FR31 LOOKING FWD)\",CUT,,,-650.0,800.0,,,,,,60.0,\nCIRCLE,\"ELEVATION B-B (LONG3 LOOKING STBD)\",CUT,,,400.0,550.0,,,,,,60.0,\n";
+</script>
+<script>
+/* HWO PID core (JS port of HWOPipeInstDwg v01 Core: HWOPidIO.cpp + HWOPidPlanner.cpp). Same rules, same numbers. */
+const PID = (function(){
+'use strict';
+const PI = Math.PI;
+const V3 = (x,y,z)=>({x:+x||0,y:+y||0,z:+z||0}), V2 = (u,v)=>({u,v});
+const add=(a,b)=>V3(a.x+b.x,a.y+b.y,a.z+b.z), sub=(a,b)=>V3(a.x-b.x,a.y-b.y,a.z-b.z), mul=(a,k)=>V3(a.x*k,a.y*k,a.z*k);
+const dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z, cross=(a,b)=>V3(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x);
+const len=a=>Math.sqrt(dot(a,a)), unit=a=>{const l=len(a);return l>1e-12?mul(a,1/l):V3(0,0,0);};
+const axis=(p,a)=>a==='X'?p.x:(a==='Y'?p.y:p.z), axisVec=a=>a==='X'?V3(1,0,0):(a==='Y'?V3(0,1,0):V3(0,0,1));
+const trim=s=>String(s).replace(/^[ \t\r\n]+|[ \t\r\n]+$/g,''), up=s=>String(s).toUpperCase();
+const split=(s,c)=>s.split(c).map(trim);
+const toBool=v=>['1','YES','TRUE','ON','Y'].includes(up(v));
+const toNum=v=>{const i=v.indexOf('/'); if(i>=0){const a=parseFloat(v.slice(0,i))||0,b=parseFloat(v.slice(i+1))||0;return b!==0?a/b:0;} return parseFloat(v)||0;};
+
+/* ---------------- .hmod ---------------- */
+function parseModel(text){
+  const m={name:'',items:[]}, g={planes:[]}; let cur=null, head=false;
+  text.split('\n').forEach((raw,i)=>{
+    const line=trim(raw); if(!line||line[0]==='#') return;
+    const sp=line.search(/\s/), kw=up(sp<0?line:line.slice(0,sp)), rest=sp<0?'':trim(line.slice(sp));
+    const tok=rest.split(/\s+/);
+    if(kw==='HMOD'){head=true;return;}
+    if(!head) throw new Error('not an HMOD file');
+    if(kw==='NAME') m.name=rest;
+    else if(kw==='PLANE') g.planes.push({axis:up(tok[0])[0],name:tok[1],pos:parseFloat(tok[2])});
+    else if(kw==='ITEM'){ const k={PIPE:'PIPE',PART:'PART',SUPPORT:'SUPPORT',EQUIPMENT:'EQUIPMENT'}[up(tok[0])]; if(!k) throw new Error('line '+(i+1)+': unknown item kind');
+      cur={kind:k,id:tok[1],subType:'',attr:{},pts:[],od:0}; m.items.push(cur); }
+    else if(!cur) throw new Error('line '+(i+1)+': '+kw+' outside ITEM');
+    else if(kw==='SUB') cur.subType=up(tok[0]);
+    else if(kw==='ATTR'){ const s2=rest.search(/\s/); cur.attr[up(s2<0?rest:rest.slice(0,s2))]=s2<0?'':trim(rest.slice(s2)); }
+    else if(kw==='OD') cur.od=parseFloat(tok[0])||0;
+    else if(kw==='PT') cur.pts.push(V3(tok[0],tok[1],tok[2]));
+    else if(kw==='END') cur=null;
+    else throw new Error('line '+(i+1)+': unknown keyword '+kw);
+  });
+  return {model:m,grid:g};
+}
+
+/* ---------------- .hidr ---------------- */
+function defaultView(){ return {name:'',type:'P',look:V3(0,0,-1),up:V3(0,1,0),boxMin:V3(0,0,0),boxMax:V3(0,0,0),scale:1/50,sheetPos:V2(200,200)}; }
+function defaultRule(){
+  return {project:'',viewCoordScaled:false,views:[],attrMap:{},
+    grid:{fromSrs:true,srsPrefix:['CROSS.','LONG.','DECK.'],showPrefix:['FR','LONG','DECK'],from:[0,-20,0],to:[300,20,15],planes:[]},
+    label:{textHeight:2.5,offX:0,offY:0,italic:false,boxRect:true,underLine:false,leaderLine:true,direction:'F',spoolLabel:true,
+      spoolFields:['SYSTEM','SYSNO','SERIAL','INSUL','SPEC','SIZE','POSNO','MODULE'],fieldSep:'-',deckHeight:'N',deckHgt:0,
+      supportLabel:false,valveNo:false,valvePostfix:'V',gasketType:false,sectionMark:true,insulationMark:false,
+      slopMark:false,slopChkDeg:3,slopDispDeg:3,slopMinDN:0,slopMaxDN:1000,slopGap:5,selWindow:true,select:[]},
+    dim:{enable:true,horizontal:true,vertical:true,offset:8,minGap:50,ruler:true,rulerGap:10,rulerAxisName:'FR'}};
+}
+function parseRule(text){
+  const r=defaultRule(); let sec='', cv=null;
+  text.split('\n').forEach((raw,i)=>{
+    let line=raw; const sc=line.indexOf(';'); if(sc>=0) line=line.slice(0,sc); line=trim(line);
+    if(!line||line[0]==='#') return;
+    if(line[0]==='['){ sec=up(trim(line.slice(1,line.indexOf(']')))); cv=null; if(sec==='VIEW'){cv=defaultView(); r.views.push(cv);} return; }
+    const eq=line.indexOf('='); if(eq<0) throw new Error('line '+(i+1)+': key=value expected');
+    const k=up(trim(line.slice(0,eq))), v=trim(line.slice(eq+1)), L=r.label, D=r.dim, G=r.grid;
+    if(sec==='PROJECT'){ if(k==='NAME') r.project=v; else if(k==='VIEWCOORDSCALED') r.viewCoordScaled=toBool(v); }
+    else if(sec==='VIEW'&&cv){
+      if(k==='NAME') cv.name=v;
+      else if(k==='TYPE'){ const t=up(v)[0]||'P'; cv.type=t;
+        if(t==='P'){cv.look=V3(0,0,-1);cv.up=V3(0,1,0);} else if(t==='S'){cv.look=V3(1,0,0);cv.up=V3(0,0,1);} else if(t==='E'){cv.look=V3(0,1,0);cv.up=V3(0,0,1);} else throw new Error('Type must be P, S or E'); }
+      else if(k==='LOOK'){ const p=split(v,','); cv.look=V3(toNum(p[0]),toNum(p[1]),toNum(p[2])); }
+      else if(k==='UP'){ const p=split(v,','); cv.up=V3(toNum(p[0]),toNum(p[1]),toNum(p[2])); }
+      else if(k==='BOX'){ const p=split(v,',').map(toNum); if(p.length!==6) throw new Error('Box=xmin,ymin,zmin,xmax,ymax,zmax');
+        cv.boxMin=V3(Math.min(p[0],p[3]),Math.min(p[1],p[4]),Math.min(p[2],p[5])); cv.boxMax=V3(Math.max(p[0],p[3]),Math.max(p[1],p[4]),Math.max(p[2],p[5])); }
+      else if(k==='SCALE') cv.scale=toNum(v);
+      else if(k==='SHEETPOS'){ const p=split(v,','); if(p.length===2) cv.sheetPos=V2(toNum(p[0]),toNum(p[1])); }
+    }
+    else if(sec==='LABEL'){
+      const map={TEXTHEIGHT:['textHeight','n'],OFFSETX:['offX','n'],OFFSETY:['offY','n'],ITALIC:['italic','b'],BOXRECT:['boxRect','b'],UNDERLINE:['underLine','b'],LEADERLINE:['leaderLine','b'],
+        SPOOLLABEL:['spoolLabel','b'],FIELDSEP:['fieldSep','s'],DECKHGT:['deckHgt','n'],SUPPORTLABEL:['supportLabel','b'],VALVENO:['valveNo','b'],VALVEPOSTFIX:['valvePostfix','s'],
+        GASKETTYPE:['gasketType','b'],SECTIONMARK:['sectionMark','b'],INSULATIONMARK:['insulationMark','b'],SLOPMARK:['slopMark','b'],SLOPCHKANGLE:['slopChkDeg','n'],
+        SLOPDISPANGLE:['slopDispDeg','n'],SLOPMINDN:['slopMinDN','n'],SLOPMAXDN:['slopMaxDN','n'],SLOPGAP:['slopGap','n']};
+      if(map[k]){ const [f,t]=map[k]; L[f]= t==='n'?toNum(v):(t==='b'?toBool(v):v); }
+      else if(k==='DIRECTION') L.direction=up(v)[0]||'F';
+      else if(k==='SPOOLFIELDS') L.spoolFields=split(v,',').filter(Boolean).map(up);
+      else if(k==='DECKHEIGHT') L.deckHeight=up(v)[0]||'N';
+      else if(k==='SELECTION') L.selWindow=up(v).indexOf('DIGIT')<0;
+      else if(k==='SELECT') L.select=split(v,',').filter(Boolean);
+    }
+    else if(sec==='DIMENSION'){
+      if(k==='ENABLE') D.enable=toBool(v); else if(k==='HORIZONTAL') D.horizontal=toBool(v); else if(k==='VERTICAL') D.vertical=toBool(v);
+      else if(k==='OFFSET') D.offset=toNum(v); else if(k==='MINGAP') D.minGap=toNum(v); else if(k==='RULER') D.ruler=toBool(v);
+      else if(k==='RULERGAP') D.rulerGap=toNum(v); else if(k==='RULERAXISNAME') D.rulerAxisName=v;
+    }
+    else if(sec==='ATTRMAP') r.attrMap[k]=v;
+    else if(sec==='GRID'){
+      if(k==='SOURCE') G.fromSrs=up(v).indexOf('SRS')>=0;
+      else if(k==='PLANE'){ const p=split(v,','); if(p.length!==3||!p[0]) throw new Error('Plane=<X|Y|Z>,<name>,<pos>'); G.planes.push({axis:up(p[0])[0],name:p[1],pos:toNum(p[2])}); }
+      else 'XYZ'.split('').forEach((a,ix)=>{ if(k===a+'SRSPREFIX') G.srsPrefix[ix]=v; else if(k===a+'SHOWPREFIX') G.showPrefix[ix]=v;
+        else if(k===a+'RANGE'){ const p=split(v,','); if(p.length===2){G.from[ix]=parseInt(p[0]);G.to[ix]=parseInt(p[1]);} } });
+    }
+  });
+  if(!r.views.length) throw new Error('no [View] section');
+  return r;
+}
+
+/* ---------------- planner ---------------- */
+function makeAxes(d){
+  const N=unit(mul(d.look,-1)); let V=unit(sub(d.up,mul(N,dot(d.up,N))));
+  if(len(V)<0.5) V=unit(sub(V3(0,0,1),mul(N,N.z)));
+  if(len(V)<0.5) V=unit(sub(V3(0,1,0),mul(N,N.y)));
+  return {U:cross(V,N),V,N};
+}
+const project=(v,p)=>{const d=sub(p,v.o);return V2(dot(d,v.U),dot(d,v.V));};
+const depth=(v,p)=>dot(sub(p,v.o),v.N);
+const inBox=(d,p,t=0)=>p.x>=d.boxMin.x-t&&p.x<=d.boxMax.x+t&&p.y>=d.boxMin.y-t&&p.y<=d.boxMax.y+t&&p.z>=d.boxMin.z-t&&p.z<=d.boxMax.z+t;
+function clip(d,a,b){
+  let t0=0,t1=1; const dd=sub(b,a);
+  const p=[-dd.x,dd.x,-dd.y,dd.y,-dd.z,dd.z], q=[a.x-d.boxMin.x,d.boxMax.x-a.x,a.y-d.boxMin.y,d.boxMax.y-a.y,a.z-d.boxMin.z,d.boxMax.z-a.z];
+  for(let i=0;i<6;i++){ if(Math.abs(p[i])<1e-12){ if(q[i]<0) return null; continue; } const t=q[i]/p[i];
+    if(p[i]<0){ if(t>t1) return null; if(t>t0) t0=t; } else { if(t<t0) return null; if(t<t1) t1=t; } }
+  return t1-t0>1e-9 ? {ca:add(a,mul(dd,t0)),cb:add(a,mul(dd,t1))} : null;
+}
+function labelText(it,o){
+  const get=k=>it.attr[k]!==undefined?it.attr[k]:'';
+  if(!o.spoolLabel||!o.spoolFields.length) return get('LINE');
+  let out='';
+  o.spoolFields.forEach(f=>{ const part=f.split('+').map(get).join(''); if(!part) return; if(out) out+=o.fieldSep; out+=part; });
+  return out||get('LINE');
+}
+const overlap=(a,b)=>a.u0<b.u1&&b.u0<a.u1&&a.v0<b.v1&&b.v0<a.v1;
+function segHitsBox(a,b,r){
+  let t0=0,t1=1; const du=b.u-a.u,dv=b.v-a.v, p=[-du,du,-dv,dv], q=[a.u-r.u0,r.u1-a.u,a.v-r.v0,r.v1-a.v];
+  for(let i=0;i<4;i++){ if(Math.abs(p[i])<1e-12){ if(q[i]<0) return false; continue; } const t=q[i]/p[i];
+    if(p[i]<0){ if(t>t1) return false; if(t>t0) t0=t; } else { if(t<t0) return false; if(t<t1) t1=t; } }
+  return true;
+}
+function textBox(c,w,h,ang){ const a=ang*PI/180, cw=Math.abs(Math.cos(a)), sw=Math.abs(Math.sin(a)); const hw=0.5*(w*cw+h*sw), hh=0.5*(w*sw+h*cw); return {u0:c.u-hw,v0:c.v-hh,u1:c.u+hw,v1:c.v+hh}; }
+function textSize(t,hM){ const ls=t.split('\n'); const mx=Math.max(...ls.map(l=>[...l].length)); return {w:0.72*hM*mx+0.6*hM,h:1.5*hM*ls.length}; }
+const fmt0=v=>{ const r=Math.round(v); return (r===0?0:r).toFixed(0); };
+
+/* std::sort (libstdc++ introsort) emulation so tie order — and thus the merged dimension points — match the C++ core exactly */
+function stdSort(A,less){
+  const sw=(i,j)=>{const t=A[i];A[i]=A[j];A[j]=t;};
+  const med=(r,a,b,c)=>{ if(less(A[a],A[b])){ if(less(A[b],A[c])) sw(r,b); else if(less(A[a],A[c])) sw(r,c); else sw(r,a); }
+    else if(less(A[a],A[c])) sw(r,a); else if(less(A[b],A[c])) sw(r,c); else sw(r,b); };
+  const part=(f,l,p)=>{ for(;;){ while(less(A[f],A[p])) f++; l--; while(less(A[p],A[l])) l--; if(!(f<l)) return f; sw(f,l); f++; } };
+  const loop=(f,l,depth)=>{ while(l-f>16){ if(depth===0){ const s=A.slice(f,l).sort((x,y)=>less(x,y)?-1:(less(y,x)?1:0)); for(let i=0;i<s.length;i++) A[f+i]=s[i]; return; }
+      depth--; const mid=f+((l-f)>>1); med(f,f+1,mid,l-1); const cut=part(f+1,l,f); loop(cut,l,depth); l=cut; } };
+  const lin=i=>{ const v=A[i]; let n=i-1; while(less(v,A[n])){ A[i]=A[n]; i=n; n--; } A[i]=v; };
+  const ins=(f,l)=>{ for(let i=f+1;i<l;i++){ if(less(A[i],A[f])){ const v=A[i]; for(let j=i;j>f;j--) A[j]=A[j-1]; A[f]=v; } else lin(i); } };
+  const n=A.length; if(n<2) return A;
+  loop(0,n,2*Math.floor(Math.log2(n)));
+  if(n>16){ ins(0,16); for(let i=16;i<n;i++) lin(i); } else ins(0,n);
+  return A;
+}
+function build(m,g0,r){
+  const P={views:[],texts:[],lines:[],circles:[],dims:[],notes:[]};
+  const g={planes:g0.planes.slice()};
+  r.grid.planes.forEach(rp=>{ if(!g.planes.some(q=>q.axis===rp.axis&&q.name===rp.name)) g.planes.push(rp); });
+  const L=r.label, sel=new Set(L.select), cos15=Math.cos(15*PI/180);
+  r.views.forEach(d=>{
+    const ax=makeAxes(d), pv={def:d,U:ax.U,V:ax.V,N:ax.N,o:mul(add(d.boxMin,d.boxMax),0.5),umin:1e300,umax:-1e300,vmin:1e300,vmax:-1e300,itemIds:[]};
+    const K=1/d.scale, hT=L.textHeight*K; let dmin=1e300,dmax=-1e300;
+    for(let c=0;c<8;c++){ const p=V3((c&1)?d.boxMax.x:d.boxMin.x,(c&2)?d.boxMax.y:d.boxMin.y,(c&4)?d.boxMax.z:d.boxMin.z); const q=project(pv,p), z=depth(pv,p);
+      pv.umin=Math.min(pv.umin,q.u); pv.umax=Math.max(pv.umax,q.u); pv.vmin=Math.min(pv.vmin,q.v); pv.vmax=Math.max(pv.vmax,q.v); dmin=Math.min(dmin,z); dmax=Math.max(dmax,z); }
+    const vsegs=[], items=[];
+    m.items.forEach((it,ii)=>{
+      if(!L.selWindow&&!sel.has(it.id)) return;
+      let inn=false;
+      if(it.kind==='PIPE'){ for(let k=0;k+1<it.pts.length;k++){ const a=it.pts[k],b=it.pts[k+1], c=clip(d,a,b); if(!c) continue;
+          vsegs.push({item:ii,a,b,ca:c.ca,cb:c.cb,pa:project(pv,c.ca),pb:project(pv,c.cb)}); inn=true; } }
+      else inn=inBox(d,it.pts[0]);
+      if(inn){ items.push(ii); pv.itemIds.push(it.id); }
+    });
+    P.views.push(pv);
+    const vn=d.name, boxes=[], segs=vsegs.map(s=>[s.pa,s.pb]);
+    const free=(b,o0,o1)=>{ for(const x of boxes) if(overlap(x,b)) return false;
+      for(const s of segs){ if(o0&&o1&&s[0].u===o0.u&&s[0].v===o0.v&&s[1].u===o1.u&&s[1].v===o1.v) continue; if(segHitsBox(s[0],s[1],b)) return false; } return true; };
+    const place=(t,anchor,nrm,tan,o0,o1,needLeader)=>{
+      const sz=textSize(t.text,t.height*K); t.w=sz.w; t.h=sz.h;
+      const step=t.h*0.5+1.0*K; let best=textBox(anchor,t.w,t.h,t.angleDeg), bestPos=anchor, ok=false; const slides=[0,0.6,-0.6];
+      for(let k=1;k<=5&&!ok;k++) for(let sd=0;sd<2&&!ok;sd++) for(let sl=0;sl<3&&!ok;sl++){
+        const side=sd===0?1:-1, off=k*step+L.offY*K;
+        const c=V2(anchor.u+nrm.u*side*off+tan.u*(slides[sl]*t.w+L.offX*K), anchor.v+nrm.v*side*off+tan.v*(slides[sl]*t.w+L.offX*K));
+        const b=textBox(c,t.w,t.h,t.angleDeg);
+        if(k===1&&sd===0&&sl===0){best=b;bestPos=c;}
+        if(free(b,o0,o1)){best=b;bestPos=c;ok=true;}
+      }
+      if(!ok) P.notes.push('view '+vn+': '+t.kind+" '"+t.text+"' overlaps (placed at first position)");
+      t.pos=bestPos; if(needLeader){t.leader=true;t.leaderTo=anchor;}
+      boxes.push(best); P.texts.push(t); return bestPos;
+    };
+    const T=o=>Object.assign({view:vn,kind:'',text:'',itemId:'',pos:V2(0,0),angleDeg:0,height:2.5,frame:0,underline:false,leader:false,leaderTo:V2(0,0),w:0,h:0},o);
+    const deckBelow=z=>{ let best=-1e300,name=''; g.planes.forEach(p=>{ if(p.axis==='Z'&&p.pos<=z+1e-6&&p.pos>best){best=p.pos;name=p.name;} }); if(!name){best=L.deckHgt;name='DECK';} return {z:best,name}; };
+
+    items.forEach(ii=>{
+      const it=m.items[ii]; if(it.kind!=='PIPE') return;
+      let bestSeg=-1,cutIdx=-1,bestLen=0;
+      vsegs.forEach((s,si)=>{
+        if(s.item!==ii) return;
+        const dir=unit(sub(s.b,s.a)), plen=Math.hypot(s.pb.u-s.pa.u,s.pb.v-s.pa.v);
+        if(Math.abs(dot(dir,pv.N))<0.9&&plen>bestLen){bestLen=plen;bestSeg=si;}
+        if(Math.abs(dot(dir,pv.N))>=cos15){
+          const c=s.pa, rr=Math.max(it.od>0?it.od*0.5:0,(d.type==='P'?1.2:0.6)*hT);
+          if(d.type!=='P'){
+            P.circles.push({view:vn,kind:'CUT',c,r:rr,itemId:it.id});
+            P.lines.push({view:vn,kind:'CUT',a:V2(c.u-rr*1.3,c.v),b:V2(c.u+rr*1.3,c.v),itemId:it.id});
+            P.lines.push({view:vn,kind:'CUT',a:V2(c.u,c.v-rr*1.3),b:V2(c.u,c.v+rr*1.3),itemId:it.id});
+            boxes.push({u0:c.u-rr,v0:c.v-rr,u1:c.u+rr,v1:c.v+rr});
+            if(cutIdx<0) cutIdx=si; return;
+          }
+          if(!L.sectionMark) return;
+          const da=depth(pv,s.a), db=depth(pv,s.b), tol=1;
+          const mk=Math.max(da,db)>dmax+tol?'UP':(Math.min(da,db)<dmin-tol?'DN':'');
+          if(!mk){ P.notes.push('view '+vn+': '+it.id+' vertical segment inside the area (no UP/DN mark)'); return; }
+          P.circles.push({view:vn,kind:mk,c,r:rr,itemId:it.id});
+          const k7=rr*0.7071;
+          P.lines.push({view:vn,kind:mk,a:V2(c.u-k7,c.v-k7),b:V2(c.u+k7,c.v+k7),itemId:it.id});
+          if(mk==='UP') P.lines.push({view:vn,kind:mk,a:V2(c.u-k7,c.v+k7),b:V2(c.u+k7,c.v-k7),itemId:it.id});
+          boxes.push({u0:c.u-rr,v0:c.v-rr,u1:c.u+rr,v1:c.v+rr});
+          place(T({kind:mk,text:mk,itemId:it.id,height:L.textHeight*0.8}),c,V2(0.7071,0.7071),V2(1,0),null,null,false);
+        }
+      });
+      if(bestSeg<0&&cutIdx>=0){
+        const t=T({kind:'LABEL',text:labelText(it,L)||it.id,itemId:it.id,height:L.textHeight,frame:L.boxRect?1:0,underline:L.underLine});
+        place(t,vsegs[cutIdx].pa,V2(0,-1),V2(1,0),null,null,true); return;
+      }
+      if(bestSeg<0) return;
+      const s=vsegs[bestSeg], mid=V2((s.pa.u+s.pb.u)*0.5,(s.pa.v+s.pb.v)*0.5);
+      const du=s.pb.u-s.pa.u, dv=s.pb.v-s.pa.v, pl2=Math.hypot(du,dv), tan=V2(du/pl2,dv/pl2), nrm=V2(-dv/pl2,du/pl2);
+      let ang=Math.atan2(dv,du)*180/PI; if(ang>90) ang-=180; if(ang<=-90) ang+=180;
+      let txt=labelText(it,L);
+      if(!txt){ P.notes.push('view '+vn+': '+it.id+' has no label attributes'); txt=it.id; }
+      if(L.deckHeight==='C'||L.deckHeight==='T'){
+        const mp=mul(add(s.ca,s.cb),0.5), dz=deckBelow(mp.z).z, val=L.deckHeight==='C'?mp.z-dz:mp.z-dz-0.5*it.od;
+        txt+='\n'+(L.deckHeight==='C'?'H:':'BOP:')+fmt0(val);
+      }
+      const t=T({kind:'LABEL',text:txt,itemId:it.id,height:L.textHeight,angleDeg:L.direction==='H'?0:(L.direction==='V'?90:ang),frame:L.boxRect?1:0,underline:L.underLine});
+      const lp=place(t,mid,nrm,tan,s.pa,s.pb,L.leaderLine);
+      if(L.insulationMark){
+        const iv=it.attr.INSUL!==undefined?up(it.attr.INSUL):'';
+        if(iv&&!['N','NO','0','-'].includes(iv)) place(T({kind:'INSUL',text:'INS '+it.attr.INSUL,itemId:it.id,height:L.textHeight*0.8,frame:4,angleDeg:t.angleDeg}),lp,nrm,tan,s.pa,s.pb,false);
+      }
+      if(L.slopMark){
+        vsegs.forEach(sk=>{
+          if(sk.item!==ii) return;
+          const dd=sub(sk.b,sk.a), l=len(dd); if(l<1e-6) return;
+          const sdeg=Math.asin(Math.min(1,Math.abs(dd.z)/l))*180/PI;
+          let dn=parseFloat(it.attr.SIZE||'')||0; if(dn<=0) dn=it.od;
+          if(sdeg<L.slopChkDeg||sdeg>=45||dn<L.slopMinDN||dn>L.slopMaxDN) return;
+          if(Math.abs(dot(unit(dd),pv.N))>=0.9) return;
+          const ratio=Math.floor(1/Math.tan(sdeg*PI/180)+0.5);
+          let a=sk.pa,b=sk.pb; if(sk.a.z<sk.b.z){const x=a;a=b;b=x;}
+          const lu=b.u-a.u, lv=b.v-a.v, ll=Math.hypot(lu,lv); if(ll<1e-6) return;
+          const tu=V2(lu/ll,lv/ll), nn=V2(-lv/ll,lu/ll), c=V2((a.u+b.u)*0.5,(a.v+b.v)*0.5);
+          const al=Math.min(ll*0.4,10*K), g2=L.slopGap*K;
+          const s0=V2(c.u-nn.u*g2-tu.u*al*0.5,c.v-nn.v*g2-tu.v*al*0.5), s1=V2(c.u-nn.u*g2+tu.u*al*0.5,c.v-nn.v*g2+tu.v*al*0.5);
+          P.lines.push({view:vn,kind:'SLOPE',a:s0,b:s1,itemId:it.id});
+          P.lines.push({view:vn,kind:'SLOPE',a:s1,b:V2(s1.u-tu.u*1.5*K+nn.u*0.8*K,s1.v-tu.v*1.5*K+nn.v*0.8*K),itemId:it.id});
+          P.lines.push({view:vn,kind:'SLOPE',a:s1,b:V2(s1.u-tu.u*1.5*K-nn.u*0.8*K,s1.v-tu.v*1.5*K-nn.v*0.8*K),itemId:it.id});
+          let sa=Math.atan2(lv,lu)*180/PI; if(sa>90) sa-=180; if(sa<=-90) sa+=180;
+          place(T({kind:'SLOPE',text:'SLOP 1/'+ratio,itemId:it.id,height:L.textHeight*0.8,angleDeg:sa}),V2(c.u-nn.u*g2,c.v-nn.v*g2),V2(-nn.u,-nn.v),tu,sk.pa,sk.pb,false);
+        });
+      }
+    });
+
+    items.forEach(ii=>{
+      const it=m.items[ii]; if(it.kind==='PIPE') return;
+      const get=k=>it.attr[k]||'', c=project(pv,it.pts[0]);
+      const t=T({itemId:it.id,height:L.textHeight});
+      if(it.kind==='SUPPORT'){ if(!L.supportLabel) return; t.kind='SUPPORT'; t.text=get('TAG')||it.id; t.frame=5; }
+      else if(it.kind==='PART'&&it.subType.indexOf('VALV')>=0){ if(!L.valveNo) return;
+        let tag=get('TAG'); if(!tag){ P.notes.push('view '+vn+': valve '+it.id+' has no TAG'); return; }
+        if(L.valvePostfix&&!tag.endsWith(L.valvePostfix)) tag+=L.valvePostfix; t.kind='VALVE'; t.text=tag; t.frame=3; }
+      else if(it.kind==='PART'&&(it.subType.indexOf('GASK')>=0||it.subType.indexOf('FLAN')>=0)){ if(!L.gasketType) return; const gt=get('GASKET'); if(!gt) return; t.kind='GASKET'; t.text=gt; t.height=L.textHeight*0.8; }
+      else if(it.kind==='EQUIPMENT'){ t.kind='EQUIPMENT'; t.text=get('TAG'); if(!t.text) return; t.frame=1; }
+      else return;
+      place(t,c,V2(0.7071,0.7071),V2(0.7071,-0.7071),null,null,L.leaderLine||it.kind==='SUPPORT');
+    });
+
+    if(r.dim.enable){
+      let rowsH=0,rowsV=0;
+      ['X','Y','Z'].forEach(a=>{
+        const av=axisVec(a), cu=dot(av,pv.U), cv=dot(av,pv.V), cn=dot(av,pv.N);
+        if(Math.abs(cn)>0.1) return;
+        const dir=Math.abs(cu)>=Math.abs(cv)?'H':'V';
+        if((dir==='H'&&!r.dim.horizontal)||(dir==='V'&&!r.dim.vertical)) return;
+        const sgn=dir==='H'?(cu>=0?1:-1):(cv>=0?1:-1);
+        const planes=g.planes.filter(p=>p.axis===a);
+        if(!planes.length){ P.notes.push('view '+vn+': no reference planes on axis '+a+' (no '+(dir==='H'?'horizontal':'vertical')+' dimensions)'); return; }
+        const lo=axis(d.boxMin,a), hi=axis(d.boxMax,a), oa=axis(pv.o,a);
+        const kps=[];
+        vsegs.forEach(s=>{
+          const cut=Math.abs(dot(unit(sub(s.b,s.a)),pv.N))>=cos15, id=m.items[s.item].id;
+          if(cut){ kps.push({c:axis(s.ca,a),p:s.ca,id}); return; }
+          if(len(sub(s.ca,s.a))<1e-3) kps.push({c:axis(s.ca,a),p:s.ca,id});
+          if(len(sub(s.cb,s.b))<1e-3) kps.push({c:axis(s.cb,a),p:s.cb,id});
+        });
+        items.forEach(ii=>{ const it=m.items[ii]; if(it.kind==='SUPPORT'||it.kind==='EQUIPMENT'||(it.kind==='PART'&&it.subType.indexOf('VALV')>=0)) kps.push({c:axis(it.pts[0],a),p:it.pts[0],id:it.id}); });
+        stdSort(kps,(x,y)=>x.c<y.c);
+        const keep=[]; kps.forEach(k=>{ if(!keep.length||k.c-keep[keep.length-1].c>=r.dim.minGap) keep.push(k); });
+        let idx=0;
+        keep.forEach(k=>{
+          let bp=null,bd=1e300,bin=false;
+          planes.forEach(p=>{ const inn=p.pos>=lo-1e-6&&p.pos<=hi+1e-6, dd=Math.abs(k.c-p.pos); if((inn&&!bin)||(inn===bin&&dd<bd)){bp=p;bd=dd;bin=inn;} });
+          if(!bp||Math.abs(k.c-bp.pos)<1) return;
+          const dm={view:vn,dir,value:k.c-bp.pos,refName:bp.name,itemId:k.id,pt:project(pv,k.p)};
+          const w=(bp.pos-oa)*sgn;
+          if(dir==='H'){ dm.ref0=V2(w,pv.vmin); dm.ref1=V2(w,pv.vmax); dm.lineOffset=pv.vmin-r.dim.offset*K*(1+(idx%4)); }
+          else { dm.ref0=V2(pv.umin,w); dm.ref1=V2(pv.umax,w); dm.lineOffset=pv.umin-r.dim.offset*K*(1+(idx%4)); }
+          P.dims.push(dm); idx++;
+        });
+        if(dir==='H') rowsH=Math.max(rowsH,Math.min(idx,4)); else rowsV=Math.max(rowsV,Math.min(idx,4));
+        if(r.dim.ruler&&a==='X'){
+          const base=(dir==='H'?pv.vmin:pv.umin)-(r.dim.rulerGap+r.dim.offset*(1+(dir==='H'?rowsH:rowsV)))*K, tick=1.5*hT;
+          P.lines.push(dir==='H'?{view:vn,kind:'RULER',a:V2(pv.umin,base),b:V2(pv.umax,base)}:{view:vn,kind:'RULER',a:V2(base,pv.vmin),b:V2(base,pv.vmax)});
+          planes.forEach(p=>{
+            if(p.pos<lo-1e-6||p.pos>hi+1e-6) return;
+            const w=(p.pos-oa)*sgn, tt=T({kind:'RULER',text:p.name,height:L.textHeight});
+            let tk;
+            if(dir==='H'){ tk={view:vn,kind:'RULER',a:V2(w,base),b:V2(w,base+tick)}; tt.pos=V2(w,base+tick+hT); tt.angleDeg=0; }
+            else { tk={view:vn,kind:'RULER',a:V2(base,w),b:V2(base+tick,w)}; tt.pos=V2(base+tick+hT,w); tt.angleDeg=90; }
+            const sz=textSize(tt.text,tt.height*K); tt.w=sz.w; tt.h=sz.h;
+            P.lines.push(tk); P.texts.push(tt);
+          });
+        }
+      });
+    }
+  });
+  return P;
+}
+
+function summary(P){
+  let s='';
+  P.views.forEach(v=>{
+    const k={}, inc=key=>k[key]=(k[key]||0)+1, vn=v.def.name;
+    P.texts.forEach(t=>t.view===vn&&inc('text '+t.kind)); P.circles.forEach(c=>c.view===vn&&inc('circle '+c.kind));
+    P.lines.forEach(l=>l.view===vn&&inc('line '+l.kind)); P.dims.forEach(d=>d.view===vn&&inc('dim '+d.dir));
+    s+=`VIEW ${vn}  type ${v.def.type}  scale 1/${fmt0(1/v.def.scale)}  items ${v.itemIds.length}  area u[${fmt0(v.umin)},${fmt0(v.umax)}] v[${fmt0(v.vmin)},${fmt0(v.vmax)}]\n`;
+    Object.keys(k).sort().forEach(e=>s+='  '+e+': '+k[e]+'\n');
+  });
+  s+='NOTES '+P.notes.length+'\n'; P.notes.forEach(n=>s+='  - '+n+'\n');
+  return s;
+}
+function csv(P){
+  const q=t=>'"'+String(t).replace(/\n/g,'|').replace(/"/g,'""')+'"', f=v=>(Math.round(v*10)/10).toFixed(1).replace(/^-0\.0$/,'0.0');
+  let s='type,view,kind,item,text,u,v,angle,frame,leader_u,leader_v,dir,value,ref\n';
+  P.texts.forEach(t=>s+=`TEXT,${q(t.view)},${t.kind},${q(t.itemId)},${q(t.text)},${f(t.pos.u)},${f(t.pos.v)},${f(t.angleDeg)},${t.frame},${f(t.leader?t.leaderTo.u:0)},${f(t.leader?t.leaderTo.v:0)},,,\n`);
+  P.dims.forEach(d=>s+=`DIM,${q(d.view)},,${q(d.itemId)},,${f(d.pt.u)},${f(d.pt.v)},,,,,${d.dir},${f(d.value)},${d.refName}\n`);
+  P.circles.forEach(c=>s+=`CIRCLE,${q(c.view)},${c.kind},,,${f(c.c.u)},${f(c.c.v)},,,,,,${f(c.r)},\n`);
+  return s;
+}
+return {clip,parseModel,parseRule,defaultRule,defaultView,build,summary,csv,labelText,makeAxes,project,inBox,V3,V2};
+})();
+if(typeof module!=='undefined') module.exports=PID;
+</script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const f1 = n => (Math.round(n*10)/10).toFixed(1);
+
+/* ---------- data: same model / rule as HWOPipeInstDwg_CAA_v01 test/sample_er_block.hmod + rules/HWO_PipeInstall_Default.hidr ---------- */
+const MD = PID.parseModel(HMOD_TEXT), MODEL = MD.model, GRID = MD.grid;
+const DEF = PID.parseRule(HIDR_TEXT);
+const RULE_PLANES = DEF.grid.planes;            // named deck planes from the rule
+const ITEM = {}; MODEL.items.forEach(it=>ITEM[it.id]=it);
+const PL = a => GRID.planes.filter(p=>p.axis===a);
+const FRS = PL('X'), LONGS = PL('Y');
+const AREA = { y0:-500, y1:7600, zPlan:[27700,30700], zSec:[27000,30700] };
+const SLOTS = [[330,330],[330,120],[700,120],[700,360],[560,500],[160,500]];
+const SPOOL = [['SYSTEM+SYSNO','System+No',1],['SERIAL','Serial',1],['SIZE+SPEC','Size+Spec',1],['INSUL','Insul',0],['POSNO','Pos No',0],['MODULE','Module',0]];
+const LOOKS = { P:[['DN','Down (−Z)',[0,0,-1],[0,1,0]]], S:[['FWD','FWD (+X)',[1,0,0],[0,0,1]],['AFT','AFT (−X)',[-1,0,0],[0,0,1]]], E:[['STBD','STBD (−Y)',[0,-1,0],[0,0,1]],['PORT','PORT (+Y)',[0,1,0],[0,0,1]]] };
+const TNAME = {P:'Plan',S:'Section',E:'Elevation'};
+
+const st = { mode:'3d', views:[], active:-1, plan:null, selItem:'', selKey:'', dig:false, select:[], dlg:true, area:true, hl:null, autoName:true,
+  form:{type:'P', x0:20400, x1:29600, sec:24800, thk:800, lg:2100, thkL:600, look:'DN', scale:50},
+  open:new Set(['root','blk','pipes','dwg','sheet']) };
+
+const frName = x => { const p = FRS.find(q=>Math.abs(q.pos-x)<1); if(p) return p.name; let b=FRS[0]; FRS.forEach(q=>{ if(q.pos<=x && q.pos>b.pos) b=q; }); const d=x-b.pos; return b.name+(d>=0?'+':'')+Math.round(d); };
+const lgName = y => { const p = LONGS.find(q=>Math.abs(q.pos-y)<1); return p ? p.name : 'Y'+Math.round(y); };
+
+/* ---------- view definition <-> dialog form ---------- */
+function formToDef(f, name, sheetPos){
+  const lk = (LOOKS[f.type].find(l=>l[0]===f.look) || LOOKS[f.type][0]);
+  let bmin, bmax;
+  if(f.type==='P'){ bmin=[Math.min(f.x0,f.x1),AREA.y0,AREA.zPlan[0]]; bmax=[Math.max(f.x0,f.x1),AREA.y1,AREA.zPlan[1]]; }
+  else if(f.type==='S'){ bmin=[f.sec-f.thk/2,AREA.y0,AREA.zSec[0]]; bmax=[f.sec+f.thk/2,AREA.y1,AREA.zSec[1]]; }
+  else { bmin=[Math.min(f.x0,f.x1),f.lg-f.thkL/2,AREA.zSec[0]]; bmax=[Math.max(f.x0,f.x1),f.lg+f.thkL/2,AREA.zSec[1]]; }
+  return { name, type:f.type, look:PID.V3(...lk[2]), up:PID.V3(...lk[3]), lookKey:lk[0], boxMin:PID.V3(...bmin), boxMax:PID.V3(...bmax), scale:1/f.scale, sheetPos:PID.V2(sheetPos[0],sheetPos[1]) };
+}
+function defToForm(d){
+  const f = Object.assign({}, st.form, {type:d.type, scale:Math.round(1/d.scale)});
+  const L = LOOKS[d.type].find(l=>l[2][0]===d.look.x&&l[2][1]===d.look.y&&l[2][2]===d.look.z); f.look = L ? L[0] : LOOKS[d.type][0][0];
+  if(d.type!=='S'){ f.x0=d.boxMin.x; f.x1=d.boxMax.x; }
+  if(d.type==='S'){ f.sec=(d.boxMin.x+d.boxMax.x)/2; f.thk=d.boxMax.x-d.boxMin.x; }
+  if(d.type==='E'){ f.lg=(d.boxMin.y+d.boxMax.y)/2; f.thkL=d.boxMax.y-d.boxMin.y; }
+  return f;
+}
+function autoName(f, keepLetter){
+  if(f.type==='P') return `PLAN ${frName(Math.min(f.x0,f.x1))}~${frName(Math.max(f.x0,f.x1))} (A-DECK)`;
+  const nS = st.views.filter(v=>v.def.type==='S').length, nE = st.views.filter(v=>v.def.type==='E').length;
+  if(f.type==='S'){ const n = keepLetter || 'ABCDEFGH'[nS % 8]; return `SECTION ${n}-${n} (${frName(f.sec)} LOOKING ${f.look})`; }
+  const n = keepLetter || 'BCDEFGHI'[nE % 8]; return `ELEVATION ${n}-${n} (${lgName(f.lg)} LOOKING ${f.look})`;
+}
+function nameFor(f, a){   // editing keeps the view's own letter; hand-written names (e.g. from the rule file) are kept
+  if(!a || a.def.type!==f.type) return autoName(f);
+  const m = a.def.name.match(/^(PLAN FR|SECTION ([A-Z])-\2 \(|ELEVATION ([A-Z])-\3 \()/);
+  return m ? autoName(f, m[2]||m[3]) : a.def.name;
+}
+/* ---------- options from toolbar + dialog → .hidr text (the CAA rule file) ---------- */
+function opts(){
+  const box=$('tbBox').value, fields=[...document.querySelectorAll('#spoolChk input[data-f]')].filter(c=>c.checked).map(c=>c.dataset.f);
+  return { th:$('tbTH').value, boxRect:box==='rect', under:box==='under', lead:$('tbLead').value==='1', dir:{H:'Horizontal',V:'Vertical',F:'Flow'}[$('tbDir').value],
+    deck:{T:'Top',C:'Center',N:'None'}[$('tbDeck').value], spool:$('oSpool').checked && fields.length>0, fields,
+    sup:$('oSup').checked, valve:$('oValve').checked, post:$('oPost').value.trim(), gask:$('oGask').checked,
+    sec:$('oSec').checked, ins:$('oIns').checked, slop:$('oSlop').checked, slopA:$('oSlopA').value,
+    dh:$('oDH').checked, dv:$('oDV').checked, rul:$('oRul').checked, gap:$('oGap').value, win:$('tbSel').value==='W' };
+}
+const b01 = v => v ? 1 : 0;
+const num = v => String(Math.round(v*1000)/1000);
+function ruleText(views){
+  const o = opts();
+  const vs = views.map(d=>{
+    const extra = `\nLook=${num(d.look.x)},${num(d.look.y)},${num(d.look.z)}`;
+    return `[View]\nName=${d.name}\nType=${d.type}${extra}\nBox=${[d.boxMin.x,d.boxMin.y,d.boxMin.z,d.boxMax.x,d.boxMax.y,d.boxMax.z].map(num).join(',')}\nScale=1/${Math.round(1/d.scale)}\nSheetPos=${num(d.sheetPos.u)},${num(d.sheetPos.v)}\n`; }).join('\n');
+  return `; HWO Pipe Installation Drawing rule (v01) — generated by the demo dialog / toolbar
+[Project]
+Name=8302
+ViewCoordScaled=0
+
+${vs}
+[Label]
+TextHeight=${o.th}
+OffsetX=0
+OffsetY=0
+Italic=0
+BoxRect=${b01(o.boxRect)}
+UnderLine=${b01(o.under)}
+LeaderLine=${b01(o.lead)}
+Direction=${o.dir}
+SpoolLabel=${b01(o.spool)}
+SpoolFields=${o.fields.join(',')}
+FieldSep=-
+DeckHeight=${o.deck}
+DeckHgt=0
+SupportLabel=${b01(o.sup)}
+ValveNo=${b01(o.valve)}
+ValvePostfix=${o.post}
+GasketType=${b01(o.gask)}
+SectionMark=${b01(o.sec)}
+InsulationMark=${b01(o.ins)}
+SlopMark=${b01(o.slop)}
+SlopChkAngle=${o.slopA}
+SlopDispAngle=3.0
+SlopMinDN=0
+SlopMaxDN=1000
+SlopGap=5.0
+Selection=${o.win?'Window':'Digitize'}
+Select=${o.win?'':st.select.join(',')}
+
+[Dimension]
+Enable=1
+Horizontal=${b01(o.dh)}
+Vertical=${b01(o.dv)}
+Offset=8
+MinGap=${o.gap}
+Ruler=${b01(o.rul)}
+RulerGap=6
+RulerAxisName=FR
+
+[AttrMap]
+${Object.entries(DEF.attrMap).map(([k,v])=>k+'='+v).join('\n')}
+
+[Grid]
+Source=SRS
+XSrsPrefix=CROSS.
+XShowPrefix=FR
+XRange=0,300
+YSrsPrefix=LONG.
+YShowPrefix=LONG
+YRange=-25,25
+ZSrsPrefix=DECK.
+ZShowPrefix=DECK
+ZRange=0,15
+${RULE_PLANES.map(p=>`Plane=${p.axis},${p.name},${num(p.pos)}`).join('\n')}
+`;
+}
+function runRule(views){
+  const txt = ruleText(views);
+  if(!views.length) return {txt, plan:{views:[],texts:[],lines:[],circles:[],dims:[],notes:[]}};
+  return {txt, plan:PID.build(MODEL, GRID, PID.parseRule(txt))};
+}
+
+/* ---------- 3D scene (ship X → x, ship Z → y, ship Y → −z) ---------- */
+const S = 0.001, C0 = {x:25200, y:3000, z:29000};
+const T3 = p => new THREE.Vector3((p.x-C0.x)*S, (p.z-C0.z)*S, -(p.y-C0.y)*S);
+const D3 = d => new THREE.Vector3(d.x, d.z, -d.y);
+const vp = $('vp'), labelsEl = $('labels');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2)); vp.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.02, 200);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, .9));
+const dl = new THREE.DirectionalLight(0xffffff, .65); dl.position.set(-4,9,6); scene.add(dl);
+const strRoot = new THREE.Group(), itemRoot = new THREE.Group(), areaRoot = new THREE.Group(); scene.add(strRoot, itemRoot, areaRoot);
+
+const triEl = $('triad');
+const tri = new THREE.WebGLRenderer({antialias:true, alpha:true}); tri.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tri.setSize(84,84); triEl.appendChild(tri.domElement);
+const triScene = new THREE.Scene(), triCam = new THREE.PerspectiveCamera(40,1,.1,10);
+const AX = [{v:new THREE.Vector3(1,0,0), c:0xd23c3c, t:'X', css:'#d23c3c'},{v:new THREE.Vector3(0,0,-1), c:0x2f9a4a, t:'Y', css:'#2f9a4a'},{v:new THREE.Vector3(0,1,0), c:0x2f6fd0, t:'Z', css:'#2f6fd0'}];
+AX.forEach(a=>{ triScene.add(new THREE.ArrowHelper(a.v, new THREE.Vector3(), 1, a.c, .3, .16)); const el=document.createElement('span'); el.className='tx'; el.textContent=a.t; el.style.color=a.css; triEl.appendChild(el); a.el=el; });
+
+let labels = [];
+function addLabel(text, pos, cls, group){ const el=document.createElement('div'); el.className='lb '+(cls||''); el.textContent=text; labelsEl.appendChild(el); labels.push({el,pos,group}); return el; }
+function clearLabels(group){ labels = labels.filter(L=>{ if(L.group===group){ L.el.remove(); return false; } return true; }); }
+const pv3 = new THREE.Vector3();
+function placeLabels(){ const w=vp.clientWidth, h=vp.clientHeight; labels.forEach(L=>{ pv3.copy(L.pos).project(camera); if(pv3.z>1||pv3.z<-1){L.el.style.display='none';return;} L.el.style.display=''; L.el.style.left=((pv3.x+1)/2*w)+'px'; L.el.style.top=((1-pv3.y)/2*h)+'px'; }); }
+
+const PAL = ['#1b9e77','#d95f02','#7570b3','#e7298a','#66a61e','#e6ab02','#a6761d','#1f78b4'];
+function col(key){ let h = 2166136261 >>> 0; for(const c of key){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return PAL[h % 8]; }   // same hash as HWOPidSvg.cpp
+const lineOf = it => it.attr.LINE || it.id;
+
+function buildStructure(){
+  const x0=20000, x1=30400, y0=-1400, y1=7700;
+  const mk = (z, op, colr) => { const m = new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S, 0.012, (y1-y0)*S), new THREE.MeshStandardMaterial({color:colr, roughness:.9, transparent:true, opacity:op, depthWrite:op>0.5}));
+    m.position.copy(T3({x:(x0+x1)/2, y:(y0+y1)/2, z:z-6})); strRoot.add(m); return m; };
+  mk(27700, .55, 0x8f99a3);
+  const bd = mk(30700, .06, 0x8f99a3);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(bd.geometry), new THREE.LineBasicMaterial({color:0x5d6975, transparent:true, opacity:.5})); e.position.copy(bd.position); strRoot.add(e);
+  const pts = [];
+  FRS.forEach(p=>{ if(p.pos<x0||p.pos>x1) return; pts.push(T3({x:p.pos,y:y0,z:27701}), T3({x:p.pos,y:y1,z:27701})); });
+  LONGS.forEach(p=>{ pts.push(T3({x:x0,y:p.pos,z:27701}), T3({x:x1,y:p.pos,z:27701})); });
+  strRoot.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0x4e5a66, transparent:true, opacity:.28})));
+  FRS.forEach((p,i)=>{ if(p.pos>=x0 && p.pos<=x1 && i%2===0) addLabel(p.name, T3({x:p.pos,y:y0-150,z:27700}), 'sp', 'str'); });
+  addLabel('A-DECK 27700', T3({x:x0,y:y1,z:27700}), '', 'str'); addLabel('B-DECK 30700', T3({x:x0,y:y1,z:30700}), '', 'str');
+}
+
+const meshes = {};   // id -> [mesh]
+function addMesh(id, mesh){ mesh.userData.id = id; itemRoot.add(mesh); (meshes[id] = meshes[id] || []).push(mesh); }
+function mat(c){ return new THREE.MeshStandardMaterial({color:c, roughness:.5, metalness:.1, transparent:true, opacity:1}); }
+function buildItems(){
+  const up = new THREE.Vector3(0,1,0);
+  MODEL.items.forEach(it=>{
+    if(it.kind==='PIPE'){
+      const c = col(lineOf(it)), r = Math.max(it.od/2, 30)*S;
+      for(let k=0;k+1<it.pts.length;k++){
+        const a=T3(it.pts[k]), b=T3(it.pts[k+1]), L=a.distanceTo(b);
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 14), mat(c));
+        m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize()); addMesh(it.id, m);
+      }
+      it.pts.forEach(p=>{ const s = new THREE.Mesh(new THREE.SphereGeometry(r*1.02, 12, 10), mat(c)); s.position.copy(T3(p)); addMesh(it.id, s); });
+      let best=0, bk=0; for(let k=0;k+1<it.pts.length;k++){ const d=T3(it.pts[k]).distanceTo(T3(it.pts[k+1])); if(d>best){best=d;bk=k;} }
+      addLabel(lineOf(it), T3(it.pts[bk]).add(T3(it.pts[bk+1])).multiplyScalar(.5).add(new THREE.Vector3(0,.12,0)), 'sp', 'it');
+      return;
+    }
+    const p = T3(it.pts[0]), host = MODEL.items.find(q=>q.kind==='PIPE' && lineOf(q)===it.attr.LINE);
+    if(it.kind==='PART'){
+      const r = Math.max((host?host.od:40)/2, 30)*S, c = it.subType.indexOf('VALV')>=0 ? 0xb23b8a : 0x7d8a96;
+      let dir = new THREE.Vector3(1,0,0);
+      if(host){ for(let k=0;k+1<host.pts.length;k++){ const a=host.pts[k], b=host.pts[k+1]; const t = PID.V3(b.x-a.x,b.y-a.y,b.z-a.z); const L=Math.hypot(t.x,t.y,t.z); const w = PID.V3(it.pts[0].x-a.x,it.pts[0].y-a.y,it.pts[0].z-a.z);
+        const s=(w.x*t.x+w.y*t.y+w.z*t.z)/(L*L); if(s>=-1e-6&&s<=1+1e-6){ dir = D3(t).normalize(); break; } } }
+      if(it.subType.indexOf('VALV')>=0){
+        [-1,1].forEach(sg=>{ const m = new THREE.Mesh(new THREE.ConeGeometry(r*2.6, 0.13, 16), mat(c)); m.quaternion.setFromUnitVectors(up, dir.clone().multiplyScalar(-sg)); m.position.copy(p).addScaledVector(dir, sg*0.065); addMesh(it.id, m); });
+        const h = new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.16,8), mat(c)); h.position.copy(p).add(new THREE.Vector3(0,.08,0)); addMesh(it.id, h);
+        const w = new THREE.Mesh(new THREE.TorusGeometry(.06,.01,8,20), mat(c)); w.rotation.x = Math.PI/2; w.position.copy(p).add(new THREE.Vector3(0,.16,0)); addMesh(it.id, w);
+      } else { const m = new THREE.Mesh(new THREE.CylinderGeometry(r*2.4, r*2.4, 0.03, 20), mat(c)); m.quaternion.setFromUnitVectors(up, dir); m.position.copy(p); addMesh(it.id, m); }
+    } else if(it.kind==='SUPPORT'){
+      const m = new THREE.Mesh(new THREE.BoxGeometry(.06, .02, .26), mat(0x6b7f95)); m.position.copy(p); addMesh(it.id, m);
+      const pt = it.pts[0], legH = (pt.z - (pt.z>30000 ? 30000 : 27700));
+      if(legH>0){ const l = new THREE.Mesh(new THREE.BoxGeometry(.05, legH*S, .05), mat(0x6b7f95)); l.position.copy(T3({x:pt.x,y:pt.y,z:pt.z-legH/2})); addMesh(it.id, l); }
+      addLabel(it.attr.TAG||it.id, p.clone().add(new THREE.Vector3(0,-.06,0)), '', 'it');
+    } else if(it.kind==='EQUIPMENT'){
+      const m = new THREE.Mesh(new THREE.BoxGeometry(1.1, .8, .7), mat(0x8a6a3a)); m.position.copy(p); addMesh(it.id, m);
+      const mo = new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.5,18), mat(0x6d5530)); mo.rotation.z = Math.PI/2; mo.position.copy(p).add(new THREE.Vector3(.8,0,0)); addMesh(it.id, mo);
+      addLabel(it.attr.TAG, p.clone().add(new THREE.Vector3(0,.5,0)), '', 'it');
+    }
+  });
+}
+function hl3d(inArea){
+  Object.entries(meshes).forEach(([id,ms])=>{
+    const sel = id===st.selItem, picked = $('tbSel').value==='D' && st.select.includes(id), on = !inArea || inArea.has(id);
+    ms.forEach(m=>{ m.material.emissive.setHex(sel?0x9a5200:(picked?0x1d5f9a:0)); m.material.opacity = on||sel ? 1 : .18; m.material.depthWrite = on||sel; });
+  });
+}
+function drawArea(d){
+  while(areaRoot.children.length) areaRoot.remove(areaRoot.children[0]);
+  clearLabels('area');
+  if(!d || !st.area) return;
+  const a = T3(d.boxMin), b = T3(d.boxMax), c = a.clone().add(b).multiplyScalar(.5), sz = new THREE.Vector3(Math.abs(b.x-a.x), Math.abs(b.y-a.y), Math.abs(b.z-a.z));
+  const g = new THREE.BoxGeometry(sz.x, sz.y, sz.z);
+  const fill = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color:0xef8a00, transparent:true, opacity:.07, depthWrite:false})); fill.position.copy(c); areaRoot.add(fill);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineDashedMaterial({color:0xef8a00, dashSize:.12, gapSize:.07})); e.computeLineDistances(); e.position.copy(c); areaRoot.add(e);
+  const lk = D3(d.look).normalize(), half = Math.abs(lk.x)*sz.x/2 + Math.abs(lk.y)*sz.y/2 + Math.abs(lk.z)*sz.z/2;
+  const from = c.clone().addScaledVector(lk, -(half + 1.4));
+  areaRoot.add(new THREE.ArrowHelper(lk, from, 1.2, 0xef8a00, .3, .16));
+  addLabel(`${d.name}  ·  보는 방향`, from.clone().add(new THREE.Vector3(0,.15,0)), 'pc', 'area');
+}
+
+/* ---------- camera ---------- */
+function view(k){
+  const sh = st.dlg && st.mode==='3d' && innerWidth>980 ? -2.6 : 0;   // keep the model clear of the command dialog
+  controls.target.set(sh, -0.6, -0.4);
+  if(k==='top') camera.position.set(sh, 17, -0.39);
+  else camera.position.set(sh-7.5, 7.2, 10.8);
+  controls.update();
+}
+function lookAlong(d){
+  if(!d) return;
+  const c = T3(PID.V3((d.boxMin.x+d.boxMax.x)/2,(d.boxMin.y+d.boxMax.y)/2,(d.boxMin.z+d.boxMax.z)/2)), lk = D3(d.look).normalize();
+  controls.target.copy(c); camera.position.copy(c).addScaledVector(lk, -15); if(d.type==='P') camera.position.z += 0.01; controls.update();
+}
+
+/* ---------- drawing sheet (A1 841 × 594, sheet mm) ---------- */
+const SW = 841, SH = 594, dwg = $('dwg');
+let vb = {x:-20, y:-20, w:SW+40, h:SH+40};
+function setVB(){ const svg = dwg.querySelector('svg'); if(svg) svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+function insets(){   // screen area hidden by the floating dialog / toolbar (desktop layout)
+  if(innerWidth<=980) return {l:0,b:0};
+  const r = dwg.getBoundingClientRect(), d = $('dlg'), t = $('ftb');
+  const l = st.dlg && !d.hidden ? Math.max(0, d.getBoundingClientRect().right - r.left + 8) : 0;
+  const b = t ? Math.max(0, r.bottom - t.getBoundingClientRect().top + 6) : 0;
+  return {l: l > r.width*0.6 ? 0 : l, b};
+}
+function fitBox(x0,y0,x1,y1){
+  const r = dwg.getBoundingClientRect(), W = r.width||1, H = r.height||1, ins = insets(), Wa = Math.max(80, W-ins.l), Ha = Math.max(80, H-ins.b);
+  const s = Math.min(Wa/(x1-x0), Ha/(y1-y0));
+  vb = {w:W/s, h:H/s, x:x0 - ins.l/s - (Wa/s-(x1-x0))/2, y:y0 - (Ha/s-(y1-y0))/2}; setVB();
+}
+function fitSheet(){ fitBox(-10,-10,SW+10,SH+10); }
+function fitView(i){ const P = st.plan, v = P && P.views[i]; if(!v) return; const s=v.def.scale, o=v.def.sheetPos;
+  fitBox(o.u+v.umin*s-45, SH-(o.v+v.vmax*s)-12, o.u+v.umax*s+15, SH-(o.v+v.vmin*s)+50); }
+function renderSheet(){
+  const P = st.plan; let s = '';
+  s += `<rect x="0" y="0" width="${SW}" height="${SH}" fill="#fff" stroke="#888" stroke-width=".4"/>`;
+  s += `<rect x="20" y="10" width="${SW-30}" height="${SH-20}" fill="none" stroke="#222" stroke-width=".7"/>`;
+  const tbx = SW-10-180, tby = SH-10-42;
+  s += `<g font-family="Arial" fill="#222"><rect x="${tbx}" y="${tby}" width="180" height="42" fill="none" stroke="#222" stroke-width=".5"/>
+    <path d="M${tbx} ${tby+14}h180M${tbx} ${tby+28}h180M${tbx+110} ${tby}v42" stroke="#222" stroke-width=".3"/>
+    <text x="${tbx+3}" y="${tby+9.5}" font-size="5" font-weight="bold">PIPE INSTALLATION DRAWING</text>
+    <text x="${tbx+3}" y="${tby+23.5}" font-size="4">HULL NO. 8302 · ER BLOCK (합성 샘플)</text>
+    <text x="${tbx+3}" y="${tby+37.5}" font-size="3.4">HWOPipeInstDwg v01 · Demo mock-up · 실데이터 아님</text>
+    <text x="${tbx+113}" y="${tby+9.5}" font-size="3.4">SHEET.1  A1</text>
+    <text x="${tbx+113}" y="${tby+23.5}" font-size="3.4">SCALE AS SHOWN</text>
+    <text x="${tbx+113}" y="${tby+37.5}" font-size="3.4">VIEWS ${P?P.views.length:0}</text></g>`;
+  if(!P || !P.views.length){ s += `<text x="${SW/2}" y="${SH/2}" font-size="9" text-anchor="middle" fill="#999" font-family="Arial">Sheet가 비어 있습니다 · Dialog에서 View를 만들거나 Action Bar의 P·S·E 생성을 누르세요</text>`; }
+  else P.views.forEach((v,i)=> s += viewSvg(P, v, i));
+  if(st.hl){ const v = P && P.views.find(x=>x.def.name===st.hl.view); if(v){ const sc=v.def.scale, o=v.def.sheetPos; s += `<circle cx="${o.u+st.hl.u*sc}" cy="${SH-(o.v+st.hl.v*sc)}" r="5" fill="none" stroke="#ef8a00" stroke-width=".8" stroke-dasharray="1.6 1"/>`; } }
+  dwg.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pipe installation drawing sheet">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 2L10 5L0 8z" fill="#090"/></marker></defs>
+    <rect x="-5000" y="-5000" width="10000" height="10000" fill="#d9dee3"/>${s}</svg>`;
+  setVB();
+}
+function viewSvg(P, v, vi){
+  const vn = v.def.name, S2 = v.def.scale, o = v.def.sheetPos, act = vi===st.active;
+  const X = u => (o.u + u*S2), Y = w => (SH - (o.v + w*S2));
+  const SEL = '#ef8a00';
+  let s = `<g data-v="${vi}">`;
+  s += `<rect x="${X(v.umin)}" y="${Y(v.vmax)}" width="${(v.umax-v.umin)*S2}" height="${(v.vmax-v.vmin)*S2}" fill="none" stroke="${act?SEL:'#999'}" stroke-width="${act?.45:.25}" stroke-dasharray="2 1"/>`;
+  s += `<text x="${X(v.umin)}" y="${Y(v.vmax)-3}" font-size="4" font-weight="bold" font-family="Arial" fill="#111">${esc(vn)}  (1/${Math.round(1/S2)})</text>`;
+  v.itemIds.forEach(id=>{
+    const it = ITEM[id], selc = id===st.selItem, c = selc ? SEL : col(lineOf(it));
+    if(it.kind==='PIPE'){
+      for(let k=0;k+1<it.pts.length;k++){
+        const q = PID.clip(v.def, it.pts[k], it.pts[k+1]); if(!q) continue;
+        const a = PID.project(v, q.ca), b = PID.project(v, q.cb);
+        s += `<line data-i="${esc(id)}" x1="${X(a.u)}" y1="${Y(a.v)}" x2="${X(b.u)}" y2="${Y(b.v)}" stroke="${c}" stroke-width="${Math.max(.35, it.od*S2)*(selc?1.8:1)}" stroke-linecap="round"/>`;
+        s += `<line data-i="${esc(id)}" x1="${X(a.u)}" y1="${Y(a.v)}" x2="${X(b.u)}" y2="${Y(b.v)}" stroke="transparent" stroke-width="3"/>`;
+      }
+    } else {
+      const q = PID.project(v, it.pts[0]), h = 1.2, x = X(q.u), y = Y(q.v);
+      if(it.kind==='SUPPORT') s += `<path data-i="${esc(id)}" d="M${x-h} ${y+h}l${h} ${-2*h}l${h} ${2*h}z" fill="${selc?SEL:'#555'}"/>`;
+      else if(it.kind==='EQUIPMENT') s += `<rect data-i="${esc(id)}" x="${x-11}" y="${y-7}" width="22" height="14" fill="none" stroke="${selc?SEL:'#888'}" stroke-width=".35"/><circle cx="${x}" cy="${y}" r="3" fill="none" stroke="${selc?SEL:'#888'}" stroke-width=".3"/>`;
+      else if(it.subType.indexOf('VALV')>=0) s += `<path data-i="${esc(id)}" d="M${x-1.6} ${y-1.2}L${x+1.6} ${y+1.2}V${y-1.2}L${x-1.6} ${y+1.2}z" fill="${selc?SEL:'#333'}"/>`;
+      else s += `<rect data-i="${esc(id)}" x="${x-.4}" y="${y-1.6}" width=".8" height="3.2" fill="${selc?SEL:'#333'}"/>`;
+    }
+  });
+  P.circles.forEach(c=>{ if(c.view===vn) s += `<circle data-i="${esc(c.itemId)}" cx="${X(c.c.u)}" cy="${Y(c.c.v)}" r="${c.r*S2}" fill="#fff" fill-opacity=".01" stroke="${c.itemId===st.selItem?SEL:'#c00'}" stroke-width=".3"/>`; });
+  P.lines.forEach(l=>{ if(l.view!==vn) return; const cc = l.kind==='RULER'?'#000':(l.kind==='SLOPE'?'#06c':'#c00'); s += `<line x1="${X(l.a.u)}" y1="${Y(l.a.v)}" x2="${X(l.b.u)}" y2="${Y(l.b.v)}" stroke="${l.itemId&&l.itemId===st.selItem?SEL:cc}" stroke-width=".25"/>`; });
+  P.dims.forEach(d=>{
+    if(d.view!==vn) return;
+    const ru = d.dir==='H'?d.ref0.u:d.lineOffset, rv = d.dir==='H'?d.lineOffset:d.ref0.v, pu = d.dir==='H'?d.pt.u:d.lineOffset, pw = d.dir==='H'?d.lineOffset:d.pt.v;
+    const cc = d.itemId===st.selItem ? SEL : '#090';
+    s += `<g data-i="${esc(d.itemId)}"><line x1="${X(d.ref0.u)}" y1="${Y(d.ref0.v)}" x2="${X(d.ref1.u)}" y2="${Y(d.ref1.v)}" stroke="#090" stroke-width=".12" stroke-dasharray="1 1" opacity=".55"/>`;
+    s += `<line x1="${X(d.pt.u)}" y1="${Y(d.pt.v)}" x2="${X(pu)}" y2="${Y(pw)}" stroke="${cc}" stroke-width=".15"/>`;
+    s += `<line x1="${X(ru)}" y1="${Y(rv)}" x2="${X(pu)}" y2="${Y(pw)}" stroke="${cc}" stroke-width=".25" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+    const tu = (ru+pu)/2, tv = (rv+pw)/2, val = Math.round(Math.abs(d.value));
+    s += d.dir==='H' ? `<text x="${X(tu)}" y="${Y(tv)-.6}" font-size="2" fill="${cc}" text-anchor="middle" font-family="Arial">${val}</text>`
+                     : `<text x="${X(tu)-.6}" y="${Y(tv)}" font-size="2" fill="${cc}" text-anchor="middle" font-family="Arial" transform="rotate(-90 ${X(tu)-.6} ${Y(tv)})">${val}</text>`;
+    s += `</g>`;
+  });
+  P.texts.forEach(t=>{
+    if(t.view!==vn) return;
+    const cx = X(t.pos.u), cy = Y(t.pos.v), w = t.w*S2, h = t.h*S2, selc = t.itemId && t.itemId===st.selItem;
+    const cc = selc ? SEL : (t.kind==='LABEL'||t.kind==='RULER' ? '#000' : '#a0a');
+    s += `<g data-i="${esc(t.itemId)}">`;
+    if(t.leader) s += `<line x1="${cx}" y1="${cy}" x2="${X(t.leaderTo.u)}" y2="${Y(t.leaderTo.v)}" stroke="#666" stroke-width=".15"/><circle cx="${X(t.leaderTo.u)}" cy="${Y(t.leaderTo.v)}" r=".35" fill="#666"/>`;
+    s += `<g transform="rotate(${-t.angleDeg} ${cx} ${cy})">`;
+    if(t.frame===5) s += `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fff" stroke="${cc}" stroke-width=".25"/>`;
+    else if(t.frame===4) s += `<path d="M${cx-w/2} ${cy+h/2}L${cx+w/2} ${cy+h/2}L${cx} ${cy-h/2-1}z" fill="#fff" stroke="${cc}" stroke-width=".25"/>`;
+    else if(t.frame===3) s += `<path d="M${cx-w/2} ${cy-h/2}H${cx+w/2}L${cx+w/2+h/2} ${cy}L${cx+w/2} ${cy+h/2}H${cx-w/2}z" fill="#fff" stroke="${cc}" stroke-width=".25"/>`;
+    else if(t.frame===1) s += `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" fill="#fff" stroke="${cc}" stroke-width=".25"/>`;
+    else if(t.kind==='LABEL') s += `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" fill="#fff" fill-opacity=".85"/>`;
+    const ln = t.text.split('\n'), lh = t.height*1.5; let y = cy - (ln.length-1)*lh/2 + t.height*.35;
+    ln.forEach(l=>{ s += `<text x="${cx}" y="${y}" font-size="${t.height}" fill="${cc}" text-anchor="middle" font-family="Arial"${t.underline?' text-decoration="underline"':''}>${esc(l)}</text>`; y += lh; });
+    s += `</g></g>`;
+  });
+  return s + '</g>';
+}
+/* zoom / pan / pick */
+(function(){
+  let drag = null;
+  dwg.addEventListener('wheel', e=>{ e.preventDefault(); const r = dwg.getBoundingClientRect(), k = e.deltaY>0 ? 1.15 : 1/1.15;
+    const mx = vb.x + (e.clientX-r.left)/r.width*vb.w, my = vb.y + (e.clientY-r.top)/r.height*vb.h;
+    vb = {x:mx-(mx-vb.x)*k, y:my-(my-vb.y)*k, w:vb.w*k, h:vb.h*k}; setVB(); }, {passive:false});
+  dwg.addEventListener('pointerdown', e=>{ drag = {x:e.clientX, y:e.clientY, vx:vb.x, vy:vb.y, moved:false}; dwg.setPointerCapture(e.pointerId); dwg.classList.add('drag'); });
+  dwg.addEventListener('pointermove', e=>{ if(!drag) return; const r = dwg.getBoundingClientRect(); const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.hypot(dx,dy)>4) drag.moved=true;
+    vb.x = drag.vx - dx/r.width*vb.w; vb.y = drag.vy - dy/r.height*vb.h; setVB(); });
+  dwg.addEventListener('pointerup', e=>{ const d = drag; drag = null; dwg.classList.remove('drag'); if(!d || d.moved) return;
+    const t = document.elementFromPoint(e.clientX, e.clientY), g = t && t.closest('[data-i]'), id = g && g.dataset.i;
+    if(id){ pickItem(id); return; }
+    const vg = t && t.closest('[data-v]'); if(vg){ activateView(+vg.dataset.v); return; }
+    st.selItem=''; st.hl=null; refreshSel(); });
+})();
+
+/* ---------- regenerate ---------- */
+const defs = () => st.views.map(v=>v.def);
+function regen(){
+  const r = runRule(defs()); st.plan = r.plan; st.rule = r.txt;
+  $('ruleTxt').textContent = r.txt;
+  renderSheet(); renderTree(); renderRes(); renderList(); renderVlist(); dialogPreview();
+}
+function counts(P, vn){
+  const T = P.texts.filter(t=>t.view===vn), c = k => T.filter(t=>t.kind===k).length;
+  return { lab: c('LABEL')+c('VALVE')+c('SUPPORT')+c('GASKET')+c('EQUIPMENT'), sym: c('UP')+c('DN')+c('INSUL')+c('SLOPE')+P.circles.filter(x=>x.view===vn&&x.kind==='CUT').length,
+    up:c('UP'), dn:c('DN'), ins:c('INSUL'), slope:c('SLOPE'), cut:P.circles.filter(x=>x.view===vn&&x.kind==='CUT').length, sup:c('SUPPORT'), valve:c('VALVE'), gask:c('GASKET'), eq:c('EQUIPMENT'), line:c('LABEL'),
+    dh:P.dims.filter(d=>d.view===vn&&d.dir==='H').length, dv:P.dims.filter(d=>d.view===vn&&d.dir==='V').length, rul:c('RULER') };
+}
+
+/* ---------- dialog ---------- */
+function readForm(){
+  const f = st.form;
+  f.x0 = +$('frFrom').value || 0; f.x1 = +$('frTo').value || 0; f.sec = +$('frSec').value; f.thk = +$('thk').value; f.lg = +$('lgSec').value; f.thkL = +$('thkL').value; f.scale = +$('scale').value;
+  return f;
+}
+function writeForm(){
+  const f = st.form;
+  document.querySelectorAll('#typeSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===f.type));
+  $('frFrom').value = f.x0; $('frTo').value = f.x1; $('frSec').value = f.sec; $('thk').value = f.thk; $('lgSec').value = f.lg; $('thkL').value = f.thkL; $('scale').value = f.scale;
+  if(![...$('thk').options].some(o=>+o.value===f.thk)){ const o=document.createElement('option'); o.value=o.textContent=f.thk; $('thk').appendChild(o); $('thk').value=f.thk; }
+  if(![...$('thkL').options].some(o=>+o.value===f.thkL)){ const o=document.createElement('option'); o.value=o.textContent=f.thkL; $('thkL').appendChild(o); $('thkL').value=f.thkL; }
+  $('rDeck').hidden = f.type!=='P'; $('rFr').hidden = f.type==='S'; $('rSec').hidden = f.type!=='S'; $('rLong').hidden = f.type!=='E';
+  $('lookSeg').innerHTML = LOOKS[f.type].map(l=>`<button data-l="${l[0]}" aria-pressed="${l[0]===f.look}">${l[1]}</button>`).join('');
+  $('frHint').textContent = `${frName(Math.min(f.x0,f.x1))} ~ ${frName(Math.max(f.x0,f.x1))}`;
+}
+function curDef(){
+  const f = readForm(), a = st.active>=0 ? st.views[st.active] : null;
+  if(st.autoName) $('vName').value = nameFor(f, a);
+  const slot = a ? [a.def.sheetPos.u, a.def.sheetPos.v] : freeSlot();
+  return formToDef(f, $('vName').value.trim() || autoName(f), slot);
+}
+function freeSlot(){ return SLOTS.find(s=>!st.views.some(v=>Math.abs(v.def.sheetPos.u-s[0])<1&&Math.abs(v.def.sheetPos.v-s[1])<1)) || [420+st.views.length*12, 300-st.views.length*12]; }
+function dialogPreview(){
+  if(!st.dlg) { const d = st.active>=0 ? st.views[st.active].def : null; drawArea(d); hl3d(null);
+    $('hudInfo').textContent = d ? `${d.name} · Box X ${fmt(d.boxMin.x)}~${fmt(d.boxMax.x)} · Y ${fmt(d.boxMin.y)}~${fmt(d.boxMax.y)} · Z ${fmt(d.boxMin.z)}~${fmt(d.boxMax.z)}` : ''; return; }
+  const d = curDef(), P = runRule([d]).plan, v = P.views[0], c = counts(P, d.name);
+  $('frHint').textContent = d.type==='S' ? '' : `${frName(d.boxMin.x)} ~ ${frName(d.boxMax.x)}`;
+  const k = {PIPE:0,PART:0,SUPPORT:0,EQUIPMENT:0}; v.itemIds.forEach(id=>k[ITEM[id].kind]++);
+  const pre = $('pre'), n = v.itemIds.length;
+  pre.className = 'pre ' + (n ? 'ok' : 'bad');
+  $('preT').innerHTML = n ? `Area 안 Item <b>${n}</b> (배관 ${k.PIPE} · Valve/Flange ${k.PART} · Support ${k.SUPPORT} · 장비 ${k.EQUIPMENT})<br>예상: 라벨 ${c.lab} · 심볼 ${c.sym}${d.type==='P'?` (UP ${c.up} / DN ${c.dn})`:` (관 단면 ${c.cut})`} · 치수 H${c.dh}/V${c.dv}` : 'Area 안에 Item이 없습니다 · 범위나 단면 위치를 바꾸세요';
+  $('bApply').textContent = st.active>=0 ? 'Apply' : 'Apply'; $('dlgMode').textContent = st.active>=0 ? `수정: View ${st.active+1}` : '새 View';
+  drawArea(d); hl3d(new Set(v.itemIds));
+  $('hudInfo').textContent = `Box X ${fmt(d.boxMin.x)}~${fmt(d.boxMax.x)} · Y ${fmt(d.boxMin.y)}~${fmt(d.boxMax.y)} · Z ${fmt(d.boxMin.z)}~${fmt(d.boxMax.z)}`;
+}
+function apply(){
+  const d = curDef();
+  if(st.views.some((v,i)=>v.def.name===d.name && i!==st.active)){ toast('같은 이름의 View가 이미 있습니다 · View 이름을 바꾸세요','bad'); return false; }
+  const P1 = runRule([d]).plan; if(!P1.views[0].itemIds.length){ toast('Area 안에 Item이 없어 View를 만들지 않았습니다','bad'); return false; }
+  const isNew = st.active<0;
+  if(isNew){ st.views.push({def:d}); st.active = st.views.length-1; } else st.views[st.active].def = d;
+  st.selKey = 'v:'+st.active; regen();
+  logRun(st.active, isNew ? 'NEW' : 'UPDATE');
+  setPrompt(`${d.name}: ${isNew?'생성':'갱신'}했습니다 · Drawing에서 결과를 확인하세요`);
+  toast(`${TNAME[d.type]} View ${isNew?'생성':'갱신'} · ${d.name}`, 'ok');
+  return true;
+}
+function logRun(i, tag){
+  const P = st.plan, v = P.views[i]; if(!v) return; const d = v.def, c = counts(P, d.name);
+  const k = {PIPE:0,PART:0,SUPPORT:0,EQUIPMENT:0}; v.itemIds.forEach(id=>k[ITEM[id].kind]++);
+  logLine(tag, `${d.name} · ${TNAME[d.type]} 1/${Math.round(1/d.scale)} · Box X ${fmt(d.boxMin.x)}~${fmt(d.boxMax.x)}, Y ${fmt(d.boxMin.y)}~${fmt(d.boxMax.y)}, Z ${fmt(d.boxMin.z)}~${fmt(d.boxMax.z)}`, 'info');
+  logLine('CLIP', `Area 안 Item ${v.itemIds.length}: 배관 ${k.PIPE} · Valve/Flange ${k.PART} · Support ${k.SUPPORT} · 장비 ${k.EQUIPMENT}`, 'pass');
+  logLine('LABEL', `Line ${c.line} · Support ${c.sup} · Valve ${c.valve} · Gasket ${c.gask} · 장비 ${c.eq}`, 'pass');
+  logLine('SYMBOL', d.type==='P' ? `UP ${c.up} · DN ${c.dn} · Insul ${c.ins} · Slop ${c.slope}` : `관 단면 ${c.cut} · Insul ${c.ins} · Slop ${c.slope}`, 'pass');
+  logLine('DIM', `가로 ${c.dh} · 세로 ${c.dv} (가장 가까운 FR / LONG / DECK 기준면)${c.rul?` · Ruler ${c.rul}`:''}`, 'pass');
+  P.notes.filter(n=>n.indexOf('view '+d.name+':')===0).forEach(n=> logLine('NOTE', n.slice(('view '+d.name+': ').length), 'fail'));
+}
+function newView(){ st.active = -1; st.autoName = true; writeForm(); dialogPreview(); renderVlist(); renderSheet(); setPrompt('새 View: View 종류와 Area를 지정하고 Apply를 누르세요'); }
+function activateView(i){
+  if(i<0 || i>=st.views.length) return;
+  st.active = i; st.form = defToForm(st.views[i].def); st.autoName = true; writeForm(); $('vName').value = st.views[i].def.name;
+  st.selKey = 'v:'+i; renderVlist(); renderTree(); renderRes(); renderSheet(); dialogPreview(); $('listView').value = String(i); renderList();
+  if(st.mode==='dwg') fitView(i);
+  setPrompt(`${st.views[i].def.name}: 값을 바꾸고 Apply를 누르면 View가 갱신됩니다`);
+}
+function delView(i){ const v = st.views[i]; st.views.splice(i,1); if(st.active===i) st.active=-1; else if(st.active>i) st.active--; logLine('DEL', `${v.def.name} 삭제`, 'info'); regen(); }
+function renderVlist(){
+  $('vlist').innerHTML = st.views.length ? st.views.map((v,i)=>{ const c = st.plan ? counts(st.plan, v.def.name) : null;
+    return `<div class="vitem ${i===st.active?'act':''}" data-i="${i}"><span class="tag">${v.def.type}</span><span class="nm" title="${esc(v.def.name)}">${esc(v.def.name)}</span><span class="tag">${c?`L${c.lab} D${c.dh+c.dv}`:''}</span><button class="del" data-del="${i}" aria-label="View 삭제">✕</button></div>`; }).join('')
+    : '<span class="hint">Sheet에 View가 없습니다</span>';
+}
+
+/* ---------- tree ---------- */
+const IC = {
+  prod:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l6 3.2v6.6L8 14.5 2 11.3V4.7z"/></svg>',
+  folder:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.5h4.5l1.5 1.5h7v8h-13z" opacity=".85"/></svg>',
+  pipe:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12h6V4h6"/></svg>',
+  valve:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 4l12 8V4L2 12z"/></svg>',
+  sup:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h10M8 5v9M5 14h6"/></svg>',
+  eq:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="9" height="8" rx="1"/><path d="M11 8h3"/></svg>',
+  srs:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3v10M6 3v10M10 3v10M14 3v10" stroke-dasharray="2 1.5"/></svg>',
+  dwg:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M9 10h5v4H9z"/></svg>',
+  view:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" stroke-dasharray="2 1.2"/><path d="M4 10h4V6h4"/></svg>',
+  ann:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5" width="9" height="5"/><path d="M11 7.5l3 3"/></svg>',
+  dim:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3v10M14 3v10M2 8h12M4 6.5L2 8l2 1.5M12 6.5L14 8l-2 1.5"/></svg>'
+};
+function treeModel(){
+  const P = st.plan, sel = new Set(st.select), dig = $('tbSel').value==='D';
+  const itNode = (it, icon, label) => ({key:'it:'+it.id, label, icon, meta: dig && sel.has(it.id) ? '선택' : (it.kind==='PIPE' ? `${it.attr.SIZE||''}${it.attr.SPEC||''} · OD ${it.od}` : (it.subType||it.attr.TAG||'')), cls: dig && sel.has(it.id) ? 'hit' : ''});
+  const by = k => MODEL.items.filter(i=>i.kind===k);
+  const ax = [['X','FR','FR'],['Y','LONG','LONG'],['Z','DECK','DECK']];
+  const views = (P ? P.views : []).map((v,i)=>{ const c = counts(P, v.def.name);
+    return {key:'v:'+i, label:v.def.name, icon:'view', meta:`${v.def.type} · 1/${Math.round(1/v.def.scale)}`, cls: i===st.active?'act':'', kids:[
+      {key:'va:'+i, label:`Labels · Symbols (${c.lab+c.sym})`, icon:'ann'},
+      {key:'vd:'+i, label:`Dimensions (H${c.dh} · V${c.dv})`, icon:'dim'},
+      ...(c.rul ? [{key:'vr:'+i, label:`Position Ruler (${c.rul})`, icon:'srs'}] : [])]}; });
+  return [{key:'root', label:'HWO_PipeInstDwg_Demo A.1', icon:'prod', kids:[
+    {key:'blk', label:'ER Block (합성 샘플)', icon:'prod', meta:'FR24~FR38', kids:[
+      {key:'pipes', label:`Piping (${by('PIPE').length})`, icon:'folder', kids: by('PIPE').map(it=>itNode(it,'pipe',lineOf(it)))},
+      {key:'parts', label:`Valve · Flange (${by('PART').length})`, icon:'folder', kids: by('PART').map(it=>itNode(it,'valve',it.id))},
+      {key:'sups', label:`Support (${by('SUPPORT').length})`, icon:'folder', kids: by('SUPPORT').map(it=>itNode(it,'sup',`${it.attr.TAG||it.id}`))},
+      {key:'eqs', label:`Equipment (${by('EQUIPMENT').length})`, icon:'folder', kids: by('EQUIPMENT').map(it=>itNode(it,'eq',it.attr.TAG||it.id))}]},
+    {key:'srs', label:`SRS 기준면 (${GRID.planes.length})`, icon:'srs', kids: ax.map(([a,n])=>({key:'srs:'+a, label:`${n} (${PL(a).length})`, icon:'srs', kids: PL(a).map(p=>({key:'pl:'+a+'|'+p.name, label:p.name, icon:'', meta:fmt(p.pos)}))}))},
+    {key:'dwg', label:'Drawing 8302_PIPE_INSTALL', icon:'dwg', kids:[{key:'sheet', label:'Sheet.1 (A1)', icon:'dwg', meta:`View ${views.length}`, kids: views.length ? views : [{key:'nov', label:'View 없음', icon:'', cls:'empty'}]}]}]}];
+}
+function renderTree(){
+  const q = $('q').value.trim().toLowerCase(); let html='', n=0;
+  const match = node => !q || node.label.toLowerCase().includes(q) || (node.meta||'').toLowerCase().includes(q) || (node.kids||[]).some(match);
+  const walk = (node, depth) => {
+    if(!match(node)) return;
+    const has = !!(node.kids && node.kids.length), open = q ? true : st.open.has(node.key); n++;
+    const sel = node.key===st.selKey || (st.selItem && node.key==='it:'+st.selItem);
+    html += `<div class="tn ${sel?'sel':''} ${node.cls||''}" role="treeitem" data-k="${esc(node.key)}" data-h="${has?1:0}" ${has?`aria-expanded="${open}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(open?'▾':'▸'):''}</span><span class="ti i-${node.icon}">${IC[node.icon]||''}</span><span class="tl">${esc(node.label)}</span>${node.meta?`<span class="tm">${esc(node.meta)}</span>`:''}</div>`;
+    if(has && open) node.kids.forEach(k=>walk(k, depth+1));
+  };
+  treeModel().forEach(r=>walk(r,0));
+  $('tree').innerHTML = html || '<div class="tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+  $('treeCnt').textContent = q ? `${n}개 일치` : '';
+}
+$('q').addEventListener('input', renderTree);
+$('tree').addEventListener('click', e=>{
+  const nd = e.target.closest('.tn'); if(!nd || !nd.dataset.k) return; const k = nd.dataset.k;
+  if(e.target.closest('[data-cv]') && nd.dataset.h==='1'){ st.open.has(k)?st.open.delete(k):st.open.add(k); renderTree(); return; }
+  if(k.startsWith('it:')){ pickItem(k.slice(3)); return; }
+  const m = k.match(/^v[adr]?:(\d+)$/); if(m){ activateView(+m[1]); if(k[1]==='d'){ sideTab('list'); } return; }
+  st.selKey = k; renderTree();
+  if(k.startsWith('pl:')){ const [a,nm] = k.slice(3).split('|'), p = GRID.planes.find(x=>x.axis===a&&x.name===nm); setPrompt(`SRS 기준면 ${nm} = ${a} ${fmt(p.pos)} mm · 설치 치수의 기준`); }
+});
+$('tree').addEventListener('dblclick', e=>{ const nd=e.target.closest('.tn'); if(nd && nd.dataset.h==='1'){ const k=nd.dataset.k; st.open.has(k)?st.open.delete(k):st.open.add(k); renderTree(); } });
+
+/* ---------- selection ---------- */
+function pickItem(id){
+  const it = ITEM[id]; if(!it) return;
+  if(st.dig && $('tbSel').value==='D'){
+    const i = st.select.indexOf(id); if(i>=0) st.select.splice(i,1); else st.select.push(id);
+    $('tbSelCnt').textContent = `${st.select.length}개 선택`; logLine('PICK', `${id} ${i>=0?'선택 해제':'선택'} (by Digitize)`, 'info');
+    regen(); hl3d(null); dialogPreview(); return;
+  }
+  st.selItem = id; st.selKey = 'it:'+id; st.hl = null;
+  const k = {PIPE:'pipes',PART:'parts',SUPPORT:'sups',EQUIPMENT:'eqs'}[it.kind]; st.open.add('blk'); st.open.add(k);
+  const P = st.plan, nT = P ? P.texts.filter(t=>t.itemId===id).length : 0, nD = P ? P.dims.filter(d=>d.itemId===id).length : 0;
+  setPrompt(`${it.kind==='PIPE'?lineOf(it):(it.attr.TAG||id)} · ${it.kind}${it.subType?' '+it.subType:''} · 도면 라벨/심볼 ${nT} · 설치 치수 ${nD}`);
+  refreshSel();
+}
+function refreshSel(){ renderTree(); renderSheet(); renderList(); if(st.dlg) dialogPreview(); else hl3d(null); }
+
+/* ---------- right panel ---------- */
+function renderRes(){
+  const P = st.plan; let L=0, Y=0, D=0;
+  const rows = P.views.map((v,i)=>{ const c = counts(P, v.def.name); L+=c.lab; Y+=c.sym; D+=c.dh+c.dv;
+    return `<tr class="clk ${i===st.active?'act':''}" data-v="${i}"><td title="${esc(v.def.name)}">${v.def.type} · ${esc(v.def.name.length>22?v.def.name.slice(0,21)+'…':v.def.name)}</td><td class="n">${v.itemIds.length}</td><td class="n">${c.lab}</td><td class="n">${c.sym}</td><td class="n">${c.dh}/${c.dv}</td><td class="n">${c.rul}</td></tr>`; });
+  $('resT').innerHTML = rows.join('') || '<tr><td colspan="6" class="hint">생성된 View가 없습니다</td></tr>';
+  $('kpi').innerHTML = `<div><b>${P.views.length}</b><span>View</span></div><div><b>${L}</b><span>라벨</span></div><div><b>${Y}</b><span>심볼</span></div><div><b>${D}</b><span>설치 치수</span></div>`;
+}
+function renderList(){
+  const P = st.plan, sel = $('listView');
+  const cur = sel.value; sel.innerHTML = P.views.map((v,i)=>`<option value="${i}">${esc(v.def.name)}</option>`).join('');
+  if(cur && +cur < P.views.length) sel.value = cur; else if(st.active>=0) sel.value = String(st.active);
+  const v = P.views[+sel.value || 0]; if(!v){ $('txtT').innerHTML = $('dimT').innerHTML = ''; return; }
+  const vn = v.def.name;
+  $('txtT').innerHTML = P.texts.filter(t=>t.view===vn && t.kind!=='RULER').map((t,j)=>`<tr class="clk ${t.itemId&&t.itemId===st.selItem?'sel':''}" data-u="${t.pos.u}" data-w="${t.pos.v}" data-i="${esc(t.itemId)}"><td>${t.kind}</td><td class="m">${esc(t.text.replace(/\n/g,' | '))}</td><td class="m">${esc(t.itemId)}</td><td class="n">${f1(t.angleDeg)}</td></tr>`).join('') || '<tr><td colspan="4" class="hint">없음</td></tr>';
+  $('dimT').innerHTML = P.dims.filter(d=>d.view===vn).map(d=>`<tr class="clk ${d.itemId===st.selItem?'sel':''}" data-u="${d.pt.u}" data-w="${d.pt.v}" data-i="${esc(d.itemId)}"><td>${d.dir==='H'?'가로':'세로'}</td><td class="m">${esc(d.refName)}</td><td class="n">${d.value>0?'+':''}${fmt(d.value)}</td><td class="m">${esc(d.itemId)}</td></tr>`).join('') || '<tr><td colspan="4" class="hint">없음</td></tr>';
+}
+$('listView').onchange = renderList;
+['txtT','dimT'].forEach(id=> $(id).addEventListener('click', e=>{
+  const tr = e.target.closest('tr[data-u]'); if(!tr) return; const v = st.plan.views[+$('listView').value||0];
+  st.selItem = tr.dataset.i || ''; st.selKey = st.selItem ? 'it:'+st.selItem : ''; st.hl = {view:v.def.name, u:+tr.dataset.u, v:+tr.dataset.w};
+  setMode3('dwg'); const sc=v.def.scale, o=v.def.sheetPos, cx=o.u+st.hl.u*sc, cy=SH-(o.v+st.hl.v*sc); fitBox(cx-90,cy-60,cx+90,cy+60); refreshSel();
+  const c = tr.children; setPrompt(`${v.def.name} · ${c[0].textContent} ${c[1].textContent} ${c[2].textContent} · ${c[3].textContent}`);
+}));
+$('resT').addEventListener('click', e=>{ const tr = e.target.closest('tr[data-v]'); if(tr){ activateView(+tr.dataset.v); setMode3('dwg'); fitView(+tr.dataset.v); } });
+function sideTab(t){ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===t)); ['res','list','rule','fg'].forEach(x=>$('tp-'+x).hidden = x!==t); }
+document.querySelectorAll('.tabs button').forEach(b=> b.onclick=()=>sideTab(b.dataset.t));
+
+/* ---------- prompt / log / toast / copy ---------- */
+function setPrompt(t){ $('prompt').textContent = t; }
+function setMode(t, on){ $('mode').textContent = t; $('mode').classList.toggle('on', !!on); }
+function logLine(k, m, c){ const el=document.createElement('div'); el.className='l '+c; el.innerHTML=`<span class="k">${esc(k)}</span><span>${esc(m)}</span>`; $('log').appendChild(el); $('log').scrollTop=$('log').scrollHeight; }
+let toastT; function toast(m,k){ const t=$('toast2'); t.textContent=m; t.className='toast '+k; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3000); }
+function copy(text, what){
+  const done = ()=>toast(`${what}를 클립보드에 복사했습니다`,'ok');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('복사하지 못했습니다','bad'); } ta.remove(); }
+}
+
+/* ---------- mode / dialog / toolbar wiring ---------- */
+function setMode3(m){
+  st.mode = m; $('m3d').setAttribute('aria-pressed', m==='3d'); $('mdwg').setAttribute('aria-pressed', m==='dwg');
+  vp.style.display = m==='3d' ? '' : 'none'; if(m==='3d') resize(); dwg.classList.toggle('on', m==='dwg');
+  if(m==='dwg'){ renderSheet(); if(!dwg.dataset.fit){ dwg.dataset.fit='1'; fitSheet(); } } else if(st.camK){ view(st.camK); st.camK=''; }
+}
+$('m3d').onclick = $('ab3d').onclick = ()=>setMode3('3d');
+$('mdwg').onclick = $('abDwg').onclick = ()=>setMode3('dwg');
+function openDlg(on){
+  st.dlg = on; $('dlg').hidden = !on; $('abDlg').setAttribute('aria-pressed', on);
+  if(on){ setMode('Install Dwg', true); setPrompt('View 종류와 Area를 지정하고 Apply를 누르세요'); } else { setMode('대기'); setPrompt('명령 또는 객체를 선택하세요'); }
+  dialogPreview();
+}
+$('dlgX').onclick = $('bCancel').onclick = ()=>{ if(st.active>=0) activateView(st.active); openDlg(false); };
+$('abDlg').onclick = ()=>openDlg(!st.dlg);
+$('bApply').onclick = ()=>apply();
+$('bOK').onclick = ()=>{ if(apply()){ const i = st.active, p = $('prompt').textContent; openDlg(false); setPrompt(p); setMode3('dwg'); fitView(i); } };
+$('bNew').onclick = newView;
+$('typeSeg').addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; st.form.type = b.dataset.t; st.form.look = LOOKS[b.dataset.t][0][0]; st.autoName = true; writeForm(); dialogPreview(); });
+$('lookSeg').addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; st.form.look = b.dataset.l; st.autoName = true; writeForm(); dialogPreview(); });
+['frFrom','frTo','frSec','thk','lgSec','thkL','scale','selDeck'].forEach(id=> $(id).addEventListener('input', ()=>{ st.autoName = true; dialogPreview(); }));
+$('vName').addEventListener('input', ()=>{ st.autoName = false; });
+$('vlist').addEventListener('click', e=>{ const d = e.target.closest('[data-del]'); if(d){ delView(+d.dataset.del); return; } const it = e.target.closest('.vitem'); if(it) activateView(+it.dataset.i); });
+/* label/symbol/dimension options apply to the whole sheet: rerun the rule immediately */
+['tbTH','tbBox','tbLead','tbDir','tbDeck','oSup','oValve','oPost','oGask','oSec','oIns','oSlop','oSlopA','oDH','oDV','oRul','oGap'].forEach(id=> $(id).addEventListener('input', ()=>{ regen(); setPrompt('라벨·심볼·치수 옵션을 바꿔 Sheet의 모든 View를 다시 생성했습니다'); }));
+$('spoolChk').addEventListener('input', e=>{ if(e.target.dataset.f) regen(); });
+$('tbSel').addEventListener('input', ()=>{ const d = $('tbSel').value==='D'; setDig(d); regen(); });
+function setDig(on){
+  st.dig = on; $('abDig').setAttribute('aria-pressed', on); $('tbSelCnt').hidden = !on; $('tbSelCnt').textContent = `${st.select.length}개 선택`;
+  if($('tbSel').value !== (on?'D':'W')) $('tbSel').value = on?'D':'W';
+  setMode(on ? 'Digitize' : (st.dlg?'Install Dwg':'대기'), on);
+  setPrompt(on ? 'by Digitize: 3D 화면·Tree·도면에서 Item을 클릭해 선택/해제하세요 (선택한 Item만 도면에 표시)' : 'Selection = by Window boundary: Area 안 모든 Item이 대상입니다');
+  hl3d(null); dialogPreview();
+}
+$('abDig').onclick = ()=>{ setDig(!st.dig); regen(); };
+
+/* ---------- action bar ---------- */
+document.querySelectorAll('.secs button').forEach(b=> b.onclick=()=>{
+  document.querySelectorAll('.secs button').forEach(x=>x.setAttribute('aria-selected', x===b));
+  document.querySelectorAll('.ab .grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s));
+});
+$('abFitS').onclick = ()=>{ if(st.mode==='dwg') fitSheet(); else view('iso'); };
+$('abReset').onclick = ()=>{ if(!st.views.length){ toast('Sheet가 이미 비어 있습니다','info'); return; } st.views = []; st.active = -1; st.hl=null; logLine('RESET','Sheet.1의 View를 모두 지웠습니다','info'); regen(); newView(); };
+$('abArea').onclick = ()=>{ st.area = !st.area; $('abArea').setAttribute('aria-pressed', st.area); dialogPreview(); };
+$('abSample').onclick = ()=>{ seed(); logLine('SEED','기본 Rule(HWO_PipeInstall_Default.hidr)의 Plan · Section · Elevation 3개 View를 생성했습니다','info'); setMode3('dwg'); fitSheet(); toast('P·S·E 3개 View 생성','ok'); };
+$('abIso').onclick = ()=>{ st.camK='iso'; setMode3('3d'); }; $('abTop').onclick = ()=>{ st.camK='top'; setMode3('3d'); };
+$('abLook').onclick = ()=>{ setMode3('3d'); lookAlong(st.dlg ? curDef() : (st.active>=0 ? st.views[st.active].def : null)); };
+$('abRule').onclick = ()=>sideTab('rule'); $('abFG').onclick = ()=>sideTab('fg');
+$('abCsv').onclick = ()=>copy(PID.csv(st.plan), '라벨·치수 CSV');
+$('bCopyRule').onclick = ()=>copy(st.rule, 'Rule(.hidr)');
+
+/* ---------- dialog drag ---------- */
+(function(){
+  const dlg = $('dlg'), bar = $('dlgBar'); let drag = null;
+  bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return;
+    const r = dlg.getBoundingClientRect(), pr = dlg.offsetParent.getBoundingClientRect(); drag = {dx:e.clientX-r.left, dy:e.clientY-r.top, pr}; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e=>{ if(!drag) return; const pr = drag.pr;
+    dlg.style.left = Math.max(0, Math.min(pr.width - dlg.offsetWidth, e.clientX - pr.left - drag.dx))+'px'; dlg.style.top = Math.max(0, Math.min(pr.height - 40, e.clientY - pr.top - drag.dy))+'px'; });
+  bar.addEventListener('pointerup', ()=>drag=null); bar.addEventListener('pointercancel', ()=>drag=null);
+})();
+
+/* ---------- 3D picking ---------- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown', e=>{ down=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if(!down || Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; down=null;
+  const rc = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX-rc.left)/rc.width)*2-1, -((e.clientY-rc.top)/rc.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  const h = ray.intersectObjects(itemRoot.children, false).find(x=>x.object.material.opacity>.5 || st.dig) || ray.intersectObjects(itemRoot.children, false)[0];
+  if(h){ pickItem(h.object.userData.id); return; }
+  if(!st.dig){ st.selItem=''; st.selKey=''; refreshSel(); }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(st.dig) { setDig(false); regen(); } else if(st.dlg) openDlg(false); } });
+
+/* ---------- loop ---------- */
+function resize(){ const w=vp.clientWidth, h=vp.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vp); resize();
+const tv = new THREE.Vector3();
+(function loop(){
+  if(st.mode==='3d'){ controls.update(); renderer.render(scene,camera); placeLabels();
+    triCam.position.copy(camera.position).sub(controls.target).setLength(3.4); triCam.up.copy(camera.up); triCam.lookAt(0,0,0); tri.render(triScene, triCam);
+    AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(triCam); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; }); }
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- init ---------- */
+$('spoolChk').innerHTML = `<label><input type="checkbox" id="oSpool" checked> Spool Label</label>` + SPOOL.map(([f,l,on])=>`<label><input type="checkbox" data-f="${f}" ${on?'checked':''}> ${l}</label>`).join('');
+$('oSpool').addEventListener('input', ()=>regen());
+$('frSec').innerHTML = FRS.filter(p=>p.pos>=20800&&p.pos<=29600).map(p=>`<option value="${p.pos}">${p.name} (${fmt(p.pos)})</option>`).join('');
+$('lgSec').innerHTML = LONGS.filter(p=>p.pos>=0&&p.pos<=7000).map(p=>`<option value="${p.pos}">${p.name} (${fmt(p.pos)})</option>`).join('');
+function seed(){
+  st.views = DEF.views.map(d=>({def:Object.assign({}, d, {lookKey:''})})); st.active = 0; st.hl = null;
+  st.form = defToForm(st.views[0].def); writeForm(); $('vName').value = st.views[0].def.name; st.autoName = true;
+  regen(); st.views.forEach((v,i)=>logRun(i,'NEW'));
+}
+buildStructure(); buildItems(); view('iso'); writeForm();
+seed();
+/* parity check: the JS rule port vs the C++ core run on the same model + rule (results/HWO_PID_plan.csv of HWOPipeInstDwg_CAA_v01) */
+(function(){
+  const js = PID.csv(st.plan).trim().split('\n'), cpp = CPP_CSV.trim().split('\n');
+  const same = js.length===cpp.length && js.every((l,i)=>l===cpp[i]);
+  $('log').innerHTML = '';
+  logLine('INFO','기본 Rule로 Plan · Section · Elevation 3개 View를 미리 생성했습니다 (합성 샘플 모델 12 Item · 기준면 37)','info');
+  st.views.forEach((v,i)=>logRun(i,'NEW'));
+  logLine(same?'MATCH':'DIFF', same ? `C++ Core(hwo_pid_check) 결과 CSV ${cpp.length-1}행과 JS 결과가 한 줄도 다르지 않습니다 (라벨·심볼 위치, 치수 값·기준면)` : `C++ Core 결과와 ${js.filter((l,i)=>l!==cpp[i]).length}행이 다릅니다`, same?'pass':'fail');
+  st.parity = same;
+})();
+openDlg(true); activateView(0); setMode3('3d');
+})();
+</script>
+</body>
+</html>

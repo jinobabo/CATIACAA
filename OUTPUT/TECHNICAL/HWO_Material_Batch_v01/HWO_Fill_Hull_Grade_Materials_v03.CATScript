@@ -1,0 +1,217 @@
+'==============================================================================
+' HWO_Fill_Hull_Grade_Materials_v03.CATScript
+'
+' v03 (2026-12-04): v02 실행 시 MATPLMService.PLMCreate 가 전 행 "Licencing error."
+'   (화면 Create Material 은 정상) -> 스크립트로 "생성"하지 않고,
+'   화면에서 미리 만든 빈 재질에 이름과 물성을 "채우는" 방식으로 변경.
+'
+' 사전 작업 (화면, 1회):
+'   Material Definition > Material Tools > Create Material
+'     - Title            : HWOTMP           (아래 TEMPLATE_PREFIX 와 같게)
+'     - Number of duplicates : CSV 행 수 (지금은 31)
+'     - Domains          : Simulation (+ 필요하면 Rendering, Drafting) 선택
+'   -> 저장하지 말고 세션에 둔 채로 이 매크로 실행
+'
+' 동작 : MATPLMService.GetMaterialsInSession 으로 세션 재질을 가져와
+'        이름(V_Name)이 TEMPLATE_PREFIX 로 시작하는 재질에 CSV 행을 순서대로 대응
+'        -> V_Name / V_description 입력, Simulation domain 에 Density, Elasticity 입력
+' API 근거 : generated/interfaces/CATMaterialIDLItf (MATPLMService, ListObject.Get, MaterialDomains)
+'            CAAScdMatCreateMat (GetItemByDiscipline), CAAScdFeaSimulationMaterialDomain
+'==============================================================================
+Option Explicit
+
+' ---------------- 설정 ----------------
+Const CSV_PATH        = "C:\Claude\OUTPUT\TECHNICAL\HWO_Material_Batch_v01\HWO_Hull_Grade_Materials_v01.csv"
+Const TEMPLATE_PREFIX = "HWOTMP"   ' 화면에서 만든 빈 재질의 Title 앞부분
+Const DRY_RUN         = False       ' True: 대응 관계만 로그로 확인 (아무것도 바꾸지 않음)
+Const NAME_PREFIX     = ""
+Const DO_SAVE         = False
+
+Dim gLog, gFso
+
+Sub CATMain()
+    Set gFso = CreateObject("Scripting.FileSystemObject")
+    If Not gFso.FileExists(CSV_PATH) Then
+        MsgBox "CSV file not found:" & vbCrLf & CSV_PATH, vbCritical, "HWO Material Fill"
+        Exit Sub
+    End If
+    Dim logPath
+    logPath = gFso.GetParentFolderName(CSV_PATH) & "\HWO_Material_Fill_" & StampNow() & ".log"
+    Set gLog = gFso.CreateTextFile(logPath, True, True)
+    WriteLog "START  csv=" & CSV_PATH & "  prefix=" & TEMPLATE_PREFIX & "  dryRun=" & DRY_RUN
+
+    ' 1) CSV 읽기
+    Dim rows() : ReDim rows(-1)
+    Dim ts, line, f, lineNo, nRow
+    Set ts = gFso.OpenTextFile(CSV_PATH, 1)
+    lineNo = 0 : nRow = 0
+    Do While Not ts.AtEndOfStream
+        line = Trim(ts.ReadLine) : lineNo = lineNo + 1
+        If lineNo > 1 And Len(line) > 0 And Left(line, 1) <> "#" Then
+            f = Split(line, ",")
+            If UBound(f) >= 5 Then
+                If IsNumeric(f(1)) And IsNumeric(f(2)) And IsNumeric(f(3)) Then
+                    ReDim Preserve rows(nRow) : rows(nRow) = f : nRow = nRow + 1
+                Else
+                    WriteLog "SKIP   line " & lineNo & " : invalid number -> " & line
+                End If
+            Else
+                WriteLog "SKIP   line " & lineNo & " : not enough columns -> " & line
+            End If
+        End If
+    Loop
+    ts.Close
+    WriteLog "CSV    rows=" & nRow
+
+    ' 2) 세션 재질 중 템플릿 찾기
+    Dim matSvc, lst, i, n, m, nm, tmpl() : ReDim tmpl(-1)
+    Dim nT : nT = 0
+    Set matSvc = CATIA.GetSessionService("MATPLMService")
+    matSvc.SetDisplayMsgBox False
+    matSvc.GetMaterialsInSession lst
+    n = 0
+    On Error Resume Next
+    n = lst.Count
+    If Err.Number <> 0 Then Err.Clear : n = 0 : Do : n = n + 1 : Set m = lst.Get(n) : Loop While Err.Number = 0 : n = n - 1 : Err.Clear
+    On Error GoTo 0
+    WriteLog "SESSION materials=" & n
+    For i = 1 To n
+        Set m = lst.Get(i)
+        nm = SafeAttr(m, "V_Name")
+        WriteLog "  #" & i & "  V_Name=" & nm & "  ExternalID=" & SafeAttr(m, "PLM_ExternalID")
+        If UCase(Left(nm, Len(TEMPLATE_PREFIX))) = UCase(TEMPLATE_PREFIX) Then
+            ReDim Preserve tmpl(nT) : Set tmpl(nT) = m : nT = nT + 1
+        End If
+    Next
+    WriteLog "TEMPLATE found=" & nT & "  (needed " & nRow & ")"
+
+    ' 3) 순서대로 채우기
+    Dim nOk, nFail, k : nOk = 0 : nFail = 0
+    For k = 0 To nRow - 1
+        f = rows(k)
+        If k >= nT Then
+            WriteLog "FAIL   " & Trim(f(0)) & " : no more template materials"
+            nFail = nFail + 1
+        ElseIf DRY_RUN Then
+            WriteLog "MAP    " & SafeAttr(tmpl(k), "V_Name") & "  ->  " & NAME_PREFIX & Trim(f(0))
+            nOk = nOk + 1
+        ElseIf FillOneMaterial(tmpl(k), Trim(f(0)), CDbl(f(1)), CDbl(f(2)), CDbl(f(3)), Trim(f(4)), Trim(f(5))) Then
+            nOk = nOk + 1
+        Else
+            nFail = nFail + 1
+        End If
+    Next
+
+    If DO_SAVE And Not DRY_RUN And nOk > 0 Then TrySave
+    WriteLog "END    ok=" & nOk & "  fail=" & nFail
+    gLog.Close
+    MsgBox "Done: OK " & nOk & " / FAIL " & nFail & "   (templates " & nT & ", rows " & nRow & ")" & vbCrLf & _
+           IfStr(DRY_RUN, "(DRY RUN - nothing changed)", "Now save with Share > Save > Save with Options.") & vbCrLf & _
+           "Log: " & logPath, vbInformation, "HWO Material Fill"
+End Sub
+
+'------------------------------------------------------------------------------
+' 빈 재질 1개에 이름과 물성 채우기
+'------------------------------------------------------------------------------
+Function FillOneMaterial(matRef, grade, rho, youngs, nu, yieldMPa, tensileMPa)
+    FillOneMaterial = False
+    Dim matName : matName = NAME_PREFIX & grade
+    Dim oldName : oldName = SafeAttr(matRef, "V_Name")
+    On Error Resume Next
+
+    matRef.SetAttributeValue "V_Name", matName
+    If Err.Number <> 0 Then WriteLog "WARN   " & oldName & " : V_Name not set (" & Err.Description & ")" : Err.Clear
+    matRef.SetAttributeValue "V_description", _
+        "Hull grade " & grade & " / ReH>=" & yieldMPa & " MPa / Rm " & tensileMPa & " MPa (HWO REQ 1.1, values TBC)"
+    If Err.Number <> 0 Then WriteLog "WARN   " & matName & " : V_description not set - " & Err.Description : Err.Clear
+
+    ' Simulation domain: 있으면 사용, 없으면 추가
+    Dim doms, disc(0), flt, domSim
+    matRef.GetDomains doms
+    disc(0) = "dsc_matref_rep_SmaOptions"
+    doms.GetItemByDiscipline disc, flt
+    Set domSim = Nothing
+    Set domSim = flt.Item(1)
+    If Err.Number <> 0 Or domSim Is Nothing Then
+        Err.Clear
+        doms.Add "dsc_matref_rep_SmaOptions", domSim
+        If Err.Number <> 0 Then
+            WriteLog "FAIL   " & matName & " : no Simulation domain and add failed - " & Err.Description
+            Err.Clear : Exit Function
+        End If
+        WriteLog "INFO   " & matName & " : Simulation domain added by script"
+    End If
+
+    Dim sim, opts, optDen, optEla, beh, bOpts
+    Set sim = domSim.MaterialDomainContent
+    Set opts = sim.Options
+    Set optDen = opts.Add("SimDensity")
+    optDen.GetMaterialTableColumn(SimDensityDensity).SetCellData 1, rho
+    Set optEla = opts.Add("SimElasticity")
+    optEla.ElasticType = SimElasticIsotropic
+    optEla.GetMaterialTableColumn(SimElasticYoungsModulus).SetCellData 1, youngs
+    optEla.GetMaterialTableColumn(SimElasticPoissonsRatio).SetCellData 1, nu
+    Set beh = sim.Behaviors.Add
+    Set bOpts = beh.BehaviorOptions
+    bOpts.Add optDen, 1
+    bOpts.Add optEla, 2
+    sim.DefaultBehavior = beh
+    sim.SyncAllBehaviors
+    If Err.Number <> 0 Then
+        WriteLog "FAIL   " & matName & " : property input failed - " & Err.Description
+        Err.Clear : Exit Function
+    End If
+
+    On Error GoTo 0
+    WriteLog "OK     " & oldName & " -> " & matName & "  rho=" & rho & "  E=" & youngs & "  nu=" & nu
+    FillOneMaterial = True
+End Function
+
+Function SafeAttr(obj, attr)
+    On Error Resume Next
+    SafeAttr = ""
+    SafeAttr = obj.GetAttributeValue(attr)
+    If Err.Number <> 0 Then SafeAttr = "<" & attr & " n/a>" : Err.Clear
+End Function
+
+'------------------------------------------------------------------------------
+' (옵션) 저장 - PLMPropagateService는 CAA 문서로 확인하지 못한 API(Estimate).
+' 실패하면 수동으로 Save with Options 하면 됨.
+'------------------------------------------------------------------------------
+Sub TrySave()
+    On Error Resume Next
+    Dim svc
+    Set svc = CATIA.GetSessionService("PLMPropagateService")
+    svc.Save
+    If Err.Number <> 0 Then
+        WriteLog "WARN   auto save failed - use Save with Options (" & Err.Description & ")"
+        Err.Clear
+    Else
+        WriteLog "SAVE   PLMPropagateService.Save done"
+    End If
+    On Error GoTo 0
+End Sub
+
+'------------------------------------------------------------------------------
+Sub WriteLog(msg)
+    On Error Resume Next      ' 로그 실패로 전체 작업이 멈추지 않도록
+    gLog.WriteLine StampIso() & "  " & msg
+    Err.Clear
+End Sub
+
+' 지역 설정(오전/오후 등)과 무관한 시각 문자열
+Function StampIso()
+    Dim d : d = Now()
+    StampIso = Year(d) & "-" & Right("0" & Month(d), 2) & "-" & Right("0" & Day(d), 2) & " " & _
+               Right("0" & Hour(d), 2) & ":" & Right("0" & Minute(d), 2) & ":" & Right("0" & Second(d), 2)
+End Function
+
+Function StampNow()
+    Dim d : d = Now()
+    StampNow = Year(d) & Right("0" & Month(d), 2) & Right("0" & Day(d), 2) & "_" & _
+               Right("0" & Hour(d), 2) & Right("0" & Minute(d), 2) & Right("0" & Second(d), 2)
+End Function
+
+Function IfStr(c, a, b)
+    If c Then IfStr = a Else IfStr = b
+End Function

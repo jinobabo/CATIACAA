@@ -1,0 +1,11 @@
+# AM endcut CUT= code , Data Setup Endcut Table name (first column) — EMPTY = endcut not created (reported). CON= is the connection code (구조_공통_1.4)
+# counts in DM222: 1110(CON=15) x2; 1120(CON=15) x3; 1140(CON=15) x32; 1140(CON=4) x22; 1140(CON=70) x7; 11840,15,60(CON=4) x158; 1302,15,90(CON=89) x156; 3100,90,84.5(CON=40) x1; 3100,90,84.9(CON=40) x11; 3250,82(CON=2424) x43; 3250,82,90,100.2(CON=2424) x5; 3314,325,42.5(CON=70) x4; 3314,351,42.5(CON=70) x4
+AM_CODE,ENDCUT_NAME
+1110,
+1120,
+1140,
+11840,
+1302,
+3100,
+3250,
+3314,

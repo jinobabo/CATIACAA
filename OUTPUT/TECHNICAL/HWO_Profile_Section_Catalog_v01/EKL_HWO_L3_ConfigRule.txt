@@ -1,0 +1,10 @@
+/* HWO L3 — Built-up L3 (T-bar L3) */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_L3\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_L3\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_L3\Configuration = Relations\DT_HWO_L3\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

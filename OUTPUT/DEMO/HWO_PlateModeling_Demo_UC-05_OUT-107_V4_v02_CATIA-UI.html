@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plate Modeling Demo</title>
+<style>
+:root{
+  --bg:#eef1f5;--panel:#fff;--line:#dbe1e8;--line2:#e9edf2;--ink:#17222d;--ink2:#3b4a59;--muted:#6b7b8b;
+  --accent:#0a5cab;--accent-soft:#e3eefa;
+  --ootb:#1d7f47;--ootb-soft:#e2f3e8;--partial:#a86d00;--partial-soft:#fbf0d9;--gap:#b5332a;--gap-soft:#fbe5e2;
+  --shadow:0 1px 2px rgba(16,30,45,.06),0 2px 10px rgba(16,30,45,.05);
+  --pave:#d9480f;--sel:#0a5cab;
+  font-family:"Malgun Gothic","맑은 고딕","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-size:13px}
+button,input,select{font:inherit;color:inherit}
+#app{display:grid;grid-template-columns:212px 1fr;grid-template-rows:54px 1fr;height:100vh}
+header#top{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 14px;background:#0f2235;color:#fff}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-size:15px}
+.brand span{font-size:11px;color:#a9bccf}
+.sp{flex:1}
+.hbtn{background:transparent;border:1px solid #3a5a7a;color:#d7e3ef;border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:#1b3550}
+.hbtn:disabled{opacity:.4;cursor:default}
+nav#nav{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:10px 8px}
+.nav-g{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;margin:12px 8px 6px}
+.nav-i{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:2px}
+.nav-i:hover{background:#f3f6f9}
+.nav-i.on{background:var(--accent-soft)}
+.nav-i .k{flex:none;width:24px;height:24px;border-radius:6px;background:#e8edf3;color:var(--ink2);display:grid;place-items:center;font-weight:700;font-size:12px}
+.nav-i.on .k{background:var(--accent);color:#fff}
+.nav-i .t{font-weight:600;line-height:1.3}
+.nav-i .s{font-size:11px;color:var(--muted);margin-top:3px}
+.navnote{margin:14px 8px 0;font-size:11px;color:var(--muted);line-height:1.55}
+main#main{overflow:hidden;display:flex;flex-direction:column;min-width:0}
+#guide{flex:none;display:flex;align-items:center;gap:6px;padding:7px 14px;background:#f8fafc;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+#guide .gt{font-weight:700;margin-right:4px;color:var(--ink2)}
+.step{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:11.5px}
+.step .ck{width:15px;height:15px;border-radius:50%;border:1.5px solid #b9c4cf;display:grid;place-items:center;font-size:9px;color:#fff}
+.step.done{border-color:#b9dcc6;background:#f2faf5}
+.step.done .ck{background:var(--ootb);border-color:var(--ootb)}
+#screen{flex:1;overflow:auto;padding:12px 14px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.card-h h3{margin:0;font-size:13.5px}
+.chip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap;border:1px solid transparent}
+.chip.ootb{background:var(--ootb-soft);color:var(--ootb);border-color:#bfe2cc}
+.chip.partial{background:var(--partial-soft);color:var(--partial);border-color:#efd9a8}
+.chip.gap{background:var(--gap-soft);color:var(--gap);border-color:#f0c4be}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{background:#f3f6f9}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.pri:hover{background:#084e93}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btn.on{background:#0f2235;color:#fff;border-color:#0f2235}
+.btn.danger{color:var(--gap)}
+.btn:disabled{opacity:.45;cursor:default}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11.5px;text-align:left;color:var(--muted);font-weight:600;padding:7px 10px;border-bottom:1px solid var(--line);background:#fafbfc}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.45}
+.muted{color:var(--muted)}
+.req{background:#fbfcfd;border:1px dashed #cfd8e1;border-radius:8px;padding:7px 9px;font-size:11.5px;color:var(--ink2);line-height:1.5}
+input[type=text],input[type=number],select.inp{border:1px solid var(--line);border-radius:6px;padding:4px 7px;background:#fff;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid #9cc3ea;outline-offset:0}
+
+/* overview */
+.ov-hero{padding:18px 20px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.ov-hero h1{margin:0 0 6px;font-size:21px}
+.ov-hero p{margin:0;color:var(--ink2);max-width:800px;line-height:1.55}
+.kpis{display:flex;gap:10px}
+.kpi{border:1px solid var(--line);border-radius:9px;padding:8px 14px;min-width:92px;background:#fff}
+.kpi b{display:block;font-size:22px;line-height:1.1}
+.kpi span{font-size:11px;color:var(--muted)}
+
+/* workspace */
+.ws{display:grid;grid-template-columns:200px minmax(0,1fr) 336px;gap:10px;height:100%;min-height:600px}
+.tree{overflow:auto;min-height:0;display:flex;flex-direction:column}
+.sec-t{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;padding:10px 10px 5px;display:flex;gap:6px;align-items:center}
+.ti{display:flex;align-items:center;gap:6px;padding:4px 8px;margin:0 4px;border-radius:6px;cursor:pointer;font-size:12px}
+.ti:hover{background:#f3f6f9}
+.ti.on{background:var(--accent-soft);font-weight:700}
+.ti .ic{width:14px;height:10px;border-radius:2px;flex:none}
+.ti .sub{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:400}
+.center{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.view{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-height:0}
+.vh{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line2);background:#fafbfc;font-size:12px;flex-wrap:wrap}
+.vh b{font-size:12px}
+.v3{flex:1.05;min-height:240px}
+.v2{flex:1;min-height:240px}
+.gl-wrap{position:relative;flex:1;min-height:0;background:#e9edf2}
+.gl-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl-wrap canvas.ov{pointer-events:none}
+.gl-wrap .hint3{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--ink2);background:rgba(255,255,255,.85);padding:3px 7px;border-radius:5px}
+.gl-wrap .snapt{position:absolute;right:8px;bottom:6px;font-size:11px;background:#0f2235;color:#fff;padding:3px 8px;border-radius:5px;display:none}
+.svg-wrap{position:relative;flex:1;min-height:0;background:#fbfcfd}
+.svg-wrap svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.prompt{font-size:12px;padding:5px 10px;border-top:1px solid var(--line2);background:#fff;display:flex;gap:10px;align-items:center;min-height:30px}
+.prompt b{color:var(--accent)}
+.prompt .xy{margin-left:auto;font-family:Consolas,monospace;font-size:11.5px;color:var(--muted);white-space:nowrap}
+svg .grid{stroke:#e8ecf0;stroke-width:1}
+svg .grid.mj{stroke:#d6dde4}
+svg .sctn{fill:rgba(110,124,138,.16);stroke:#8794a1;stroke-width:1}
+svg .sctn.pk{fill:rgba(10,92,171,.18);stroke:var(--accent);stroke-width:2}
+svg .sctn.hv:hover{fill:rgba(10,92,171,.12);cursor:pointer}
+svg .jl{stroke:#6c7a88;stroke-width:1;stroke-dasharray:6 4}
+svg .lbl{font-size:10px;fill:#5d6b78}
+svg .oth{fill:rgba(140,150,160,.14);stroke:#a3adb7;stroke-width:1}
+svg .plate{fill:rgba(126,147,168,.28);stroke:#2d4256;stroke-width:1.6;fill-rule:evenodd}
+svg .edge{stroke:transparent;stroke-width:12;fill:none}
+svg .edge.hv:hover{stroke:rgba(10,92,171,.35)}
+svg .edge.pk{stroke:rgba(217,72,15,.45)}
+svg .pv{fill:#fff;stroke:var(--pave);stroke-width:1.8}
+svg .pv.hv{cursor:pointer}
+svg .pv.hv:hover{fill:#ffd8c2}
+svg .pv.sel{fill:var(--pave)}
+svg .pv.pend{fill:#ffb347}
+svg .pvn{font-size:9.5px;fill:var(--pave);font-weight:700}
+svg .hole{fill:#fbfcfd;stroke:#2d4256;stroke-width:1.2}
+svg .dim{stroke:#7a8794;stroke-width:1}
+svg .dimt{font-size:11px;fill:#33414e;font-weight:700}
+svg .dimt.ed{fill:var(--accent);cursor:pointer;text-decoration:underline}
+svg .pre{fill:none;stroke:var(--pave);stroke-width:1.5;stroke-dasharray:5 4}
+svg .prefill{fill:rgba(217,72,15,.12);stroke:var(--pave);stroke-width:1.5;stroke-dasharray:5 4}
+svg .ax{stroke-width:1.5}
+svg .grid,svg .jl,svg .lbl,svg .dim,svg .dimt:not(.ed),svg .pre,svg .prefill,svg .ax,svg .pvn,svg text{pointer-events:none}
+svg .dimt.ed{pointer-events:auto}
+.panel{overflow:auto;min-height:0}
+.ps{border-bottom:1px solid var(--line2)}
+.ps>.h{display:flex;align-items:center;gap:6px;padding:8px 12px;cursor:pointer;font-weight:700;font-size:12.5px;user-select:none}
+.ps>.h .n{width:18px;height:18px;border-radius:5px;background:#0f2235;color:#fff;font-size:10.5px;display:grid;place-items:center;flex:none}
+.ps>.h .car{margin-left:auto;color:var(--muted);font-size:11px}
+.ps>.b{padding:2px 12px 12px;display:none}
+.ps.open>.b{display:block}
+.row{display:flex;gap:6px;align-items:center;margin-top:6px}
+.row label{font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.row .f{flex:1;min-width:0}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px}
+.mb{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 7px;cursor:pointer;font-size:11.5px;font-weight:600;text-align:left}
+.mb:hover{border-color:#8fb7df}
+.mb.on{background:#0f2235;color:#fff;border-color:#0f2235}
+.mb .tg{margin-left:auto;font-size:9.5px;font-weight:800;padding:0 5px;border-radius:7px}
+.mb .tg.g{background:var(--gap-soft);color:var(--gap)}
+.mb .tg.o{background:var(--ootb-soft);color:var(--ootb)}
+.mb.on .tg{background:rgba(255,255,255,.18);color:#fff}
+.opt{margin-top:8px;background:#f6f9fc;border:1px solid #d6e4f2;border-radius:8px;padding:8px 10px}
+.opt .ttl{font-weight:700;font-size:12px;display:flex;align-items:center;gap:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:11.5px;margin-top:4px}
+.kv span:nth-child(odd){color:var(--muted)}
+.pvt{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}
+.pvt td,.pvt th{border-bottom:1px solid var(--line2);padding:2px 4px}
+.pvt th{color:var(--muted);font-weight:600;text-align:left}
+.pvt input{padding:1px 4px;font-size:11px}
+.pvt tr.sel td{background:#fff1e8}
+.ptypes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}
+.ptypes button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 2px;cursor:pointer;font-size:11px;font-weight:700}
+.ptypes button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ptypes svg{display:block;margin:0 auto 2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:3px 8px;cursor:pointer;font-weight:600;font-size:11.5px}
+.seg button.on{background:var(--accent);color:#fff}
+#modal-root .bk{position:fixed;inset:0;background:rgba(10,20,30,.42);display:grid;place-items:center;z-index:50;padding:16px}
+.md{background:#fff;border-radius:12px;width:min(460px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.md .mh{padding:14px 18px;border-bottom:1px solid var(--line2);font-weight:800;font-size:15px}
+.md .mb2{padding:12px 18px;line-height:1.6}
+.md .mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line2);background:#fafbfc;flex-wrap:wrap}
+#toast-root{position:fixed;top:62px;right:16px;z-index:60;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.toast{background:#0f2235;color:#fff;padding:8px 14px;border-radius:8px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:min(460px,80vw)}
+.toast.warn{background:#8a2b22}
+@media (max-width:1100px){
+  #app{grid-template-columns:1fr;grid-template-rows:54px auto 1fr}
+  nav#nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}
+  .nav-g,.navnote{display:none}.nav-i{flex:none}
+  .ws{grid-template-columns:1fr;height:auto}
+  .v3,.v2{min-height:340px}
+}
+</style>
+<style>
+/* ===== CATIA-style skin for multi-screen demo apps (header tabs · Action Bar · Prompt Bar) ===== */
+body.ck-on{--ck-line:#cdd4db;--ck-panel2:#f3f5f7;--ck-blue:#0f6db3;--ck-sel:#d6e7f6;--ck-selline:#4a8fc6;--ck-hl:#ef8a00;--ck-muted:#5f6b77;--ck-fg:#1d2730;
+  --ck-vp:linear-gradient(#c7d4e2,#f5f7f9);background:#e7ebef}
+body.ck-on #app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important;height:100vh;height:100dvh}
+body.ck-on nav#nav{display:none!important}
+body.ck-on main#main{grid-column:1/-1}
+
+/* top bar */
+body.ck-on header#top{grid-column:1/-1!important;background:#fff!important;color:var(--ck-fg)!important;border-bottom:1px solid var(--ck-line);padding:6px 12px!important;gap:12px!important;min-height:48px;flex-wrap:nowrap;min-width:0}
+body.ck-on header#top .brand{min-width:0;flex:none;max-width:300px}
+body.ck-on header#top .brand b{font-size:13.5px!important;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ck-on header#top .brand span{color:var(--ck-muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ck-on header#top .sp{display:block;flex:1}
+.ck-badge{width:28px;height:28px;border-radius:6px;background:var(--ck-blue);color:#fff;display:grid;place-items:center;flex:none}
+.ck-badge svg{width:18px;height:18px}
+body.ck-on header#top .hbtn{border:1px solid var(--ck-line)!important;color:var(--ck-fg)!important;background:#fff!important;border-radius:3px!important;padding:4px 10px!important;font-size:12px}
+body.ck-on header#top .hbtn:hover{background:var(--ck-panel2)!important}
+body.ck-on header#top select{background:#fff!important;border:1px solid var(--ck-line)!important;color:var(--ck-fg)!important;border-radius:3px!important}
+body.ck-on header#top label{color:var(--ck-muted)!important}
+.ck-tabs{grid-column:1/-1;display:flex;align-items:stretch;gap:2px;overflow-x:auto;min-width:0;background:#fff;border-bottom:1px solid var(--ck-line);padding:0 12px}
+.ck-tabs .g{align-self:center;font-size:10.5px;color:var(--ck-muted);padding:0 4px 0 10px;white-space:nowrap;border-left:1px solid var(--ck-line);margin-left:6px}
+.ck-tabs .g:first-child{border-left:0;margin-left:0;padding-left:0}
+.ck-tabs button{border:none;background:none;padding:6px 10px;font-size:12px;color:var(--ck-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ck-tabs button .k{width:18px;height:18px;border-radius:3px;background:#e8edf3;color:var(--ck-fg);display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.ck-tabs button[aria-selected="true"]{color:var(--ck-fg);font-weight:600;border-bottom-color:var(--ck-blue)}
+.ck-tabs button[aria-selected="true"] .k{background:var(--ck-blue);color:#fff}
+.ck-tabs button:hover{background:var(--ck-panel2)}
+.ck-tools{display:flex;gap:6px;align-items:center;flex:none}
+.ck-mock{font-family:"IBM Plex Mono",Consolas,monospace;font-size:10.5px;padding:2px 7px;border:1px solid var(--ck-hl);color:var(--ck-hl);border-radius:3px;white-space:nowrap;flex:none}
+
+/* guide strip */
+body.ck-on #guide{background:#fff!important;padding:5px 12px!important}
+
+/* general flattening */
+body.ck-on .card{border-radius:4px!important;box-shadow:none!important}
+body.ck-on .btn{border-radius:3px!important}
+body.ck-on .btn.on,body.ck-on .mb.on{background:var(--ck-sel)!important;color:var(--ck-fg)!important;border-color:var(--ck-selline)!important}
+body.ck-on .mb.on .tg{background:rgba(255,255,255,.7)!important}
+body.ck-on .seg button.on{background:var(--ck-blue)}
+body.ck-on #toast-root{top:auto!important;bottom:118px!important;right:auto!important;left:50%!important;transform:translateX(-50%);align-items:center!important}
+body.ck-on .toast{border-radius:3px!important}
+
+/* workspace screens → CATIA layout (edge-to-edge, tree | viewport | command panel) */
+body.ck-on #screen:has(.ws),body.ck-on #screen:has(.b-grid){padding:0!important;overflow:hidden!important}
+body.ck-on .ws,body.ck-on .b-grid{gap:0!important;height:100%!important;min-height:0!important}
+body.ck-on .ws{grid-template-columns:240px minmax(0,1fr) 340px!important}
+body.ck-on .ws>.card,body.ck-on .b-grid>.card{border-radius:0!important;border-width:0!important}
+body.ck-on .ws>.tree,body.ck-on .b-grid>.b-left{border-right:1px solid var(--ck-line)!important}
+body.ck-on .ws>.panel,body.ck-on .b-grid>.b-right{border-left:1px solid var(--ck-line)!important}
+body.ck-on .ws .center,body.ck-on .b-grid .b-center{gap:0!important;padding:0!important}
+body.ck-on .ws .view{border-radius:0!important;border-width:0 0 1px 0!important}
+body.ck-on .ws .gl-wrap,body.ck-on .b-grid .vp{background:var(--ck-vp)!important}
+body.ck-on .ws .vh,body.ck-on .b-grid .bbar{border-radius:0!important}
+body.ck-on .ws .view .prompt{display:none!important}
+body.ck-on .b-grid .b-center>.card{border-radius:0!important;border-width:0 0 1px 0!important}
+body.ck-on .b-grid .vp{border-radius:0!important;border:0!important}
+body.ck-on .b-grid .bstat{display:none!important}
+
+/* tree look */
+body.ck-on .sec-t{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;color:var(--ck-fg)!important;background:var(--ck-panel2);border-bottom:1px solid var(--ck-line);padding:6px 10px!important;font-weight:600!important}
+body.ck-on .ti{border-radius:0!important;margin:0!important;border:1px solid transparent;padding:3px 10px!important}
+body.ck-on .ti.on{background:var(--ck-sel)!important;border-color:var(--ck-selline);font-weight:400!important}
+body.ck-on .rlist>*{border-radius:0!important}
+
+/* command panel = docked dialog */
+body.ck-on .ws>.panel::before,body.ck-on .b-grid>.b-right::before{content:attr(data-ck-title);display:block;position:sticky;top:0;z-index:2;padding:6px 10px;font-weight:600;font-size:12.5px;background:var(--ck-panel2);border-bottom:1px solid var(--ck-line)}
+body.ck-on .ps>.h .n{background:var(--ck-blue)!important;border-radius:3px!important}
+
+/* action bar */
+.ck-ab{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;background:#fff;border-top:1px solid var(--ck-line);padding:4px 8px 0;min-width:0}
+.ck-ab[hidden]{display:none}
+.ck-ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ck-ab .grp{display:none;gap:2px}
+.ck-ab .grp.on{display:flex}
+.ck-ab .sep{width:1px;background:var(--ck-line);margin:4px}
+.ck-ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:80px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--ck-fg);flex:none}
+.ck-ab .ib:hover{background:var(--ck-panel2);border-color:var(--ck-line)}
+.ck-ab .ib[aria-pressed="true"]{background:var(--ck-sel);border-color:var(--ck-selline)}
+.ck-ab .ib:disabled{opacity:.4;cursor:default}
+.ck-ab .ib svg{width:26px;height:26px}
+.ck-ab .ib span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ck-ab .ib small{font-family:"IBM Plex Mono",Consolas,monospace;font-size:9px;color:var(--ck-muted);margin-top:-2px}
+.ck-ab .secs{display:flex;border-top:1px solid var(--ck-line);margin-top:1px;overflow-x:auto;max-width:100%}
+.ck-ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--ck-muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px;white-space:nowrap}
+.ck-ab .secs button[aria-selected="true"]{color:var(--ck-blue);font-weight:600;border-top-color:var(--ck-blue)}
+.ck-ab .ib:focus-visible,.ck-ab .secs button:focus-visible,.ck-tabs button:focus-visible{outline:2px solid var(--ck-selline);outline-offset:1px}
+.cs-a{color:var(--ck-blue)} .cs-o{color:var(--ck-hl)} .cs-r{color:#c8362f} .cs-g{color:#1f8a5b}
+
+/* prompt bar */
+.ck-sb{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:3px 12px;background:var(--ck-panel2);border-top:1px solid var(--ck-line);font-size:11.5px;min-width:0}
+.ck-sb .p{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-sb .p::before{content:"▸ ";color:var(--ck-blue)}
+.ck-sb .m{font-family:"IBM Plex Mono",Consolas,monospace;font-size:10.5px;padding:1px 6px;border:1px solid var(--ck-line);border-radius:2px;background:#fff;white-space:nowrap}
+.ck-sb .m.on{border-color:var(--ck-hl);color:var(--ck-hl)}
+.ck-sb .s{color:var(--ck-muted);white-space:nowrap;font-family:"IBM Plex Mono",Consolas,monospace;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.ck-flash{animation:ckfl 1.2s ease}
+@keyframes ckfl{0%,60%{box-shadow:0 0 0 2px var(--ck-hl)}100%{box-shadow:0 0 0 0 transparent}}
+
+@media (max-width:1100px){
+  body.ck-on #app{height:auto!important;min-height:100vh}
+  body.ck-on header#top{flex-wrap:wrap}
+  body.ck-on #screen:has(.ws),body.ck-on #screen:has(.b-grid){overflow:visible!important}
+  body.ck-on .ws,body.ck-on .b-grid{grid-template-columns:minmax(0,1fr)!important;height:auto!important}
+  .ck-sb .s{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ck-flash{animation:none}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><b>Plate Modeling &amp; Modify (Routing) · Interactive Demo</b><span>HWO StoryBoard Outfitting · UC-05 · OUT-107 · V4 KOR · Steel Outfitting Design</span></div>
+    <div class="sp"></div>
+    <button class="hbtn" data-act="undo" id="bUndo" title="Ctrl+Z">↶ Undo</button>
+    <button class="hbtn" data-act="redo" id="bRedo" title="Ctrl+Y">↷ Redo</button>
+    <button class="hbtn" data-act="sample">완료 시나리오 불러오기</button>
+    <button class="hbtn" data-act="reset">Demo 초기화</button>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"><div id="guide"></div><div id="screen"></div></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+"use strict";
+/* =================== utils =================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f1=n=>(Math.round(n*10)/10).toLocaleString('en-US');
+const f0=n=>Math.round(n).toLocaleString('en-US');
+const clone=o=>JSON.parse(JSON.stringify(o));
+const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],sc:(a,s)=>[a[0]*s,a[1]*s,a[2]*s],
+  dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  len:a=>Math.hypot(a[0],a[1],a[2]),nrm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];},
+  rot(v,k,t){const c=Math.cos(t),s=Math.sin(t),kv=V.cr(k,v),kd=V.dot(k,v);return[v[0]*c+kv[0]*s+k[0]*kd*(1-c),v[1]*c+kv[1]*s+k[1]*kd*(1-c),v[2]*c+kv[2]*s+k[2]*kd*(1-c)];}};
+const v2={sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sc:(a,s)=>[a[0]*s,a[1]*s],dot:(a,b)=>a[0]*b[0]+a[1]*b[1],cr:(a,b)=>a[0]*b[1]-a[1]*b[0],
+  len:a=>Math.hypot(a[0],a[1]),nrm:a=>{const l=Math.hypot(a[0],a[1])||1;return[a[0]/l,a[1]/l];}};
+
+/* =================== 2D geometry (PANE = PAVE list with bulge) =================== */
+function arcInfo(a,b,bl){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);const n=[dy/d,-dx/d];const h=bl*d/2;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const r=(d*d/4+h*h)/(2*Math.abs(h));const q=[m[0]+n[0]*h,m[1]+n[1]*h];const s=Math.sign(h);const c=[q[0]-n[0]*s*r,q[1]-n[1]*s*r];
+  return{c,r,a0:Math.atan2(a[1]-c[1],a[0]-c[0]),sw:4*Math.atan(bl)};}
+function edgePts(a,b,bl){if(!bl||Math.abs(bl)<1e-9)return[a,b];const{c,r,a0,sw}=arcInfo(a,b,bl);const n=Math.max(4,Math.ceil(Math.abs(sw)/(Math.PI/36)));const o=[];
+  for(let i=0;i<=n;i++){const t=a0+sw*i/n;o.push([c[0]+r*Math.cos(t),c[1]+r*Math.sin(t)]);}o[0]=a;o[n]=b;return o;}
+const P2=p=>[p.u,p.v];
+function tess(pts){const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];const e=edgePts(P2(a),P2(b),a.b||0);for(let k=0;k<e.length-1;k++)o.push(e[k]);}return o;}
+function edgePoly(pts,i){const a=pts[i],b=pts[(i+1)%pts.length];return edgePts(P2(a),P2(b),a.b||0);}
+function area2(t){let s=0;for(let i=0;i<t.length;i++){const a=t[i],b=t[(i+1)%t.length];s+=a[0]*b[1]-b[0]*a[1];}return s/2;}
+function perim(t){let s=0;for(let i=0;i<t.length;i++)s+=v2.len(v2.sub(t[(i+1)%t.length],t[i]));return s;}
+function pip(t,p){let c=false;for(let i=0,j=t.length-1;i<t.length;j=i++){const a=t[i],b=t[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;}
+function segX(p1,p2,p3,p4){const d1=v2.sub(p2,p1),d2=v2.sub(p4,p3),den=v2.cr(d1,d2);if(Math.abs(den)<1e-12)return false;const w=v2.sub(p3,p1);const t=v2.cr(w,d2)/den,s=v2.cr(w,d1)/den;return t>1e-7&&t<1-1e-7&&s>1e-7&&s<1-1e-7;}
+function selfX(t){const n=t.length;for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;if(segX(t[i],t[(i+1)%n],t[j],t[(j+1)%n]))return true;}return false;}
+function lineInt(p1,d1,p2,d2){const den=v2.cr(d1,d2);if(Math.abs(den)<1e-9)return null;const t=v2.cr(v2.sub(p2,p1),d2)/den;return v2.add(p1,v2.sc(d1,t));}
+function bbox2(t){let a=[1e9,1e9,-1e9,-1e9];t.forEach(p=>{a[0]=Math.min(a[0],p[0]);a[1]=Math.min(a[1],p[1]);a[2]=Math.max(a[2],p[0]);a[3]=Math.max(a[3],p[1]);});return a;}
+function ensureCCW(pts){if(area2(tess(pts))>=0)return pts;const n=pts.length;const o=[];for(let k=0;k<n;k++){const j=n-1-k;o.push({u:pts[j].u,v:pts[j].v,b:-(pts[(j-1+n)%n].b||0)});}return o;}
+function holeTess(h){const o=[];if(h.type==='round'){const r=h.d/2;for(let i=0;i<48;i++){const a=i/48*Math.PI*2;o.push([h.u+r*Math.cos(a),h.v+r*Math.sin(a)]);}return o;}
+  const w=h.w/2,hh=h.h/2,r=Math.min(h.r||0,w,hh);const cs=[[w-r,hh-r,0],[-w+r,hh-r,Math.PI/2],[-w+r,-hh+r,Math.PI],[w-r,-hh+r,Math.PI*1.5]];
+  cs.forEach(([cx,cy,a0])=>{for(let i=0;i<=8;i++){const a=a0+i/8*Math.PI/2;o.push([h.u+cx+r*Math.cos(a),h.v+cy+r*Math.sin(a)]);}});return o;}
+function holeArea(h){return Math.abs(area2(holeTess(h)));}
+function rectPts(W,H){return[{u:0,v:0,b:0},{u:W,v:0,b:0},{u:W,v:H,b:0},{u:0,v:H,b:0}];}
+function validatePlate(pl){
+  const n=pl.pts.length;if(n<3)return'PANE은 최소 3개의 PAVE가 필요합니다';
+  for(const p of pl.pts)if(!isFinite(p.u)||!isFinite(p.v)||!isFinite(p.b||0))return'좌표 계산 오류';
+  const t=tess(pl.pts);const a=area2(t);if(Math.abs(a)<10)return'면적이 0에 가까운 PANE이 생성됩니다';
+  if(selfX(t))return'외곽선이 자기 교차합니다 (PAVE 순서 / 위치 확인)';
+  for(const h of pl.holes){const ht=holeTess(h);if(!ht.every(p=>pip(t,p)))return'Hole이 PANE 외곽 밖으로 벗어납니다';
+    const tb=t;for(let i=0;i<ht.length;i++)for(let j=0;j<tb.length;j++)if(segX(ht[i],ht[(i+1)%ht.length],tb[j],tb[(j+1)%tb.length]))return'Hole이 PANE 외곽과 겹칩니다';}
+  return null;}
+
+/* --- Modify kernels (pure, throw message on invalid input) --- */
+function adj(pts,i){const n=pts.length;return{n,pp:pts[(i-1+n)%n],p:pts[i],pn:pts[(i+1)%n],ip:(i-1+n)%n};}
+function filletAt(pts,i,R){const{pp,p,pn,n}=adj(pts,i);if(pp.b||p.b)throw'Arc 모서리에 접한 PAVE는 Fillet할 수 없습니다';
+  const e1=v2.sub(P2(p),P2(pp)),e2=v2.sub(P2(pn),P2(p));const u1=v2.nrm(e1),u2=v2.nrm(e2);const dl=Math.acos(clamp(v2.dot(u1,u2),-1,1));
+  if(dl<1e-3)throw'직선 위의 PAVE입니다 (꺾이는 PAVE 선택)';if(!(R>0))throw'Radius는 0보다 커야 합니다';
+  const t=R*Math.tan(dl/2);if(t>=v2.len(e1)-.05||t>=v2.len(e2)-.05)throw`Radius ${R}가 너무 큽니다 (최대 약 R${Math.floor(Math.min(v2.len(e1),v2.len(e2))/Math.tan(dl/2))})`;
+  const a=v2.sub(P2(p),v2.sc(u1,t)),b=v2.add(P2(p),v2.sc(u2,t));const bl=Math.sign(v2.cr(e1,e2))*Math.tan(dl/4);
+  const o=pts.slice();o.splice(i,1,{u:a[0],v:a[1],b:bl},{u:b[0],v:b[1],b:0});void n;return o;}
+function snipAt(pts,i,A,B){const{pp,p,pn}=adj(pts,i);if(pp.b||p.b)throw'Arc 모서리에 접한 PAVE는 Snip할 수 없습니다';if(!(A>0&&B>0))throw'Value A / B는 0보다 커야 합니다';
+  const e1=v2.sub(P2(p),P2(pp)),e2=v2.sub(P2(pn),P2(p));if(A>=v2.len(e1)-.05||B>=v2.len(e2)-.05)throw`Snip 값이 인접 Line보다 깁니다 (A ${A} / B ${B})`;
+  const a=v2.sub(P2(p),v2.sc(v2.nrm(e1),A)),b=v2.add(P2(p),v2.sc(v2.nrm(e2),B));const o=pts.slice();o.splice(i,1,{u:a[0],v:a[1],b:0},{u:b[0],v:b[1],b:0});return o;}
+function offsetLine(pts,i,d){const n=pts.length;if(pts[i].b)throw'Arc 모서리는 Offset Line 대상이 아닙니다 (직선 Line 선택)';
+  const P=P2(pts[i]),Q=P2(pts[(i+1)%n]);const dir=v2.sub(Q,P);const nn=v2.nrm([dir[1],-dir[0]]);const P1=v2.add(P,v2.sc(nn,d)),Q1=v2.add(Q,v2.sc(nn,d));
+  const ip=(i-1+n)%n,i2=(i+1)%n,i3=(i+2)%n;let np=P1,nq=Q1;
+  if(!pts[ip].b){const r=lineInt(P2(pts[ip]),v2.sub(P,P2(pts[ip])),P1,dir);if(r)np=r;}
+  if(!pts[i2].b){const r=lineInt(Q,v2.sub(P2(pts[i3]),Q),P1,dir);if(r)nq=r;}
+  const o=clone(pts);o[i].u=np[0];o[i].v=np[1];o[i2].u=nq[0];o[i2].v=nq[1];return o;}
+function offsetAll(pts,d){const n=pts.length;const L=pts.map((p,i)=>{const P=P2(p),Q=P2(pts[(i+1)%n]);const dir=v2.sub(Q,P);const nn=v2.nrm([dir[1],-dir[0]]);return{p:v2.add(P,v2.sc(nn,d)),d:dir,nn};});
+  return pts.map((p,k)=>{const a=L[(k-1+n)%n],b=L[k];const r=lineInt(a.p,a.d,b.p,b.d);const q=r||v2.add(P2(p),v2.sc(b.nn,d));return{u:q[0],v:q[1],b:p.b||0};});}
+function addPave(pts,i,pt){const n=pts.length;if(pts[i].b)throw'Arc 모서리에는 PAVE를 추가할 수 없습니다';const A=P2(pts[i]),B=P2(pts[(i+1)%n]);const d=v2.sub(B,A);
+  const t=v2.dot(v2.sub(pt,A),d)/v2.dot(d,d);if(t<.02||t>.98)throw'모서리 끝점(PAVE)에 너무 가깝습니다';const q=v2.add(A,v2.sc(d,t));const o=pts.slice();o.splice(i+1,0,{u:q[0],v:q[1],b:0});return o;}
+function delPave(pts,i){const n=pts.length;if(n<=3)throw'PANE은 최소 3개의 PAVE가 필요합니다';const o=clone(pts);o[(i-1+n)%n].b=0;o.splice(i,1);return o;}
+function mergePaves(pts){let o=clone(pts),cnt=0,ch=true;while(ch&&o.length>3){ch=false;const n=o.length;
+  for(let k=0;k<n;k++){const a=o[k],b=o[(k+1)%n];if(v2.len(v2.sub(P2(a),P2(b)))<.5){a.b=b.b||0;o.splice((k+1)%n,1);cnt++;ch=true;break;}
+    const pp=o[(k-1+n)%n];if(!pp.b&&!a.b){const e1=v2.nrm(v2.sub(P2(a),P2(pp))),e2=v2.nrm(v2.sub(P2(b),P2(a)));if(Math.abs(v2.cr(e1,e2))<1e-4&&v2.dot(e1,e2)>0){o.splice(k,1);cnt++;ch=true;break;}}}}
+  return{pts:o,cnt};}
+function lineToArcR(pts,i,R,out){if(pts[i].b)throw'이미 Arc인 모서리입니다';const L=v2.len(v2.sub(P2(pts[(i+1)%pts.length]),P2(pts[i])));
+  if(!(R>0))throw'참조 ARC가 없습니다';if(R<L/2-1e-6)throw`참조 ARC R${f1(R)}가 Line 길이의 1/2(${f1(L/2)})보다 작아 Arc로 바꿀 수 없습니다`;
+  const ph=2*Math.asin(clamp(L/(2*R),-1,1));const o=clone(pts);o[i].b=Math.tan(ph/4)*(out?1:-1);return o;}
+function lineToArcS(pts,i,s){if(pts[i].b)throw'이미 Arc인 모서리입니다';const L=v2.len(v2.sub(P2(pts[(i+1)%pts.length]),P2(pts[i])));if(!s)throw'Offset 값을 입력하세요';
+  const b=2*s/L;if(Math.abs(b)>1)throw`Offset ${s}가 Line 길이의 1/2(${f1(L/2)})을 넘습니다`;const o=clone(pts);o[i].b=b;return o;}
+function clipHalf(pts,nn,c){ // keep n·p - c >= 0 ; arcs kept if fully inside
+  const f=p=>nn[0]*p[0]+nn[1]*p[1]-c;const L=[];const n=pts.length;
+  for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];if(a.b){const e=edgePts(P2(a),P2(b),a.b);if(e.every(p=>f(p)>=-1e-6)){L.push({u:a.u,v:a.v,b:a.b});continue;}for(let k=0;k<e.length-1;k++)L.push({u:e[k][0],v:e[k][1],b:0});}else L.push({u:a.u,v:a.v,b:0});}
+  const o=[];for(let i=0;i<L.length;i++){const P=L[i],Q=L[(i+1)%L.length];const fp=f(P2(P)),fq=f(P2(Q));const iP=fp>=-1e-9,iQ=fq>=-1e-9;
+    if(iP)o.push({u:P.u,v:P.v,b:iQ?P.b:0});if(iP!==iQ&&!(Math.abs(fp)<1e-9||Math.abs(fq)<1e-9)){const t=fp/(fp-fq);o.push({u:P.u+(Q.u-P.u)*t,v:P.v+(Q.v-P.v)*t,b:0});}}
+  const r=[];o.forEach(p=>{const q=r[r.length-1];if(!q||Math.hypot(q.u-p.u,q.v-p.v)>.01)r.push(p);else q.b=p.b||q.b;});
+  if(r.length>1&&Math.hypot(r[0].u-r[r.length-1].u,r[0].v-r[r.length-1].v)<.01)r.pop();return r.length>=3?r:null;}
+
+/* =================== model: frame (OUT-103 Pump Seat) =================== */
+const SPECS={'3T.SS400':3,'6T.SS400':6,'8T.SS400':8,'10T.SS400':10,'12T.SS400':12,'15T.AH36':15,'6T.SUS316L':6};
+const specLabel=s=>`${s}(${(SPECS[s]||0).toFixed(2)}mm)`;
+const MEMBERS=(()=>{const m=[];
+  const beam=(id,nm,x0,z0,x1,z1)=>{const hx=x0===x1?50:0,hz=z0===z1?50:0;m.push({id,name:nm,prof:'T 150×100×9/12',kind:'beam',box:[Math.min(x0,x1)-hx,450,Math.min(z0,z1)-hz,Math.max(x0,x1)+hx,600,Math.max(z0,z1)+hz],line:[[x0,600,z0],[x1,600,z1]]});};
+  beam('SCTN-1','Long. Girder (P)',0,0,4500,0);beam('SCTN-2','Long. Girder (S)',0,-2000,4500,-2000);
+  beam('SCTN-3','Trans. Beam Aft',0,0,0,-2000);beam('SCTN-4','Trans. Beam Fwd',4500,0,4500,-2000);
+  beam('SCTN-5','Trans. Beam #1',1500,0,1500,-2000);beam('SCTN-6','Trans. Beam #2',3000,0,3000,-2000);
+  [[0,0],[2250,0],[4500,0],[0,-2000],[2250,-2000],[4500,-2000]].forEach(([x,z],i)=>m.push({id:'SCTN-L'+(i+1),name:'Leg L'+(i+1),prof:'H 150×150×7/10',kind:'leg',box:[x-75,0,z-75,x+75,450,z+75],line:[[x,0,z],[x,450,z]]}));
+  return m;})();
+const PLANES=[
+  {id:'TOS',name:'TOS EL+600 (Seat 상면)',O:[0,600,0],U:[1,0,0],V:[0,0,-1]},
+  {id:'UND',name:'Girder 하면 EL+450',O:[0,450,0],U:[1,0,0],V:[0,0,-1]},
+  {id:'LZ0',name:'Long. Plane Z=0 (브래킷)',O:[0,0,0],U:[1,0,0],V:[0,1,0]},
+  {id:'TX0',name:'Trans. Plane X=0 (브래킷)',O:[0,0,0],U:[0,0,-1],V:[0,1,0]}];
+PLANES.forEach(p=>p.W=V.cr(p.U,p.V));
+const planeFrame=id=>{const p=PLANES.find(x=>x.id===id)||PLANES[0];return{O:p.O.slice(),U:p.U.slice(),V:p.V.slice(),W:p.W.slice()};};
+const L2W=(f,u,v,w)=>[f.O[0]+u*f.U[0]+v*f.V[0]+w*f.W[0],f.O[1]+u*f.U[1]+v*f.V[1]+w*f.W[1],f.O[2]+u*f.U[2]+v*f.V[2]+w*f.W[2]];
+const W2L=(f,p)=>{const d=V.sub(p,f.O);return[V.dot(d,f.U),V.dot(d,f.V),V.dot(d,f.W)];};
+const wOff=(dir,t)=>dir==='B'?[-t,0]:dir==='C'?[-t/2,t/2]:[0,t];
+const SNAPS=(()=>{const s=[];MEMBERS.forEach(m=>{const b=m.box;[[b[0],b[3]],[b[1],b[4]],[b[2],b[5]]].reduce((acc,r)=>acc.flatMap(a=>r.map(v=>a.concat([v]))),[[]]).forEach(p=>s.push({p,l:m.id+' corner'}));m.line.forEach((p,i)=>s.push({p,l:m.id+(i?' end':' start')}));});return s;})();
+
+/* =================== parametric types =================== */
+const PTYPES={
+  D1:{name:'D1 Rectangle',desc:'사각 (모서리 R)',p:[['W',800],['H',500],['R',50]]},
+  D2:{name:'D2 Bracket',desc:'삼각 브래킷 (Toe C)',p:[['A',300],['B',300],['C',25]]},
+  D3:{name:'D3 Trapezoid',desc:'사다리꼴',p:[['W1',600],['W2',300],['H',300]]},
+  D4:{name:'D4 Knee',desc:'L형 Knee',p:[['W',400],['H',400],['w',150],['h',150]]}};
+function genParam(t,p){const pos=(...k)=>k.forEach(x=>{if(!(p[x]>0))throw`${x} 값은 0보다 커야 합니다`;});
+  if(t==='D1'){pos('W','H');let o=rectPts(p.W,p.H);if(p.R>0){if(p.R*2>=Math.min(p.W,p.H))throw'R이 너무 큽니다 (R < min(W,H)/2)';for(let i=3;i>=0;i--)o=filletAt(o,i,p.R);}return o;}
+  if(t==='D2'){pos('A','B');if(!(p.C>=0)||p.C>=Math.min(p.A,p.B)/2)throw'Toe C는 0 이상, min(A,B)/2 미만이어야 합니다';
+    return p.C>0?[{u:0,v:0,b:0},{u:p.A,v:0,b:0},{u:p.A,v:p.C,b:0},{u:p.C,v:p.B,b:0},{u:0,v:p.B,b:0}]:[{u:0,v:0,b:0},{u:p.A,v:0,b:0},{u:0,v:p.B,b:0}];}
+  if(t==='D3'){pos('W1','W2','H');if(p.W2>=p.W1)throw'W2는 W1보다 작아야 합니다';return[{u:0,v:0,b:0},{u:p.W1,v:0,b:0},{u:(p.W1+p.W2)/2,v:p.H,b:0},{u:(p.W1-p.W2)/2,v:p.H,b:0}];}
+  if(t==='D4'){pos('W','H','w','h');if(p.w>=p.W||p.h>=p.H)throw'w < W, h < H 이어야 합니다';return[{u:0,v:0,b:0},{u:p.W,v:0,b:0},{u:p.W,v:p.h,b:0},{u:p.w,v:p.h,b:0},{u:p.w,v:p.H,b:0},{u:0,v:p.H,b:0}];}
+  throw'알 수 없는 타입';}
+function regen(pl){if(!pl.assoc||!pl.src)return;if(pl.src.kind==='sketch')pl.pts=rectPts(pl.src.W,pl.src.H);else if(pl.src.kind==='param')pl.pts=genParam(pl.src.type,pl.src.p);}
+
+/* =================== state, undo =================== */
+const LS='hwo_plate_demo_v1';
+let S;
+function blank(){return{v:1,plates:[],seq:1,done:{},scr:'O'};}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.v===1)return s;}catch(e){}return null;}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+S=load()||blank();
+const U={act:null,sel:new Set(),pave:null,cmd:null,c1:[],pend:[],split:[],sctnSel:[],hover:null,cur:null,
+  p:{spec:'12T.SS400',dir:'A',plane:'TOS',valA:1000,valB:600,rad:0,snipA:50,snipB:50,filR:50,offD:50,offAll:false,arcRef:'',arcOut:true,arcS:50,
+     splitMode:'pt',splitSctn:'SCTN-5',splitCl:0,sctnCl:0,holeType:'round',holeD:26,holeW:400,holeH:200,holeR:50,ptype:'D2',
+     pv:{D1:{W:800,H:500,R:50},D2:{A:300,B:300,C:25},D3:{W1:600,W2:300,H:300},D4:{W:400,H:400,w:150,h:150}},
+     skW:4500,skH:2000,mU:0,mV:0,mW:0,rotAx:'W',rotDeg:90,ref:'origin',snap:true,route:true,grid:10,mdu:0,mdv:0},
+  open:{s1:true,s2:false,s3:false,s4:true,s5:true,s6:false,s7:false,s8:false,s9:true}};
+const undo=[],redo=[];
+const plById=id=>S.plates.find(p=>p.id===id);
+const act=()=>plById(U.act);
+function nextName(){return'PS-PL-'+String(S.seq++).padStart(3,'0');}
+function mark(k){if(!S.done[k]){S.done[k]=true;save();renderGuide();}}
+function toast(m,w){const R=$('#toast-root');while(R.children.length>=3)R.firstChild.remove();const t=document.createElement('div');t.className='toast'+(w?' warn':'');t.textContent=m;$('#toast-root').appendChild(t);setTimeout(()=>t.remove(),w?4200:2600);}
+function updUndoBtns(){const a=$('#bUndo'),b=$('#bRedo');if(a)a.disabled=!undo.length;if(b)b.disabled=!redo.length;}
+/* op: snapshot → run → validate → commit or cancel(Undo) */
+function op(label,fn,opts){
+  const snap=clone(S.plates),seq=S.seq;
+  let touched;
+  try{touched=fn();}catch(e){S.plates=snap;S.seq=seq;exc(typeof e==='string'?e:(e.message||String(e)));return false;}
+  const ids=touched===undefined?S.plates.map(p=>p.id):[].concat(touched||[]);
+  for(const id of ids){const pl=plById(id);if(!pl)continue;const err=validatePlate(pl);if(err){S.plates=snap;S.seq=seq;exc(err+` — [${label}]`);return false;}}
+  undo.push({plates:snap,seq,label});if(undo.length>60)undo.shift();redo.length=0;save();refreshAll();if(!(opts&&opts.quiet))toast(label);return true;}
+function exc(msg){toast('⚠ '+msg+' → 작업 취소(Undo)',true);setPrompt(`<span style="color:var(--gap)"><b style="color:var(--gap)">Alt/Exception</b> · ${esc(msg)} — 시스템이 메시지를 표시하고 작업을 취소(Undo)했습니다.</span>`);refreshAll();}
+function doUndo(){const u=undo.pop();if(!u)return;redo.push({plates:clone(S.plates),seq:S.seq,label:u.label});S.plates=u.plates;S.seq=u.seq;fixSel();save();refreshAll();toast('Undo: '+u.label);}
+function doRedo(){const r=redo.pop();if(!r)return;undo.push({plates:clone(S.plates),seq:S.seq,label:r.label});S.plates=r.plates;S.seq=r.seq;fixSel();save();refreshAll();toast('Redo: '+r.label);}
+function fixSel(){[...U.sel].forEach(id=>{if(!plById(id))U.sel.delete(id);});if(!plById(U.act))U.act=[...U.sel][0]||null;const a=act();if(!a||U.pave>=a.pts.length)U.pave=null;}
+function deassoc(pl){if(pl.assoc){pl.assoc=false;setTimeout(()=>toast(`${pl.name}: ${pl.src.kind==='sketch'?'Sketch':'Parametric'} 연동 해제 — PAVE 편집 결과 우선 (Issue)`),300);}}
+function newPlate(o){const pl=Object.assign({id:'pl'+Date.now().toString(36)+Math.floor(Math.random()*1e4),name:nextName(),spec:U.p.spec,dir:U.p.dir,frame:planeFrame(U.p.plane),holes:[],assoc:false,src:{kind:'free'}},o);
+  pl.pts=ensureCCW(pl.pts);S.plates.push(pl);return pl;}
+function selectPlate(id,add){if(!id){if(!add){U.sel.clear();U.act=null;}}else if(add){U.sel.has(id)?U.sel.delete(id):U.sel.add(id);U.act=U.sel.has(id)?id:[...U.sel][0]||null;}else{U.sel=new Set([id]);U.act=id;}
+  U.pave=null;U.pend=[];U.split=[];D2.fit(false);refreshAll();}
+
+/* =================== 3D engine (WebGL, offline) =================== */
+const M4={persp(f,a,n,fa){const t=1/Math.tan(f/2),nf=1/(n-fa);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)*nf,-1,0,0,2*fa*n*nf,0]);},
+  look(e,c,u){const z=V.nrm(V.sub(e,c)),x=V.nrm(V.cr(u,z)),y=V.cr(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]);},
+  mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}};
+const G=(()=>{
+  const E={ok:false,onPick:null,onGizmo:null,gizmoFn:null,labelsFn:null,onSnapText:null};
+  let cv,ov,ox,gl,pr,dirty=true,VPm=null,eyeW=null;
+  let cam={yaw:-.78,pitch:.52,dist:7.4,tx:2.25,ty:.25,tz:-1.0};
+  const DEF=Object.assign({},cam);
+  let statics=[],pmesh=new Map(),pickArr=[],sel=new Set(),hov=-1,gz=null;
+  const VS='attribute vec3 aP;attribute vec3 aN;attribute vec2 aU;uniform mat4 uVP;varying vec3 vN;varying vec2 vU;void main(){vN=aN;vU=aU;gl_Position=uVP*vec4(aP,1.0);}';
+  const FS='precision mediump float;uniform sampler2D uM;uniform float uUseM;uniform float uFlat;uniform vec3 uC;varying vec3 vN;varying vec2 vU;'+
+    'void main(){if(uUseM>0.5&&texture2D(uM,vU).a<0.5)discard;if(uFlat>0.5){gl_FragColor=vec4(uC,1.0);return;}vec3 n=normalize(vN);'+
+    'float d=abs(dot(n,normalize(vec3(0.35,0.85,0.4))));float d2=abs(dot(n,normalize(vec3(-0.6,0.3,-0.5))));gl_FragColor=vec4(uC*(0.42+0.48*d+0.18*d2),1.0);}';
+  function mk(){const p=gl.createProgram();[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]].forEach(([t,s])=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);});
+    gl.bindAttribLocation(p,0,'aP');gl.bindAttribLocation(p,1,'aN');gl.bindAttribLocation(p,2,'aU');gl.linkProgram(p);const u={};['uVP','uM','uUseM','uFlat','uC'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return{h:p,u};}
+  const buf=a=>{if(!a.length)return null;const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,n:a.length/8};};
+  const del=m=>{if(!m)return;['tri','face','lines'].forEach(k=>{if(m[k])gl.deleteBuffer(m[k].b);});if(m.tex)gl.deleteTexture(m.tex);};
+  const pushV=(a,p,n,uv)=>a.push(p[0]/1000,p[1]/1000,p[2]/1000,n[0],n[1],n[2],uv?uv[0]:.5,uv?uv[1]:.5);
+  function quad(a,p0,p1,p2,p3,n,uvs){[[p0,0],[p1,1],[p2,2],[p0,0],[p2,2],[p3,3]].forEach(([p,i])=>pushV(a,p,n,uvs&&uvs[i]));}
+  function boxMesh(b,col,pick){const[x0,y0,z0,x1,y1,z1]=b,t=[],l=[];const C=(i)=>[i&1?x1:x0,i&2?y1:y0,i&4?z1:z0];
+    [[0,2,6,4,[-1,0,0]],[1,3,7,5,[1,0,0]],[0,1,5,4,[0,-1,0]],[2,3,7,6,[0,1,0]],[0,1,3,2,[0,0,-1]],[4,5,7,6,[0,0,1]]].forEach(f=>quad(t,C(f[0]),C(f[1]),C(f[2]),C(f[3]),f[4]));
+    [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{pushV(l,C(i),[0,1,0]);pushV(l,C(j),[0,1,0]);});
+    return{tri:buf(t),lines:buf(l),col,pick};}
+  function plateMesh(pl){
+    const t=SPECS[pl.spec]||10,[w0,w1]=wOff(pl.dir,t),f=pl.frame;const out=tess(pl.pts),holes=pl.holes.map(holeTess);
+    let[umin,vmin,umax,vmax]=bbox2(out);umin-=2;vmin-=2;umax+=2;vmax+=2;const du=umax-umin,dv=vmax-vmin;
+    const sc=1024/Math.max(du,dv),cw=Math.max(8,Math.ceil(du*sc)),ch=Math.max(8,Math.ceil(dv*sc));
+    const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();
+    [out,...holes].forEach(lp=>{lp.forEach((p,i)=>{const X=(p[0]-umin)*sc,Y=(p[1]-vmin)*sc;i?x.lineTo(X,Y):x.moveTo(X,Y);});x.closePath();});x.fill('evenodd');
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    const W=(u,v,w)=>L2W(f,u,v,w),fa=[],wa=[],la=[];
+    [w0,w1].forEach(w=>{const uv=(u,v)=>[(u-umin)/du,(v-vmin)/dv];quad(fa,W(umin,vmin,w),W(umax,vmin,w),W(umax,vmax,w),W(umin,vmax,w),f.W,[uv(umin,vmin),uv(umax,vmin),uv(umax,vmax),uv(umin,vmax)]);});
+    [out,...holes].forEach(lp=>{for(let k=0;k<lp.length;k++){const a=lp[k],b=lp[(k+1)%lp.length];const d=v2.nrm(v2.sub(b,a));const nn=V.add(V.sc(f.U,d[1]),V.sc(f.V,-d[0]));
+      quad(wa,W(a[0],a[1],w0),W(b[0],b[1],w0),W(b[0],b[1],w1),W(a[0],a[1],w1),nn);[w0,w1].forEach(w=>{pushV(la,W(a[0],a[1],w),[0,1,0]);pushV(la,W(b[0],b[1],w),[0,1,0]);});}});
+    pl.pts.forEach(p=>{pushV(la,W(p.u,p.v,w0),[0,1,0]);pushV(la,W(p.u,p.v,w1),[0,1,0]);});
+    return{tri:buf(wa),face:buf(fa),tex,lines:buf(la),col:pl.spec.includes('SUS')?[.78,.8,.82]:[.70,.75,.80],pick:{k:'p',id:pl.id}};}
+  function buildStatics(){statics.forEach(del);statics=[];
+    const dt=[],dl=[];quad(dt,[-1500,-2,-3800],[6000,-2,-3800],[6000,-2,1800],[-1500,-2,1800],[0,1,0]);
+    for(let x=-1500;x<=6000;x+=500){pushV(dl,[x,-1,-3800],[0,1,0]);pushV(dl,[x,-1,1800],[0,1,0]);}for(let z=-3800;z<=1800;z+=500){pushV(dl,[-1500,-1,z],[0,1,0]);pushV(dl,[6000,-1,z],[0,1,0]);}
+    statics.push({tri:buf(dt),lines:buf(dl),col:[.87,.89,.91],lineCol:[.78,.81,.84],pick:null});
+    MEMBERS.forEach(m=>statics.push(boxMesh(m.box,m.kind==='leg'?[.47,.53,.6]:[.55,.6,.66],{k:'m',id:m.id})));}
+  const keyOf=pl=>JSON.stringify([pl.pts,pl.holes,pl.spec,pl.dir,pl.frame]);
+  E.sync=plates=>{if(!E.ok)return;const seen=new Set();plates.forEach(pl=>{seen.add(pl.id);const k=keyOf(pl);const m=pmesh.get(pl.id);if(m&&m.key===k)return;del(m);const nm=plateMesh(pl);nm.key=k;pmesh.set(pl.id,nm);});
+    [...pmesh.keys()].forEach(id=>{if(!seen.has(id)){del(pmesh.get(id));pmesh.delete(id);}});dirty=true;};
+  const eyeOf=c=>{const cp=Math.cos(c.pitch);return[c.tx+c.dist*cp*Math.sin(c.yaw),c.ty+c.dist*Math.sin(c.pitch),c.tz+c.dist*cp*Math.cos(c.yaw)];};
+  function attribs(){gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,32,12);gl.vertexAttribPointer(2,2,gl.FLOAT,false,32,24);}
+  function all(){return statics.concat([...pmesh.values()]);}
+  function draw(pick,w,h){
+    const e=eyeOf(cam);eyeW=e;const VP=M4.mul(M4.persp(.8,w/h,.05,200),M4.look(e,[cam.tx,cam.ty,cam.tz],[0,1,0]));if(!pick)VPm=VP;
+    gl.useProgram(pr.h);gl.uniformMatrix4fv(pr.u.uVP,false,VP);[0,1,2].forEach(i=>gl.enableVertexAttribArray(i));gl.activeTexture(gl.TEXTURE0);gl.uniform1i(pr.u.uM,0);
+    gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
+    pickArr=[];const ms=all();
+    ms.forEach(m=>{let col=m.col;const key=m.pick?m.pick.k+':'+m.pick.id:null;
+      if(pick){if(!m.pick){col=[0,0,0];}else{pickArr.push(m.pick);const id=pickArr.length;col=[(id&255)/255,((id>>8)&255)/255,0];}gl.uniform1f(pr.u.uFlat,1);}
+      else{gl.uniform1f(pr.u.uFlat,0);if(key&&sel.has(key))col=[.25,.55,.95];else if(key&&hov>=0&&pickArr2[hov]&&pickArr2[hov].k+':'+pickArr2[hov].id===key)col=[col[0]*.85+.13,col[1]*.85+.11,col[2]*.85+.02];}
+      gl.uniform3fv(pr.u.uC,col);
+      if(m.tri){gl.bindBuffer(gl.ARRAY_BUFFER,m.tri.b);attribs();gl.uniform1f(pr.u.uUseM,0);gl.drawArrays(gl.TRIANGLES,0,m.tri.n);}
+      if(m.face){gl.bindBuffer(gl.ARRAY_BUFFER,m.face.b);attribs();gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.uniform1f(pr.u.uUseM,1);gl.drawArrays(gl.TRIANGLES,0,m.face.n);gl.uniform1f(pr.u.uUseM,0);}});
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    if(!pick){gl.uniform1f(pr.u.uFlat,1);ms.forEach(m=>{if(!m.lines)return;const key=m.pick?m.pick.k+':'+m.pick.id:null;gl.uniform3fv(pr.u.uC,m.lineCol||(key&&sel.has(key)?[.04,.25,.55]:[.16,.22,.28]));gl.bindBuffer(gl.ARRAY_BUFFER,m.lines.b);attribs();gl.drawArrays(gl.LINES,0,m.lines.n);});}
+  }
+  let pickArr2=[];
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;ov.width=w;ov.height=h;}}
+  let pfb=null;
+  function pickAt(x,y){if(!cv.clientWidth)return null;resize();const w=cv.width,h=cv.height;
+    if(!pfb||pfb.w!==w||pfb.h!==h){if(pfb){gl.deleteFramebuffer(pfb.fb);gl.deleteTexture(pfb.tx);gl.deleteRenderbuffer(pfb.rb);}const fb=gl.createFramebuffer(),tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      const rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);pfb={fb,tx,rb,w,h};}
+    gl.bindFramebuffer(gl.FRAMEBUFFER,pfb.fb);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);draw(true,w,h);
+    const px=new Uint8Array(4);const dpr=w/cv.clientWidth;gl.readPixels(clamp(Math.floor(x*dpr),0,w-1),clamp(Math.floor(h-y*dpr-1),0,h-1),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    pickArr2=pickArr.slice();dirty=true;const id=px[0]+px[1]*256;return id>0?pickArr[id-1]:null;}
+  E.project=pmm=>{if(!VPm)return null;const p=[pmm[0]/1000,pmm[1]/1000,pmm[2]/1000];const m=VPm;const x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<=0)return null;return[(x/w*.5+.5)*cv.clientWidth,(1-(y/w*.5+.5))*cv.clientHeight];};
+  function overlay(){const dpr=cv.width/(cv.clientWidth||1);ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,ov.width,ov.height);ox.setTransform(dpr,0,0,dpr,0,0);gz=null;
+    const labs=E.labelsFn?E.labelsFn():[];ox.font='bold 11px Segoe UI,Malgun Gothic,sans-serif';
+    labs.forEach(l=>{const s=E.project(l.p);if(!s)return;const w=ox.measureText(l.t).width+10;ox.fillStyle=l.c||'#0a5cab';ox.fillRect(s[0]-w/2,s[1]-9,w,18);ox.fillStyle='#fff';ox.fillText(l.t,s[0]-w/2+5,s[1]+4);});
+    const g=E.gizmoFn?E.gizmoFn():null;if(!g)return;const P=E.project(g.P);if(!P)return;const Lmm=cam.dist*1000*.17;const cols=['#d93a2b','#2b9a3f','#2463d1'],nm=['U','V','W'];const tips=[];
+    g.ax.forEach((a,i)=>{const T=E.project(V.add(g.P,V.sc(a,Lmm)));if(!T)return;tips.push({i,P,T});ox.strokeStyle=cols[i];ox.lineWidth=3;ox.beginPath();ox.moveTo(P[0],P[1]);ox.lineTo(T[0],T[1]);ox.stroke();
+      ox.fillStyle=cols[i];ox.beginPath();ox.arc(T[0],T[1],10,0,7);ox.fill();ox.fillStyle='#fff';ox.font='bold 11px Segoe UI';ox.fillText(nm[i],T[0]-4,T[1]+4);});
+    ox.fillStyle='#111';ox.fillRect(P[0]-6,P[1]-6,12,12);ox.fillStyle='#fff';ox.font='bold 9px Segoe UI';ox.fillText('P',P[0]-3,P[1]+3);gz={P,tips,Lmm};}
+  function frame(){requestAnimationFrame(frame);if(!dirty||!cv.isConnected||!cv.clientWidth)return;dirty=false;resize();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);
+    gl.clearColor(.914,.929,.949,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);draw(false,cv.width,cv.height);overlay();}
+  E.init=()=>{cv=document.createElement('canvas');ov=document.createElement('canvas');ov.className='ov';gl=cv.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});if(!gl)return false;ox=ov.getContext('2d');pr=mk();buildStatics();
+    let drag=null,lx=0,ly=0,hp=false;
+    cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+      if(e.button===0&&gz){for(const t of gz.tips){const s=v2.sub(t.T,t.P),m=v2.sub([mx,my],t.P);const k=clamp(v2.dot(m,s)/v2.dot(s,s),0,1);const d=v2.len(v2.sub(m,v2.sc(s,k)));if(d<11&&k>.15){drag={gz:t.i,sx:mx,sy:my,s,L:gz.Lmm,moved:0};E.onGizmo&&E.onGizmo('start',t.i,0);return;}}}
+      drag={x:e.clientX,y:e.clientY,b:e.button,pan:e.button!==0||e.shiftKey,moved:0,c:Object.assign({},cam)};});
+    cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();lx=e.clientX-r.left;ly=e.clientY-r.top;
+      if(drag&&drag.gz!==undefined){const m=[lx-drag.sx,ly-drag.sy];drag.moved=v2.len(m);const t=v2.dot(m,drag.s)/v2.dot(drag.s,drag.s);E.onGizmo&&E.onGizmo('move',drag.gz,t*drag.L);return;}
+      if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
+        if(drag.pan){const k=drag.c.dist*.0016,cy=Math.cos(drag.c.yaw),sy=Math.sin(drag.c.yaw);cam.tx=drag.c.tx-dx*cy*k-sy*dy*k;cam.tz=drag.c.tz+dx*sy*k-cy*dy*k;}
+        else{cam.yaw=drag.c.yaw-dx*.008;cam.pitch=clamp(drag.c.pitch+dy*.006,-.2,1.53);}dirty=true;return;}
+      if(!hp){hp=true;requestAnimationFrame(()=>{hp=false;const p=pickAt(lx,ly);const i=p?pickArr2.findIndex(q=>q===p):-1;if(i!==hov){hov=i;dirty=true;cv.style.cursor=p?'pointer':'grab';}});}});
+    cv.addEventListener('pointerup',e=>{if(drag&&drag.gz!==undefined){E.onGizmo&&E.onGizmo('end',drag.gz,0);drag=null;return;}
+      if(drag&&drag.moved<5&&drag.b===0){const r=cv.getBoundingClientRect();const p=pickAt(e.clientX-r.left,e.clientY-r.top);E.onPick&&E.onPick(p,e);}drag=null;});
+    cv.addEventListener('pointerleave',()=>{if(hov!==-1){hov=-1;dirty=true;}});
+    cv.addEventListener('contextmenu',e=>e.preventDefault());
+    cv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=clamp(cam.dist*Math.exp(e.deltaY*.0012),1.2,40);dirty=true;},{passive:false});
+    if(window.ResizeObserver)new ResizeObserver(()=>dirty=true).observe(cv);window.addEventListener('resize',()=>dirty=true);requestAnimationFrame(frame);E.ok=true;return true;};
+  E.mount=el=>{if(!E.ok)return;el.appendChild(cv);el.appendChild(ov);dirty=true;};
+  E.setSel=s=>{sel=new Set(s);dirty=true;};
+  E.refresh=()=>{dirty=true;};
+  E.reset=()=>{cam=Object.assign({},DEF);dirty=true;};
+  E.focus=pmm=>{cam.tx=pmm[0]/1000;cam.ty=pmm[1]/1000;cam.tz=pmm[2]/1000;cam.dist=Math.min(cam.dist,4.5);dirty=true;};
+  E.view=k=>{if(k==='top')Object.assign(cam,{yaw:0,pitch:1.5,dist:6.5,tx:2.25,ty:.3,tz:-1});else if(k==='front')Object.assign(cam,{yaw:0,pitch:.05,dist:7,tx:2.25,ty:.35,tz:-1});else E.reset();dirty=true;};
+  return E;})();
+
+/* =================== 2D PANE editor (SVG) =================== */
+const D2={k:.12,cx:2250,cy:1000,el:null,drag:null,
+  frame(){const a=act();return a?a.frame:planeFrame(U.p.plane);},
+  X(u){return(u-this.cx)*this.k+this.el.clientWidth/2;},Y(v){return this.el.clientHeight/2-(v-this.cy)*this.k;},
+  toL(x,y){return[(x-this.el.clientWidth/2)/this.k+this.cx,(this.el.clientHeight/2-y)/this.k+this.cy];},
+  fit(force){if(!this.el||!this.el.clientWidth)return;const a=act();let bb;
+    if(a){bb=bbox2(tess(a.pts));}else{bb=[1e9,1e9,-1e9,-1e9];this.refPolys().forEach(r=>r.poly.forEach(p=>{bb[0]=Math.min(bb[0],p[0]);bb[1]=Math.min(bb[1],p[1]);bb[2]=Math.max(bb[2],p[0]);bb[3]=Math.max(bb[3],p[1]);}));if(bb[0]>bb[2])bb=[0,0,2000,1000];}
+    if(!force&&a&&this._fitFor===a.id)return;this._fitFor=a?a.id:null;
+    const w=Math.max(bb[2]-bb[0],200),h=Math.max(bb[3]-bb[1],200);this.cx=(bb[0]+bb[2])/2;this.cy=(bb[1]+bb[3])/2;this.k=Math.min((this.el.clientWidth-90)/w,(this.el.clientHeight-70)/h);},
+  refPolys(){const f=this.frame(),o=[];MEMBERS.forEach(m=>{const b=m.box;const cs=[];for(let i=0;i<8;i++)cs.push(W2L(f,[i&1?b[3]:b[0],i&2?b[4]:b[1],i&4?b[5]:b[2]]));
+      const ws=cs.map(c=>c[2]);if(Math.max(...ws)<-200||Math.min(...ws)>200)return;const poly=hull(cs.map(c=>[c[0],c[1]]));if(Math.abs(area2(poly))<1)return;
+      const l0=W2L(f,m.line[0]),l1=W2L(f,m.line[1]);const inPl=Math.abs(l0[2])<160&&Math.abs(l1[2])<160&&v2.len(v2.sub([l1[0],l1[1]],[l0[0],l0[1]]))>1;
+      o.push({m,poly,jl:inPl?[[l0[0],l0[1]],[l1[0],l1[1]]]:null});});return o;},
+  coplanar(){const f=this.frame(),a=act();return S.plates.filter(p=>p!==a&&Math.abs(V.dot(p.frame.W,f.W))>.999&&Math.abs(V.dot(V.sub(p.frame.O,f.O),f.W))<1);},
+  toThis(pl,pts){const f=this.frame();return pts.map(p=>{const w=L2W(pl.frame,p[0],p[1],0);const l=W2L(f,w);return[l[0],l[1]];});},
+  render(){const el=this.el;if(!el||!el.isConnected)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const a=act(),k=this.k,X=u=>this.X(u),Y=v=>this.Y(v);let s='';
+    const pth=(pts,close)=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')+(close?'Z':'');
+    const [u0,v1]=this.toL(0,0),[u1,v0]=this.toL(W,H);let g=[50,100,250,500,1000,2000].find(g=>g*k>=36)||5000;
+    for(let u=Math.floor(u0/g)*g;u<=u1;u+=g)s+=`<line class="grid ${u%(g*5)===0?'mj':''}" x1="${X(u)}" x2="${X(u)}" y1="0" y2="${H}"/>`;
+    for(let v=Math.floor(v0/g)*g;v<=v1;v+=g)s+=`<line class="grid ${v%(g*5)===0?'mj':''}" y1="${Y(v)}" y2="${Y(v)}" x1="0" x2="${W}"/>`;
+    s+=`<line class="ax" stroke="#d93a2b" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)+40}" y2="${Y(0)}"/><line class="ax" stroke="#2b9a3f" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(0)-40}"/><text class="lbl" x="${X(0)+42}" y="${Y(0)+4}" fill="#d93a2b">U</text><text class="lbl" x="${X(0)-3}" y="${Y(0)-44}">V</text>`;
+    const sctnMode=U.cmd==='sctn'||(U.cmd==='split'&&U.p.splitMode==='sctn');
+    this.refPolys().forEach(r=>{const pk=(U.cmd==='sctn'&&U.sctnSel.includes(r.m.id))||(U.cmd==='split'&&U.p.splitMode==='sctn'&&U.p.splitSctn===r.m.id);
+      s+=`<path class="sctn ${pk?'pk':''} ${sctnMode&&r.m.kind==='beam'?'hv':''}" data-sctn="${r.m.id}" d="${pth(r.poly,true)}"/>`;if(r.jl)s+=`<line class="jl" x1="${X(r.jl[0][0])}" y1="${Y(r.jl[0][1])}" x2="${X(r.jl[1][0])}" y2="${Y(r.jl[1][1])}"/>`;
+      const c=r.poly.reduce((a,p)=>[a[0]+p[0]/r.poly.length,a[1]+p[1]/r.poly.length],[0,0]);const li=U.cmd==='sctn'?U.sctnSel.indexOf(r.m.id):-1;
+      s+=`<text class="lbl" x="${X(c[0])+3}" y="${Y(c[1])-3}" ${pk?'fill="#0a5cab" font-weight="700"':''}>${esc(r.m.id)}${li>=0?' · L'+(li+1):''}</text>`;});
+    this.coplanar().forEach(p=>{const t=this.toThis(p,tess(p.pts));s+=`<path class="oth" data-oth="${p.id}" d="${pth(t,true)}"/>`;
+      if(U.cmd==='arc')p.pts.forEach((q,i)=>{if(!q.b)return;const e=this.toThis(p,edgePoly(p.pts,i));const R=arcInfo(P2(q),P2(p.pts[(i+1)%p.pts.length]),q.b).r;s+=`<path class="edge hv" style="stroke:rgba(43,154,63,.35)" data-oe="${p.id}:${i}" d="${pth(e)}"><title>${esc(p.name)} ARC R${f1(R)}</title></path>`;});
+      const c=bbox2(t);s+=`<text class="lbl" x="${X(c[0])+4}" y="${Y(c[3])+12}">${esc(p.name)}</text>`;});
+    if(a){const t=tess(a.pts);let d=pth(t,true);a.holes.forEach(h=>d+=pth(holeTess(h),true));s+=`<path class="plate" data-plate="1" d="${d}"/>`;
+      a.holes.forEach((h,j)=>{s+=`<line class="dim" x1="${X(h.u)-5}" x2="${X(h.u)+5}" y1="${Y(h.v)}" y2="${Y(h.v)}"/><line class="dim" y1="${Y(h.v)-5}" y2="${Y(h.v)+5}" x1="${X(h.u)}" x2="${X(h.u)}"/>`;
+        s+=`<text class="lbl" x="${X(h.u)+(h.type==='round'?h.d/2:h.w/2)*k+3}" y="${Y(h.v)-3}">${h.type==='round'?'Ø'+h.d:h.w+'×'+h.h}</text>`;});
+      const bb=bbox2(t),ed=a.assoc&&a.src.kind==='sketch';
+      s+=`<line class="dim" x1="${X(bb[0])}" x2="${X(bb[2])}" y1="${Y(bb[1])+22}" y2="${Y(bb[1])+22}"/><text class="dimt ${ed?'ed':''}" ${ed?'data-dim="W"':''} x="${(X(bb[0])+X(bb[2]))/2-14}" y="${Y(bb[1])+36}">${f1(bb[2]-bb[0])}</text>`;
+      s+=`<line class="dim" y1="${Y(bb[1])}" y2="${Y(bb[3])}" x1="${X(bb[0])-22}" x2="${X(bb[0])-22}"/><text class="dimt ${ed?'ed':''}" ${ed?'data-dim="H"':''} transform="translate(${X(bb[0])-28},${(Y(bb[1])+Y(bb[3]))/2+14}) rotate(-90)">${f1(bb[3]-bb[1])}</text>`;
+      const edgeCmd=['addPave','offset','arc','arcOff','split'].includes(U.cmd);
+      a.pts.forEach((p,i)=>{const e=edgePoly(a.pts,i);s+=`<path class="edge ${edgeCmd?'hv':''} ${U.hoverEdge===i&&edgeCmd?'pk':''}" data-edge="${i}" d="${pth(e)}"/>`;});
+      const pvCmd=['movePave','addPave','delPave','snip','fillet',null,'sel'].includes(U.cmd);
+      a.pts.forEach((p,i)=>{const cls=['pv',pvCmd?'hv':'',U.pave===i?'sel':'',U.pend.includes(i)?'pend':''].join(' ');s+=`<circle class="${cls}" data-pv="${i}" cx="${X(p.u)}" cy="${Y(p.v)}" r="${U.pave===i?6.5:5}"/><text class="pvn" x="${X(p.u)+7}" y="${Y(p.v)-6}">${i+1}</text>`;});}
+    /* previews */
+    if(U.cmd==='create1'&&U.c1.length){const pts=U.c1.concat(U.cur?[U.cur]:[]);s+=`<path class="pre" d="${pth(pts)}"/>`;U.c1.forEach(p=>s+=`<circle class="pv sel" cx="${X(p[0])}" cy="${Y(p[1])}" r="4"/>`);}
+    if(U.cmd==='split'&&U.p.splitMode==='pt'&&U.split.length){const pts=U.split.concat(U.cur?[U.cur]:[]);s+=`<path class="pre" d="${pth(pts)}"/>`;U.split.forEach(p=>s+=`<circle class="pv pend" cx="${X(p[0])}" cy="${Y(p[1])}" r="5"/>`);}
+    if(U.cmd==='sctn'){try{const pv=sctnPoly(U.sctnSel,U.p.sctnCl,true);if(pv)s+=`<path class="prefill" d="${pth(tess(pv),true)}"/>`;}catch(e){}}
+    if(U.cmd==='offset'&&a&&U.hoverEdge!=null&&!U.p.offAll){try{const o=offsetLine(a.pts,U.hoverEdge,U.p.offD);s+=`<path class="pre" d="${pth(tess(o),true)}"/>`;}catch(e){}}
+    if(U.cmd==='offset'&&a&&U.p.offAll){try{s+=`<path class="pre" d="${pth(tess(offsetAll(a.pts,U.p.offD)),true)}"/>`;}catch(e){}}
+    if(U.cmd==='hole'&&a&&U.cur){const h=holeDef(U.cur);s+=`<path class="pre" d="${pth(holeTess(h),true)}"/>`;}
+    if(U.snapPt)s+=`<rect x="${X(U.snapPt[0])-6}" y="${Y(U.snapPt[1])-6}" width="12" height="12" fill="none" stroke="#2463d1" stroke-width="1.5"/>`;
+    el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg">${s}</svg>`;},
+  snap(p,x,y){U.snapPt=null;if(!U.p.snap)return p;const a=act();const cands=[];if(a)a.pts.forEach(q=>cands.push([q.u,q.v]));this.refPolys().forEach(r=>{r.poly.forEach(q=>cands.push(q));if(r.jl)r.jl.forEach(q=>cands.push(q));});
+    let best=null,bd=10;cands.forEach(c=>{const d=Math.hypot(this.X(c[0])-x,this.Y(c[1])-y);if(d<bd){bd=d;best=c;}});if(best){U.snapPt=best;return best.slice();}
+    const g=U.p.grid;return g?[Math.round(p[0]/g)*g,Math.round(p[1]/g)*g]:p;}
+};
+function hull(P){const p=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(p.length<3)return p;const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q);}for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q);}up.pop();lo.pop();return lo.concat(up);}
+function nearestEdgePt(a,p,px){let best=null;a.pts.forEach((q,i)=>{const e=edgePoly(a.pts,i);for(let k=0;k<e.length-1;k++){const A=e[k],B=e[k+1],d=v2.sub(B,A);const t=clamp(v2.dot(v2.sub(p,A),d)/v2.dot(d,d),0,1);const r=v2.add(A,v2.sc(d,t));const dd=v2.len(v2.sub(r,p));if(!best||dd<best.d)best={d:dd,p:r,i};}});
+  return best&&best.d*D2.k<=px?best:null;}
+
+/* =================== commands =================== */
+function holeDef(c){return U.p.holeType==='round'?{type:'round',u:c[0],v:c[1],d:+U.p.holeD}:{type:'slot',u:c[0],v:c[1],w:+U.p.holeW,h:+U.p.holeH,r:+U.p.holeR};}
+function sctnPoly(ids,cl,silent){
+  const f=planeFrame(U.p.plane);if(Math.abs(f.W[1])<.99)throw'Create PANE using SCTN은 수평 Support 평면(TOS 등)에서 사용합니다';
+  const lines=ids.map(id=>MEMBERS.find(m=>m.id===id)).filter(Boolean).map(m=>{if(m.kind!=='beam')throw`${m.id}는 Leg(수직 부재)라 경계 SCTN이 될 수 없습니다`;const a=W2L(f,m.line[0]),b=W2L(f,m.line[1]);return{p:[a[0],a[1]],d:v2.nrm(v2.sub([b[0],b[1]],[a[0],a[1]]))};});
+  if(lines.length<3){if(silent)return null;throw'경계 SCTN을 3개 이상 선택하세요 (L1~L4)';}
+  const xs=[];for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){const r=lineInt(lines[i].p,lines[i].d,lines[j].p,lines[j].d);if(r)xs.push(r);}
+  if(!xs.length)throw'선택한 SCTN이 모두 평행합니다';const ref=xs.reduce((a,p)=>[a[0]+p[0]/xs.length,a[1]+p[1]/xs.length],[0,0]);
+  let poly=[{u:-1e5,v:-1e5,b:0},{u:1e5,v:-1e5,b:0},{u:1e5,v:1e5,b:0},{u:-1e5,v:1e5,b:0}];
+  lines.forEach(l=>{const n=[-l.d[1],l.d[0]];const c0=v2.dot(n,l.p);const sg=Math.sign(v2.dot(n,ref)-c0)||1;poly=poly&&clipHalf(poly,[n[0]*sg,n[1]*sg],sg*c0+(+cl||0));});
+  if(!poly)throw'Clearance가 너무 커서 PANE이 생성되지 않습니다';const bb=bbox2(tess(poly));if(bb[2]-bb[0]>5e4||bb[3]-bb[1]>5e4)throw'경계가 닫히지 않습니다 — SCTN을 추가 선택하세요';return ensureCCW(poly);}
+function setCmd(c){U.cmd=U.cmd===c?null:c;U.c1=[];U.pend=[];U.split=[];U.snapPt=null;U.hoverEdge=null;if(c==='sctn'&&U.cmd)U.sctnSel=[];if(U.cmd==='merge'){U.cmd=null;doMerge();return;}
+  if(U.cmd&&!['create1','sctn'].includes(U.cmd)&&!act()){toast('먼저 편집할 PANE(plate)을 선택하세요',true);U.cmd=null;}renderPanel();D2.render();setPrompt();}
+const PROMPTS={create1:'Create I · 2D에서 점을 클릭해 <b>Set position</b>(vertex 지정) → <b>Complete</b>로 Panel 생성 (Enter / 더블클릭), Reset으로 초기화',
+  movePave:'Move PAVE · PAVE를 Drag(Handler)하거나 선택 후 Rel 값(dU / dV)을 입력',addPave:'Add PAVE · 모서리 위 위치를 클릭 → 생성된 PAVE를 Drag로 조정 (순서 한 방향 유지)',
+  delPave:'Delete PAVE · 삭제할 PAVE를 클릭 → 인접 PAVE 자동 연결',snip:'Snip · Value A/B 입력 후 PAVE를 연속 선택 → [적용] (확인 창)',fillet:'Fillet · Radius 입력 후 PAVE 클릭 (모든 PAVE 일괄 옵션)',
+  offset:'Offset Line · 값 입력(+ 바깥 / − 안쪽) 후 Line 클릭 (연속 가능) · 전체 옵션 시 [전체 적용]',arc:'Line to Arc · 참조 ARC(다른 PANE) 선택 후 Arc로 바꿀 Line 클릭',
+  arcOff:'Line to Arc with Offset · Offset 값 입력 후 Line 클릭',split:'Split PANE · 지점: 외곽 위 두 점 클릭 / SCTN: 기준 SCTN 선택 후 [Split]',
+  sctn:'Create PANE using SCTN · 경계 SCTN을 차례로 클릭(L1~L4) → Clearance 입력 → [OK]',hole:'Hole · 형상 선택 후 PANE 안쪽 위치 클릭',del:'Delete PANEs · Tree / 3D에서 PANE 선택(Ctrl 다중) → [Delete]'};
+function setPrompt(html){const p=$('#prompt-t');if(!p)return;p.innerHTML=html||(U.cmd?PROMPTS[U.cmd]||'':act()?`<b>${esc(act().name)}</b> 선택됨 · Modify 명령을 선택하거나 PAVE를 클릭하세요 · 2D: 휠 확대/축소, 우클릭 Drag 이동`:'PANE을 선택하거나 Create I / II, Sketch, Parametric, SCTN으로 plate를 생성하세요');}
+function doMerge(){const a=act();if(!a){toast('PANE을 선택하세요',true);return;}let c=0;op('Merge Duplicated PAVE',()=>{const r=mergePaves(a.pts);c=r.cnt;if(!c)throw'중복 또는 불필요한 PAVE가 없습니다';a.pts=r.pts;deassoc(a);return a.id;},{quiet:true})&&(toast(`Merge Duplicated PAVE · ${c}개 삭제`),mark('G10'));}
+function arcRefs(){const a=act();const o=[];S.plates.forEach(p=>{if(p===a)return;p.pts.forEach((q,i)=>{if(q.b){const R=arcInfo(P2(q),P2(p.pts[(i+1)%p.pts.length]),q.b).r;o.push({k:p.id+':'+i,R,l:`${p.name} · ARC R${f1(R)}`});}});});return o;}
+
+/* =================== 2D events =================== */
+function bind2D(el){
+  el.addEventListener('wheel',e=>{e.preventDefault();const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const p=D2.toL(x,y);D2.k*=Math.exp(-e.deltaY*.0015);D2.k=clamp(D2.k,.005,20);const q=D2.toL(x,y);D2.cx+=p[0]-q[0];D2.cy+=p[1]-q[1];D2.render();},{passive:false});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('dblclick',()=>{if(U.cmd==='create1')completeC1();});
+  el.addEventListener('pointerdown',e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const t=e.target.dataset||{};
+    if(e.button!==0){D2.drag={pan:true,x:e.clientX,y:e.clientY,cx:D2.cx,cy:D2.cy};el.setPointerCapture(e.pointerId);return;}
+    const a=act();const raw=D2.toL(x,y);
+    if(t.pv!==undefined&&a&&['movePave','addPave',null,'sel'].includes(U.cmd)){U.pave=+t.pv;D2.drag={pave:+t.pv,snap:clone(S.plates),seq:S.seq,moved:false};el.setPointerCapture(e.pointerId);renderPanel();D2.render();return;}
+    D2.drag={click:true,x,y,t,raw};el.setPointerCapture(e.pointerId);});
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const raw=D2.toL(x,y);const d=D2.drag;
+    if(d&&d.pan){D2.cx=d.cx-(e.clientX-d.x)/D2.k;D2.cy=d.cy+(e.clientY-d.y)/D2.k;D2.render();return;}
+    if(d&&d.pave!==undefined){const a=act();const p=D2.snap(raw,x,y);a.pts[d.pave].u=p[0];a.pts[d.pave].v=p[1];d.moved=true;G.sync(S.plates);D2.render();xy(p);return;}
+    let p=raw;if(['create1','hole','split','sctn'].includes(U.cmd))p=D2.snap(raw,x,y);else U.snapPt=null;
+    if(U.cmd==='split'&&U.p.splitMode==='pt'&&act()){const n=nearestEdgePt(act(),raw,14);p=n?n.p:raw;}
+    U.cur=p;const t=e.target.dataset||{};const he=t.edge!==undefined?+t.edge:null;if(he!==U.hoverEdge)U.hoverEdge=he;xy(p);
+    if(['create1','hole','split','offset','sctn'].includes(U.cmd)||U.snapPt)D2.render();});
+  el.addEventListener('pointerup',e=>{const d=D2.drag;D2.drag=null;if(!d)return;
+    if(d.pave!==undefined){if(!d.moved)return;const a=act();const now=clone(S.plates);S.plates=d.snap;S.seq=d.seq;const i=d.pave;const np=now.find(p=>p.id===a.id).pts[i];
+      op('Move PAVE '+(i+1),()=>{const b=act();b.pts[i].u=np.u;b.pts[i].v=np.v;deassoc(b);return b.id;},{quiet:true})&&mark('G10');return;}
+    if(d.click){const r=el.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-d.x,e.clientY-r.top-d.y)>5)return;click2D(d.t,d.raw,d.x,d.y,e);}});
+}
+function xy(p){const el=$('#xy');if(el)el.textContent=`U ${f1(p[0])}  V ${f1(p[1])} mm`;}
+function click2D(t,raw,x,y,e){const a=act();const c=U.cmd;
+  if(t.dim){const k=t.dim;const cur=k==='W'?a.src.W:a.src.H;askNum(`Sketch 구속 치수 ${k} 변경`,cur,v=>{if(op(`Sketch 치수 ${k} = ${v}`,()=>{a.src[k]=v;regen(a);return a.id;}))mark('G2');});return;}
+  if(c==='create1'){const p=D2.snap(raw,x,y);if(U.c1.length&&Math.hypot(p[0]-U.c1[0][0],p[1]-U.c1[0][1])<1&&U.c1.length>=3){completeC1();return;}U.c1.push(p);D2.render();renderPanel();return;}
+  if(c==='sctn'){if(t.sctn){const m=MEMBERS.find(q=>q.id===t.sctn);if(m.kind!=='beam'){exc(m.id+'는 Leg(수직 부재)라 경계 SCTN이 될 수 없습니다');return;}const i=U.sctnSel.indexOf(t.sctn);i>=0?U.sctnSel.splice(i,1):U.sctnSel.push(t.sctn);renderPanel();D2.render();}return;}
+  if(c==='split'&&U.p.splitMode==='sctn'&&t.sctn){U.p.splitSctn=t.sctn;renderPanel();D2.render();return;}
+  if(c==='arc'&&t.oe){U.p.arcRef=t.oe;renderPanel();toast('참조 ARC 선택: '+arcRefs().find(r=>r.k===t.oe).l);return;}
+  if(!a){if(t.oth){selectPlate(t.oth,e.ctrlKey);}return;}
+  const pv=t.pv!==undefined?+t.pv:null,ed=t.edge!==undefined?+t.edge:null;
+  switch(c){
+    case'addPave':if(ed==null)return;{let ni;if(op('Add PAVE',()=>{a.pts=addPave(a.pts,ed,raw);ni=ed+1;deassoc(a);return a.id;})){U.pave=ni;mark('G10');renderPanel();D2.render();}}return;
+    case'delPave':if(pv==null)return;if(op('Delete PAVE '+(pv+1),()=>{a.pts=delPave(a.pts,pv);deassoc(a);return a.id;}))mark('G10');U.pave=null;return;
+    case'snip':if(pv==null)return;{const i=U.pend.indexOf(pv);i>=0?U.pend.splice(i,1):U.pend.push(pv);renderPanel();D2.render();}return;
+    case'fillet':if(pv==null)return;if(op(`Fillet R${U.p.filR} @PAVE ${pv+1}`,()=>{a.pts=filletAt(a.pts,pv,+U.p.filR);deassoc(a);return a.id;}))mark('G11');U.pave=null;return;
+    case'offset':if(ed==null)return;if(op(U.p.offAll?`Offset Line 전체 ${U.p.offD}`:`Offset Line ${U.p.offD} (Line ${ed+1})`,()=>{a.pts=U.p.offAll?offsetAll(a.pts,+U.p.offD):offsetLine(a.pts,ed,+U.p.offD);deassoc(a);return a.id;}))mark('G6');return;
+    case'arc':if(ed==null)return;{const ref=arcRefs().find(r=>r.k===U.p.arcRef);if(!ref){exc('참조할 ARC(다른 PANE)가 없습니다 — 다른 PANE에 Fillet 등으로 ARC를 먼저 만드세요');return;}
+      if(op(`Line to Arc R${f1(ref.R)} (Line ${ed+1})`,()=>{a.pts=lineToArcR(a.pts,ed,ref.R,U.p.arcOut);deassoc(a);return a.id;}))mark('G11');}return;
+    case'arcOff':if(ed==null)return;if(op(`Line to Arc with Offset ${U.p.arcS} (Line ${ed+1})`,()=>{a.pts=lineToArcS(a.pts,ed,+U.p.arcS);deassoc(a);return a.id;}))mark('G11');return;
+    case'split':if(U.p.splitMode!=='pt')return;{const n=nearestEdgePt(a,raw,14);if(!n){exc('외곽(Outline) 위의 점을 선택하세요');return;}U.split.push(n.p);if(U.split.length===2){const[p1,p2]=U.split;U.split=[];
+        if(v2.len(v2.sub(p2,p1))<1){exc('두 점이 같습니다');return;}doSplit(a,p1,v2.nrm(v2.sub(p2,p1)),0,'지점');}D2.render();}return;
+    case'hole':{const p=D2.snap(raw,x,y);if(op('Hole 추가 '+(U.p.holeType==='round'?'Ø'+U.p.holeD:U.p.holeW+'×'+U.p.holeH),()=>{a.holes.push(holeDef(p));return a.id;}))mark('G5');}return;
+    default:if(pv!=null){U.pave=pv;renderPanel();D2.render();}else if(t.oth)selectPlate(t.oth,e.ctrlKey);
+  }}
+function completeC1(){if(U.c1.length<3){exc('Set position으로 최소 3개 vertex를 지정하세요');return;}const pts=U.c1.map(p=>({u:p[0],v:p[1],b:0}));let pl;
+  if(op('Create I · New Panel',()=>{pl=newPlate({pts,src:{kind:'free'}});return pl.id;})){U.c1=[];U.cmd=null;selectPlate(pl.id);mark('G1');}}
+function doSplit(a,L0,dir,cl,how){const n=[-dir[1],dir[0]];const c0=v2.dot(n,L0);
+  const run=keep=>{let nb;if(op(`Split PANE (${how})`,()=>{const A=clipHalf(a.pts,n,c0+cl),B=clipHalf(a.pts,[-n[0],-n[1]],-(c0-cl));if(!A||!B)throw'분할선이 PANE을 가로지르지 않습니다';
+      const hA=[],hB=[];a.holes.forEach(h=>{const s=v2.dot(n,[h.u,h.v])-c0,ext=(h.type==='round'?h.d/2:Math.hypot(h.w,h.h)/2)+Math.abs(cl);if(Math.abs(s)<ext){if(keep==='A')hA.push(h);else if(keep==='B')hB.push(h);}else(s>0?hA:hB).push(h);});
+      a.pts=ensureCCW(A);a.holes=hA;deassoc(a);const b=clone(a);b.id='pl'+Date.now().toString(36)+'s';b.name=nextName();b.pts=ensureCCW(B);b.holes=hB;b.assoc=false;b.src={kind:'split',from:a.name};S.plates.push(b);nb=b;return[a.id,b.id];})){mark('G7');selectPlate(a.id);toast(`Split PANE → ${a.name} + ${nb.name} (재질 · 두께 · 속성 유지)`);}};
+  const cross=a.holes.filter(h=>Math.abs(v2.dot(n,[h.u,h.v])-c0)<(h.type==='round'?h.d/2:Math.hypot(h.w,h.h)/2)+Math.abs(cl));
+  if(cross.length)choice('분할선이 Hole에 걸립니다',`Hole ${cross.length}개가 분할선(또는 Clearance 구간)에 걸립니다. 처리 방법을 선택하세요.`,[['A','기존 PANE 쪽에 유지'],['B','새 PANE 쪽에 유지'],['D','Hole 삭제']],run);else run(null);}
+
+/* =================== modal helpers =================== */
+function modal(title,body,btns){const root=$('#modal-root');root.innerHTML=`<div class="bk"><div class="md"><div class="mh">${esc(title)}</div><div class="mb2">${body}</div><div class="mf">${btns.map((b,i)=>`<button class="btn ${b[2]||''}" data-mi="${i}">${esc(b[0])}</button>`).join('')}</div></div></div>`;
+  root.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{const fn=btns[+b.dataset.mi][1];if(fn&&fn(root)===false)return;root.innerHTML='';});const f=root.querySelector('input');if(f){f.focus();f.select();}}
+function choice(t,msg,opts,fn){modal(t,`<p style="margin:0">${msg}</p>`,[['취소',()=>{toast('Split 취소');}],...opts.map(o=>[o[1],()=>fn(o[0]),'pri'])]);}
+function askNum(t,v,fn){modal(t,`<input type="number" id="m-n" value="${v}">`,[['취소'],['적용',r=>{const n=+r.querySelector('#m-n').value;fn(n);},'pri']]);}
+
+/* =================== shell =================== */
+const NAV=[{g:'개요'},{k:'O',t:'Overview · Fit/Gap',s:'StoryBoard V4 KOR 요약'},{g:'Demo'},{k:'W',t:'Workspace',s:'Steel Outfitting Design (Mock-up)'},{k:'R',t:'R&D 개발 요청 요약',s:'GAP ①~⑦'}];
+const GSTEPS=[['G1','Create I / II (Panel UI)','GAP ①'],['G2','2D Sketch → plate','GAP ②'],['G3','정형 타입 D1~D4','Partial'],['G4','Handler Routing P/U/V/W','GAP ③'],['G5','Hole 가공','GAP ①'],
+  ['G6','Offset Line','GAP ④'],['G7','Split PANE','GAP ⑤'],['G8','PANE using SCTN','OOTB'],['G9','Delete PANEs','OOTB'],['G10','PAVE Move/Add/Delete/Merge','GAP ⑥'],['G11','Snip · Fillet · Line to Arc','GAP ⑦']];
+function chip(t){const c=/OOTB/.test(t)?'ootb':/Partial/.test(t)?'partial':'gap';return`<span class="chip ${c}">${esc(t)}</span>`;}
+function renderNav(){$('#nav').innerHTML=NAV.map(n=>n.g?`<div class="nav-g">${esc(n.g)}</div>`:`<div class="nav-i ${S.scr===n.k?'on':''}" data-act="go" data-k="${n.k}"><div class="k">${n.k==='O'?'◎':n.k==='W'?'▣':'R'}</div><div><div class="t">${esc(n.t)}</div><div class="s">${esc(n.s)}</div></div></div>`).join('')+
+  `<div class="navnote">가상 업무 시나리오<br><b>기관실 Pump Seat 상판 · 브래킷 설계</b><br>OUT-103 Pump Seat 프레임 위에 상판(12T, 4500×2000)과 삼각 브래킷 배치 → Hole · Snip · Fillet 가공 → Handler로 꼭짓점 · 모서리 수정.<br><br>※ 화면 흐름 시연용 Mock-up이며 3DEXPERIENCE 실제 화면이 아닙니다.</div>`;}
+function renderGuide(){const n=GSTEPS.filter(s=>S.done[s[0]]).length;$('#guide').innerHTML=`<span class="gt">시나리오 진행 ${n}/${GSTEPS.length}</span>`+GSTEPS.map(s=>`<span class="step ${S.done[s[0]]?'done':''}"><span class="ck">${S.done[s[0]]?'✓':''}</span>${esc(s[1])} ${chip(s[2])}</span>`).join('');}
+function go(k){S.scr=k;save();renderNav();renderScreen();}
+function renderScreen(){({O:scrO,W:scrW,R:scrR}[S.scr]||scrO)();}
+
+const FG=[['1','Panel & Hole 전용 UI : 점 찍어 자유 형상(Create I), 값 입력(Create II)','없음 – 점 Picking 자유 형상 · 통합 UI 없음 (①)','GAP'],
+  ['2','2D Sketch(구속 치수 4500×2000)로 상판 외곽 정의 → plate 생성','없음 – Sketch만으로 생성 불가, Parametric Plate는 사전 등록 컨투어만 (②)','GAP'],
+  ['2','P / U / V / W Handler로 plate 위치 · 방향 조정 (Routing)','없음 – plate 배치용 Handle 없음 (③)','GAP'],
+  ['3','Offset Line (한 쪽만 / 전체)','없음 – 변 단위 평행 이동 불가 (④)','GAP'],['3','Split PANE (지점 / SCTN 기준)','없음 – 이미 만든 plate를 나누는 명령 없음 (⑤)','GAP'],
+  ['3','Create PANE using SCTN (Clearance)','Plate + Profile Limit, Offset = Clearance','OOTB'],['3','Delete PANEs','트리 / 3D 선택 › Delete','OOTB'],
+  ['3','Move / Add / Delete PAVE, Merge Duplicated PAVE (Handler)','없음 – 꼭짓점 단위 편집 없음 (⑥)','GAP'],['3','Snip, Fillet, Line to Arc (with Offset)','없음 – 모서리 가공 편집 없음 (⑦)','GAP']];
+const RD=[['①','Panel & Hole 전용 UI','Spec(재질·두께·방향) / Create I(New Panel → Set position → Complete, Reset) / Create II(Val A·B·Rad → Confirm) / Modify 12종 / Hole을 한 패널에 모음','ER p.2','4','Workspace 오른쪽 패널 전체'],
+  ['②','2D Sketch 기반 plate 생성','구속 치수 Sketch를 바로 plate 외곽으로 지정해 생성 (컨투어 사전 등록 불필요), Sketch 수정 시 plate 갱신','ER p.1','5','⑧ 2D Sketch · 2D 뷰 치수 클릭'],
+  ['③','Plate Routing Handler','plate 선택 시 기준점 P와 U / V / W 축 Handler 표시, Drag · 값 입력 · Snap으로 이동 / 회전, 기준점 변경','ER p.1','6','⑨ Routing · 3D 뷰 Handler Drag'],
+  ['④','Offset Line','값 입력 후 Line 선택 → 변 평행 이동, 한 쪽만 / 전체 옵션, 이웃 변 자동 연장 · 축소','ER p.4','7','④ Modify › Offset Line'],
+  ['⑤','Split PANE (지점 · SCTN 기준)','분할할 PANE 선택 → 기준 지점(두 점) 또는 SCTN 선택, 보조 형상 없이 분할. Clearance 음수 입력 허용','ER p.5','8','④ Modify › Split PANE'],
+  ['⑥','PAVE 편집 Handler','Move / Add / Delete PAVE를 Handler로 수행 (PAVE 순서 한 방향 유지), Merge Duplicated PAVE','ER p.3~4','11','④ Modify › PAVE 4종 · PAVE Drag'],
+  ['⑦','Snip · Fillet · Line to Arc','Snip(Value A/B, 연속 동작), Fillet(Radius, 모든 PAVE 일괄 옵션), Line to Arc(다른 PANE ARC 참조), Line to Arc with Offset','ER p.3~5','12','④ Modify › Snip / Fillet / Arc 2종']];
+function scrO(){const g=FG.filter(r=>r[3]==='GAP').length,o=FG.length-g;
+  $('#screen').innerHTML=`<div class="card"><div class="ov-hero"><div style="flex:1;min-width:300px"><h1>UC-05 · OUT-107 Plate Modeling &amp; Modify (Routing)</h1>
+   <p>철의장 설계자가 AM(AVEVA Marine)에서 하던 Plate(PANE) 모델링 · 수정 업무를 3DEXPERIENCE Steel Outfitting Design에서 수행하는 흐름을 시연합니다. 오른쪽 <b>Panel &amp; Hole 전용 UI</b>는 R&amp;D 요청 ①의 제안 화면이며, 각 명령에 <b>OOTB</b> / <b>GAP(①~⑦)</b>이 표시됩니다.</p>
+   <p class="muted" style="margin-top:8px;font-size:12px">※ 화면 흐름 시연용 Mock-up · 3D 형상은 단순화. 잘못된 PAVE / PANE 선택이나 유효하지 않은 값은 메시지 표시 후 작업 취소(Undo) — Alt/Exception 시연.</p>
+   <div style="margin-top:12px;display:flex;gap:8px"><button class="btn pri" data-act="go" data-k="W">Workspace 시작 →</button><button class="btn" data-act="sample">완료 시나리오 불러오기</button></div></div>
+   <div class="kpis"><div class="kpi"><b>${FG.length}</b><span>AM 현행 작업</span></div><div class="kpi" style="border-color:#bfe2cc"><b style="color:var(--ootb)">${o}</b><span>OOTB</span></div><div class="kpi" style="border-color:#f0c4be"><b style="color:var(--gap)">${g}</b><span>GAP → R&amp;D</span></div></div></div></div>
+  <div class="card" style="margin-top:12px"><div class="card-h"><h3>가상 업무 시나리오 : 기관실 Pump Seat 상판 · 브래킷 설계</h3><span class="sp"></span><span class="muted" style="font-size:11.5px">Source: StoryBoard V4 KOR · Slide 3</span></div>
+   <div style="overflow:auto"><table class="tbl"><thead><tr><th style="width:44px">Step</th><th>AM 현행 설계자 작업 (ER 요구)</th><th>3DEXPERIENCE 구현 방안</th><th style="width:70px">구분</th></tr></thead><tbody>
+   ${FG.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="muted">${esc(r[2])}</td><td>${chip(r[3])}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card" style="margin-top:12px"><div class="card-h"><h3>데모 진행 순서 (권장)</h3></div><div style="padding:12px 14px;line-height:1.85;font-size:12.5px">
+   ① <b>⑧ 2D Sketch</b> 4500×2000 → 상판 생성 (2D 뷰 치수 클릭으로 수정 → plate 갱신) &nbsp;·&nbsp; 또는 <b>Create PANE using SCTN</b>으로 SCTN-1~4 경계 생성 (OOTB)<br>
+   ② <b>⑤ Hole</b> Ø26 Bolt Hole · Opening 배치 → <b>Snip</b> 50×50 네 모서리 (연속 선택 → 확인) → <b>Fillet</b><br>
+   ③ <b>⑦ Parametric D2</b> 브래킷 생성 → <b>⑨ Routing</b> Handler(U/V/W)로 Leg 모서리에 Snap 배치 · 회전<br>
+   ④ <b>Offset Line</b> · <b>Split PANE</b>(SCTN-5 기준) · <b>Line to Arc</b> · <b>PAVE Move/Add/Delete/Merge</b> · <b>Delete PANEs</b> (OOTB)<br>
+   ⑤ 일부러 큰 Radius / 잘못된 값 입력 → Alt/Exception 메시지 · 자동 Undo 확인 · Ctrl+Z / Ctrl+Y</div></div>`;}
+function scrR(){$('#screen').innerHTML=`<div class="card"><div class="card-h"><h3>R&amp;D 개발 요청 요약 (GAP)</h3><span class="sp"></span><span class="muted" style="font-size:11.5px">Source: StoryBoard V4 KOR · Slide 13</span></div>
+  <div style="overflow:auto"><table class="tbl"><thead><tr><th style="width:36px">No</th><th style="width:170px">요청 기능</th><th>요구 내용 (수용 기준)</th><th style="width:70px">ER 참조</th><th style="width:50px">Slide</th><th style="width:190px">데모 위치</th></tr></thead><tbody>
+  ${RD.map(r=>`<tr><td><b style="color:var(--gap)">${r[0]}</b></td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td class="muted">${r[3]}</td><td class="muted">${r[4]}</td><td>${esc(r[5])}</td></tr>`).join('')}</tbody></table></div>
+  <div style="padding:12px 14px" class="req">OOTB 충족 : Create PANE using SCTN (Plate + Profile Limit, Limit별 Offset = Clearance) · Delete PANEs (선택 › Delete) &nbsp;|&nbsp; 공통 수용 기준 : Steel Outfitting Design 안에서 앱 전환 없이 동작 · 두께 / 재질 / Hole 유지 · Undo 지원</div></div>`;}
+
+/* =================== workspace =================== */
+function scrW(){
+  $('#screen').innerHTML=`<div class="ws">
+   <aside class="card tree" id="tree"></aside>
+   <section class="center">
+     <div class="view v3"><div class="vh"><b>3D View</b><span class="muted">Pump Seat (OUT-103 Frame)</span><span class="sp"></span>
+       <button class="btn sm" data-act="v3" data-v="iso">ISO</button><button class="btn sm" data-act="v3" data-v="top">Top</button><button class="btn sm" data-act="v3" data-v="front">Front</button><button class="btn sm" data-act="v3" data-v="focus">Focus</button></div>
+       <div class="gl-wrap" id="gl"><div class="hint3">드래그 회전 · 우클릭 이동 · 휠 확대 · 클릭 선택(Ctrl 다중) · Handler(U/V/W) Drag = Routing</div><div class="snapt" id="snapt"></div></div></div>
+     <div class="view v2"><div class="vh"><b>2D PANE Editor</b><span class="muted" id="v2t"></span><span class="sp"></span>
+       <label style="font-size:11.5px"><input type="checkbox" data-pc="snap" ${U.p.snap?'checked':''}> Snap</label>
+       <select class="inp" style="width:auto" data-p="grid"><option value="10" ${U.p.grid==10?'selected':''}>Grid 10</option><option value="50" ${U.p.grid==50?'selected':''}>Grid 50</option><option value="0" ${U.p.grid==0?'selected':''}>Grid Off</option></select>
+       <button class="btn sm" data-act="fit2">Fit</button></div>
+       <div class="svg-wrap" id="svg"></div>
+       <div class="prompt"><span id="prompt-t"></span><span class="xy" id="xy"></span></div></div>
+   </section>
+   <aside class="card panel" id="panel"></aside></div>`;
+  if(!G.ok)$('#gl').insertAdjacentHTML('beforeend','<div class="hint3" style="top:40%;bottom:auto">WebGL을 사용할 수 없어 3D View를 표시할 수 없습니다.</div>');
+  G.mount($('#gl'));D2.el=$('#svg');bind2D(D2.el);
+  G.onPick=(p,e)=>{if(U.cmd==='sctn'&&p&&p.k==='m'){const m=MEMBERS.find(q=>q.id===p.id);if(m.kind!=='beam'){exc(m.id+'는 Leg(수직 부재)라 경계 SCTN이 될 수 없습니다');return;}const i=U.sctnSel.indexOf(p.id);i>=0?U.sctnSel.splice(i,1):U.sctnSel.push(p.id);renderPanel();D2.render();G.refresh();return;}
+    if(U.cmd==='split'&&U.p.splitMode==='sctn'&&p&&p.k==='m'){U.p.splitSctn=p.id;renderPanel();D2.render();return;}
+    if(p&&p.k==='p')selectPlate(p.id,e.ctrlKey||e.metaKey);else if(!p)selectPlate(null,e.ctrlKey);else toast(`${p.id} · ${MEMBERS.find(m=>m.id===p.id).name} (${MEMBERS.find(m=>m.id===p.id).prof})`);};
+  G.gizmoFn=()=>{const a=act();if(!a||!U.p.route)return null;return{P:refWorld(a),ax:[a.frame.U,a.frame.V,a.frame.W]};};
+  G.labelsFn=()=>{const o=[];if(U.cmd==='sctn')U.sctnSel.forEach((id,i)=>{const m=MEMBERS.find(q=>q.id===id);o.push({p:V.sc(V.add(m.line[0],m.line[1]),.5),t:'L'+(i+1)+' '+id});});
+    if(U.cmd==='split'&&U.p.splitMode==='sctn'){const m=MEMBERS.find(q=>q.id===U.p.splitSctn);if(m)o.push({p:V.sc(V.add(m.line[0],m.line[1]),.5),t:'Split 기준 '+m.id,c:'#d9480f'});}
+    S.plates.forEach(p=>{if(U.sel.has(p.id)){const b=bbox2(tess(p.pts));o.push({p:L2W(p.frame,(b[0]+b[2])/2,b[3],0),t:p.name,c:'#0f2235'});}});return o;};
+  G.onGizmo=gizmoDrag;
+  requestAnimationFrame(()=>{D2.fit(true);refreshAll();});
+}
+let gzs=null;
+function refPt(a){const r=U.p.ref;if(r==='center'){const b=bbox2(tess(a.pts));return[(b[0]+b[2])/2,(b[1]+b[3])/2];}const m=/^(v|m)(\d+)$/.exec(r);if(m){const i=+m[2]%a.pts.length,p=a.pts[i];if(m[1]==='v')return[p.u,p.v];const q=a.pts[(i+1)%a.pts.length];return[(p.u+q.u)/2,(p.v+q.v)/2];}return[0,0];}
+function refWorld(a){const r=refPt(a);return L2W(a.frame,r[0],r[1],0);}
+function gizmoDrag(ph,ax,d){const a=act();if(!a)return;
+  if(ph==='start'){gzs={snap:clone(S.plates),seq:S.seq,O:a.frame.O.slice(),P:refWorld(a),moved:false};return;}
+  if(ph==='move'){const axis=[a.frame.U,a.frame.V,a.frame.W][ax];let dd=Math.round(d/10)*10;let tr=V.sc(axis,dd);let lab='';
+    if(U.p.snap){const P1=V.add(gzs.P,tr);let best=null,bd=90;SNAPS.forEach(s=>{const dist=V.len(V.sub(s.p,P1));if(dist<bd){bd=dist;best=s;}});if(best){tr=V.sub(best.p,gzs.P);lab='Snap: '+best.l;}}
+    a.frame.O=V.add(gzs.O,tr);gzs.moved=true;const st=$('#snapt');if(st){st.style.display='block';st.textContent=(lab||`${'UVW'[ax]} ${dd>=0?'+':''}${dd} mm`);}G.sync(S.plates);D2.render();return;}
+  if(ph==='end'){const st=$('#snapt');if(st)st.style.display='none';if(!gzs||!gzs.moved){gzs=null;return;}const O=a.frame.O.slice();S.plates=gzs.snap;S.seq=gzs.seq;const id=a.id;gzs=null;
+    if(op('Routing · Handler 이동',()=>{plById(id).frame.O=O;return id;}))mark('G4');}}
+function refreshAll(){if(S.scr!=='W'){updUndoBtns();return;}fixSel();G.sync(S.plates);G.setSel([...U.sel].map(id=>'p:'+id).concat(U.cmd==='sctn'?U.sctnSel.map(id=>'m:'+id):[]));renderTree();renderPanel();D2.render();setPrompt();updUndoBtns();
+  const a=act();const t=$('#v2t');if(t)t.textContent=a?`${a.name} · Local U/V (mm) · ${a.src.kind==='sketch'&&a.assoc?'Sketch 연동':a.src.kind==='param'&&a.assoc?'Parametric '+a.src.type+' 연동':'자유 형상'}`:`Support 평면: ${PLANES.find(p=>p.id===U.p.plane).name}`;}
+function renderTree(){const el=$('#tree');if(!el)return;
+  el.innerHTML=`<div class="sec-t">Plates (PANE) · ${S.plates.length}</div>${S.plates.map(p=>`<div class="ti ${U.sel.has(p.id)?'on':''}" data-act="tsel" data-id="${p.id}"><span class="ic" style="background:${p.spec.includes('SUS')?'#c7ccd1':'#a9b6c3'}"></span>${esc(p.name)}<span class="sub">${esc(p.spec.split('.')[0])}${p.holes.length?' · H'+p.holes.length:''}</span></div>`).join('')||'<div class="muted" style="padding:4px 12px;font-size:11.5px">plate 없음</div>'}
+   <div style="padding:6px 8px"><button class="btn sm danger" data-act="delsel" ${U.sel.size?'':'disabled'} style="width:100%">Delete PANEs (${U.sel.size})</button></div>
+   <div class="sec-t">Pump Seat Frame · OUT-103</div>${MEMBERS.map(m=>`<div class="ti" data-act="msel" data-id="${m.id}" title="${esc(m.prof)}"><span class="ic" style="background:${m.kind==='leg'?'#7a8692':'#8d98a4'}"></span>${esc(m.id)}<span class="sub">${esc(m.name)}</span></div>`).join('')}`;}
+function sec(id,n,title,tag,body){return`<div class="ps ${U.open[id]?'open':''}"><div class="h" data-act="sec" data-id="${id}"><span class="n">${n}</span>${title} ${tag||''}<span class="car">${U.open[id]?'▾':'▸'}</span></div><div class="b">${body}</div></div>`;}
+const inp=(k,v,attr)=>`<input type="number" data-p="${k}" value="${esc(v)}" ${attr||''}>`;
+function renderPanel(){const el=$('#panel');if(!el)return;const a=act(),p=U.p;const sc=el.scrollTop;
+  const MODS=[['movePave','Move PAVE','⑥'],['addPave','Add PAVE','⑥'],['delPave','Delete PAVE','⑥'],['snip','Snip','⑦'],['fillet','Fillet','⑦'],['merge','Merge Dup. PAVE','⑥'],
+    ['offset','Offset Line','④'],['arc','Line to Arc','⑦'],['arcOff','Line to Arc w/ Offset','⑦'],['split','Split PANE','⑤'],['sctn','PANE using SCTN','OOTB'],['del','Delete PANEs','OOTB']];
+  let optHTML='';const c=U.cmd;
+  if(c==='movePave')optHTML=`<div class="ttl">Move PAVE ${chip('GAP ⑥')}</div><div class="muted" style="font-size:11.5px">PAVE Drag(Handler) 또는 선택 PAVE에 Rel 값 입력</div><div class="row"><label>dU</label><span class="f">${inp('mdu',p.mdu)}</span><label>dV</label><span class="f">${inp('mdv',p.mdv)}</span><button class="btn sm pri" data-act="mvRel" ${U.pave==null?'disabled':''}>적용</button></div>`;
+  if(c==='snip')optHTML=`<div class="ttl">Snip ${chip('GAP ⑦')}</div><div class="row"><label>Value A</label><span class="f">${inp('snipA',p.snipA)}</span><label>B</label><span class="f">${inp('snipB',p.snipB)}</span></div><div class="row"><span class="muted" style="font-size:11.5px">선택 PAVE: ${U.pend.map(i=>i+1).join(', ')||'-'}</span><span class="sp"></span><button class="btn sm pri" data-act="snipApply" ${U.pend.length?'':'disabled'}>적용 (${U.pend.length})</button></div>`;
+  if(c==='fillet')optHTML=`<div class="ttl">Fillet ${chip('GAP ⑦')}</div><div class="row"><label>Radius</label><span class="f">${inp('filR',p.filR)}</span><button class="btn sm" data-act="filAll">모든 PAVE 적용</button></div>`;
+  if(c==='offset')optHTML=`<div class="ttl">Offset Line ${chip('GAP ④')}</div><div class="row"><label>값 (+바깥/−안쪽)</label><span class="f">${inp('offD',p.offD)}</span></div><div class="row"><div class="seg"><button class="${!p.offAll?'on':''}" data-act="offMode" data-v="0">한 쪽만</button><button class="${p.offAll?'on':''}" data-act="offMode" data-v="1">전체</button></div><span class="sp"></span>${p.offAll?'<button class="btn sm pri" data-act="offAllApply">전체 적용</button>':''}</div>`;
+  if(c==='arc'){const refs=arcRefs();if(refs.length&&!refs.some(r=>r.k===p.arcRef))p.arcRef=refs[0].k;optHTML=`<div class="ttl">Line to Arc ${chip('GAP ⑦')}</div><div class="row"><label>참조 ARC</label><select class="inp f" data-p="arcRef">${refs.map(r=>`<option value="${r.k}" ${r.k===p.arcRef?'selected':''}>${esc(r.l)}</option>`).join('')||'<option value="">(다른 PANE에 ARC 없음)</option>'}</select></div>
+    <div class="row"><div class="seg"><button class="${p.arcOut?'on':''}" data-act="arcDir" data-v="1">바깥 볼록</button><button class="${!p.arcOut?'on':''}" data-act="arcDir" data-v="0">안쪽 오목</button></div></div><div class="muted" style="font-size:11px;margin-top:4px">2D 뷰의 다른 PANE ARC(초록)를 클릭해도 참조 선택</div>`;}
+  if(c==='arcOff')optHTML=`<div class="ttl">Line to Arc with Offset ${chip('GAP ⑦')}</div><div class="row"><label>Offset (+바깥)</label><span class="f">${inp('arcS',p.arcS)}</span></div>`;
+  if(c==='split'){const xs=MEMBERS.filter(m=>m.kind==='beam');optHTML=`<div class="ttl">Split PANE ${chip('GAP ⑤')}</div><div class="row"><div class="seg"><button class="${p.splitMode==='pt'?'on':''}" data-act="splitMode" data-v="pt">지점 (두 점)</button><button class="${p.splitMode==='sctn'?'on':''}" data-act="splitMode" data-v="sctn">SCTN 기준</button></div></div>`+
+    (p.splitMode==='sctn'?`<div class="row"><label>SCTN</label><select class="inp f" data-p="splitSctn">${xs.map(m=>`<option ${m.id===p.splitSctn?'selected':''}>${m.id}</option>`).join('')}</select></div><div class="row"><label>Clearance (음수 허용)</label><span class="f">${inp('splitCl',p.splitCl)}</span><button class="btn sm pri" data-act="splitSctn">Split</button></div>`:`<div class="muted" style="font-size:11.5px;margin-top:4px">외곽 위 두 점 클릭 → 분할 (보조 형상 불필요)</div>`);}
+  if(c==='sctn')optHTML=`<div class="ttl">Create PANE using SCTN ${chip('OOTB')}</div><div class="muted" style="font-size:11.5px;line-height:1.5">3DX: Plate 명령 › Support 평면 › Limits에 SCTN 차례 선택(L1~L4) › Limit별 Offset = Clearance › Apply / OK</div>
+    <div class="row"><label>Limits</label><span class="f" style="font-size:12px;font-weight:700">${U.sctnSel.map((id,i)=>'L'+(i+1)+' '+id).join(' · ')||'<span class="muted">3D / 2D에서 SCTN 클릭</span>'}</span></div>
+    <div class="row"><label>Clearance (음수 허용)</label><span class="f">${inp('sctnCl',p.sctnCl)}</span><button class="btn sm pri" data-act="sctnOk" ${U.sctnSel.length>=3?'':'disabled'}>OK</button></div>`;
+  if(c==='del')optHTML=`<div class="ttl">Delete PANEs ${chip('OOTB')}</div><div class="row"><span class="muted" style="font-size:11.5px">선택 ${U.sel.size}개 (Ctrl 다중 선택 / Tree)</span><span class="sp"></span><button class="btn sm danger" data-act="delsel" ${U.sel.size?'':'disabled'}>Delete</button></div>`;
+  if(c==='hole')optHTML='';
+  const st=a?(()=>{const t=SPECS[a.spec],out=tess(a.pts),ar=Math.abs(area2(out))-a.holes.reduce((s,h)=>s+holeArea(h),0),bb=bbox2(out);return{t,ar,wt:ar*t*7.85e-6,pe:perim(out),bb};})():null;
+  const ptS=(t,sel)=>{const P={D1:'M3 5h22v14H3z',D2:'M4 4v16h16z',D3:'M3 19h22l-6-14h-10z',D4:'M4 4v16h18v-7h-11v-9z'}[t];return`<svg width="28" height="24" viewBox="0 0 28 24"><path d="${P}" fill="${sel?'#cfe0f3':'#e6ebf0'}" stroke="${sel?'#0a5cab':'#6b7b8b'}" stroke-width="1.4"/></svg>`;};
+  el.innerHTML=`<div class="card-h"><h3 style="white-space:nowrap">Panel &amp; Hole 전용 UI</h3>${chip('GAP ①')}<span class="sp"></span></div>`+
+   sec('s1',1,'Spec. 설정','',`<div class="row"><label>Spec</label><select class="inp f" data-p="spec">${Object.keys(SPECS).map(k=>`<option value="${k}" ${p.spec===k?'selected':''}>${specLabel(k)}</option>`).join('')}</select></div>
+     <div class="row"><label>방향 옵션</label><div class="seg">${['A','B','C'].map(d=>`<button class="${p.dir===d?'on':''}" data-act="dir" data-v="${d}">${d}</button>`).join('')}</div><span class="muted" style="font-size:11px">A +W · B −W · C Center</span></div>
+     <div class="row"><label>Support 평면</label><select class="inp f" data-p="plane">${PLANES.map(q=>`<option value="${q.id}" ${p.plane===q.id?'selected':''}>${esc(q.name)}</option>`).join('')}</select></div>
+     ${a?`<div class="row"><span class="muted" style="font-size:11.5px">선택 PANE: ${esc(a.name)} · ${specLabel(a.spec)} · ${a.dir}</span><span class="sp"></span><button class="btn sm" data-act="specApply">선택 PANE에 적용</button></div>`:''}`)+
+   sec('s2',2,'Create I','',`<div class="row"><button class="btn sm ${c==='create1'?'on':''}" data-act="cmd" data-c="create1">New Panel</button><button class="btn sm pri" data-act="c1done" ${c==='create1'&&U.c1.length>=3?'':'disabled'}>Complete</button><button class="btn sm" data-act="c1reset" ${c==='create1'?'':'disabled'}>Reset</button><span class="muted" style="font-size:11.5px">vertex ${U.c1.length}</span></div>
+     <div class="muted" style="font-size:11.5px;margin-top:4px">2D 뷰 클릭 = Set position (선택 지점을 vertex로 지정) · 3DX에는 점 Picking 자유 형상 없음 ${chip('GAP ①')}</div>`)+
+   sec('s3',3,'Create II','',`<div class="row"><label>Val A</label><span class="f">${inp('valA',p.valA)}</span><label>Val B</label><span class="f">${inp('valB',p.valB)}</span><label>Rad</label><span class="f">${inp('rad',p.rad)}</span></div><div class="row"><span class="sp"></span><button class="btn sm pri" data-act="c2">Confirm</button></div>`)+
+   sec('s4',4,'Modify Option (12)','',`<div class="mgrid">${MODS.map(m=>`<button class="mb ${c===m[0]?'on':''}" data-act="cmd" data-c="${m[0]}">${m[1]}<span class="tg ${m[2]==='OOTB'?'o':'g'}">${m[2]}</span></button>`).join('')}</div>${optHTML?`<div class="opt">${optHTML}</div>`:''}`)+
+   sec('s5',5,'Hole','',`<div class="row"><div class="seg"><button class="${p.holeType==='round'?'on':''}" data-act="htype" data-v="round">Standard (원형)</button><button class="${p.holeType==='slot'?'on':''}" data-act="htype" data-v="slot">Sketch Opening</button></div></div>
+     ${p.holeType==='round'?`<div class="row"><label>Ø</label><span class="f">${inp('holeD',p.holeD)}</span></div>`:`<div class="row"><label>W</label><span class="f">${inp('holeW',p.holeW)}</span><label>H</label><span class="f">${inp('holeH',p.holeH)}</span><label>R</label><span class="f">${inp('holeR',p.holeR)}</span></div>`}
+     <div class="row"><button class="btn sm ${c==='hole'?'on':''}" data-act="cmd" data-c="hole">Hole 배치 (2D 클릭)</button><span class="muted" style="font-size:11.5px">같은 패널에서 호출 ${chip('GAP ①')}</span></div>`)+
+   sec('s6',6,'Panel Parameter','',a?`<div class="kv"><span>Name</span><b>${esc(a.name)}</b><span>Spec</span><span>${specLabel(a.spec)} · 방향 ${a.dir}</span><span>Size (bbox)</span><span>${f1(st.bb[2]-st.bb[0])} × ${f1(st.bb[3]-st.bb[1])} mm</span>
+     <span>Area (Hole 제외)</span><span>${(st.ar/1e6).toFixed(3)} m²</span><span>Weight</span><span>${f1(st.wt)} kg</span><span>Perimeter</span><span>${f0(st.pe)} mm</span><span>PAVE / Hole</span><span>${a.pts.length} / ${a.holes.length}</span><span>Source</span><span>${esc(a.src.kind==='param'?'Parametric '+a.src.type:a.src.kind==='sketch'?'2D Sketch':a.src.kind==='sctn'?'SCTN Limit':a.src.kind==='split'?'Split from '+a.src.from:'Create I/II')}${a.assoc?' (연동)':''}</span></div>
+     <table class="pvt"><thead><tr><th>PAVE</th><th>U</th><th>V</th><th>Edge</th></tr></thead><tbody>${a.pts.map((q,i)=>`<tr class="${U.pave===i?'sel':''}"><td>${i+1}</td><td><input type="number" data-pu="${i}" value="${f1(q.u).replace(/,/g,'')}"></td><td><input type="number" data-pvv="${i}" value="${f1(q.v).replace(/,/g,'')}"></td><td class="muted">${q.b?'ARC R'+f0(arcInfo(P2(q),P2(a.pts[(i+1)%a.pts.length]),q.b).r):'Line'}</td></tr>`).join('')}</tbody></table>`:'<div class="muted" style="font-size:11.5px">PANE을 선택하세요</div>')+
+   sec('s7',7,'Parametric – 정형 타입',chip('Partial'),`<div class="ptypes">${Object.keys(PTYPES).map(k=>`<button class="${p.ptype===k?'on':''}" data-act="ptype" data-v="${k}">${ptS(k,p.ptype===k)}${k}</button>`).join('')}</div>
+     <div class="muted" style="font-size:11.5px;margin-top:4px">${esc(PTYPES[p.ptype].name)} · ${esc(PTYPES[p.ptype].desc)}</div>
+     <div class="row">${PTYPES[p.ptype].p.map(([k])=>`<label>${k}</label><span class="f"><input type="number" data-pp="${k}" value="${p.pv[p.ptype][k]}"></span>`).join('')}</div>
+     <div class="row"><span class="muted" style="font-size:11px">3DX: Parametric Plate = 사전 등록 컨투어로 사용</span><span class="sp"></span>${a&&a.assoc&&a.src.kind==='param'?'<button class="btn sm" data-act="pUpdate">선택 PANE 갱신</button>':''}<button class="btn sm pri" data-act="pCreate">생성</button></div>`)+
+   sec('s8',8,'2D Sketch (Constraint)',chip('GAP ②'),`<div class="row"><label>W (구속)</label><span class="f">${inp('skW',p.skW)}</span><label>H (구속)</label><span class="f">${inp('skH',p.skH)}</span></div>
+     <div class="row"><span class="muted" style="font-size:11px">컨투어 사전 등록 없이 Sketch → plate</span><span class="sp"></span>${a&&a.assoc&&a.src.kind==='sketch'?'<button class="btn sm" data-act="skUpdate">치수 수정 → 갱신</button>':''}<button class="btn sm pri" data-act="skCreate">Sketch → Plate</button></div>
+     <div class="muted" style="font-size:11px;margin-top:4px">생성 후 2D 뷰의 치수(파란 밑줄)를 클릭해 수정하면 plate가 따라 갱신됩니다.</div>`)+
+   sec('s9',9,'Routing Handler (P / U / V / W)',chip('GAP ③'),a?`<div class="row"><label><input type="checkbox" data-pc="route" ${p.route?'checked':''}> 3D Handler 표시</label><label><input type="checkbox" data-pc="snap" ${p.snap?'checked':''}> Snap</label></div>
+     <div class="row"><label>기준점 P</label><select class="inp f" data-p="ref"><option value="origin" ${p.ref==='origin'?'selected':''}>Local Origin</option><option value="center" ${p.ref==='center'?'selected':''}>중심</option>${a.pts.map((q,i)=>`<option value="v${i}" ${p.ref==='v'+i?'selected':''}>꼭짓점 PAVE ${i+1}</option>`).join('')}${a.pts.map((q,i)=>`<option value="m${i}" ${p.ref==='m'+i?'selected':''}>모서리 중점 ${i+1}</option>`).join('')}</select></div>
+     <div class="row"><label>이동 U</label><span class="f">${inp('mU',p.mU)}</span><label>V</label><span class="f">${inp('mV',p.mV)}</span><label>W</label><span class="f">${inp('mW',p.mW)}</span><button class="btn sm pri" data-act="mvGo">이동</button></div>
+     <div class="row"><label>회전축</label><div class="seg">${['U','V','W'].map(x=>`<button class="${p.rotAx===x?'on':''}" data-act="rotAx" data-v="${x}">${x}</button>`).join('')}</div><span class="f">${inp('rotDeg',p.rotDeg)}</span><label>°</label><button class="btn sm pri" data-act="rotGo">회전</button></div>
+     <div class="kv"><span>P (World)</span><span>${refWorld(a).map(f0).join(', ')}</span></div>`:'<div class="muted" style="font-size:11.5px">PANE을 선택하면 3D에 기준점 P와 U / V / W Handler가 표시됩니다.</div>');
+  el.scrollTop=sc;}
+
+/* =================== events =================== */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=act(),p=U.p,A=t.dataset.act,v=t.dataset.v;
+  switch(A){
+    case'go':go(t.dataset.k);break;
+    case'undo':doUndo();break;case'redo':doRedo();break;
+    case'reset':modal('Demo 초기화','<p style="margin:0">모든 plate와 진행 상태를 지웁니다 (Pump Seat 프레임만 남음).</p>',[['취소'],['초기화',()=>{S=blank();S.scr='W';undo.length=0;redo.length=0;U.sel.clear();U.act=null;U.cmd=null;save();renderNav();renderGuide();renderScreen();toast('초기화되었습니다');},'pri']]);break;
+    case'sample':loadSample();break;
+    case'sec':U.open[t.dataset.id]=!U.open[t.dataset.id];renderPanel();break;
+    case'tsel':selectPlate(t.dataset.id,e.ctrlKey||e.metaKey);break;
+    case'msel':{const m=MEMBERS.find(q=>q.id===t.dataset.id);if(U.cmd==='sctn'){G.onPick({k:'m',id:m.id},e);}else{G.focus(V.sc(V.add(m.line[0],m.line[1]),.5));toast(`${m.id} · ${m.name} · ${m.prof}`);}break;}
+    case'v3':if(v==='focus'){if(a)G.focus(refWorld(a));}else G.view(v);break;
+    case'fit2':D2.fit(true);D2.render();break;
+    case'cmd':setCmd(t.dataset.c);break;
+    case'c1done':completeC1();break;
+    case'c1reset':U.c1=[];D2.render();renderPanel();break;
+    case'c2':{let pl;if(op(`Create II · ${p.valA}×${p.valB} R${p.rad}`,()=>{pl=newPlate({pts:genParam('D1',{W:+p.valA,H:+p.valB,R:+p.rad}),src:{kind:'free'}});return pl.id;})){selectPlate(pl.id);mark('G1');}break;}
+    case'dir':p.dir=v;renderPanel();break;
+    case'specApply':if(a&&op(`Spec 변경 → ${specLabel(p.spec)} / ${p.dir}`,()=>{a.spec=p.spec;a.dir=p.dir;return a.id;}));break;
+    case'htype':p.holeType=v;renderPanel();break;
+    case'ptype':p.ptype=v;renderPanel();break;
+    case'pCreate':{let pl;const pv=Object.assign({},p.pv[p.ptype]);if(op(`Parametric ${p.ptype} 생성`,()=>{pl=newPlate({pts:genParam(p.ptype,pv),assoc:true,src:{kind:'param',type:p.ptype,p:pv},spec:p.ptype==='D1'?p.spec:(p.spec==='12T.SS400'?'10T.SS400':p.spec),dir:p.ptype==='D1'?p.dir:'C'});return pl.id;})){selectPlate(pl.id);mark('G3');toast('생성 위치: Support 평면 원점 → Routing Handler로 배치하세요');}break;}
+    case'pUpdate':if(a&&op(`Parametric ${a.src.type} 갱신`,()=>{a.src.p=Object.assign({},p.pv[a.src.type]);regen(a);return a.id;}))mark('G3');break;
+    case'skCreate':{let pl;if(op(`2D Sketch → Plate ${p.skW}×${p.skH}`,()=>{if(!(p.skW>0&&p.skH>0))throw'구속 치수는 0보다 커야 합니다';pl=newPlate({pts:rectPts(+p.skW,+p.skH),assoc:true,src:{kind:'sketch',W:+p.skW,H:+p.skH}});return pl.id;})){selectPlate(pl.id);mark('G2');}break;}
+    case'skUpdate':if(a&&op(`Sketch 치수 ${p.skW}×${p.skH} → plate 갱신`,()=>{if(!(p.skW>0&&p.skH>0))throw'구속 치수는 0보다 커야 합니다';a.src.W=+p.skW;a.src.H=+p.skH;regen(a);return a.id;}))mark('G2');break;
+    case'mvRel':if(a&&U.pave!=null){const i=U.pave;if(op(`Move PAVE ${i+1} (Rel ${p.mdu}, ${p.mdv})`,()=>{a.pts[i].u+=+p.mdu;a.pts[i].v+=+p.mdv;deassoc(a);return a.id;}))mark('G10');}break;
+    case'snipApply':{const ids=U.pend.slice().sort((x,y)=>y-x);modal('Snip 확인',`<p style="margin:0">Value A <b>${p.snipA}</b> / B <b>${p.snipB}</b> 를 PAVE <b>${ids.slice().reverse().map(i=>i+1).join(', ')}</b> 에 적용합니까?</p>`,[['취소'],['적용',()=>{if(op(`Snip ${p.snipA}×${p.snipB} × ${ids.length}`,()=>{let pts=a.pts;ids.forEach(i=>{pts=snipAt(pts,i,+p.snipA,+p.snipB);});a.pts=pts;deassoc(a);return a.id;})){U.pend=[];mark('G11');renderPanel();}},'pri']]);break;}
+    case'filAll':if(a&&op(`Fillet R${p.filR} · 모든 PAVE`,()=>{let pts=a.pts,n=0;for(let i=pts.length-1;i>=0;i--){const q=adj(pts,i);if(q.pp.b||q.p.b)continue;const e1=v2.nrm(v2.sub(P2(q.p),P2(q.pp))),e2=v2.nrm(v2.sub(P2(q.pn),P2(q.p)));if(Math.abs(v2.cr(e1,e2))<1e-6)continue;pts=filletAt(pts,i,+p.filR);n++;}if(!n)throw'Fillet 가능한 PAVE가 없습니다';a.pts=pts;deassoc(a);return a.id;}))mark('G11');break;
+    case'offMode':p.offAll=v==='1';renderPanel();D2.render();break;
+    case'offAllApply':if(a&&op(`Offset Line 전체 ${p.offD}`,()=>{a.pts=offsetAll(a.pts,+p.offD);deassoc(a);return a.id;}))mark('G6');break;
+    case'arcDir':p.arcOut=v==='1';renderPanel();break;
+    case'splitMode':p.splitMode=v;U.split=[];renderPanel();D2.render();G.refresh();break;
+    case'splitSctn':{const m=MEMBERS.find(q=>q.id===p.splitSctn);const f=a.frame;const l0=W2L(f,m.line[0]),l1=W2L(f,m.line[1]);if(Math.abs(l0[2])>200||Math.abs(l1[2])>200){exc(`${m.id}가 선택 PANE 평면과 떨어져 있습니다`);break;}
+      doSplit(a,[l0[0],l0[1]],v2.nrm(v2.sub([l1[0],l1[1]],[l0[0],l0[1]])),+p.splitCl,'SCTN '+m.id+(+p.splitCl?' / Cl '+p.splitCl:''));break;}
+    case'sctnOk':{let pl;const ids=U.sctnSel.slice();if(op(`Create PANE using SCTN (${ids.map((x,i)=>'L'+(i+1)).join('')} / Clearance ${p.sctnCl})`,()=>{pl=newPlate({pts:sctnPoly(ids,+p.sctnCl),src:{kind:'sctn',limits:ids,cl:+p.sctnCl}});return pl.id;})){U.cmd=null;U.sctnSel=[];selectPlate(pl.id);mark('G8');}break;}
+    case'delsel':{const ids=[...U.sel];if(!ids.length)break;const hs=ids.reduce((s,id)=>s+plById(id).holes.length,0);
+      modal('Delete PANEs',`<p style="margin:0 0 6px">${ids.map(id=>'<b>'+esc(plById(id).name)+'</b>').join(', ')} 를 삭제합니다.</p><div class="req">영향 범위: Hole ${hs}개 함께 삭제 · 이 plate를 Limit / Support로 쓰던 객체는 재지정 필요 (Issue) · 잘못 지웠으면 Undo (Ctrl+Z)</div>`,
+        [['취소'],['Delete',()=>{if(op(`Delete PANEs (${ids.length})`,()=>{S.plates=S.plates.filter(q=>!ids.includes(q.id));return[];})){U.sel.clear();U.act=null;U.cmd=null;mark('G9');refreshAll();}},'pri danger']]);break;}
+    case'rotAx':p.rotAx=v;renderPanel();break;
+    case'mvGo':if(a&&op(`Routing 이동 U${p.mU} V${p.mV} W${p.mW}`,()=>{const f=a.frame;f.O=V.add(f.O,V.add(V.add(V.sc(f.U,+p.mU),V.sc(f.V,+p.mV)),V.sc(f.W,+p.mW)));return a.id;}))mark('G4');break;
+    case'rotGo':if(a&&op(`Routing 회전 ${p.rotAx} ${p.rotDeg}°`,()=>{const f=a.frame,P=refWorld(a),k=V.nrm(f[p.rotAx]),t=(+p.rotDeg)*Math.PI/180;f.O=V.add(P,V.rot(V.sub(f.O,P),k,t));f.U=V.rot(f.U,k,t);f.V=V.rot(f.V,k,t);f.W=V.rot(f.W,k,t);return a.id;}))mark('G4');break;
+  }});
+document.addEventListener('input',e=>{const t=e.target;const p=U.p;
+  if(t.dataset.p){const k=t.dataset.p;p[k]=t.type==='number'?(t.value===''?0:+t.value):t.value;
+    if(k==='plane'&&!act()){D2.fit(true);refreshAll();}else if(['offD','sctnCl'].includes(k)){D2.render();}else if(k==='ref'){G.refresh();renderPanel();}else if(k==='grid'){}return;}
+  if(t.dataset.pp){p.pv[p.ptype][t.dataset.pp]=+t.value;return;}});
+document.addEventListener('change',e=>{const t=e.target;const a=act();
+  if(t.dataset.pc){U.p[t.dataset.pc]=t.checked;G.refresh();renderPanel();const sv=$('[data-pc=snap]');void sv;return;}
+  if(t.dataset.p==='plane'&&act()){toast('Support 평면은 새로 생성하는 plate에 적용됩니다');}
+  if(t.dataset.p==='splitSctn'||t.dataset.p==='arcRef'){G.refresh();D2.render();}
+  if(t.dataset.pu!==undefined||t.dataset.pvv!==undefined){const i=+(t.dataset.pu??t.dataset.pvv);const val=+t.value;if(op(`Move PAVE ${i+1} (값 입력)`,()=>{if(t.dataset.pu!==undefined)a.pts[i].u=val;else a.pts[i].v=val;deassoc(a);return a.id;}))mark('G10');}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.key!=='Escape'&&e.key!=='Enter')return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();doUndo();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();doRedo();return;}
+  if(e.key==='Escape'){if($('#modal-root').innerHTML){$('#modal-root').innerHTML='';return;}if(U.cmd){setCmd(U.cmd);}else{U.pave=null;refreshAll();}}
+  if(e.key==='Enter'&&U.cmd==='create1'&&e.target.tagName!=='INPUT')completeC1();
+  if(e.key==='Delete'&&S.scr==='W'&&U.sel.size&&e.target.tagName!=='INPUT'){const b=document.querySelector('[data-act=delsel]');b&&b.click();}});
+
+/* =================== sample (completed scenario) =================== */
+function loadSample(){const snap=clone(S.plates),seq=S.seq;S.plates=[];S.seq=1;
+  const top={id:'pl_top',name:nextName(),spec:'12T.SS400',dir:'A',frame:planeFrame('TOS'),assoc:false,src:{kind:'sketch',W:4500,H:2000},pts:rectPts(4500,2000),holes:[]};
+  for(let i=3;i>=0;i--)top.pts=snipAt(top.pts,i,50,50);
+  [[350,350],[4150,350],[350,1650],[4150,1650],[2250,350],[2250,1650]].forEach(([u,v])=>top.holes.push({type:'round',u,v,d:26}));top.holes.push({type:'slot',u:2250,v:1000,w:800,h:400,r:80});
+  S.plates.push(top);
+  const br=(O,U2,i)=>{const fr={O,U:U2,V:[0,-1,0],W:V.cr(U2,[0,-1,0])};S.plates.push({id:'pl_br'+i,name:nextName(),spec:'10T.SS400',dir:'C',frame:fr,assoc:true,src:{kind:'param',type:'D2',p:{A:300,B:300,C:25}},pts:genParam('D2',{A:300,B:300,C:25}),holes:[]});};
+  br([75,450,0],[1,0,0],1);br([4425,450,0],[-1,0,0],2);br([75,450,-2000],[1,0,0],3);br([4425,450,-2000],[-1,0,0],4);
+  undo.push({plates:snap,seq,label:'완료 시나리오 불러오기'});redo.length=0;
+  ['G1','G2','G3','G4','G5','G11'].forEach(k=>S.done[k]=true);S.scr='W';U.sel=new Set(['pl_top']);U.act='pl_top';U.cmd=null;save();renderNav();renderGuide();renderScreen();
+  toast('완료 시나리오: 상판 12T 4500×2000 (Snip 50×50 · Bolt Hole Ø26 ×6 · Opening 800×400) + D2 브래킷 4개');}
+
+/* boot */
+G.init();renderNav();renderGuide();renderScreen();updUndoBtns();
+</script>
+<script>
+/* ===== CATIA-style workbench shell (demo mock-up) — wraps an existing demo without changing its logic ===== */
+(function(){
+'use strict';
+const P = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  app:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  prod:   P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".18"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  folder: P('<path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z" fill="currentColor" fill-opacity=".8" stroke="none"/>'),
+  create: P('<rect x="3" y="7" width="14" height="14" rx="1"/><path d="M19 2v6M16 5h6" class="cs-a"/>'),
+  modify: P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4" class="cs-a"/>'),
+  util:   P('<path d="M14.5 5.5a4 4 0 00-5.2 5.2L4 16l4 4 5.3-5.3a4 4 0 005.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+  rule:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/><path d="M12 14l2 2 4-4" class="cs-g"/>'),
+  settings:P('<circle cx="12" cy="12" r="3" class="cs-a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  iso:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="cs-a"/>'),
+  top:    P('<rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="cs-a"/>'),
+  front:  P('<rect x="3" y="4" width="14" height="14" rx="1"/><path d="M23 11h-6M20 8l-3 3 3 3" class="cs-a"/>'),
+  side:   P('<rect x="7" y="4" width="14" height="14" rx="1"/><path d="M1 11h6M4 8l3 3-3 3" class="cs-a"/>'),
+  fit:    P('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="cs-a"/>'),
+  eye:    P('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="cs-a"/>'),
+  log:    P('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1" class="cs-a"/>'),
+  info:   P('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 11v6M12 7.5v.5" class="cs-a"/>'),
+  fitgap: P('<path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="cs-g"/><path d="M17 17l4 2M21 17l-4 2" class="cs-r"/>'),
+  update: P('<path d="M20 11a8 8 0 00-14-5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0014 5l2-2"/><path d="M20 21v-5h-5" class="cs-a"/>'),
+  sort:   P('<path d="M4 6h9M4 12h7M4 18h5"/><path d="M18 5v14M15 16l3 3 3-3" class="cs-a"/>'),
+  del:    P('<path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="cs-r"/>'),
+  run:    P('<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor" class="cs-a"/>'),
+  reset:  P('<path d="M4 4v6h6"/><path d="M5 15a8 8 0 102-9l-3 4"/>'),
+  undo:   P('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="cs-a"/>'),
+  redo:   P('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3" class="cs-a"/>'),
+  copy:   P('<rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/>'),
+  move:   P('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" class="cs-a"/>'),
+  pipe:   P('<path d="M2 9h20M2 15h20"/><path d="M7 7v10M17 7v10" class="cs-a"/>'),
+  support:P('<path d="M5 21V7h14v14" stroke-width="2.2"/><circle cx="12" cy="11" r="2.6" class="cs-o"/>'),
+  grid:   P('<path d="M3 3h18v18H3z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" opacity=".55"/>'),
+  wall:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5" opacity=".7"/>'),
+  fire:   P('<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 2 1 3 3 3 5 1-1 1.5-2 1.5-3 2 1.5 3.5 4.5 3.5 8 0 3-2 6-6 6z" class="cs-r"/>'),
+  room:   P('<path d="M3 21V8l9-5 9 5v13z"/><rect x="9" y="13" width="6" height="8"/>'),
+  furn:   P('<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11h18v6H3zM5 17v3M19 17v3"/>'),
+  stair:  P('<path d="M3 21h4v-4h4v-4h4V9h4V5h2"/>'),
+  palette:P('<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3h3a4 4 0 004-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.3" class="cs-r" fill="currentColor"/><circle cx="11" cy="7" r="1.3" class="cs-o" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" class="cs-a" fill="currentColor"/>'),
+  symbol: P('<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8" class="cs-a"/>'),
+  window: P('<rect x="3" y="4" width="18" height="14" rx="1"/><path d="M12 4v14M3 11h18"/><path d="M7 21h10" class="cs-a"/>'),
+  draw2d: P('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 16l4-8 3 5 3-3" class="cs-a"/>'),
+  deck:   P('<path d="M2 17h20M4 12h16M6 7h12"/>'),
+  item:   P('<rect x="7" y="3" width="10" height="18" rx="1"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/>'),
+  plate:  P('<path d="M3 15l9-5 9 5-9 5z" fill="currentColor" fill-opacity=".18"/><path d="M3 15v2l9 5 9-5v-2"/>'),
+  sketch: P('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M3 3h6M3 3v6" class="cs-a"/>'),
+  hole:   P('<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.2" class="cs-a"/>'),
+  split:  P('<path d="M2 12h8M14 12h8" class="cs-o" stroke-width="2.4"/><path d="M12 5v14" stroke-dasharray="2 2"/>'),
+  handle: P('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3" class="cs-o"/>'),
+  scenario:P('<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14l2 2 4-4" class="cs-g"/>'),
+  account:P('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0" class="cs-a"/>'),
+  web:    P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" class="cs-a"/>'),
+  material:P('<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" class="cs-o"/><rect x="3" y="13" width="8" height="8" class="cs-a"/><rect x="13" y="13" width="8" height="8"/>'),
+  view:   P('<path d="M3 7l4-3h10l4 3v10l-4 3H7l-4-3z"/><circle cx="12" cy="12" r="3" class="cs-a"/>')
+};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = (s, r) => typeof s==='string' ? (r||document).querySelector(s) : s;
+const mk = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+
+window.CatiaIcons = ICON;
+window.CatiaShell = function(cfg){
+  const api = { ICON, cfg };
+  document.body.classList.add('cs-on');
+  const app = mk('div','cs-app');
+
+  /* ---- top bar ---- */
+  const tb = mk('header','cs-tb', `<div class="cs-badge" aria-hidden="true">${cfg.icon?ICON[cfg.icon]||cfg.icon:ICON.app}</div>
+    <div class="cs-ttl"><b></b><span></span></div>
+    ${cfg.tree?`<label class="cs-search">${P('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input type="search" placeholder="${esc(cfg.searchHint||'Tree 검색')}" aria-label="Tree 검색"></label>`:'<div style="flex:1"></div>'}
+    <div class="cs-tbx"></div><div class="cs-chips"></div>`);
+  tb.querySelector('.cs-ttl b').textContent = cfg.title;
+  tb.querySelector('.cs-ttl span').textContent = cfg.product || '';
+  const chipBox = tb.querySelector('.cs-chips');
+  (cfg.chips ? [].concat(cfg.chips) : []).forEach(sel=> document.querySelectorAll(sel).forEach(c=>chipBox.appendChild(c)));
+  chipBox.appendChild(mk('span','chip cs-mock','Demo mock-up'));
+  (cfg.topExtra||[]).forEach(sel=>{ const e=q(sel); if(e) tb.querySelector('.cs-tbx').appendChild(e); });
+  const search = tb.querySelector('.cs-search input');
+
+  /* ---- main ---- */
+  const main = mk('div','cs-main');
+  let treeEl = null;
+  if(cfg.tree){
+    const l = mk('aside','cs-pane l'); l.setAttribute('aria-label','Spec Tree');
+    l.innerHTML = `<div class="cs-ph">${esc(cfg.treeTitle||'Tree')}<span class="cs-hint"></span></div><div class="cs-tree" role="tree"></div>`;
+    treeEl = l.querySelector('.cs-tree'); main.appendChild(l);
+  } else main.style.gridTemplateColumns = 'minmax(0,1fr) 360px';
+
+  const vpcell = mk('div','cs-vpcell');
+  const vp = q(cfg.viewport||'#vp'); vpcell.appendChild(vp);
+  (cfg.viewportExtra||[]).forEach(sel=>{ const e=q(sel); if(e){ const w=mk('div','cs-vbar'); w.appendChild(e); vp.appendChild(w); } });
+
+  /* command dialog */
+  const D = cfg.dialog || {};
+  const dlg = mk('section','cs-dlg'); dlg.setAttribute('aria-label', D.title||'Command');
+  dlg.innerHTML = `<div class="cs-bar">${ICON[D.icon||'create']}<b></b><button class="cs-x" aria-label="닫기">✕</button></div><div class="cs-bd"></div><div class="cs-ft"><button class="cs-btn cs-close">Close</button></div>`;
+  if(D.width) dlg.style.width = D.width+'px';
+  const dlgBd = dlg.querySelector('.cs-bd');
+  [].concat(D.el||[]).forEach(sel=>{ const e=q(sel); if(e) dlgBd.appendChild(e); });
+  vpcell.appendChild(dlg);
+  main.appendChild(vpcell);
+
+  /* side panel */
+  const r = mk('aside','cs-pane r'); r.setAttribute('aria-label','결과 패널');
+  const tabs = mk('div','cs-tabs'); tabs.setAttribute('role','tablist'); r.appendChild(tabs);
+  const sideTabs = (cfg.side||[]).slice();
+  if(cfg.fitgap!==false) sideTabs.push({id:'fitgap', label:'Fit / Gap', fitgap:true});
+  const grab = sels => [].concat(sels||[]).flatMap(sel=> typeof sel==='string' ? [...document.querySelectorAll(sel)] : [sel]);
+  sideTabs.forEach(t=>{ t._els = t.fitgap ? grab((cfg.fitgap||{}).els||['.req','.foot']) : grab(t.el); });
+  sideTabs.forEach((t,i)=>{
+    const b = mk('button',null,esc(t.label)); b.setAttribute('role','tab'); b.dataset.t=t.id; b.setAttribute('aria-selected', i===0); tabs.appendChild(b);
+    const p = mk('div','cs-tp'); p.id='cs-tp-'+t.id; p.setAttribute('role','tabpanel'); p.hidden = i!==0;
+    if(t.fitgap){
+      p.classList.add('cs-fg'); const F = cfg.fitgap||{};
+      if(F.overview){ const o=q(F.overview); if(o){ p.appendChild(mk('h3',null,'데모 개요')); const n=mk('p','cs-note'); n.textContent=o.textContent.trim(); p.appendChild(n);} }
+      if(F.title!==false) p.appendChild(mk('h3',null,esc(F.title||'데모가 보여주는 HWO 요구 항목')));
+      t._els.forEach(e=>p.appendChild(e));
+      p.appendChild(mk('p','cs-note','화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.'));
+    } else t._els.forEach(e=>p.appendChild(e));
+    r.appendChild(p);
+  });
+  if(!sideTabs.length) r.hidden = true;
+  main.appendChild(r);
+  function sideTab(id){ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===id)); r.querySelectorAll('.cs-tp').forEach(p=>p.hidden = p.id!=='cs-tp-'+id); }
+  tabs.onclick = e=>{ const b=e.target.closest('button'); if(b) sideTab(b.dataset.t); };
+  api.sideTab = sideTab;
+
+  /* ---- action bar ---- */
+  const ab = mk('nav','cs-ab'); ab.setAttribute('aria-label','Action Bar');
+  const icons = mk('div','icons'), secs = mk('div','secs'); secs.setAttribute('role','tablist');
+  const allCmds = [];
+  (cfg.sections||[]).forEach((s,si)=>{
+    const g = mk('div','grp'+(si===(cfg.defaultSection||0)?' on':'')); g.dataset.g = si;
+    s.cmds.forEach(c=>{
+      if(c==='|'){ g.appendChild(mk('div','sep')); return; }
+      const b = mk('button','ib', `${ICON[c.icon]||c.icon||ICON.app}<span>${esc(c.label)}</span>${c.sub?`<small>${esc(c.sub)}</small>`:''}`);
+      b.title = c.title || c.label; b.setAttribute('aria-pressed','false'); c._b = b; allCmds.push(c);
+      b.onclick = ()=>runCmd(c); g.appendChild(b);
+    });
+    icons.appendChild(g);
+    const sb = mk('button',null,esc(s.name)); sb.setAttribute('role','tab'); sb.setAttribute('aria-selected', si===(cfg.defaultSection||0)); sb.dataset.s=si; secs.appendChild(sb);
+  });
+  secs.onclick = e=>{ const b=e.target.closest('button'); if(!b) return; secs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); icons.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); };
+  ab.appendChild(icons); ab.appendChild(secs);
+
+  /* ---- status / prompt bar ---- */
+  const sb = mk('footer','cs-sb', `<span class="cs-prompt"></span><span class="cs-mode">대기</span><span class="cs-st"></span><span class="cs-st">${esc(cfg.unit||'Unit mm')}</span>`);
+  const promptEl = sb.querySelector('.cs-prompt'), modeEl = sb.querySelector('.cs-mode'), stEl = sb.querySelectorAll('.cs-st')[0];
+  const DEF_PROMPT = cfg.prompt || '명령 또는 객체를 선택하세요';
+  api.prompt = t => { promptEl.textContent = t || DEF_PROMPT; promptEl.title = promptEl.textContent; };
+  api.mode = (t,on) => { modeEl.textContent = t; modeEl.classList.toggle('on', !!on); };
+  api.prompt();
+
+  app.appendChild(tb); app.appendChild(main); app.appendChild(ab); app.appendChild(sb);
+  if(cfg.keepHidden){ const hold = mk('div','cs-hold'); hold.hidden = true; grab(cfg.keepHidden).forEach(e=>hold.appendChild(e)); app.appendChild(hold); }
+  (cfg.remove||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=>e.remove()));
+  document.body.prepend(app);
+
+  /* ---- dialog behaviour ---- */
+  let activeCmd = null;
+  function openDlg(on, cmd){
+    dlg.hidden = !on;
+    if(on){ activeCmd = cmd || activeCmd; dlg.querySelector('.cs-bar b').textContent = D.titleFn ? D.titleFn(api) : (D.title||'Command') + (activeCmd&&activeCmd.dlgTitle!==''?' · '+(activeCmd.dlgTitle||activeCmd.label):''); api.mode(activeCmd?activeCmd.label:(D.title||'Command'), true); if(activeCmd&&activeCmd.prompt) api.prompt(activeCmd.prompt); }
+    else { activeCmd = null; api.mode('대기'); api.prompt(); }
+    pressed();
+  }
+  api.openDlg = openDlg;
+  dlg.querySelector('.cs-x').onclick = dlg.querySelector('.cs-close').onclick = ()=>openDlg(false);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden && !document.querySelector('.confirm:not([hidden]), #modal-root:not(:empty)')) openDlg(false); });
+  (function drag(){ const bar = dlg.querySelector('.cs-bar'); let d=null;
+    bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return; const rc=dlg.getBoundingClientRect(), pr=vpcell.getBoundingClientRect(); d={dx:e.clientX-rc.left, dy:e.clientY-rc.top, pr}; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', e=>{ if(!d) return; const x=Math.max(0,Math.min(d.pr.width-dlg.offsetWidth, e.clientX-d.pr.left-d.dx)), y=Math.max(0,Math.min(d.pr.height-40, e.clientY-d.pr.top-d.dy)); dlg.style.left=x+'px'; dlg.style.top=y+'px'; });
+    bar.addEventListener('pointerup', ()=>d=null); bar.addEventListener('pointercancel', ()=>d=null); })();
+
+  function runCmd(c){
+    if(c.tab){
+      if(!dlg.hidden && activeCmd===c && c.toggle!==false){ openDlg(false); return; }
+      const t = q(c.tab); if(t) t.click();
+      openDlg(true, c);
+    }
+    if(c.dialog===true && dlg.hidden) openDlg(true, c);
+    if(c.toggleDialog){ if(dlg.hidden) openDlg(true, c); else openDlg(false); }
+    if(c.click){ const t = q(c.click); if(t) t.click(); }
+    if(c.side) sideTab(c.side);
+    if(c.view) api.view(c.view);
+    if(c.run) c.run(api);
+    if(c.prompt && !c.tab) api.prompt(c.prompt);
+    setTimeout(refresh, 0);
+  }
+  api.run = runCmd;
+  function pressed(){ allCmds.forEach(c=>{ let p=false; if(c.pressed) p=!!c.pressed(api); else if(c.tab) p = !dlg.hidden && activeCmd===c; else if(c.toggleDialog) p = !dlg.hidden; c._b.setAttribute('aria-pressed', p); }); }
+
+  /* ---- 3D view helpers (camera exposed by the demo as window.__cs) ---- */
+  const T = window.THREE, K = window.__cs;
+  if(T && K && K.camera && K.controls){
+    const home = { p:K.camera.position.clone(), t:K.controls.target.clone() };
+    api.view = kind=>{
+      const c=K.camera, ctl=K.controls;
+      if(cfg.views && cfg.views[kind]){ cfg.views[kind](c, ctl, T); ctl.update(); return; }
+      if(kind==='fit'||kind==='home'){ c.position.copy(home.p); ctl.target.copy(home.t); ctl.update(); return; }
+      const dir = {iso:[-.6,.6,.75], top:[0,1,.001], front:[0,.12,1], back:[0,.12,-1], side:[1,.12,0]}[kind] || [-.6,.6,.75];
+      const d = Math.max(c.position.distanceTo(ctl.target), .1);
+      c.position.copy(ctl.target).add(new T.Vector3(dir[0],dir[1],dir[2]).normalize().multiplyScalar(d)); ctl.update();
+    };
+    api.homeReset = ()=>{ home.p.copy(K.camera.position); home.t.copy(K.controls.target); };
+    // axis triad: red X (longitudinal), green Y (transverse), blue Z (vertical)
+    const tw = mk('div','cs-triad'); vp.appendChild(tw);
+    try{
+      const tr = new T.WebGLRenderer({antialias:true, alpha:true}); tr.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tr.setSize(84,84); tw.appendChild(tr.domElement);
+      const ts = new T.Scene(), tc = new T.PerspectiveCamera(40,1,.1,10);
+      const AX = (cfg.axes||[['X',[1,0,0],0xd23c3c,'#d23c3c'],['Y',[0,0,1],0x2f9a4a,'#2f9a4a'],['Z',[0,1,0],0x2f6fd0,'#2f6fd0']]).map(a=>{
+        const v = new T.Vector3(a[1][0],a[1][1],a[1][2]); ts.add(new T.ArrowHelper(v, new T.Vector3(), 1, a[2], .3, .16));
+        const el = mk('span','cs-tx'); el.textContent=a[0]; el.style.color=a[3]; tw.appendChild(el); return {v, el}; });
+      const tv = new T.Vector3();
+      (function loop(){ tc.position.copy(K.camera.position).sub(K.controls.target).setLength(3.4); tc.up.copy(K.camera.up); tc.lookAt(0,0,0); tr.render(ts,tc);
+        AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(tc); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+        requestAnimationFrame(loop); })();
+    }catch(e){ tw.remove(); }
+  } else api.view = ()=>{};
+
+  /* ---- Tree ---- */
+  const open = new Map(); let flat = [], selKeyCache='';
+  function renderTree(){
+    if(!treeEl) return;
+    let nodes; try{ nodes = cfg.tree(api) || []; }catch(e){ console.error(e); return; }
+    const ql = search ? search.value.trim().toLowerCase() : '';
+    const match = n => !ql || String(n.label).toLowerCase().includes(ql) || String(n.meta||'').toLowerCase().includes(ql) || (n.kids||[]).some(match);
+    let html=''; flat=[]; let cnt=0;
+    const walk = (n, depth, path) => {
+      if(!match(n)) return;
+      const key = path+'/'+(n.key||n.label), has = !!(n.kids&&n.kids.length);
+      const isOpen = ql ? true : (open.has(key) ? open.get(key) : n.open!==false);
+      const i = flat.push({n,key,has})-1; cnt++;
+      html += `<div class="cs-tn${n.sel?' sel':''}${n.cls?' '+n.cls:''}" role="treeitem" data-i="${i}"${has?` aria-expanded="${isOpen}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(isOpen?'▾':'▸'):''}</span>${n.swatch?`<span class="sw" style="background:${esc(n.swatch)}"></span>`:`<span class="ti c-${n.color||'geo'}">${ICON[n.icon]||''}</span>`}<span class="tl">${esc(n.label)}</span>${n.meta?`<span class="tm">${esc(n.meta)}</span>`:''}</div>`;
+      if(has && isOpen) n.kids.forEach(k=>walk(k, depth+1, key));
+    };
+    nodes.forEach(n=>walk(n,0,''));
+    const st = treeEl.scrollTop;
+    treeEl.innerHTML = html || '<div class="cs-tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+    treeEl.scrollTop = st;
+    treeEl.parentElement.querySelector('.cs-hint').textContent = ql ? `${cnt}개 일치` : (cfg.treeHint ? cfg.treeHint(api) : '');
+    const sel = treeEl.querySelector('.cs-tn.sel'); const sk = sel ? sel.dataset.i+sel.textContent : '';
+    if(sel && sk!==selKeyCache && sel.scrollIntoView){ const tr=treeEl.getBoundingClientRect(), sr=sel.getBoundingClientRect(); if(sr.top<tr.top||sr.bottom>tr.bottom) sel.scrollIntoView({block:'nearest'}); }
+    selKeyCache = sk;
+  }
+  if(treeEl){
+    treeEl.addEventListener('click', e=>{
+      const el = e.target.closest('.cs-tn'); if(!el || el.dataset.i==null) return; const f = flat[+el.dataset.i]; if(!f) return;
+      if(e.target.closest('[data-cv]') && f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); return; }
+      if(f.n.click){ f.n.click(api, e); setTimeout(refresh, 0); }
+      else if(f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); }
+    });
+    treeEl.addEventListener('dblclick', e=>{ const el=e.target.closest('.cs-tn'); const f=el&&flat[+el.dataset.i]; if(f&&f.has&&f.n.click){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); } });
+    if(search) search.addEventListener('input', renderTree);
+  }
+
+  /* ---- status mirrors ---- */
+  function status(){ if(cfg.status){ const t = typeof cfg.status==='function' ? cfg.status(api) : [].concat(cfg.status).map(s=>{const e=q(s); return e?e.textContent.trim():'';}).filter(Boolean).join(' · '); stEl.textContent=t; stEl.title=t; } }
+  let pending = false;
+  function refresh(){ pending=false; renderTree(); pressed(); status(); if(D.titleFn && !dlg.hidden) dlg.querySelector('.cs-bar b').textContent = D.titleFn(api); if(cfg.onRefresh) cfg.onRefresh(api); }
+  api.refresh = refresh;
+  const schedule = ()=>{ if(!pending){ pending=true; requestAnimationFrame(refresh); } };
+  (cfg.watch||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=> new MutationObserver(schedule).observe(e, {childList:true, subtree:true, attributes:true, characterData:true})));
+  app.addEventListener('click', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('change', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('input', e=>{ if(!e.target.closest('.cs-search')) setTimeout(schedule,0); }, true);
+
+  // prompt mirrors the demo's toast / message elements
+  [].concat(cfg.toast||[]).forEach(sel=>{ const t = q(sel); if(!t) return;
+    const read = ()=>{ const last = cfg.toastText ? cfg.toastText(t) : (!t.hidden ? t.textContent.trim() : ''); if(last) api.prompt(last); };
+    new MutationObserver(read).observe(t, {childList:true, subtree:true, characterData:true, attributes:true}); });
+  if(cfg.mode){ const m = q(cfg.mode); if(m){ const rd=()=>{ if(dlg.hidden||!activeCmd) api.mode(m.textContent.trim()||'대기', false); }; new MutationObserver(rd).observe(m,{childList:true,subtree:true,characterData:true}); } }
+
+  // initial state
+  if(D.open!==false && D.initial){ const c = allCmds.find(x=>x.label===D.initial); if(c){ if(c.tab){ const t=q(c.tab); if(t) t.click(); } openDlg(true, c); } else openDlg(true); }
+  else if(D.open===false) openDlg(false); else openDlg(true);
+  window.dispatchEvent(new Event('resize'));
+  refresh();
+  if(cfg.init) cfg.init(api);
+  return api;
+};
+})();
+
+/* ===== CATIA-style skin for multi-screen demo apps ===== */
+(function(){
+'use strict';
+const ICON = window.CatiaIcons || {};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+const $ = (s, r) => (r||document).querySelector(s);
+
+window.CatiaSkin = function(cfg){
+  document.body.classList.add('ck-on');
+  const app = $('#app'), top = $('header#top');
+
+  /* top bar: badge + brand + screen tabs (from the old side nav) + tools + mock chip */
+  top.insertBefore(mk('div','ck-badge', ICON[cfg.icon]||ICON.app), top.firstChild);
+  const tabs = mk('div','ck-tabs'); tabs.setAttribute('role','tablist');
+  const brand = $('.brand', top); top.after(tabs);
+  if(cfg.title){ $('b', brand).textContent = cfg.title; }
+  if(cfg.product){ $('span', brand).textContent = cfg.product; }
+  top.appendChild(mk('span','ck-mock','Demo mock-up'));
+  function renderTabs(){
+    let html='';
+    [...document.querySelectorAll('#nav > *')].forEach(n=>{
+      if(n.classList.contains('nav-g')) html += `<span class="g">${esc(n.textContent)}</span>`;
+      else if(n.classList.contains('nav-i')){ const k=n.dataset.k, t=$('.t',n), s=$('.s',n);
+        html += `<button role="tab" data-act="go" data-k="${esc(k)}" aria-selected="${n.classList.contains('on')}" title="${esc((t?t.textContent:'')+' · '+(s?s.textContent.trim():''))}"><span class="k">${esc($('.k',n).textContent)}</span>${esc(t?t.textContent:k)}</button>`; }
+    });
+    tabs.innerHTML = html;
+  }
+  renderTabs();
+  new MutationObserver(()=>{ renderTabs(); update(); }).observe($('#nav'), {childList:true, subtree:true, attributes:true});
+
+  /* action bar */
+  const ab = mk('nav','ck-ab'); ab.setAttribute('aria-label','Action Bar');
+  const sb = mk('footer','ck-sb', '<span class="p"></span><span class="m">대기</span><span class="s"></span><span class="s">Unit mm</span>');
+  app.appendChild(ab); app.appendChild(sb);
+  const pEl = $('.p', sb), mEl = $('.m', sb), sEl = $('.s', sb);
+  let lastToast = '', toastAt = 0;
+  const cur = () => { const on = $('#nav .nav-i.on'); return on ? on.dataset.k : ''; };
+  let built = null, secIdx = {};
+
+  function cmdEl(c){ return c.sel ? $(c.sel) : null; }
+  function run(c){
+    const go = ()=>{
+      if(c.run){ c.run(); }
+      else { const e = cmdEl(c); if(e && !e.disabled) e.click(); }
+      if(c.reveal) setTimeout(()=>reveal(c.reveal), 30);
+      setTimeout(update, 30);
+    };
+    if(c.screen && cur()!==c.screen){ const g = $(`#nav .nav-i[data-k="${c.screen}"]`); if(g) g.click(); setTimeout(go, 60); } else go();
+  }
+  function reveal(sel){ const e = typeof sel==='function' ? sel() : $(sel); if(!e) return; e.scrollIntoView({block:'nearest'}); e.classList.remove('ck-flash'); void e.offsetWidth; e.classList.add('ck-flash'); }
+  function build(){
+    const k = cur(), bar = cfg.bars[k];
+    ab.hidden = !bar;
+    if(!bar){ built = null; return; }
+    if(built === k) return;
+    built = k; const si = secIdx[k] || 0;
+    ab.innerHTML = '';
+    const icons = mk('div','icons'), secs = mk('div','secs'); secs.setAttribute('role','tablist');
+    bar.forEach((s,i)=>{
+      const g = mk('div','grp'+(i===si?' on':'')); g.dataset.g=i;
+      s.cmds.forEach(c=>{
+        if(c==='|'){ g.appendChild(mk('div','sep')); return; }
+        const b = mk('button','ib', `${ICON[c.icon]||ICON.app}<span>${esc(c.label)}</span>${c.sub?`<small>${esc(c.sub)}</small>`:''}`);
+        b.title = c.title || c.label; b.setAttribute('aria-pressed','false'); b._c = c; b.onclick = ()=>run(c); g.appendChild(b);
+      });
+      icons.appendChild(g);
+      const t = mk('button',null,esc(s.name)); t.setAttribute('role','tab'); t.setAttribute('aria-selected', i===si); t.dataset.s=i; secs.appendChild(t);
+    });
+    secs.onclick = e=>{ const b=e.target.closest('button'); if(!b) return; secIdx[k]=+b.dataset.s; secs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); icons.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); };
+    ab.appendChild(icons); ab.appendChild(secs);
+  }
+  function update(){
+    build();
+    ab.querySelectorAll('.ib').forEach(b=>{ const c=b._c; let p=false;
+      if(c.on){ p = typeof c.on==='function' ? !!c.on() : !!$(c.on); }
+      b.setAttribute('aria-pressed', p);
+      if(c.sel && !c.run && !c.screen){ const e=cmdEl(c); b.disabled = !e || !!e.disabled; } });
+    // docked panel titles
+    (cfg.panelTitles||[]).forEach(([sel,t])=>{ const e=$(sel); if(e) e.dataset.ckTitle = typeof t==='function'?t():t; });
+    // prompt & mode
+    const recent = Date.now()-toastAt < 3500 && lastToast;
+    const p = recent ? lastToast : (cfg.prompt ? cfg.prompt(cur()) : '');
+    pEl.textContent = p || '명령 또는 객체를 선택하세요'; pEl.title = pEl.textContent;
+    const m = cfg.mode ? cfg.mode(cur()) : '';
+    mEl.textContent = m || '대기'; mEl.classList.toggle('on', !!m);
+    const s = cfg.status ? cfg.status(cur()) : ''; sEl.textContent = s || ''; sEl.title = s || '';
+  }
+  // toasts → prompt bar
+  const tr = $('#toast-root');
+  if(tr) new MutationObserver(muts=>{ muts.forEach(mu=>mu.addedNodes.forEach(n=>{ if(n.nodeType===1 && n.textContent.trim()){ lastToast=n.textContent.trim(); toastAt=Date.now(); } })); update(); setTimeout(update, 3600); }).observe(tr, {childList:true});
+  let pend=false; const sched = ()=>{ if(!pend){ pend=true; requestAnimationFrame(()=>{ pend=false; update(); }); } };
+  new MutationObserver(sched).observe($('#screen'), {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['class','disabled']});
+  document.addEventListener('click', ()=>setTimeout(sched,0), true);
+  update();
+  window.dispatchEvent(new Event('resize'));
+};
+})();
+
+</script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const CMD = (c, label, icon, sub, title) => {
+    const sel = `[data-act="cmd"][data-c="${c}"]`;
+    return { label, icon, sub, title: title || label, on: sel + '.on',
+      run: () => { const e = $(sel); if (!e) return; const ps = e.closest('.ps'); if (ps && !ps.classList.contains('open')) { const h = ps.querySelector('[data-act="sec"]'); if (h) h.click(); } const e2 = $(sel); if (e2) e2.click(); },
+      reveal: () => { const e = $(sel); return e && e.closest('.ps'); } };
+  };
+  const SEC = (id, label, icon, sub, title) => ({ label, icon, sub, title: title || label,
+    run: () => { const h = $(`[data-act="sec"][data-id="${id}"]`); if (h && !h.closest('.ps').classList.contains('open')) h.click(); },
+    reveal: () => { const h = $(`[data-act="sec"][data-id="${id}"]`); return h && h.closest('.ps'); } });
+  const V = (v, label, icon) => ({ label, icon, sel: `[data-act="v3"][data-v="${v}"]` });
+  CatiaSkin({
+    icon: 'plate',
+    title: 'Plate Modeling & Modify (Routing)',
+    product: 'Steel Outfitting Design · UC-05 · OUT-107 · V4 KOR',
+    bars: { W: [
+      { name: 'Create', cmds: [
+        SEC('s1', 'Spec', 'settings', '①', 'Spec 설정 (재질 · 두께 · 방향)'),
+        CMD('create1', 'Create I', 'create', 'GAP ①', '점 Picking 자유 형상 (New Panel → Set position → Complete)'),
+        SEC('s3', 'Create II', 'create', 'GAP ①', '값 입력 생성 (Val A · B · Rad → Confirm)'),
+        SEC('s7', 'Parametric', 'plate', 'Partial', '정형 타입 D1~D4'),
+        SEC('s8', '2D Sketch', 'sketch', 'GAP ②', '구속 치수 Sketch로 plate 생성'),
+        CMD('sctn', 'PANE by SCTN', 'plate', 'OOTB', 'Create PANE using SCTN (Clearance)'),
+        '|',
+        CMD('hole', 'Hole', 'hole', 'GAP ①', 'Hole 배치 (2D 클릭)'),
+        SEC('s6', 'Parameter', 'rule', '', 'Panel Parameter')
+      ]},
+      { name: 'Modify', cmds: [
+        SEC('s9', 'Routing', 'handle', 'GAP ③', 'Routing Handler P / U / V / W'),
+        '|',
+        CMD('movePave', 'Move PAVE', 'move', 'GAP ⑥'), CMD('addPave', 'Add PAVE', 'create', 'GAP ⑥'), CMD('delPave', 'Delete PAVE', 'del', 'GAP ⑥'), CMD('merge', 'Merge PAVE', 'update', 'GAP ⑥', 'Merge Duplicated PAVE'),
+        '|',
+        CMD('offset', 'Offset Line', 'split', 'GAP ④'), CMD('snip', 'Snip', 'sketch', 'GAP ⑦'), CMD('fillet', 'Fillet', 'sketch', 'GAP ⑦'),
+        CMD('arc', 'Line to Arc', 'sketch', 'GAP ⑦'), CMD('arcOff', 'Arc w/ Offset', 'sketch', 'GAP ⑦', 'Line to Arc with Offset'),
+        '|',
+        CMD('split', 'Split PANE', 'split', 'GAP ⑤'), CMD('del', 'Delete PANEs', 'del', 'OOTB')
+      ]},
+      { name: 'View', cmds: [ V('iso', 'Iso', 'iso'), V('top', 'Top', 'top'), V('front', 'Front', 'front'), V('focus', 'Focus', 'fit'), '|', { label: '2D Fit', icon: 'draw2d', sel: '[data-act="fit2"]' } ]},
+      { name: 'Standard', cmds: [
+        { label: 'Undo', icon: 'undo', sel: '#bUndo' }, { label: 'Redo', icon: 'redo', sel: '#bRedo' }, '|',
+        { label: '완료 시나리오', icon: 'scenario', sel: 'header#top [data-act="sample"]' }, { label: '초기화', icon: 'reset', sel: 'header#top [data-act="reset"]' }
+      ]}
+    ]},
+    prompt: k => k === 'W' ? (($('#prompt-t') || {}).textContent || '') : (k === 'O' ? 'Overview: Workspace 탭에서 데모를 시작하세요' : 'R&D 개발 요청 요약'),
+    mode: k => { if (k !== 'W') return ''; const b = $('[data-act="cmd"].on'); if (!b) return ''; const t = b.querySelector('.tg'); return b.textContent.replace(t ? t.textContent : '', '').trim(); },
+    status: k => k === 'W' ? (($('#xy') || {}).textContent || '') : ''
+  });
+})();
+
+</script>
+</body>
+</html>

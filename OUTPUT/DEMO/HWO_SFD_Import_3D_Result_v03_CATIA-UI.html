@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HWO SFD Import 3D 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* CATIA work screen: light chrome, blue-grey viewport, one blue accent for selection/commands */
+  --chrome:#eef1f5; --panel:#ffffff; --line:#c9d1dc; --ink:#1d2733; --muted:#5b6878;
+  --accent:#0b6bcb; --accent-soft:#dcebfb; --select:#f08c1a; --ok:#1f8a4c; --warn:#b26a00; --bad:#c23b3b;
+  --vp-top:#f7f9fc; --vp-bottom:#bcc8d8;
+  --font-ui:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:light;
+  /* layout: header / [spec tree | 3D viewport | result panel] / action bar / status bar */
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--chrome);color:var(--ink);font:13px/1.45 var(--font-ui);display:grid;grid-template-rows:40px minmax(0,1fr) auto 26px;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+header{display:flex;align-items:center;gap:12px;padding:0 12px;background:#26303d;color:#e9eef5}
+header .brand{font-weight:600;letter-spacing:.2px;white-space:nowrap}
+header .app{color:#aab6c5;white-space:nowrap}
+header .spacer{flex:1}
+header select{background:#36424f;color:#fff;border:1px solid #4b5866;border-radius:4px;padding:3px 6px}
+.chip{font-size:11.5px;padding:2px 8px;border-radius:10px;background:#5a3e10;color:#ffd99a;white-space:nowrap}
+main{display:grid;grid-template-columns:240px minmax(0,1fr) 310px;min-height:0}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;min-height:0}
+.side.right{border-right:none;border-left:1px solid var(--line)}
+.side h2{font-size:12px;font-weight:600;margin:0;padding:8px 10px;border-bottom:1px solid var(--line);background:#f6f8fb;position:sticky;top:0;z-index:1}
+#tree{padding:6px 4px 12px;font-size:12.5px}
+.node{display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:3px;white-space:nowrap;cursor:default}
+.node.sel{background:var(--accent-soft);color:var(--accent)}
+.node.pick{cursor:pointer}.node.pick:hover{background:#eef3f9}
+.tw{width:12px;flex:none;text-align:center;color:var(--muted);cursor:pointer;user-select:none}
+.ico{width:14px;height:14px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.25)}
+.dim{color:var(--muted)}
+.hidden-node{opacity:.45}
+#vpwrap{position:relative;min-height:0;background:linear-gradient(var(--vp-top),var(--vp-bottom))}
+#vp{position:absolute;inset:0}
+#triad{position:absolute;left:10px;bottom:10px;width:96px;height:96px;pointer-events:none}
+#vpinfo{position:absolute;left:12px;top:10px;font-size:12px;color:#33404f;background:rgba(255,255,255,.75);padding:4px 8px;border-radius:4px;max-width:60%}
+#err{position:absolute;inset:auto 12px 120px 12px;display:none;background:#fff3f3;border:1px solid #e3a6a6;color:var(--bad);padding:10px 12px;border-radius:6px}
+.dlg{position:absolute;top:12px;right:12px;width:290px;background:var(--panel);border:1px solid #93a3b8;border-radius:4px;box-shadow:0 6px 18px rgba(20,35,60,.18);font-size:12.5px}
+.dlg .ttl{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#dfe6ef;border-bottom:1px solid #b9c5d4;font-weight:600;cursor:move;user-select:none}
+.dlg .ttl button{border:none;background:none;font-size:15px;line-height:1;padding:0 2px}
+.dlg .bd{padding:8px 10px;display:grid;gap:6px}
+.dlg label{display:flex;align-items:center;gap:6px}
+.fld{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:center}
+.fld span{color:var(--muted)}
+.fld code{font-family:var(--font-mono);font-size:11.5px;background:#f3f5f8;border:1px solid var(--line);padding:2px 5px;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:2px}
+.sum div{background:#f3f6fa;border:1px solid var(--line);border-radius:3px;padding:4px 6px;text-align:center}
+.sum b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.dlg .ft{display:flex;justify-content:flex-end;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+.btn{border:1px solid #9aa9bb;background:#f7f9fb;border-radius:3px;padding:3px 12px}
+.btn:hover{background:#eaf1f9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#actionbar{background:var(--panel);border-top:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:4px 8px 0;background:#e4e9ef;border-bottom:1px solid var(--line)}
+.tab{border:1px solid transparent;border-bottom:none;background:none;padding:4px 14px;border-radius:4px 4px 0 0;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:500;margin-bottom:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;min-height:44px;align-items:center}
+.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fafbfd;border-radius:4px;padding:4px 10px}
+.tool:hover{border-color:#90a6c0;background:#eef4fb}
+.tool[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tool svg{width:16px;height:16px;flex:none}
+footer{display:flex;align-items:center;gap:16px;padding:0 10px;background:#dfe5ec;border-top:1px solid var(--line);font-size:12px;color:#34404d;white-space:nowrap;overflow:hidden}
+footer .prompt{font-weight:500}
+footer .sep{color:#9aa7b6}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:3px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}
+th{color:var(--muted);font-weight:500;width:42%}
+td{font-variant-numeric:tabular-nums;word-break:break-word}
+.rep td{padding:3px 6px}
+.res-ok{color:var(--ok);font-weight:500}.res-bad{color:var(--bad);font-weight:500}.res-warn{color:var(--warn);font-weight:500}
+.pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;border:1px solid currentColor}
+.sect{padding:6px 2px 10px}
+.sect h3{font-size:12px;margin:6px 8px;color:var(--muted);font-weight:600}
+.note{font-size:11.5px;color:var(--muted);padding:6px 10px}
+@media (max-width:980px){
+  body{grid-template-rows:40px minmax(0,1fr) auto 26px}
+  main{grid-template-columns:200px minmax(0,1fr)}
+  .side.right{display:none}
+  header .app{display:none}
+}
+@media (max-width:640px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .side.left{display:none}
+  .dlg{width:240px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">3DEXPERIENCE · CATIA</span>
+  <span class="app">Structure Functional Design — HWO SFD Import v03 (SRS 연동)</span>
+  <span class="spacer"></span>
+  <span class="chip" title="CAA API 매핑 전: 파라미터 CSV와 Dry-run 계획으로 그린 미리보기">Dry-run 미리보기 · CAA API 매핑 전</span>
+  <label for="model" class="app">Model</label>
+  <select id="model"><option value="SDD_Test_A">SDD_Test_A</option><option value="CARLING_LGSP-3">CARLING_LGSP-3</option></select>
+</header>
+<main>
+  <aside class="side left"><h2>Spec Tree</h2><div id="tree" role="tree"></div></aside>
+  <section id="vpwrap" aria-label="3D viewport">
+    <div id="vp"></div>
+    <canvas id="triad" width="192" height="192" aria-hidden="true"></canvas>
+    <div id="vpinfo"></div>
+    <div id="err"></div>
+    <div class="dlg" id="dlg" role="dialog" aria-labelledby="dlgT">
+      <div class="ttl" id="dlgH"><span id="dlgT">HWO SFD Import</span><button type="button" id="dlgX" aria-label="닫기">×</button></div>
+      <div class="bd">
+        <div class="fld"><span>Parameter</span><code id="fCsv"></code></div>
+        <div class="fld"><span>Grid</span><code id="fGrid"></code></div>
+        <label><input type="checkbox" id="optSup" checked> 판이 없으면 임시 Support 생성</label>
+        <label><input type="checkbox" id="optAnim" checked> 생성 순서 재생</label>
+        <div class="sum"><div><span class="dim">Members</span><b id="sTot">0</b></div><div><span class="dim">Created</span><b id="sCre">0</b></div><div><span class="dim">Support</span><b id="sSup">-</b></div></div>
+      </div>
+      <div class="ft"><button type="button" class="btn primary" id="bOK">OK</button><button type="button" class="btn" id="bCancel">Cancel</button><button type="button" class="btn" id="bApply">Apply</button></div>
+    </div>
+  </section>
+  <aside class="side right">
+    <h2>Result</h2>
+    <div class="sect"><h3>Properties</h3><table id="props"></table></div>
+    <div class="sect"><h3>Grid 연동 위치</h3><table class="rep" id="gridrep"></table></div>
+    <div class="sect"><h3>Import report</h3><table class="rep" id="rep"></table></div>
+    <p class="note">형상은 원본 STEP 단면을 파라미터 위치에 배치해 표시합니다. 카탈로그 단면 매칭 전이며, 실제 CATIA 생성은 CAA Bridge 매핑 후 가능합니다.</p>
+  </aside>
+</main>
+<div id="actionbar">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="grid" aria-selected="true">Grid</button>
+    <button class="tab" role="tab" data-tab="view" aria-selected="false">View</button>
+    <button class="tab" role="tab" data-tab="structure" aria-selected="false">Structure</button>
+    <button class="tab" role="tab" data-tab="import" aria-selected="false">HWO SFD Import</button>
+  </div>
+  <div class="tools" id="tools"></div>
+</div>
+<footer><span class="prompt" id="prompt">객체 또는 명령을 선택하세요</span><span class="sep">|</span><span id="selinfo"></span><span class="sep">|</span><span id="units">단위 mm · 선박 좌표 (X 선수미, Y 폭, Z 높이)</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const DATA = {"SDD_Test_A": {"members": [{"id": "Deck spn-49692105-00003356", "type": "PLATE", "secType": "PLATE", "section": "", "ia": 0, "ib": 2, "il": 1, "lo": [15600.0, -10800.0, 8500.0], "hi": [34200.0, 10800.0, 8520.0], "poly": [[15600.0, 8520.0], [15600.0, 8500.0], [34200.0, 8500.0], [34200.0, 8520.0]], "row": {"member_id": "Deck spn-49692105-00003356", "source_name": "PlateBody_1", "member_type": "PLATE", "section_type": "PLATE", "thickness": "20", "height": "18600", "length": "21600", "length_axis": "Y", "thickness_axis": "Z", "height_axis": "X", "plane_nx": "0", "plane_ny": "0", "plane_nz": "1", "plane_offset": "8500", "throw_dx": "0", "throw_dy": "0", "throw_dz": "1", "u_axis": "Y", "u_min": "-10800", "u_max": "10800", "v_axis": "X", "v_min": "15600", "v_max": "34200", "plane_grid": "DECK_Z8500", "status": "OK", "note": "moulded = stiffener side"}}, {"id": "DkLStf-L.17", "type": "STIFFENER", "secType": "T", "section": "T292.1x320x23.1/41.4", "ia": 1, "ib": 2, "il": 0, "lo": [15600.0, 10028.423, 8207.9], "hi": [34200.0, 10348.463, 8500.0], "poly": [[10028.423, 8207.9], [10028.423, 8249.302], [10164.186, 8249.302], [10166.664, 8249.546], [10169.046, 8250.269], [10171.242, 8251.442], [10173.166, 8253.022], [10174.746, 8254.946], [10175.919, 8257.142], [10176.642, 8259.524], [10176.886, 8262.002], [10176.886, 8500.0], [10200.0, 8500.0], [10200.0, 8262.002], [10200.244, 8259.524], [10200.967, 8257.142], [10202.14, 8254.946], [10203.72, 8253.022], [10205.644, 8251.442], [10207.84, 8250.269], [10210.222, 8249.546], [10212.7, 8249.302], [10348.463, 8249.302], [10348.463, 8207.9]], "row": {"member_id": "DkLStf-L.17", "source_name": "PartBody", "member_type": "STIFFENER", "section_type": "T", "section": "T292.1x320x23.1/41.4", "thickness": "23.114", "height": "292.1", "length": "18600", "flange_width": "320.04", "flange_thickness": "41.402", "fillet_radii": "12.7", "length_axis": "X", "thickness_axis": "Y", "height_axis": "Z", "p0_x": "15600", "p0_y": "10200", "p0_z": "8500", "p1_x": "34200", "p1_y": "10200", "p1_z": "8500", "web_dx": "0", "web_dy": "0", "web_dz": "-1", "flange_dx": "0", "flange_dy": "-1", "flange_dz": "0", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.17+0", "trace_mode": "GRID_INTERSECT", "web_grid": "L.17", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "status": "OK", "note": "support=Deck spn-49692105-00003356"}}, {"id": "DkLStf-L.14", "type": "STIFFENER", "secType": "FB", "section": "FB160x10", "ia": 1, "ib": 2, "il": 0, "lo": [15600.0, 8390.0, 8340.0], "hi": [34200.0, 8400.0, 8500.0], "poly": [[8400.0, 8500.0], [8400.0, 8340.0], [8390.0, 8340.0], [8390.0, 8500.0]], "row": {"member_id": "DkLStf-L.14", "source_name": "PartBody", "member_type": "STIFFENER", "section_type": "FB", "section": "FB160x10", "thickness": "10", "height": "160", "length": "18600", "length_axis": "X", "thickness_axis": "Y", "height_axis": "Z", "p0_x": "15600", "p0_y": "8400", "p0_z": "8500", "p1_x": "34200", "p1_y": "8400", "p1_z": "8500", "web_dx": "0", "web_dy": "0", "web_dz": "-1", "flange_dx": "0", "flange_dy": "-1", "flange_dz": "0", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.14+0", "trace_mode": "GRID_INTERSECT", "web_grid": "L.14", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "status": "OK", "note": "support=Deck spn-49692105-00003356"}}, {"id": "DkLStf-L.9", "type": "STIFFENER", "secType": "HP", "section": "HP200x12", "ia": 1, "ib": 2, "il": 0, "lo": [15600.0, 5360.024369622557, 8300.0], "hi": [34200.0, 5400.0, 8500.0], "poly": [[5400.0, 8500.0], [5400.0, 8300.0], [5368.002, 8300.0], [5366.515, 8300.139], [5365.079, 8300.553], [5363.746, 8301.226], [5362.561, 8302.136], [5361.565, 8303.249], [5360.794, 8304.529], [5360.275, 8305.929], [5360.024, 8307.402], [5360.052, 8308.896], [5360.357, 8310.358], [5360.929, 8311.738], [5361.747, 8312.988], [5362.784, 8314.064], [5364.002, 8314.928], [5384.0, 8326.474], [5385.353, 8327.457], [5386.472, 8328.7], [5387.308, 8330.148], [5387.825, 8331.739], [5388.0, 8333.402], [5388.0, 8500.0]], "row": {"member_id": "DkLStf-L.9", "source_name": "PartBody", "member_type": "STIFFENER", "section_type": "HP", "section": "HP200x12", "thickness": "12", "height": "200", "length": "18600", "flange_width": "39.974", "fillet_radii": "8", "length_axis": "X", "thickness_axis": "Y", "height_axis": "Z", "p0_x": "15600", "p0_y": "5400", "p0_z": "8500", "p1_x": "34200", "p1_y": "5400", "p1_z": "8500", "web_dx": "0", "web_dy": "0", "web_dz": "-1", "flange_dx": "0", "flange_dy": "-1", "flange_dz": "0", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.9+0", "trace_mode": "GRID_INTERSECT", "web_grid": "L.9", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "status": "OK", "note": "support=Deck spn-49692105-00003356"}}, {"id": "DkLStf-L.4", "type": "STIFFENER", "secType": "L", "section": "L200x90x10/10", "ia": 1, "ib": 2, "il": 0, "lo": [15600.0, 2310.0, 8300.0], "hi": [34200.0, 2400.0, 8500.0], "poly": [[2400.0, 8500.0], [2400.0, 8300.0], [2310.0, 8300.0], [2310.0, 8303.0], [2310.106, 8304.216], [2310.422, 8305.394], [2310.938, 8306.5], [2311.638, 8307.5], [2312.5, 8308.362], [2313.5, 8309.062], [2314.606, 8309.578], [2315.784, 8309.894], [2317.0, 8310.0], [2376.0, 8310.0], [2378.431, 8310.213], [2380.788, 8310.844], [2383.0, 8311.876], [2384.999, 8313.275], [2386.725, 8315.001], [2388.124, 8317.0], [2389.156, 8319.212], [2389.787, 8321.569], [2390.0, 8324.0], [2390.0, 8500.0]], "row": {"member_id": "DkLStf-L.4", "source_name": "PartBody", "member_type": "STIFFENER", "section_type": "L", "section": "L200x90x10/10", "thickness": "10", "height": "200", "length": "18600", "flange_width": "90", "flange_thickness": "10", "fillet_radii": "7 14", "length_axis": "X", "thickness_axis": "Y", "height_axis": "Z", "p0_x": "15600", "p0_y": "2400", "p0_z": "8500", "p1_x": "34200", "p1_y": "2400", "p1_z": "8500", "web_dx": "0", "web_dy": "0", "web_dz": "-1", "flange_dx": "0", "flange_dy": "-1", "flange_dz": "0", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.4+0", "trace_mode": "GRID_INTERSECT", "web_grid": "L.4", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "status": "OK", "note": "support=Deck spn-49692105-00003356"}}], "lo": [15600.0, -10800.0, 8207.9], "hi": [34200.0, 10800.0, 8520.0], "report": [{"member_id": "-", "action": "BEGIN", "result": "OK", "object_id": "CTX", "message": ""}, {"member_id": "-", "action": "SRS Y=-10800.0", "result": "OK", "object_id": "SRS_LONG.-18", "message": "LONG.-18"}, {"member_id": "-", "action": "SRS Y=10800.0", "result": "OK", "object_id": "SRS_LONG.18", "message": "LONG.18"}, {"member_id": "-", "action": "REF_PLANE X=15600.0", "result": "OK", "object_id": "HWO_REF_X=15600.0", "message": "no SRS plane -> absolute plane"}, {"member_id": "-", "action": "REF_PLANE X=34200.0", "result": "OK", "object_id": "HWO_REF_X=34200.0", "message": "no SRS plane -> absolute plane"}, {"member_id": "Deck spn-49692105-00003356", "action": "CREATE_PLATE t=20 on Z=8500.0", "result": "OK", "object_id": "PANEL_Deck spn-49692105-00003356", "message": ""}, {"member_id": "-", "action": "SRS Y=10200.0", "result": "OK", "object_id": "SRS_LONG.17", "message": "LONG.17"}, {"member_id": "DkLStf-L.17", "action": "CREATE_STIFFENER T292.1x320x23.1/41.4 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.17, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.17", "message": ""}, {"member_id": "-", "action": "SRS Y=8400.0", "result": "OK", "object_id": "SRS_LONG.14", "message": "LONG.14"}, {"member_id": "DkLStf-L.14", "action": "CREATE_STIFFENER FB160x10 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.14, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.14", "message": ""}, {"member_id": "-", "action": "SRS Y=5400.0", "result": "OK", "object_id": "SRS_LONG.9", "message": "LONG.9"}, {"member_id": "DkLStf-L.9", "action": "CREATE_STIFFENER HP200x12 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.9, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.9", "message": ""}, {"member_id": "-", "action": "SRS Y=2400.0", "result": "OK", "object_id": "SRS_LONG.4", "message": "LONG.4"}, {"member_id": "DkLStf-L.4", "action": "CREATE_STIFFENER L200x90x10/10 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.4, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.4", "message": ""}, {"member_id": "-", "action": "END (dry-run)", "result": "OK", "object_id": "CTX", "message": ""}], "grid": [["Y", "L.-18", -10800.0, "L", -18, 600.0, 0.0, "LONG.-18"], ["Y", "L.4", 2400.0, "L", 4, 600.0, 0.0, "LONG.4"], ["Y", "L.9", 5400.0, "L", 9, 600.0, 0.0, "LONG.9"], ["Y", "L.14", 8400.0, "L", 14, 600.0, 0.0, "LONG.14"], ["Y", "L.17", 10200.0, "L", 17, 600.0, 0.0, "LONG.17"], ["Y", "L.18", 10800.0, "L", 18, 600.0, 0.0, "LONG.18"], ["Z", "DECK_Z8500", 8500.0, "DECK_Z8500", 0, 0.0, 8500.0, ""]], "source": "('\\\\\\\\?\\\\C:\\\\Users\\\\HPK6\\\\Desktop\\\\SDD_Test A.stp','2026-10-30T05:34:43+00:00',('none'),('none'),'3DEXPERIENCE Platform3DEXPERIENCE R2026x HotFix 5','3DEXPERIENCE Platform STEP AP242 v3','none');\n\nFILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));\n\nENDSEC;\n", "verify": {"Deck spn-49692105-00003356": [0.0, "OK"], "DkLStf-L.17": [0.0, "OK"], "DkLStf-L.14": [0.0, "OK"], "DkLStf-L.9": [0.002, "OK"], "DkLStf-L.4": [0.0, "OK"]}}, "CARLING_LGSP-3": {"members": [{"id": "CARLING_LGSP-3_001", "type": "STIFFENER", "secType": "FB", "section": "FB100x10", "ia": 0, "ib": 2, "il": 1, "lo": [26115.0, 7360.0, 14450.0], "hi": [26125.0, 8268.00001708984, 14550.0], "poly": [[26125.0, 14500.0], [26125.0, 14550.0], [26120.0, 14550.0], [26115.0, 14550.0], [26115.0, 14500.0], [26115.0, 14450.0], [26120.0, 14450.0], [26125.0, 14450.0]], "row": {"member_id": "CARLING_LGSP-3_001", "source_name": "CARLING_LGSP-3_001", "member_type": "STIFFENER", "section_type": "FB", "section": "FB100x10", "thickness": "10", "height": "100", "length": "908", "length_axis": "Y", "thickness_axis": "X", "height_axis": "Z", "p0_x": "26120", "p0_y": "7360", "p0_z": "14550", "p1_x": "26120", "p1_y": "8268", "p1_z": "14550", "web_dx": "0", "web_dy": "0", "web_dz": "-1", "flange_dx": "0", "flange_dy": "0", "flange_dz": "0", "anchor": "WEB_CENTER", "support_ref": "SUPPORT_Z14550", "trace_mode": "ABSOLUTE", "end_limit": "ABSOLUTE", "status": "OK", "note": "support=Z max side (ASSUMPTION); trace at web centre"}}, {"id": "CARLING_LGSP-3_002", "type": "STIFFENER", "secType": "FB", "section": "FB100x10", "ia": 0, "ib": 2, "il": 1, "lo": [26115.0, 8280.0, 14450.0], "hi": [26125.0, 9188.00001708984, 14550.0], "poly": [[26125.0, 14500.0], [26125.0, 14550.0], [26120.0, 14550.0], [26115.0, 14550.0], [26115.0, 14500.0], [26115.0, 14450.0], [26120.0, 14450.0], [26125.0, 14450.0]], "row": {"member_id": "CARLING_LGSP-3_002", "source_name": "CARLING_LGSP-3_002", "member_type": "STIFFENER", "section_type": "FB", "section": "FB100x10", "thickness": "10", "height": "100", "length": "908", "length_axis": "Y", "thickness_axis": "X", "height_axis": "Z", "p0_x": "26120", "p0_y": "8280", "p0_z": "14550", "p1_x": "26120", "p1_y": "9188", "p1_z": "14550", "web_dx": "0", "web_dy": "0", "web_dz": "-1", "flange_dx": "0", "flange_dy": "0", "flange_dz": "0", "anchor": "WEB_CENTER", "support_ref": "SUPPORT_Z14550", "trace_mode": "ABSOLUTE", "end_limit": "ABSOLUTE", "status": "OK", "note": "support=Z max side (ASSUMPTION); trace at web centre"}}, {"id": "CARLING_LGSP-3_003", "type": "STIFFENER", "secType": "FB", "section": "FB100x10", "ia": 0, "ib": 2, "il": 1, "lo": [26115.0, 9200.0, 14450.0], "hi": [26125.0, 10108.0000170898, 14550.0], "poly": [[26125.0, 14500.0], [26125.0, 14550.0], [26120.0, 14550.0], [26115.0, 14550.0], [26115.0, 14500.0], [26115.0, 14450.0], [26120.0, 14450.0], [26125.0, 14450.0]], "row": {"member_id": "CARLING_LGSP-3_003", "source_name": "CARLING_LGSP-3_003", "member_type": "STIFFENER", "section_type": "FB", "section": "FB100x10", "thickness": "10", "height": "100", "length": "908", "length_axis": "Y", "thickness_axis": "X", "height_axis": "Z", "p0_x": "26120", "p0_y": "9200", "p0_z": "14550", "p1_x": "26120", "p1_y": "10108", "p1_z": "14550", "web_dx": "0", "web_dy": "0", "web_dz": "-1", "flange_dx": "0", "flange_dy": "0", "flange_dz": "0", "anchor": "WEB_CENTER", "support_ref": "SUPPORT_Z14550", "trace_mode": "ABSOLUTE", "end_limit": "ABSOLUTE", "status": "OK", "note": "support=Z max side (ASSUMPTION); trace at web centre"}}], "lo": [26115.0, 7360.0, 14450.0], "hi": [26125.0, 10108.0000170898, 14550.0], "report": [{"member_id": "-", "action": "BEGIN", "result": "OK", "object_id": "CTX", "message": ""}, {"member_id": "CARLING_LGSP-3_001", "action": "CREATE_SUPPORT Z=14550.0", "result": "OK", "object_id": "SUP_Z=14550.0", "message": ""}, {"member_id": "CARLING_LGSP-3_001", "action": "CREATE_STIFFENER FB100x10 on SUP_Z=14550.0 [on curve, absolute trace]", "result": "OK", "object_id": "CARLING_LGSP-3_001", "message": ""}, {"member_id": "CARLING_LGSP-3_002", "action": "CREATE_STIFFENER FB100x10 on SUP_Z=14550.0 [on curve, absolute trace]", "result": "OK", "object_id": "CARLING_LGSP-3_002", "message": ""}, {"member_id": "CARLING_LGSP-3_003", "action": "CREATE_STIFFENER FB100x10 on SUP_Z=14550.0 [on curve, absolute trace]", "result": "OK", "object_id": "CARLING_LGSP-3_003", "message": ""}, {"member_id": "-", "action": "END (dry-run)", "result": "OK", "object_id": "CTX", "message": ""}], "grid": [], "source": " ('E:\\\\KIGGY\\\\\\X2\\D638\\X0\\\\X2\\C120\\X0\\\\X2\\C790\\X0\\\\X2\\B8CC\\X0\\\\\\5485\\\\elec\\\\STRU\\\\stp\\\\CARLING_LGSP-3.stp', '2025-02-25T14:07:16', ('Unknown'), ('AVEVA Solutions Limited'), 'HarmonyWare STEP v2.0.2', 'HarmonyWare Translators', '');\nFILE_SCHEMA (('CONFIG_CONTROL_DESIGN'));\nENDSEC;\n\n", "verify": {"CARLING_LGSP-3_001": [0.0, "OK"], "CARLING_LGSP-3_002": [0.0, "OK"], "CARLING_LGSP-3_003": [0.0, "OK"]}}};
+const AX = 'XYZ';
+const COLORS = { PLATE: 0x8fcf86, STIFFENER: 0xe9c43f, SUPPORT: 0xe2574c, SELECT: 0xf08c1a };
+const state = { model: 'SDD_Test_A', sel: null, deckT: false, traces: true, grid: true, refplane: false, tab: 'grid', built: new Set(), timer: null, fam: {} };
+const $ = id => document.getElementById(id);
+const fmt = v => { const n = Number(v); return Number.isFinite(n) ? (Math.abs(n) >= 100 ? n.toLocaleString('en-US', {maximumFractionDigits: 1}) : String(+n.toFixed(3))) : v; };
+
+/* ------------------------------------------------------------ three.js scene */
+let renderer, scene, camera, controls, root, objs = {}, center = null, radius = 1;
+function initGL() {
+  if (!window.THREE || !THREE.OrbitControls) throw new Error('3D 라이브러리(three.js)를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침하세요.');
+  center = new THREE.Vector3();
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  $('vp').appendChild(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(30, 1, 1, 1e7);
+  camera.up.set(0, 0, 1);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a94a3, 0.75));
+  const key = new THREE.DirectionalLight(0xffffff, 0.65); camera.add(key); key.position.set(0.4, 0.6, 1);
+  scene.add(camera);
+  root = new THREE.Group(); scene.add(root);
+  new ResizeObserver(resize).observe($('vpwrap')); resize();
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: -(e.clientY - r.top) / r.height * 2 + 1 }, camera);
+    const meshes = Object.values(objs).filter(o => o.mesh && o.mesh.visible).map(o => o.mesh);
+    const hit = ray.intersectObjects(meshes)[0];
+    select(hit ? hit.object.userData.id : null);
+  });
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); drawTriad(); })();
+}
+function resize() {
+  const w = $('vpwrap').clientWidth, h = $('vpwrap').clientHeight;
+  if (!renderer || !w || !h) return;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+function axisVec(i, s = 1) { const v = new THREE.Vector3(); v.setComponent(i, s); return v; }
+
+function buildModel() {
+  const M = DATA[state.model];
+  while (root.children.length) { const c = root.children.pop(); c.traverse(o => { o.geometry && o.geometry.dispose(); }); }
+  objs = {};
+  center.set((M.lo[0] + M.hi[0]) / 2, (M.lo[1] + M.hi[1]) / 2, (M.lo[2] + M.hi[2]) / 2);
+  radius = 0.5 * Math.hypot(M.hi[0] - M.lo[0], M.hi[1] - M.lo[1], M.hi[2] - M.lo[2]);
+  for (const m of M.members) {
+    if (m.type === 'REVIEW') continue;
+    const sh = new THREE.Shape(m.poly.map(p => new THREE.Vector2(p[0] - center.getComponent(m.ia), p[1] - center.getComponent(m.ib))));
+    const len = m.hi[m.il] - m.lo[m.il];
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false, curveSegments: 1 });
+    const mat4 = new THREE.Matrix4().makeBasis(axisVec(m.ia), axisVec(m.ib), axisVec(m.il));
+    const t = new THREE.Vector3(); t.setComponent(m.il, m.lo[m.il] - center.getComponent(m.il));
+    mat4.setPosition(t);
+    geo.applyMatrix4(mat4); geo.computeVertexNormals();
+    const isPlate = m.type === 'PLATE';
+    const mat = new THREE.MeshPhongMaterial({ color: isPlate ? COLORS.PLATE : COLORS.STIFFENER, side: THREE.DoubleSide, shininess: 25, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, transparent: true, opacity: 1 });
+    const mesh = new THREE.Mesh(geo, mat); mesh.userData.id = m.id;
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: 0x27313d, transparent: true, opacity: 0.85 }));
+    const g = new THREE.Group(); g.add(mesh, edges); root.add(g);
+    objs[m.id] = { group: g, mesh, edges, m };
+    const r = m.row;
+    if (r.member_type === 'STIFFENER') {
+      const p0 = new THREE.Vector3(+r.p0_x, +r.p0_y, +r.p0_z).sub(center), p1 = new THREE.Vector3(+r.p1_x, +r.p1_y, +r.p1_z).sub(center);
+      const tl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p0, p1]), new THREE.LineBasicMaterial({ color: 0xd8461f, depthTest: false, transparent: true }));
+      tl.renderOrder = 10; g.add(tl); objs[m.id].trace = tl;
+    }
+  }
+  // temporary support panel (no plate in the model)
+  const supRow = M.report.find(r => r.action.startsWith('CREATE_SUPPORT'));
+  if (supRow) {
+    const st = M.members.filter(x => x.type === 'STIFFENER' || x.row.member_type === 'STIFFENER');
+    const z = +st[0].row.p0_z, pad = 300;
+    const lo = [Math.min(...st.map(s => s.lo[0])) - pad, Math.min(...st.map(s => s.lo[1])) - pad], hi = [Math.max(...st.map(s => s.hi[0])) + pad, Math.max(...st.map(s => s.hi[1])) + pad];
+    const geo = new THREE.BoxGeometry(hi[0] - lo[0], hi[1] - lo[1], 10);
+    geo.translate((lo[0] + hi[0]) / 2 - center.x, (lo[1] + hi[1]) / 2 - center.y, z + 5 - center.z);
+    const mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({ color: COLORS.SUPPORT, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false }));
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineDashedMaterial({ color: 0xb02a20, dashSize: 60, gapSize: 40 }));
+    edges.computeLineDistances();
+    const id = supRow.object_id; mesh.userData.id = id;
+    const g = new THREE.Group(); g.add(mesh, edges); root.add(g);
+    objs[id] = { group: g, mesh, edges, m: { id, type: 'SUPPORT', row: { member_type: 'SUPPORT (임시)', plane: supRow.action.replace('CREATE_SUPPORT ', ''), thickness: '10', note: '모델에 Support 판이 없어 생성 (Assumption). 실제 갑판 패널로 교체 필요' } } };
+  }
+  // grid lines on the moulded plane
+  const gl = new THREE.Group(); gl.name = 'grid';
+  const plate = M.members.find(x => x.type === 'PLATE');
+  if (M.grid.length) {
+    const zM = plate ? +plate.row.plane_offset : M.hi[2];
+    for (const [a, name, pos] of M.grid) {
+      const ia = AX.indexOf(a), il = 0;
+      if (plate && a === plate.row.thickness_axis) continue;   // deck plane family: shown as moulded plane
+      const p0 = new THREE.Vector3(), p1 = new THREE.Vector3();
+      p0.setComponent(il, M.lo[il] - 800); p1.setComponent(il, M.hi[il] + 800);
+      p0.setComponent(ia, pos); p1.setComponent(ia, pos); p0.z = p1.z = zM - 2;
+      const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p0.sub(center), p1.sub(center)]), new THREE.LineDashedMaterial({ color: 0x0b6bcb, dashSize: 250, gapSize: 150 }));
+      ln.computeLineDistances(); ln.userData = { name, axis: ia, pos }; gl.add(ln);
+    }
+  }
+  root.add(gl); objs.__grid = { group: gl };
+  // moulded reference plane outline
+  if (plate) {
+    const r = plate.row, z = +r.plane_offset - center.z, u = AX.indexOf(r.u_axis), v = AX.indexOf(r.v_axis);
+    const pts = [[+r.u_min, +r.v_min], [+r.u_max, +r.v_min], [+r.u_max, +r.v_max], [+r.u_min, +r.v_max], [+r.u_min, +r.v_min]].map(([a, b]) => { const p = new THREE.Vector3(); p.setComponent(u, a - center.getComponent(u)); p.setComponent(v, b - center.getComponent(v)); p.z = z; return p; });
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0x6a3fb5, dashSize: 400, gapSize: 200 }));
+    ln.computeLineDistances(); root.add(ln); objs.__ref = { group: ln };
+  }
+  state.fam = {};
+  for (const g of M.grid) if (g.length >= 7 && !state.fam[g[3]]) state.fam[g[3]] = { axis: g[0], spacing: g[5], base: g[6], spacing0: g[5], base0: g[6] };
+  applyFlags(); view(state.model === 'SDD_Test_A' ? 'under' : 'iso');
+}
+/* ---------------- v3 associativity: grid parameters drive the members ---------------- */
+function srsOf(name) { const g = gridLine(name); return g && g[7] ? g[7] : name; }
+function gridLine(name) { return DATA[state.model].grid.find(g => g[1] === name); }
+function gridPos(name) { const g = gridLine(name); if (!g) return null; if (g.length < 7) return g[2]; const f = state.fam[g[3]]; return f.base + g[4] * f.spacing; }
+function deckFamily() { const p = DATA[state.model].members.find(m => m.type === 'PLATE'); const f = p && p.row.plane_grid ? gridLine(p.row.plane_grid)[3] : null; return f && state.fam[f] ? f : null; }
+function memberShift(m) {
+  const r = m.row, d = new THREE.Vector3();
+  if (r.member_type === 'PLATE' && r.plane_grid) { d.setComponent(AX.indexOf(r.thickness_axis), gridPos(r.plane_grid) - (+r.plane_offset)); }
+  if (r.trace_mode === 'GRID_INTERSECT') {
+    d.setComponent(AX.indexOf(r.thickness_axis), gridPos(r.web_grid) - gridLine(r.web_grid)[2]);
+    d.setComponent(AX.indexOf(r.height_axis), gridPos(r.support_grid) - gridLine(r.support_grid)[2]);
+  }
+  return d;
+}
+function applyGrid() {
+  const M = DATA[state.model];
+  for (const m of M.members) { const o = objs[m.id]; if (o) o.group.position.copy(memberShift(m)); }
+  const dk = deckFamily(), dz = dk ? state.fam[dk].base - state.fam[dk].base0 : 0;
+  if (objs.__grid) for (const ln of objs.__grid.group.children) { const u = ln.userData; ln.position.set(0, 0, 0); ln.position.setComponent(u.axis, gridPos(u.name) - u.pos); ln.position.z += dz; }
+  if (objs.__ref) objs.__ref.group.position.set(0, 0, dz);
+  state.treeRoot = treeData(); renderTree(); renderProps(); renderGridTable(); syncGridInputs();
+}
+function moved() { return Object.values(state.fam).some(f => f.spacing !== f.spacing0 || f.base !== f.base0); }
+function renderGridTable() {
+  const t = $('gridrep'); const M = DATA[state.model];
+  const rows = M.members.filter(m => m.row.trace_mode === 'GRID_INTERSECT' || (m.row.member_type === 'PLATE' && m.row.plane_grid));
+  if (!rows.length) { t.innerHTML = '<tr><td class="dim">Grid 연동 부재 없음: Trace가 절대좌표로 고정됩니다.</td></tr>'; return; }
+  t.innerHTML = '<tr><th style="width:auto">Member</th><th style="width:auto">원래</th><th style="width:auto">현재</th></tr>' + rows.map(m => {
+    const r = m.row, ta = r.member_type === 'PLATE' ? null : r.thickness_axis;
+    const was = ta ? `${ta} ${fmt(r['p0_' + ta.toLowerCase()])} · Z ${fmt(r.p0_z)}` : `Z ${fmt(r.plane_offset)}`;
+    const now = ta ? `${ta} ${fmt(gridPos(r.web_grid))} · Z ${fmt(gridPos(r.support_grid))}` : `Z ${fmt(gridPos(r.plane_grid))}`;
+    return `<tr><td>${m.id}</td><td>${was}</td><td class="${was === now ? '' : 'res-warn'}">${now}</td></tr>`;
+  }).join('');
+}
+function syncGridInputs() {
+  const L = state.fam.L, dk = deckFamily();
+  const a = $('inSp'), b = $('inDk');
+  if (a && L) { a.value = L.spacing; $('outSp').textContent = L.spacing + ' mm'; }
+  if (b && dk) { b.value = state.fam[dk].base; $('outDk').textContent = state.fam[dk].base + ' mm'; }
+}
+function applyFlags() {
+  for (const [id, o] of Object.entries(objs)) {
+    if (id === '__grid') { o.group.visible = state.grid; continue; }
+    if (id === '__ref') { o.group.visible = state.refplane; continue; }
+    const shown = state.built.has(id);
+    o.group.visible = shown;
+    if (o.trace) o.trace.visible = shown && state.traces;
+    if (o.m.type === 'PLATE') { o.mesh.material.opacity = state.deckT ? 0.3 : 1; o.mesh.material.depthWrite = !state.deckT; }
+    if (o.mesh && o.m.type !== 'SUPPORT') o.mesh.material.emissive.setHex(id === state.sel ? 0x7a3b00 : 0x000000);
+    if (o.mesh && o.m.type !== 'SUPPORT') o.mesh.material.color.setHex(id === state.sel ? COLORS.SELECT : (o.m.type === 'PLATE' ? COLORS.PLATE : COLORS.STIFFENER));
+  }
+}
+function view(kind) {
+  const dirs = { iso: [1, -1.25, 0.9], under: [1.1, -1.3, -0.75], front: [-1, 0, 0.0001], top: [0.0001, -0.0001, 1], side: [0.0001, -1, 0.0001] };
+  const d = new THREE.Vector3(...(dirs[kind] || dirs.iso)).normalize();
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.08;
+  controls.target.set(0, 0, 0); camera.position.copy(d.multiplyScalar(dist));
+  camera.near = dist / 500; camera.far = dist * 20; camera.updateProjectionMatrix(); controls.update();
+  $('prompt').textContent = { iso: 'Iso 보기', under: '하부 Iso 보기 (갑판 아래 Stiffener)', front: '정면 보기 (X 방향 단면)', top: '평면 보기', side: '측면 보기' }[kind] || '';
+}
+function fitSelected() {
+  const o = objs[state.sel]; if (!o) return view('iso');
+  const b = new THREE.Box3().setFromObject(o.mesh), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
+  const d = camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(c); camera.position.copy(c.clone().add(d.multiplyScalar(r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.1)));
+  camera.near = r / 200; camera.updateProjectionMatrix();
+}
+function drawTriad() {
+  const cv = $('triad'), g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 96, 96);
+  const q = camera.quaternion.clone().invert(), c = [48, 52], L = 30;
+  const items = [[1, 0, 0, '#c23b3b', 'X'], [0, 1, 0, '#2f8a2f', 'Y'], [0, 0, 1, '#1f5fbf', 'Z']].map(([x, y, z, col, lab]) => { const v = new THREE.Vector3(x, y, z).applyQuaternion(q); return { v, col, lab }; }).sort((a, b) => a.v.z - b.v.z);
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(c[0], c[1], 40, 0, 7); g.fill();
+  for (const { v, col, lab } of items) {
+    g.strokeStyle = col; g.lineWidth = 2.2; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] + v.x * L, c[1] - v.y * L); g.stroke();
+    g.fillStyle = col; g.font = '600 11px IBM Plex Sans KR, sans-serif'; g.fillText(lab, c[0] + v.x * (L + 7) - 4, c[1] - v.y * (L + 7) + 4);
+  }
+}
+
+/* ------------------------------------------------------------ UI */
+function treeData() {
+  const M = DATA[state.model], st = M.members.filter(m => m.row.member_type === 'STIFFENER'), pl = M.members.filter(m => m.type === 'PLATE');
+  const rootName = state.model === 'SDD_Test_A' ? 'SDD_Test' : '5485_STRU';
+  const sup = Object.values(objs).find(o => o.m && o.m.type === 'SUPPORT');
+  const kids = [];
+  for (const p of pl) kids.push({ label: 'PANEL_' + p.id, icon: COLORS.PLATE, id: p.id, kids: [{ label: `Plate t${fmt(p.row.thickness)} · Throw ${+p.row.throw_dz > 0 ? '+Z' : '−Z'}`, id: p.id, dim: true }, ...st.filter(s => s.row.support_ref === p.id).map(s => ({ label: `${s.id}  ${s.section}${s.row.trace_mode === 'GRID_INTERSECT' ? '  [SurfSurf ' + srsOf(s.row.web_grid) + ']' : ''}`, icon: COLORS.STIFFENER, id: s.id }))] });
+  if (sup) kids.push({ label: sup.m.id + ' (임시)', icon: COLORS.SUPPORT, id: sup.m.id, kids: st.map(s => ({ label: `${s.id}  ${s.section}`, icon: COLORS.STIFFENER, id: s.id })) });
+  const ref = { label: 'HWO_SFD_IMPORT_REF', kids: [] };
+  if (pl.length) for (const x of [pl[0].row.v_min, pl[0].row.v_max]) ref.kids.push({ label: 'HWO_REF_X=' + fmt(x) + '  (패널 Limit, 절대)', dim: true });
+  if (pl.length) ref.kids.push({ label: 'HWO_REF_Z=' + fmt(pl[0].row.plane_offset) + '  (패널 Support, 절대)', dim: true });
+  if (false) ref.kids.push({ label: 'HWO_REF_Z=' + fmt(pl[0].row.plane_offset), dim: true });
+  for (const s of st) if (s.row.trace_mode !== 'GRID_INTERSECT') ref.kids.push({ label: 'HWO_TRACE_' + s.id + '  (절대 Trace, On Curve)', dim: true });
+  const params = Object.entries(state.fam).flatMap(([f, v]) => v.spacing ? [{ label: `${f === 'L' ? 'LONG' : f} 간격 = ${fmt(v.spacing)}mm`, dim: false }] : [{ label: `${f}: SRS 이름 미지정 → 절대 평면 Z=${fmt(v.base)}`, dim: true }]);
+  const grid = M.grid.length ? [{ label: 'SRS (Space Reference System)', kids: [...params, ...M.grid.map(g => ({ label: g[7] ? `${g[7]}  ${g[0]} = ${fmt(gridPos(g[1]))}` : `${g[1]}  (SRS 없음)`, dim: true }))] }] : [];
+  return { label: rootName + ' (3D Part)', kids: [...grid, { label: 'Structure System', kids }, ref] };
+}
+function renderTree() {
+  const t = $('tree'); t.innerHTML = '';
+  const add = (n, depth) => {
+    const el = document.createElement('div'); el.className = 'node' + (n.id ? ' pick' : '') + (n.id && n.id === state.sel ? ' sel' : '') + (n.id && !state.built.has(n.id) ? ' hidden-node' : '');
+    el.style.paddingLeft = (6 + depth * 14) + 'px'; el.setAttribute('role', 'treeitem');
+    const tw = document.createElement('span'); tw.className = 'tw'; tw.textContent = n.kids && n.kids.length ? (n.closed ? '▸' : '▾') : ''; el.appendChild(tw);
+    if (n.icon !== undefined) { const ic = document.createElement('span'); ic.className = 'ico'; ic.style.background = '#' + n.icon.toString(16).padStart(6, '0'); el.appendChild(ic); }
+    const lb = document.createElement('span'); lb.textContent = n.label; if (n.dim) lb.className = 'dim'; el.appendChild(lb);
+    tw.onclick = e => { e.stopPropagation(); n.closed = !n.closed; renderTreeKeep(); };
+    if (n.id) el.onclick = () => select(n.id);
+    t.appendChild(el);
+    if (n.kids && !n.closed) n.kids.forEach(k => add(k, depth + 1));
+  };
+  add(state.treeRoot, 0);
+}
+function renderTreeKeep() { renderTree(); }
+const PROP_ROWS = [['member_type', '객체'], ['section_type', '단면 유형'], ['section', '단면'], ['catalog_name', '카탈로그'], ['thickness', 't / tw (mm)'], ['height', 'H (mm)'], ['length', '길이 (mm)'], ['flange_width', 'bf / bulb (mm)'], ['flange_thickness', 'tf (mm)'], ['fillet_radii', 'Fillet r'], ['anchor', 'Anchor'], ['grid_ref', 'Grid'], ['support_ref', 'Support'], ['plane', 'Plane'], ['plane_offset', 'Moulded (mm)'], ['note', '비고']];
+function renderProps() {
+  const t = $('props'), o = objs[state.sel];
+  if (!o) { t.innerHTML = '<tr><td class="dim" colspan="2">3D 화면이나 Spec Tree에서 부재를 선택하세요.</td></tr>'; $('selinfo').textContent = '선택 없음'; return; }
+  const r = o.m.row, M = DATA[state.model];
+  let h = `<tr><th>이름</th><td><b>${o.m.id}</b></td></tr>`;
+  for (const [k, lab] of PROP_ROWS) if (r[k] !== undefined && r[k] !== '') h += `<tr><th>${lab}</th><td>${fmt(r[k])}</td></tr>`;
+  if (r.p0_x !== undefined) h += `<tr><th>Trace (mm)</th><td>(${fmt(r.p0_x)}, ${fmt(r.p0_y)}, ${fmt(r.p0_z)}) → (${fmt(r.p1_x)}, ${fmt(r.p1_y)}, ${fmt(r.p1_z)})</td></tr><tr><th>Web / Flange</th><td>(${r.web_dx},${r.web_dy},${r.web_dz}) / (${r.flange_dx || 0},${r.flange_dy || 0},${r.flange_dz || 0})</td></tr>`;
+  if (r.trace_mode === 'GRID_INTERSECT') {
+    const d = memberShift(o.m), ta = r.thickness_axis;
+    h += `<tr><th>Stiffener 타입</th><td><b>SurfSurf</b>: 패널 DMS × <b>${srsOf(r.web_grid)}</b> (SRS 연동)</td></tr><tr><th>끝단 Limit</th><td>${r.end_limit === 'PANEL_BOUNDARY' ? '패널 Limit 평면 X=15600 / 34200' : '절대좌표'}</td></tr><tr><th>현재 위치</th><td>${ta} ${fmt(gridPos(r.web_grid))} · Z ${fmt(gridPos(r.support_grid))}${d.length() > 0.01 ? ' <span class="pill res-warn">Grid로 이동</span>' : ''}</td></tr>`;
+  } else if (r.member_type === 'STIFFENER') h += `<tr><th>Stiffener 타입</th><td class="res-warn">On Curve · 절대 Trace (SRS 없음 → 연동 안 됨)</td></tr>`;
+  if (r.member_type === 'PLATE') h += `<tr><th>Support</th><td>${r.plane_grid && srsOf(r.plane_grid) !== r.plane_grid ? '<b>' + srsOf(r.plane_grid) + '</b> (SRS)' : '절대 평면 Z=' + fmt(r.plane_offset) + ' <span class="pill res-warn">SRS DECK 지정 시 연동</span>'}</td></tr><tr><th>Limit</th><td>LONG.-18 / LONG.18 (SRS) · X=15600 / 34200 (절대)</td></tr>`;
+  const v = M.verify[o.m.id];
+  if (v) h += `<tr><th>원본 대비 편차</th><td class="${v[1] === 'OK' ? 'res-ok' : 'res-bad'}">${v[0].toFixed(3)} mm · ${v[1]}</td></tr>`;
+  t.innerHTML = h;
+  $('selinfo').textContent = `선택: ${o.m.id}${r.section ? ' · ' + r.section : ''}${r.grid_ref ? ' · Grid ' + r.grid_ref : ''}`;
+}
+function renderReport(n) {
+  const rows = DATA[state.model].report.filter(r => r.member_id !== '-');
+  const shown = rows.slice(0, n === undefined ? rows.length : n);
+  $('rep').innerHTML = '<tr><th style="width:auto">Member</th><th style="width:auto">Action</th><th style="width:auto">결과</th></tr>' + shown.map(r => `<tr><td>${r.member_id}</td><td>${r.action.replace('CREATE_', '').replace(/ on .*/, '')}${/\[DMS x ([^,\]]+)/.test(r.action) ? ' · SurfSurf ' + r.action.match(/\[DMS x ([^,\]]+)/)[1] : (/on curve/.test(r.action) ? ' · On Curve' : '')}</td><td class="${r.result === 'OK' ? 'res-ok' : 'res-bad'}">${r.result}</td></tr>`).join('');
+}
+function renderDialog() {
+  const M = DATA[state.model], n = M.members.filter(m => m.type !== 'REVIEW').length;
+  $('fCsv').textContent = `${state.model}_SFD_Params.csv`;
+  $('fGrid').textContent = M.grid.length ? `${state.model}_SFD_Params_grid.csv (${M.grid.length})` : '없음 (절대좌표)';
+  $('sTot').textContent = M.members.length;
+  const plateBuilt = M.members.filter(m => m.type === 'PLATE').some(m => state.built.has(m.id));
+  const tempBuilt = Object.values(objs).some(o => o.m && o.m.type === 'SUPPORT' && state.built.has(o.m.id));
+  $('sCre').textContent = M.members.filter(m => state.built.has(m.id)).length;
+  $('sSup').textContent = plateBuilt ? '판 1' : (tempBuilt ? '임시 1' : '-');
+  $('vpinfo').textContent = `${state.model} · 부재 ${n}개 · 판 ${M.members.filter(m => m.type === 'PLATE').length} / Stiffener ${M.members.filter(m => m.row.member_type === 'STIFFENER').length}`;
+}
+function select(id) { state.sel = id && objs[id] ? id : null; applyFlags(); renderTree(); renderProps(); }
+
+function build(animated) {
+  clearInterval(state.timer); state.built.clear();
+  const M = DATA[state.model];
+  const order = [];
+  const sup = Object.values(objs).find(o => o.m && o.m.type === 'SUPPORT'); if (sup) order.push(sup.m.id);
+  M.members.filter(m => m.type === 'PLATE').forEach(m => order.push(m.id));
+  M.members.filter(m => m.row.member_type === 'STIFFENER').forEach(m => order.push(m.id));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = i => { state.built.add(order[i]); applyFlags(); renderTree(); renderDialog(); renderReport(i + 1); };
+  if (!animated || reduce) { order.forEach((_, i) => step(i)); $('prompt').textContent = `Import 완료: ${order.length}개 객체`; return; }
+  applyFlags(); renderTree(); renderDialog(); renderReport(0);
+  let i = 0; $('prompt').textContent = 'Import 실행 중…';
+  state.timer = setInterval(() => { step(i); i++; if (i >= order.length) { clearInterval(state.timer); $('prompt').textContent = `Import 완료: ${order.length}개 객체 (Dry-run 계획)`; } }, 520);
+}
+
+const ICON = {
+  fit: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>',
+  iso: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M8 1.5l5.5 3v7L8 14.5l-5.5-3v-7z M8 7.5v7 M8 7.5l5.5-3 M8 7.5l-5.5-3"/></svg>',
+  under: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 4h12M4 4v6M8 4v8M12 4v5"/></svg>',
+  front: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="2.5" y="2.5" width="11" height="11"/><path d="M8 2.5v11"/></svg>',
+  top: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="2.5" y="2.5" width="11" height="11"/><path d="M5 6h6M5 10h6"/></svg>',
+  eye: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>',
+  line: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 13L14 3"/><circle cx="2" cy="13" r="1.3"/><circle cx="14" cy="3" r="1.3"/></svg>',
+  grid: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-dasharray="2 1.5"><path d="M4 1v14M8 1v14M12 1v14"/></svg>',
+  plane: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1.5 10.5L6 5.5h8.5L10 10.5z"/></svg>',
+  run: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>',
+  dlg: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="2" y="3" width="12" height="10"/><path d="M2 6h12"/></svg>'
+};
+const TOOLS = {
+  view: [['fit', '전체 맞춤', () => view(state.model === 'SDD_Test_A' ? 'under' : 'iso')], ['iso', 'Iso', () => view('iso')], ['under', '하부 Iso', () => view('under')], ['front', '정면 (X)', () => view('front')], ['top', '평면', () => view('top')], ['fit', '선택 맞춤', fitSelected]],
+  structure: [['eye', '갑판 투명', () => { state.deckT = !state.deckT; applyFlags(); }, () => state.deckT], ['line', 'Trace 표시', () => { state.traces = !state.traces; applyFlags(); }, () => state.traces], ['grid', 'Grid 선', () => { state.grid = !state.grid; applyFlags(); }, () => state.grid], ['plane', 'Moulded 평면', () => { state.refplane = !state.refplane; applyFlags(); }, () => state.refplane]],
+  import: [['dlg', 'Import 대화상자', () => { $('dlg').style.display = ''; }], ['run', '다시 실행 (Apply)', () => build($('optAnim').checked)]]
+};
+function renderTools() {
+  const box = $('tools'); box.innerHTML = '';
+  if (state.tab === 'grid') {
+    const L = state.fam.L, dk = deckFamily();
+    if (!L && !dk) { box.innerHTML = '<span class="dim">이 모델은 Grid 정보가 없어 Trace가 절대좌표입니다. _grid.csv를 추가하면 연동됩니다.</span>'; }
+    else {
+      box.innerHTML = (L ? `<label class="tool" for="inSp">SRS LONG 간격 <input id="inSp" type="range" min="500" max="800" step="10" value="${L.spacing}"><b id="outSp" style="min-width:58px;font-variant-numeric:tabular-nums">${L.spacing} mm</b></label>` : '')
+        + (dk ? `<label class="tool" for="inDk">갑판 높이 (SRS DECK 지정 시) <input id="inDk" type="range" min="8000" max="9000" step="10" value="${state.fam[dk].base}"><b id="outDk" style="min-width:70px;font-variant-numeric:tabular-nums">${state.fam[dk].base} mm</b></label>` : '')
+        + `<button type="button" class="tool" id="bReset">원래 값으로</button><span class="dim">CATIA에서는 SRS 앱에서 바꾼 뒤 Update하면 SurfSurf Stiffener가 따라옵니다 (미리보기).</span>`;
+      if (L) $('inSp').oninput = e => { L.spacing = +e.target.value; applyGrid(); };
+      if (dk) $('inDk').oninput = e => { state.fam[dk].base = +e.target.value; applyGrid(); };
+      $('bReset').onclick = () => { for (const f of Object.values(state.fam)) { f.spacing = f.spacing0; f.base = f.base0; } applyGrid(); };
+    }
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === state.tab)));
+    return;
+  }
+  for (const [ic, label, fn, pressed] of TOOLS[state.tab]) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tool'; b.innerHTML = ICON[ic] + `<span>${label}</span>`;
+    if (pressed) b.setAttribute('aria-pressed', String(pressed()));
+    b.onclick = () => { fn(); if (pressed) b.setAttribute('aria-pressed', String(pressed())); };
+    box.appendChild(b);
+  }
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === state.tab)));
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { state.tab = t.dataset.tab; renderTools(); });
+$('dlgX').onclick = $('bCancel').onclick = $('bOK').onclick = () => { $('dlg').style.display = 'none'; };
+$('bApply').onclick = () => build($('optAnim').checked);
+(function dragDlg() {
+  const d = $('dlg'), h = $('dlgH'); let s = null;
+  h.addEventListener('pointerdown', e => { if (e.target.tagName === 'BUTTON') return; s = [e.clientX, e.clientY, d.offsetLeft, d.offsetTop]; h.setPointerCapture(e.pointerId); });
+  h.addEventListener('pointermove', e => { if (!s) return; d.style.left = (s[2] + e.clientX - s[0]) + 'px'; d.style.top = (s[3] + e.clientY - s[1]) + 'px'; d.style.right = 'auto'; });
+  h.addEventListener('pointerup', () => { s = null; });
+})();
+$('model').onchange = e => { state.model = e.target.value; state.sel = null; load(); };
+function load() {
+  buildModel(); state.treeRoot = treeData(); build(false); renderTools(); applyGrid();
+  const first = DATA[state.model].members.find(m => m.row.member_type === 'STIFFENER');
+  select(first ? first.id : null); renderDialog();
+}
+try { initGL(); renderTools(); load(); }
+catch (e) {
+  const el = $('err'); el.style.display = 'block'; el.textContent = e.message; renderTools();
+  for (const g of DATA[state.model].grid) if (g.length >= 7 && !state.fam[g[3]]) state.fam[g[3]] = { axis: g[0], spacing: g[5], base: g[6], spacing0: g[5], base0: g[6] };
+  state.treeRoot = treeData(); DATA[state.model].members.forEach(m => state.built.add(m.id));
+  renderTree(); renderProps(); renderReport(); renderDialog(); renderGridTable(); renderTools();
+}
+</script>
+</body>
+</html>

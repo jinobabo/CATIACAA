@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HWO Profile Section Catalog · SFD/SDD Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* CAD workbench mock-up: top bar · spec tree | 3D viewport + floating command dialog | side panel · action bar · status/prompt bar */
+:root{
+  --bg:#e7ebef; --panel:#ffffff; --panel-2:#f3f5f7; --line:#cdd4db; --fg:#1d2730; --muted:#5f6b77;
+  --sel:#d6e7f6; --sel-line:#4a8fc6; --accent:#0f6db3; --hl:#ef8a00; --hl-soft:#fdf0dc;
+  --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3; --info:#2f6fb5; --info-soft:#e3edf8;
+  --vp-top:#c7d4e2; --vp-bot:#f5f7f9; --label-bg:rgba(255,255,255,.93); --label-fg:#1d2730;
+  --bar:#ffffff; --ab:#f8f9fa; --shadow:0 6px 22px rgba(20,35,50,.18);
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:12.5px;line-height:1.4}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:11px}
+
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+
+/* ---------- top bar ---------- */
+.tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--bar);border-bottom:1px solid var(--line);min-width:0}
+.badge{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.tb .ttl{display:flex;flex-direction:column;min-width:0}
+.tb .ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .ttl span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:var(--panel-2)}
+.search input{flex:1;border:none;background:none;font:inherit;color:var(--fg);outline:none;min-width:0}
+.search:focus-within{border-color:var(--sel-line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.mock{border-color:var(--hl);color:var(--hl)}
+
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.pane{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.pane.l{border-right:1px solid var(--line)}
+.pane.r{border-left:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:600;font-size:12px}
+
+/* tree */
+.tree{overflow:auto;padding:4px 0 10px;flex:1}
+.tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;cursor:default;white-space:nowrap;border:1px solid transparent;user-select:none}
+.tn:hover{background:var(--panel-2)}
+.tn.sel{background:var(--sel);border-color:var(--sel-line)}
+.tn .cv{width:14px;flex:none;text-align:center;color:var(--muted);font-size:10px;cursor:pointer}
+.tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center}
+.tn .ti svg{width:15px;height:15px}
+.tn .tl{overflow:hidden;text-overflow:ellipsis}
+.tn .tm{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);padding-left:6px}
+.tn.off .tl{color:var(--muted);text-decoration:line-through}
+.tn.hit .tm{color:var(--warn);font-weight:600}
+.tn.empty .tl{color:var(--muted);font-style:italic}
+.i-prod{color:var(--accent)} .i-deck{color:#6b7f95} .i-space{color:#3a7f98} .i-wall{color:#2c6f8f}
+.i-folder{color:#c49a3a} .i-item{color:#b07a4a} .i-rail{color:var(--hl)} .i-piece{color:#7da63a}
+
+/* viewport */
+.vpcell{position:relative;min-width:0;min-height:0}
+#vp{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--vp-top),var(--vp-bot))}
+#vp>canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line)}
+.lb.ft{background:var(--info);color:#fff;border-color:var(--info);font-weight:600}
+.lb.sp{font-size:10px;border-color:var(--info);color:var(--info)}
+.lb.pc{background:var(--hl);color:#1b1206;border-color:var(--hl);font-weight:600}
+.lb.op{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.cut{border-color:var(--warn);color:var(--warn)}
+#triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none}
+#triad canvas{width:84px;height:84px;display:block}
+.tx{position:absolute;font-family:var(--mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.hud{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:var(--muted);pointer-events:none;text-align:right}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:var(--shadow);z-index:5}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+
+/* command dialog */
+.dlg{position:absolute;left:12px;top:12px;width:340px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:4}
+.dlg[hidden]{display:none}
+.dlg .bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--panel-2);border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.dlg .bar b{font-size:12.5px;font-weight:600;flex:1}
+.dlg .bar svg{width:16px;height:16px;color:var(--hl)}
+.x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--muted)}
+.x:hover{background:var(--line);color:var(--fg)}
+.dlg .bd{overflow:auto;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+fieldset{border:1px solid var(--line);border-radius:3px;margin:0;padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+legend{font-size:11.5px;font-weight:600;padding:0 4px;color:var(--fg)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>label:first-child{min-width:92px;color:var(--muted)}
+select,input[type=number]{font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:78px;font-family:var(--mono)}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{font-size:12px;padding:3px 9px;border:none;background:var(--panel);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--fg);font-weight:600}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font-size:12px;font-weight:500;padding:4px 12px;border-radius:2px;border:1px solid var(--line);background:var(--panel);cursor:pointer;min-width:64px}
+.btn:hover{border-color:var(--sel-line)}
+.btn.sm{padding:3px 9px;font-size:11.5px;min-width:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pick[aria-pressed="true"]{border-color:var(--hl);background:var(--hl-soft)}
+.btn.danger{color:var(--warn)}
+.btn:focus-visible,.seg button:focus-visible,.ab button:focus-visible,.tabs button:focus-visible,.x:focus-visible{outline:2px solid var(--sel-line);outline-offset:1px}
+.items{display:flex;flex-direction:column;gap:3px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:11.5px}
+.item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tag{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.item.hit{border-color:var(--warn);background:var(--warn-soft)}
+.item.hit .tag{color:var(--warn);font-weight:600}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:2px;font-size:11.5px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)} .pre.bad{background:var(--warn-soft);color:var(--warn)} .pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:7px;height:7px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.dlg .ft{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-top:1px solid var(--line);background:var(--panel-2);border-radius:0 0 4px 4px;flex-wrap:wrap}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,60%{box-shadow:0 0 0 2px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* side panel */
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.tabs button{flex:1;border:none;background:none;padding:7px 6px;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--accent);background:var(--panel)}
+.tp{overflow:auto;flex:1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.tp[hidden]{display:none}
+.tp h3{margin:0;font-size:12px;font-weight:600}
+.log{font-family:var(--mono);font-size:11px;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:2px;padding:4px 6px;background:var(--panel-2)}
+.log .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600}
+.log .pass .k{color:var(--ok)} .log .fail .k{color:var(--warn)} .log .info .k{color:var(--muted)} .log .cut .k{color:var(--warn)} .log .opp .k{color:var(--ok)}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11px;background:var(--panel-2)}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono)}
+td.deck{font-weight:600;font-family:var(--mono);vertical-align:top;border-right:1px solid var(--line)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+tr.act td{background:var(--hl-soft)}
+.req{display:flex;flex-direction:column;gap:6px}
+.req div{border:1px solid var(--line);border-radius:3px;padding:7px 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.req b{font-size:12px;font-weight:600}
+.req .hint{grid-column:1}
+.g{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:2px;grid-row:1/3;grid-column:2}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--hl-soft);color:var(--hl)} .g.ootb{background:var(--ok-soft);color:var(--ok)}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
+
+/* ---------- action bar ---------- */
+.ab{display:flex;flex-direction:column;align-items:center;background:var(--ab);border-top:1px solid var(--line);padding:4px 8px 0;min-width:0}
+.ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ab .grp{display:none;gap:2px}
+.ab .grp.on{display:flex}
+.ab .sep{width:1px;background:var(--line);margin:4px 4px}
+.ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--fg);flex:none}
+.ab .ib:hover{background:var(--panel);border-color:var(--line)}
+.ab .ib[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line)}
+.ab .ib svg{width:26px;height:26px}
+.ab .ib span{white-space:nowrap}
+.ab .secs{display:flex;gap:0;border-top:1px solid var(--line);margin-top:1px}
+.ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px}
+.ab .secs button[aria-selected="true"]{color:var(--accent);font-weight:600;border-top-color:var(--accent)}
+.c-hl{color:var(--hl)} .c-ac{color:var(--accent)} .c-wr{color:var(--warn)} .c-ok{color:var(--ok)}
+
+/* ---------- status / prompt bar ---------- */
+.sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--panel-2);border-top:1px solid var(--line);font-size:11.5px;min-width:0}
+.sb #prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb #prompt::before{content:"▸ ";color:var(--accent)}
+.sb .mode{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.sb .mode.on{border-color:var(--hl);color:var(--hl)}
+.sb .r{color:var(--muted);white-space:nowrap;font-family:var(--mono);font-size:10.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){.main{grid-template-columns:220px minmax(0,1fr) 320px}.chips .chip:not(.mock){display:none}}
+@media (max-width:980px){
+  .app{height:auto;min-height:100vh}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .vpcell{order:-1;display:flex;flex-direction:column;gap:8px}
+  #vp{position:relative;inset:auto;height:62vh;min-height:340px}
+  .dlg{position:static;width:auto;max-height:none;margin:0 12px 4px}
+  .pane.l{border-right:none;border-top:1px solid var(--line);max-height:340px}
+  .pane.r{border-left:none;border-top:1px solid var(--line)}
+  .search{display:none}
+  .sb .r.hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- profile catalog demo additions ---------- */
+.ftb{position:absolute;left:364px;right:10px;top:10px;width:max-content;max-width:calc(100% - 374px);margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;padding:5px 8px;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:3;font-size:11.5px}
+.ftb label{display:flex;align-items:center;gap:4px;color:var(--muted)}
+.ftb select{font-size:11.5px;max-width:170px}
+.ftb-t{font-weight:600;color:var(--fg);padding-right:4px;border-right:1px solid var(--line)}
+.tbw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 24px));max-height:calc(100% - 40px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:6}
+.tbw[hidden]{display:none}
+.tbw .bar{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;background:var(--panel-2);border-bottom:1px solid var(--line);border-radius:4px 4px 0 0}
+.tbw .bar b{flex:1;font-size:12.5px}
+.tbw-f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 10px;border-bottom:1px solid var(--line);font-size:11.5px}
+.tbw-f label{display:flex;gap:4px;align-items:center;color:var(--muted)}
+.tbw-f input[type=search]{font:inherit;font-size:11.5px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);width:120px}
+.tbw-b{overflow:auto;flex:1;min-height:160px}
+.tbw-b tr{cursor:pointer}
+.tbw-b tr:hover td{background:var(--panel-2)}
+.tbw-b tr.on td{background:var(--sel)}
+.tbw .ft{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--line);background:var(--panel-2);border-radius:0 0 4px 4px;flex-wrap:wrap}
+.pf-y{color:var(--ok);font-weight:600}.pf-n{color:var(--muted)}
+.secsvg{border:1px solid var(--line);border-radius:3px;background:var(--panel-2);aspect-ratio:1.25/1;display:grid;place-items:center;overflow:hidden}
+.secsvg svg{width:100%;height:100%}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted)}
+.lg span{display:flex;align-items:center;gap:4px}
+.sw{display:inline-block;width:14px;height:8px;border-radius:1px}
+.sw.d{background:#8aa4bd;border:1px solid #4d6a86}.sw.s{background:none;border-top:2px solid var(--hl)}.sw.a{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.g2{font-family:var(--mono);font-size:10.5px;padding:1px 7px;border-radius:2px;background:var(--info-soft);color:var(--info)}
+.g2.sfd{background:var(--hl-soft);color:var(--hl)}
+.dtw{max-height:calc(100vh - 330px);overflow:auto}
+.dtw tr{cursor:pointer}.dtw tr:hover td{background:var(--panel-2)}
+#secT td:first-child{color:var(--muted);width:44%}
+.tn .dot2{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none;margin-left:4px}
+.tn.hold .tl{color:var(--muted)}
+.tn.hold .tm{color:var(--hl)}
+.i-std{color:var(--accent)} .i-shape{color:#7a5cb0} .i-size{color:#6b7f95} .i-ds{color:#3a7f98} .i-hold{color:var(--hl)} .i-st{color:var(--hl)}
+@media (max-width:1100px){.ftb{left:10px;max-width:calc(100% - 20px);top:auto;bottom:100px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="tb">
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V8h14"/><path d="M5 8V4"/></svg></div>
+  <div class="ttl"><b>Profile Section Catalog · SFD / SDD</b><span>HWO_Hull_Profile_Catalog_Demo A.1 · Section Standard HWO</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Section 검색 (예: TR-450, FB 150x12)" aria-label="Section 검색"></label>
+  <div class="chips">
+    <span class="chip">Req <b>구조_공통 1.1 · 1.4</b></span>
+    <span class="chip">Source <b>sbh_prof_ctrl.dat</b></span>
+    <span class="chip">R2026x</span>
+    <span class="chip mock">Demo mock-up</span>
+  </div>
+</header>
+
+<div class="main">
+  <aside class="pane l" aria-label="Spec Tree">
+    <div class="ph">Tree<span class="hint" id="treeCnt"></span></div>
+    <div class="tree" id="tree" role="tree"></div>
+  </aside>
+
+  <div class="vpcell">
+    <div id="vp">
+      <div id="labels"></div>
+      <div id="triad"></div>
+      <div class="hud">드래그 회전 · 휠 확대 · 우클릭 이동<br>Stiffener 클릭 선택</div>
+      <div class="toast" id="toast" hidden></div>
+
+      <div class="ftb" id="ftb" aria-label="Section Toolbar">
+        <span class="ftb-t">Section</span>
+        <label>Standard <select id="tStd"><option>HWO</option></select></label>
+        <label>Shape <select id="tShape"></select></label>
+        <label>Size <select id="tSize"></select></label>
+        <div class="seg" id="repSeg" title="표현">
+          <button data-r="SFD" aria-pressed="false">SFD</button><button data-r="SDD" aria-pressed="true">SDD</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="dlg" id="dlg" aria-label="Stiffener">
+      <div class="bar" id="dlgBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 19h18"/><path d="M9 19V7h6"/></svg>
+        <b id="dlgTitle">Stiffener</b>
+        <button class="x" id="dlgX" aria-label="닫기">✕</button>
+      </div>
+      <div class="bd">
+        <fieldset>
+          <legend>Type &amp; Name</legend>
+          <div class="row"><label>Name</label><span class="mono" id="stName">Stiffener.1</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>Material &amp; Orientation</legend>
+          <div class="row"><label for="mat">Material</label><select id="mat"></select></div>
+          <div class="row"><label for="dStd">Section Standard</label><select id="dStd"><option>HWO</option></select></div>
+          <div class="row"><label for="dShape">Shape</label><select id="dShape"></select></div>
+          <div class="row"><label for="dSize">Size</label><select id="dSize"></select><button class="btn sm" id="bMore">More…</button></div>
+          <div class="row"><label for="anc">Anchor Point</label><select id="anc">
+            <option value="w0">1 · Web molded / 바닥 (기본)</option>
+            <option value="bc">2 · 외곽 바닥 중앙</option>
+            <option value="bl">3 · 외곽 바닥 왼쪽</option>
+            <option value="br">4 · 외곽 바닥 오른쪽</option>
+            <option value="cc">5 · 외곽 중심</option>
+          </select></div>
+          <div class="row"><label>Orientation</label><button class="btn sm" id="bFlip">Flip</button><span class="hint" id="flipV">Normal</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>Position</legend>
+          <div class="row"><label for="pos">Panel 끝단 거리</label><input type="number" id="pos" value="300" step="50"><span class="hint">mm (Panel 폭 2,400)</span></div>
+          <div class="btns"><button class="btn sm pick" id="bPick" aria-pressed="false">3D Panel에서 위치 클릭</button></div>
+        </fieldset>
+        <div id="pre" class="pre info"><span class="dot"></span><span id="preT">—</span></div>
+      </div>
+      <div class="ft">
+        <button class="btn sm danger" id="bDel">선택 삭제</button>
+        <div class="btns">
+          <button class="btn primary" id="bOK">OK</button>
+          <button class="btn" id="bCancel">Cancel</button>
+          <button class="btn" id="bApply">Apply</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tbw" id="tbw" hidden aria-label="Table Browser">
+      <div class="bar"><b>Table Browser — Section (Standard HWO)</b><button class="x" id="tbwX" aria-label="닫기">✕</button></div>
+      <div class="tbw-f">
+        <label>Material <select id="tbMat"></select></label>
+        <label>Shape <select id="tbShape"><option value="">(전체)</option></select></label>
+        <label><input type="checkbox" id="tbPref"> Show Preferred List Only</label>
+        <input type="search" id="tbQ" placeholder="Size 필터">
+        <span class="hint" id="tbCnt"></span>
+      </div>
+      <div class="tbw-b"><table><thead><tr><th>Material</th><th>Section Standard</th><th>Shape</th><th>Section Size</th><th>ProfileType</th><th>A mm²</th><th>kg/m</th><th>Preference</th></tr></thead><tbody id="tbT"></tbody></table></div>
+      <div class="ft"><span class="hint">Material Table(Data Setup) 열 구성을 따른 데모 · Preference는 가정값</span><div class="btns"><button class="btn primary" id="tbOK">OK</button><button class="btn" id="tbCancel">Cancel</button></div></div>
+    </section>
+  </div>
+
+  <aside class="pane r" aria-label="결과 패널">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="sec" aria-selected="true">Section</button>
+      <button role="tab" data-t="dt" aria-selected="false">Design Table</button>
+      <button role="tab" data-t="log" aria-selected="false">Log</button>
+      <button role="tab" data-t="fg" aria-selected="false">Fit / Gap</button>
+    </div>
+    <div class="tp" id="tp-sec" role="tabpanel">
+      <div class="row" style="justify-content:space-between"><h3 id="secH">—</h3><span class="g2" id="secRep">SDD</span></div>
+      <div class="secsvg" id="secSvg"></div>
+      <div class="lg"><span><i class="sw d"></i>상세 단면 (SDD)</span><span><i class="sw s"></i>Simplified (SFD) · Section Key</span><span><i class="sw a"></i>Anchor</span></div>
+      <div class="tblw"><table><tbody id="secT"></tbody></table></div>
+      <p class="note" id="secNote"></p>
+    </div>
+    <div class="tp" id="tp-dt" role="tabpanel" hidden>
+      <div class="row" style="justify-content:space-between"><h3 id="dtH">Design Table</h3><button class="btn sm" id="bCopyDT">Excel용 복사</button></div>
+      <div class="tblw dtw"><table><thead id="dtHd"></thead><tbody id="dtT"></tbody></table></div>
+      <p class="note">파일: <span class="mono" id="dtFile"></span> — 열 이름이 Section 파라미터 이름과 같아 Design Table 연결 시 자동 매칭됩니다. 행을 클릭하면 그 Size를 선택합니다.</p>
+    </div>
+    <div class="tp" id="tp-log" role="tabpanel" hidden>
+      <h3>Components Family · Resolve Items</h3>
+      <div class="row"><button class="btn sm primary" id="bResolve">현재 Shape Resolve</button><button class="btn sm" id="bResolveAll">전체 Resolve</button><span class="hint" id="resCnt"></span></div>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="tp" id="tp-fg" role="tabpanel" hidden>
+      <h3>데모가 보여주는 HWO 요구 항목</h3>
+      <div class="req">
+        <div><b>Profile Type Catalog (Section Standard HWO)</b><span class="hint">Generic Section + Design Table → Resolved Sections</span><span class="g ootb">Fit</span></div>
+        <div><b>SFD · SDD 공용 Section</b><span class="hint">한 Reference에 상세 스케치 + Simplified Representation</span><span class="g ootb">Fit</span></div>
+        <div><b>Material × Section 선택 (Table Browser)</b><span class="hint">Data Setup Material Table, Preferred List</span><span class="g ootb">Fit</span></div>
+        <div><b>Bulb (BP · JB) 단면</b><span class="hint">AM은 a×s뿐, 머리 치수 규격표 필요</span><span class="g part">Partial</span></div>
+        <div><b>Built-up (L2 · L3 · TW) Web/Face 분리</b><span class="hint">Mfg Part 분리 추출은 별도 검증</span><span class="g part">Partial</span></div>
+        <div><b>U · I · H · Square Tube</b><span class="hint">AM Size 목록 복사본 의심 → 보류</span><span class="g gap">보류</span></div>
+      </div>
+      <p class="note">Size·AM 파라미터는 AM sbh_prof_ctrl.dat 원본(구조_공통_1.4 PPT 내장) 그대로이며, CATIA 파라미터 이름(D, Bf, Tw, Tf, vxm, WallThickness, ProfileType)과 생성 절차는 R2026x 매뉴얼 기준입니다. Bulb 머리 형상, Anchor Point 번호, Preference 값, 사용자 ProfileType(Zee 등)은 데모용 가정입니다.</p>
+      <p class="note">화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="ab" aria-label="Action Bar">
+  <div class="icons">
+    <div class="grp" data-g="std">
+      <button class="ib" id="abUndo" title="마지막 Stiffener 되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="c-ac"/></svg><span>Undo</span></button>
+      <button class="ib" id="abFit2" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+    </div>
+    <div class="grp on" data-g="fn">
+      <button class="ib" id="abStiff" aria-pressed="true" title="Stiffener (Material & Orientation)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 19h20" opacity=".5"/><path d="M8 19V7h8" class="c-hl" stroke-width="2.2"/></svg><span>Stiffener</span></button>
+      <button class="ib" id="abTB" title="Table Browser (More…)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11" class="c-ac"/></svg><span>Table Browser</span></button>
+      <button class="ib" id="abRes" title="Structure Resources Manager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" class="c-ac"/></svg><span>Resources</span></button>
+      <div class="sep"></div>
+      <button class="ib" id="abDel" title="선택 Stiffener 삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="c-wr"/></svg><span>삭제</span></button>
+    </div>
+    <div class="grp" data-g="cat">
+      <button class="ib" id="abResolve" title="Components Family › Resolve Items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M14 5h7M14 9h5M14 15h7M14 19h5M3 15h8M3 19h8" class="c-ac"/><path d="M5 7l2 2 3-4" class="c-ok"/></svg><span>Resolve Items</span></button>
+      <button class="ib" id="abDT" title="Design Table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16" class="c-ac"/></svg><span>Design Table</span></button>
+      <button class="ib" id="abFG" title="HWO 요구 Fit/Gap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="c-ok"/><path d="M17 17l4 2M21 17l-4 2" class="c-wr"/></svg><span>Fit / Gap</span></button>
+    </div>
+    <div class="grp" data-g="view">
+      <button class="ib" id="abIso" title="Isometric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="c-ac"/></svg><span>Iso</span></button>
+      <button class="ib" id="abEnd" title="단면 방향 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 20V8h12" class="c-hl" stroke-width="2.2"/><path d="M3 20h18"/></svg><span>Section View</span></button>
+      <button class="ib" id="abRep" aria-pressed="false" title="SFD / SDD 표현 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 18V6h7" stroke-dasharray="2 2"/><path d="M13 18V6h7" class="c-ac" stroke-width="2.4"/></svg><span>SFD ↔ SDD</span></button>
+      <button class="ib" id="abDim" aria-pressed="true" title="치수 표시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7v10M20 7v10M4 12h16" class="c-ac"/><path d="M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span>치수</span></button>
+      <button class="ib" id="abFit" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+    </div>
+  </div>
+  <div class="secs" role="tablist" aria-label="Action Bar Section">
+    <button role="tab" data-s="std" aria-selected="false">Standard</button>
+    <button role="tab" data-s="fn" aria-selected="true">Function</button>
+    <button role="tab" data-s="cat" aria-selected="false">Catalog</button>
+    <button role="tab" data-s="view" aria-selected="false">View</button>
+  </div>
+</nav>
+
+<footer class="sb">
+  <span id="prompt">Section Standard · Shape · Size를 선택하고 Apply로 Stiffener를 만드세요</span>
+  <span class="mode" id="mode">SDD</span>
+  <span class="r" id="hudSec"></span>
+  <span class="r">Unit mm</span>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const DATA = {"sections":[{"pn":"HWO-FB-75x7","code":"FB","size":"75x7","am":"10","raw":"75,7","pt":"RectangularBar","D":75,"Tw":7,"A":525},{"pn":"HWO-FB-75x8","code":"FB","size":"75x8","am":"10","raw":"75,8","pt":"RectangularBar","D":75,"Tw":8,"A":600},{"pn":"HWO-FB-75x9","code":"FB","size":"75x9","am":"10","raw":"75,9","pt":"RectangularBar","D":75,"Tw":9,"A":675},{"pn":"HWO-FB-75x10","code":"FB","size":"75x10","am":"10","raw":"75,10","pt":"RectangularBar","D":75,"Tw":10,"A":750},{"pn":"HWO-FB-75x11","code":"FB","size":"75x11","am":"10","raw":"75,11","pt":"RectangularBar","D":75,"Tw":11,"A":825},{"pn":"HWO-FB-100x10","code":"FB","size":"100x10","am":"10","raw":"100,10","pt":"RectangularBar","D":100,"Tw":10,"A":1000},{"pn":"HWO-FB-100x10.5","code":"FB","size":"100x10.5","am":"10","raw":"100,10.5","pt":"RectangularBar","D":100,"Tw":10.5,"A":1050.0},{"pn":"HWO-FB-100x11","code":"FB","size":"100x11","am":"10","raw":"100,11","pt":"RectangularBar","D":100,"Tw":11,"A":1100},{"pn":"HWO-FB-100x11.5","code":"FB","size":"100x11.5","am":"10","raw":"100,11.5","pt":"RectangularBar","D":100,"Tw":11.5,"A":1150.0},{"pn":"HWO-FB-100x12","code":"FB","size":"100x12","am":"10","raw":"100,12","pt":"RectangularBar","D":100,"Tw":12,"A":1200},{"pn":"HWO-FB-100x12.5","code":"FB","size":"100x12.5","am":"10","raw":"100,12.5","pt":"RectangularBar","D":100,"Tw":12.5,"A":1250.0},{"pn":"HWO-FB-100x13","code":"FB","size":"100x13","am":"10","raw":"100,13","pt":"RectangularBar","D":100,"Tw":13,"A":1300},{"pn":"HWO-FB-100x13.5","code":"FB","size":"100x13.5","am":"10","raw":"100,13.5","pt":"RectangularBar","D":100,"Tw":13.5,"A":1350.0},{"pn":"HWO-FB-100x14","code":"FB","size":"100x14","am":"10","raw":"100,14","pt":"RectangularBar","D":100,"Tw":14,"A":1400},{"pn":"HWO-FB-100x14.5","code":"FB","size":"100x14.5","am":"10","raw":"100,14.5","pt":"RectangularBar","D":100,"Tw":14.5,"A":1450.0},{"pn":"HWO-FB-100x15","code":"FB","size":"100x15","am":"10","raw":"100,15","pt":"RectangularBar","D":100,"Tw":15,"A":1500},{"pn":"HWO-FB-125x10","code":"FB","size":"125x10","am":"10","raw":"125,10","pt":"RectangularBar","D":125,"Tw":10,"A":1250},{"pn":"HWO-FB-125x10.5","code":"FB","size":"125x10.5","am":"10","raw":"125,10.5","pt":"RectangularBar","D":125,"Tw":10.5,"A":1312.5},{"pn":"HWO-FB-125x11","code":"FB","size":"125x11","am":"10","raw":"125,11","pt":"RectangularBar","D":125,"Tw":11,"A":1375},{"pn":"HWO-FB-125x11.5","code":"FB","size":"125x11.5","am":"10","raw":"125,11.5","pt":"RectangularBar","D":125,"Tw":11.5,"A":1437.5},{"pn":"HWO-FB-125x12","code":"FB","size":"125x12","am":"10","raw":"125,12","pt":"RectangularBar","D":125,"Tw":12,"A":1500},{"pn":"HWO-FB-125x12.5","code":"FB","size":"125x12.5","am":"10","raw":"125,12.5","pt":"RectangularBar","D":125,"Tw":12.5,"A":1562.5},{"pn":"HWO-FB-125x13","code":"FB","size":"125x13","am":"10","raw":"125,13","pt":"RectangularBar","D":125,"Tw":13,"A":1625},{"pn":"HWO-FB-125x13.5","code":"FB","size":"125x13.5","am":"10","raw":"125,13.5","pt":"RectangularBar","D":125,"Tw":13.5,"A":1687.5},{"pn":"HWO-FB-125x14","code":"FB","size":"125x14","am":"10","raw":"125,14","pt":"RectangularBar","D":125,"Tw":14,"A":1750},{"pn":"HWO-FB-125x14.5","code":"FB","size":"125x14.5","am":"10","raw":"125,14.5","pt":"RectangularBar","D":125,"Tw":14.5,"A":1812.5},{"pn":"HWO-FB-125x15","code":"FB","size":"125x15","am":"10","raw":"125,15","pt":"RectangularBar","D":125,"Tw":15,"A":1875},{"pn":"HWO-FB-150x10","code":"FB","size":"150x10","am":"10","raw":"150,10","pt":"RectangularBar","D":150,"Tw":10,"A":1500},{"pn":"HWO-FB-150x10.5","code":"FB","size":"150x10.5","am":"10","raw":"150,10.5","pt":"RectangularBar","D":150,"Tw":10.5,"A":1575.0},{"pn":"HWO-FB-150x11","code":"FB","size":"150x11","am":"10","raw":"150,11","pt":"RectangularBar","D":150,"Tw":11,"A":1650},{"pn":"HWO-FB-150x11.5","code":"FB","size":"150x11.5","am":"10","raw":"150,11.5","pt":"RectangularBar","D":150,"Tw":11.5,"A":1725.0},{"pn":"HWO-FB-150x12","code":"FB","size":"150x12","am":"10","raw":"150,12","pt":"RectangularBar","D":150,"Tw":12,"A":1800},{"pn":"HWO-FB-150x12.5","code":"FB","size":"150x12.5","am":"10","raw":"150,12.5","pt":"RectangularBar","D":150,"Tw":12.5,"A":1875.0},{"pn":"HWO-FB-150x13","code":"FB","size":"150x13","am":"10","raw":"150,13","pt":"RectangularBar","D":150,"Tw":13,"A":1950},{"pn":"HWO-FB-150x13.5","code":"FB","size":"150x13.5","am":"10","raw":"150,13.5","pt":"RectangularBar","D":150,"Tw":13.5,"A":2025.0},{"pn":"HWO-FB-150x14","code":"FB","size":"150x14","am":"10","raw":"150,14","pt":"RectangularBar","D":150,"Tw":14,"A":2100},{"pn":"HWO-FB-150x14.5","code":"FB","size":"150x14.5","am":"10","raw":"150,14.5","pt":"RectangularBar","D":150,"Tw":14.5,"A":2175.0},{"pn":"HWO-FB-150x15","code":"FB","size":"150x15","am":"10","raw":"150,15","pt":"RectangularBar","D":150,"Tw":15,"A":2250},{"pn":"HWO-FB-150x18","code":"FB","size":"150x18","am":"10","raw":"150,18","pt":"RectangularBar","D":150,"Tw":18,"A":2700},{"pn":"HWO-FB-150x20","code":"FB","size":"150x20","am":"10","raw":"150,20","pt":"RectangularBar","D":150,"Tw":20,"A":3000},{"pn":"HWO-FB-170x11","code":"FB","size":"170x11","am":"10","raw":"170,11","pt":"RectangularBar","D":170,"Tw":11,"A":1870},{"pn":"HWO-FB-170x12","code":"FB","size":"170x12","am":"10","raw":"170,12","pt":"RectangularBar","D":170,"Tw":12,"A":2040},{"pn":"HWO-FB-170x13","code":"FB","size":"170x13","am":"10","raw":"170,13","pt":"RectangularBar","D":170,"Tw":13,"A":2210},{"pn":"HWO-FB-170x14","code":"FB","size":"170x14","am":"10","raw":"170,14","pt":"RectangularBar","D":170,"Tw":14,"A":2380},{"pn":"HWO-FB-170x15","code":"FB","size":"170x15","am":"10","raw":"170,15","pt":"RectangularBar","D":170,"Tw":15,"A":2550},{"pn":"HWO-FB-170x18","code":"FB","size":"170x18","am":"10","raw":"170,18","pt":"RectangularBar","D":170,"Tw":18,"A":3060},{"pn":"HWO-FB-170x20","code":"FB","size":"170x20","am":"10","raw":"170,20","pt":"RectangularBar","D":170,"Tw":20,"A":3400},{"pn":"HWO-FB-200x11","code":"FB","size":"200x11","am":"10","raw":"200,11","pt":"RectangularBar","D":200,"Tw":11,"A":2200},{"pn":"HWO-FB-200x12","code":"FB","size":"200x12","am":"10","raw":"200,12","pt":"RectangularBar","D":200,"Tw":12,"A":2400},{"pn":"HWO-FB-200x13","code":"FB","size":"200x13","am":"10","raw":"200,13","pt":"RectangularBar","D":200,"Tw":13,"A":2600},{"pn":"HWO-FB-200x14","code":"FB","size":"200x14","am":"10","raw":"200,14","pt":"RectangularBar","D":200,"Tw":14,"A":2800},{"pn":"HWO-FB-200x15","code":"FB","size":"200x15","am":"10","raw":"200,15","pt":"RectangularBar","D":200,"Tw":15,"A":3000},{"pn":"HWO-FB-200x18","code":"FB","size":"200x18","am":"10","raw":"200,18","pt":"RectangularBar","D":200,"Tw":18,"A":3600},{"pn":"HWO-FB-200x20","code":"FB","size":"200x20","am":"10","raw":"200,20","pt":"RectangularBar","D":200,"Tw":20,"A":4000},{"pn":"HWO-FB-200x25","code":"FB","size":"200x25","am":"10","raw":"200,25","pt":"RectangularBar","D":200,"Tw":25,"A":5000},{"pn":"HWO-FB-220x11","code":"FB","size":"220x11","am":"10","raw":"220,11","pt":"RectangularBar","D":220,"Tw":11,"A":2420},{"pn":"HWO-FB-220x13","code":"FB","size":"220x13","am":"10","raw":"220,13","pt":"RectangularBar","D":220,"Tw":13,"A":2860},{"pn":"HWO-FB-220x15","code":"FB","size":"220x15","am":"10","raw":"220,15","pt":"RectangularBar","D":220,"Tw":15,"A":3300},{"pn":"HWO-FB-220x18","code":"FB","size":"220x18","am":"10","raw":"220,18","pt":"RectangularBar","D":220,"Tw":18,"A":3960},{"pn":"HWO-FB-220x20","code":"FB","size":"220x20","am":"10","raw":"220,20","pt":"RectangularBar","D":220,"Tw":20,"A":4400},{"pn":"HWO-FB-220x25","code":"FB","size":"220x25","am":"10","raw":"220,25","pt":"RectangularBar","D":220,"Tw":25,"A":5500},{"pn":"HWO-FB-250x11","code":"FB","size":"250x11","am":"10","raw":"250,11","pt":"RectangularBar","D":250,"Tw":11,"A":2750},{"pn":"HWO-FB-250x13","code":"FB","size":"250x13","am":"10","raw":"250,13","pt":"RectangularBar","D":250,"Tw":13,"A":3250},{"pn":"HWO-FB-250x15","code":"FB","size":"250x15","am":"10","raw":"250,15","pt":"RectangularBar","D":250,"Tw":15,"A":3750},{"pn":"HWO-FB-250x18","code":"FB","size":"250x18","am":"10","raw":"250,18","pt":"RectangularBar","D":250,"Tw":18,"A":4500},{"pn":"HWO-FB-250x20","code":"FB","size":"250x20","am":"10","raw":"250,20","pt":"RectangularBar","D":250,"Tw":20,"A":5000},{"pn":"HWO-FB-250x25","code":"FB","size":"250x25","am":"10","raw":"250,25","pt":"RectangularBar","D":250,"Tw":25,"A":6250},{"pn":"HWO-FB-300x11","code":"FB","size":"300x11","am":"10","raw":"300,11","pt":"RectangularBar","D":300,"Tw":11,"A":3300},{"pn":"HWO-FB-300x13","code":"FB","size":"300x13","am":"10","raw":"300,13","pt":"RectangularBar","D":300,"Tw":13,"A":3900},{"pn":"HWO-FB-300x15","code":"FB","size":"300x15","am":"10","raw":"300,15","pt":"RectangularBar","D":300,"Tw":15,"A":4500},{"pn":"HWO-FB-300x18","code":"FB","size":"300x18","am":"10","raw":"300,18","pt":"RectangularBar","D":300,"Tw":18,"A":5400},{"pn":"HWO-FB-300x20","code":"FB","size":"300x20","am":"10","raw":"300,20","pt":"RectangularBar","D":300,"Tw":20,"A":6000},{"pn":"HWO-FB-300x25","code":"FB","size":"300x25","am":"10","raw":"300,25","pt":"RectangularBar","D":300,"Tw":25,"A":7500},{"pn":"HWO-FB-350x11","code":"FB","size":"350x11","am":"10","raw":"350,11","pt":"RectangularBar","D":350,"Tw":11,"A":3850},{"pn":"HWO-FB-350x13","code":"FB","size":"350x13","am":"10","raw":"350,13","pt":"RectangularBar","D":350,"Tw":13,"A":4550},{"pn":"HWO-FB-350x15","code":"FB","size":"350x15","am":"10","raw":"350,15","pt":"RectangularBar","D":350,"Tw":15,"A":5250},{"pn":"HWO-FB-350x18","code":"FB","size":"350x18","am":"10","raw":"350,18","pt":"RectangularBar","D":350,"Tw":18,"A":6300},{"pn":"HWO-FB-350x20","code":"FB","size":"350x20","am":"10","raw":"350,20","pt":"RectangularBar","D":350,"Tw":20,"A":7000},{"pn":"HWO-FB-350x25","code":"FB","size":"350x25","am":"10","raw":"350,25","pt":"RectangularBar","D":350,"Tw":25,"A":8750},{"pn":"HWO-FB-380x11","code":"FB","size":"380x11","am":"10","raw":"380,11","pt":"RectangularBar","D":380,"Tw":11,"A":4180},{"pn":"HWO-FB-380x13","code":"FB","size":"380x13","am":"10","raw":"380,13","pt":"RectangularBar","D":380,"Tw":13,"A":4940},{"pn":"HWO-FB-380x15","code":"FB","size":"380x15","am":"10","raw":"380,15","pt":"RectangularBar","D":380,"Tw":15,"A":5700},{"pn":"HWO-FB-380x18","code":"FB","size":"380x18","am":"10","raw":"380,18","pt":"RectangularBar","D":380,"Tw":18,"A":6840},{"pn":"HWO-FB-380x20","code":"FB","size":"380x20","am":"10","raw":"380,20","pt":"RectangularBar","D":380,"Tw":20,"A":7600},{"pn":"HWO-FB-380x25","code":"FB","size":"380x25","am":"10","raw":"380,25","pt":"RectangularBar","D":380,"Tw":25,"A":9500},{"pn":"HWO-FB-400x13","code":"FB","size":"400x13","am":"10","raw":"400,13","pt":"RectangularBar","D":400,"Tw":13,"A":5200},{"pn":"HWO-FB-400x15","code":"FB","size":"400x15","am":"10","raw":"400,15","pt":"RectangularBar","D":400,"Tw":15,"A":6000},{"pn":"HWO-FB-400x18","code":"FB","size":"400x18","am":"10","raw":"400,18","pt":"RectangularBar","D":400,"Tw":18,"A":7200},{"pn":"HWO-FB-400x20","code":"FB","size":"400x20","am":"10","raw":"400,20","pt":"RectangularBar","D":400,"Tw":20,"A":8000},{"pn":"HWO-FB-400x25","code":"FB","size":"400x25","am":"10","raw":"400,25","pt":"RectangularBar","D":400,"Tw":25,"A":10000},{"pn":"HWO-FB-400x30","code":"FB","size":"400x30","am":"10","raw":"400,30","pt":"RectangularBar","D":400,"Tw":30,"A":12000},{"pn":"HWO-FB-400x35","code":"FB","size":"400x35","am":"10","raw":"400,35","pt":"RectangularBar","D":400,"Tw":35,"A":14000},{"pn":"HWO-FB-400x40","code":"FB","size":"400x40","am":"10","raw":"400,40","pt":"RectangularBar","D":400,"Tw":40,"A":16000},{"pn":"HWO-FB-450x15","code":"FB","size":"450x15","am":"10","raw":"450,15","pt":"RectangularBar","D":450,"Tw":15,"A":6750},{"pn":"HWO-FB-450x18","code":"FB","size":"450x18","am":"10","raw":"450,18","pt":"RectangularBar","D":450,"Tw":18,"A":8100},{"pn":"HWO-FB-450x20","code":"FB","size":"450x20","am":"10","raw":"450,20","pt":"RectangularBar","D":450,"Tw":20,"A":9000},{"pn":"HWO-FB-450x25","code":"FB","size":"450x25","am":"10","raw":"450,25","pt":"RectangularBar","D":450,"Tw":25,"A":11250},{"pn":"HWO-FB-450x30","code":"FB","size":"450x30","am":"10","raw":"450,30","pt":"RectangularBar","D":450,"Tw":30,"A":13500},{"pn":"HWO-FB-450x35","code":"FB","size":"450x35","am":"10","raw":"450,35","pt":"RectangularBar","D":450,"Tw":35,"A":15750},{"pn":"HWO-FB-450x40","code":"FB","size":"450x40","am":"10","raw":"450,40","pt":"RectangularBar","D":450,"Tw":40,"A":18000},{"pn":"HWO-BP-100x6","code":"BP","size":"100x6","am":"20","raw":"100,6","pt":"Bulb","D":100,"Tw":6,"A":null},{"pn":"HWO-BP-100x7","code":"BP","size":"100x7","am":"20","raw":"100,7","pt":"Bulb","D":100,"Tw":7,"A":null},{"pn":"HWO-BP-100x8","code":"BP","size":"100x8","am":"20","raw":"100,8","pt":"Bulb","D":100,"Tw":8,"A":null},{"pn":"HWO-BP-120x6","code":"BP","size":"120x6","am":"20","raw":"120,6","pt":"Bulb","D":120,"Tw":6,"A":null},{"pn":"HWO-BP-120x7","code":"BP","size":"120x7","am":"20","raw":"120,7","pt":"Bulb","D":120,"Tw":7,"A":null},{"pn":"HWO-BP-120x8","code":"BP","size":"120x8","am":"20","raw":"120,8","pt":"Bulb","D":120,"Tw":8,"A":null},{"pn":"HWO-BP-140x7","code":"BP","size":"140x7","am":"20","raw":"140,7","pt":"Bulb","D":140,"Tw":7,"A":null},{"pn":"HWO-BP-140x8","code":"BP","size":"140x8","am":"20","raw":"140,8","pt":"Bulb","D":140,"Tw":8,"A":null},{"pn":"HWO-BP-140x9","code":"BP","size":"140x9","am":"20","raw":"140,9","pt":"Bulb","D":140,"Tw":9,"A":null},{"pn":"HWO-BP-160x7","code":"BP","size":"160x7","am":"20","raw":"160,7","pt":"Bulb","D":160,"Tw":7,"A":null},{"pn":"HWO-BP-160x8","code":"BP","size":"160x8","am":"20","raw":"160,8","pt":"Bulb","D":160,"Tw":8,"A":null},{"pn":"HWO-BP-160x9","code":"BP","size":"160x9","am":"20","raw":"160,9","pt":"Bulb","D":160,"Tw":9,"A":null},{"pn":"HWO-BP-180x8","code":"BP","size":"180x8","am":"20","raw":"180,8","pt":"Bulb","D":180,"Tw":8,"A":null},{"pn":"HWO-BP-180x9","code":"BP","size":"180x9","am":"20","raw":"180,9","pt":"Bulb","D":180,"Tw":9,"A":null},{"pn":"HWO-BP-180x10","code":"BP","size":"180x10","am":"20","raw":"180,10","pt":"Bulb","D":180,"Tw":10,"A":null},{"pn":"HWO-BP-200x9","code":"BP","size":"200x9","am":"20","raw":"200,9","pt":"Bulb","D":200,"Tw":9,"A":null},{"pn":"HWO-BP-200x10","code":"BP","size":"200x10","am":"20","raw":"200,10","pt":"Bulb","D":200,"Tw":10,"A":null},{"pn":"HWO-BP-200x11.5","code":"BP","size":"200x11.5","am":"20","raw":"200,11.5","pt":"Bulb","D":200,"Tw":11.5,"A":null},{"pn":"HWO-BP-220x10","code":"BP","size":"220x10","am":"20","raw":"220,10","pt":"Bulb","D":220,"Tw":10,"A":null},{"pn":"HWO-BP-220x11.5","code":"BP","size":"220x11.5","am":"20","raw":"220,11.5","pt":"Bulb","D":220,"Tw":11.5,"A":null},{"pn":"HWO-BP-240x10","code":"BP","size":"240x10","am":"20","raw":"240,10","pt":"Bulb","D":240,"Tw":10,"A":null},{"pn":"HWO-BP-240x11","code":"BP","size":"240x11","am":"20","raw":"240,11","pt":"Bulb","D":240,"Tw":11,"A":null},{"pn":"HWO-BP-240x12","code":"BP","size":"240x12","am":"20","raw":"240,12","pt":"Bulb","D":240,"Tw":12,"A":null},{"pn":"HWO-BP-260x10","code":"BP","size":"260x10","am":"20","raw":"260,10","pt":"Bulb","D":260,"Tw":10,"A":null},{"pn":"HWO-BP-260x11","code":"BP","size":"260x11","am":"20","raw":"260,11","pt":"Bulb","D":260,"Tw":11,"A":null},{"pn":"HWO-BP-260x12","code":"BP","size":"260x12","am":"20","raw":"260,12","pt":"Bulb","D":260,"Tw":12,"A":null},{"pn":"HWO-BP-280x11","code":"BP","size":"280x11","am":"20","raw":"280,11","pt":"Bulb","D":280,"Tw":11,"A":null},{"pn":"HWO-BP-280x12","code":"BP","size":"280x12","am":"20","raw":"280,12","pt":"Bulb","D":280,"Tw":12,"A":null},{"pn":"HWO-BP-300x11","code":"BP","size":"300x11","am":"20","raw":"300,11","pt":"Bulb","D":300,"Tw":11,"A":null},{"pn":"HWO-BP-300x12","code":"BP","size":"300x12","am":"20","raw":"300,12","pt":"Bulb","D":300,"Tw":12,"A":null},{"pn":"HWO-BP-300x13","code":"BP","size":"300x13","am":"20","raw":"300,13","pt":"Bulb","D":300,"Tw":13,"A":null},{"pn":"HWO-BP-320x12","code":"BP","size":"320x12","am":"20","raw":"320,12","pt":"Bulb","D":320,"Tw":12,"A":null},{"pn":"HWO-BP-320x13","code":"BP","size":"320x13","am":"20","raw":"320,13","pt":"Bulb","D":320,"Tw":13,"A":null},{"pn":"HWO-BP-340x12","code":"BP","size":"340x12","am":"20","raw":"340,12","pt":"Bulb","D":340,"Tw":12,"A":null},{"pn":"HWO-BP-340x14","code":"BP","size":"340x14","am":"20","raw":"340,14","pt":"Bulb","D":340,"Tw":14,"A":null},{"pn":"HWO-BP-370x13","code":"BP","size":"370x13","am":"20","raw":"370,13","pt":"Bulb","D":370,"Tw":13,"A":null},{"pn":"HWO-BP-370x15","code":"BP","size":"370x15","am":"20","raw":"370,15","pt":"Bulb","D":370,"Tw":15,"A":null},{"pn":"HWO-BP-400x14","code":"BP","size":"400x14","am":"20","raw":"400,14","pt":"Bulb","D":400,"Tw":14,"A":null},{"pn":"HWO-BP-400x16","code":"BP","size":"400x16","am":"20","raw":"400,16","pt":"Bulb","D":400,"Tw":16,"A":null},{"pn":"HWO-BP-430x15","code":"BP","size":"430x15","am":"20","raw":"430,15","pt":"Bulb","D":430,"Tw":15,"A":null},{"pn":"HWO-BP-430x17","code":"BP","size":"430x17","am":"20","raw":"430,17","pt":"Bulb","D":430,"Tw":17,"A":null},{"pn":"HWO-JB-400x12","code":"JB","size":"400x12","am":"23","raw":"400,12","pt":"Bulb","D":400,"Tw":12,"A":null},{"pn":"HWO-JB-400x14","code":"JB","size":"400x14","am":"23","raw":"400,14","pt":"Bulb","D":400,"Tw":14,"A":null},{"pn":"HWO-JB-450x12","code":"JB","size":"450x12","am":"23","raw":"450,12","pt":"Bulb","D":450,"Tw":12,"A":null},{"pn":"HWO-JB-450x14","code":"JB","size":"450x14","am":"23","raw":"450,14","pt":"Bulb","D":450,"Tw":14,"A":null},{"pn":"HWO-JB-500x12","code":"JB","size":"500x12","am":"23","raw":"500,12","pt":"Bulb","D":500,"Tw":12,"A":null},{"pn":"HWO-JB-500x14","code":"JB","size":"500x14","am":"23","raw":"500,14","pt":"Bulb","D":500,"Tw":14,"A":null},{"pn":"HWO-JB-550x12","code":"JB","size":"550x12","am":"23","raw":"550,12","pt":"Bulb","D":550,"Tw":12,"A":null},{"pn":"HWO-JB-600x12","code":"JB","size":"600x12","am":"23","raw":"600,12","pt":"Bulb","D":600,"Tw":12,"A":null},{"pn":"HWO-JB-600x14","code":"JB","size":"600x14","am":"23","raw":"600,14","pt":"Bulb","D":600,"Tw":14,"A":null},{"pn":"HWO-EA-75x75x6","code":"EA","size":"75x75x6","am":"30","raw":"75,75,6","pt":"Angle","D":75,"Bf":75,"Tw":6,"Tf":6,"A":864},{"pn":"HWO-EA-75x75x9","code":"EA","size":"75x75x9","am":"30","raw":"75,75,9","pt":"Angle","D":75,"Bf":75,"Tw":9,"Tf":9,"A":1269},{"pn":"HWO-EA-75x75x12","code":"EA","size":"75x75x12","am":"30","raw":"75,75,12","pt":"Angle","D":75,"Bf":75,"Tw":12,"Tf":12,"A":1656},{"pn":"HWO-EA-100x75x7","code":"EA","size":"100x75x7","am":"30","raw":"100,75,7","pt":"Angle","D":100,"Bf":75,"Tw":7,"Tf":7,"A":1176},{"pn":"HWO-EA-100x75x10","code":"EA","size":"100x75x10","am":"30","raw":"100,75,10","pt":"Angle","D":100,"Bf":75,"Tw":10,"Tf":10,"A":1650},{"pn":"HWO-EA-125x75x7","code":"EA","size":"125x75x7","am":"30","raw":"125,75,7","pt":"Angle","D":125,"Bf":75,"Tw":7,"Tf":7,"A":1351},{"pn":"HWO-EA-125x75x10","code":"EA","size":"125x75x10","am":"30","raw":"125,75,10","pt":"Angle","D":125,"Bf":75,"Tw":10,"Tf":10,"A":1900},{"pn":"HWO-EA-150x90x9","code":"EA","size":"150x90x9","am":"30","raw":"150,90,9","pt":"Angle","D":150,"Bf":90,"Tw":9,"Tf":9,"A":2079},{"pn":"HWO-EA-150x90x12","code":"EA","size":"150x90x12","am":"30","raw":"150,90,12","pt":"Angle","D":150,"Bf":90,"Tw":12,"Tf":12,"A":2736},{"pn":"HWO-EA-200x100x10","code":"EA","size":"200x100x10","am":"30","raw":"200,100,10","pt":"Angle","D":200,"Bf":100,"Tw":10,"Tf":10,"A":2900},{"pn":"HWO-EA-250x120x12","code":"EA","size":"250x120x12","am":"30","raw":"250,120,12","pt":"Angle","D":250,"Bf":120,"Tw":12,"Tf":12,"A":4296},{"pn":"HWO-EA-350x150x12","code":"EA","size":"350x150x12","am":"30","raw":"350,150,12","pt":"Angle","D":350,"Bf":150,"Tw":12,"Tf":12,"A":5856},{"pn":"HWO-UA-200x90x9x14","code":"UA","size":"200x90x9x14","am":"31","raw":"200,90,9,14","pt":"Angle","D":200,"Bf":90,"Tw":9,"Tf":14,"A":2934},{"pn":"HWO-UA-200x90x10x14","code":"UA","size":"200x90x10x14","am":"31","raw":"200,90,10,14","pt":"Angle","D":200,"Bf":90,"Tw":10,"Tf":14,"A":3120},{"pn":"HWO-UA-250x90x12x16","code":"UA","size":"250x90x12x16","am":"31","raw":"250,90,12,16","pt":"Angle","D":250,"Bf":90,"Tw":12,"Tf":16,"A":4248},{"pn":"HWO-UA-300x90x11x16","code":"UA","size":"300x90x11x16","am":"31","raw":"300,90,11,16","pt":"Angle","D":300,"Bf":90,"Tw":11,"Tf":16,"A":4564},{"pn":"HWO-UA-300x90x13x17","code":"UA","size":"300x90x13x17","am":"31","raw":"300,90,13,17","pt":"Angle","D":300,"Bf":90,"Tw":13,"Tf":17,"A":5209},{"pn":"HWO-UA-350x100x12x17","code":"UA","size":"350x100x12x17","am":"31","raw":"350,100,12,17","pt":"Angle","D":350,"Bf":100,"Tw":12,"Tf":17,"A":5696},{"pn":"HWO-UA-400x100x12x18","code":"UA","size":"400x100x12x18","am":"31","raw":"400,100,12,18","pt":"Angle","D":400,"Bf":100,"Tw":12,"Tf":18,"A":6384},{"pn":"HWO-UA-400x100x13x18","code":"UA","size":"400x100x13x18","am":"31","raw":"400,100,13,18","pt":"Angle","D":400,"Bf":100,"Tw":13,"Tf":18,"A":6766},{"pn":"HWO-UA-400x100x11.5x16","code":"UA","size":"400x100x11.5x16","am":"31","raw":"400,100,11.5,16","pt":"Angle","D":400,"Bf":100,"Tw":11.5,"Tf":16,"A":6016.0},{"pn":"HWO-UA-450x125x11.5x18","code":"UA","size":"450x125x11.5x18","am":"31","raw":"450,125,11.5,18","pt":"Angle","D":450,"Bf":125,"Tw":11.5,"Tf":18,"A":7218.0},{"pn":"HWO-UA-500x150x11.5x18","code":"UA","size":"500x150x11.5x18","am":"31","raw":"500,150,11.5,18","pt":"Angle","D":500,"Bf":150,"Tw":11.5,"Tf":18,"A":8243.0},{"pn":"HWO-UA-550x150x12x21","code":"UA","size":"550x150x12x21","am":"31","raw":"550,150,12.0,21","pt":"Angle","D":550,"Bf":150,"Tw":12,"Tf":21,"A":9498},{"pn":"HWO-UA-600x150x12.5x23","code":"UA","size":"600x150x12.5x23","am":"31","raw":"600,150,12.5,23","pt":"Angle","D":600,"Bf":150,"Tw":12.5,"Tf":23,"A":10662.5},{"pn":"HWO-L2-350x150x10x15x15","code":"L2","size":"350x150x10x15x15","am":"35","raw":"350,150,10,15,15","pt":"Angle","D":350,"Bf":150,"Tw":10,"Tf":15,"C":15,"A":5600},{"pn":"HWO-L2-400x150x10x15x15","code":"L2","size":"400x150x10x15x15","am":"35","raw":"400,150,10,15,15","pt":"Angle","D":400,"Bf":150,"Tw":10,"Tf":15,"C":15,"A":6100},{"pn":"HWO-L2-425x150x12.5x25x15","code":"L2","size":"425x150x12.5x25x15","am":"35","raw":"425,150,12.5,25,15","pt":"Angle","D":425,"Bf":150,"Tw":12.5,"Tf":25,"C":15,"A":8750.0},{"pn":"HWO-L2-450x180x11x18x15","code":"L2","size":"450x180x11x18x15","am":"35","raw":"450,180,11,18,15","pt":"Angle","D":450,"Bf":180,"Tw":11,"Tf":18,"C":15,"A":7992},{"pn":"HWO-L2-460x170x13x20x15","code":"L2","size":"460x170x13x20x15","am":"35","raw":"460,170,13,20,15","pt":"Angle","D":460,"Bf":170,"Tw":13,"Tf":20,"C":15,"A":9120},{"pn":"HWO-L2-460x220x13x20x15","code":"L2","size":"460x220x13x20x15","am":"35","raw":"460,220,13,20,15","pt":"Angle","D":460,"Bf":220,"Tw":13,"Tf":20,"C":15,"A":10120},{"pn":"HWO-L2-470x150x12x20x15","code":"L2","size":"470x150x12x20x15","am":"35","raw":"470,150,12,20,15","pt":"Angle","D":470,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":8400},{"pn":"HWO-L2-470x160x13x20x15","code":"L2","size":"470x160x13x20x15","am":"35","raw":"470,160,13,20,15","pt":"Angle","D":470,"Bf":160,"Tw":13,"Tf":20,"C":15,"A":9050},{"pn":"HWO-L2-500x150x11x18x15","code":"L2","size":"500x150x11x18x15","am":"35","raw":"500,150,11,18,15","pt":"Angle","D":500,"Bf":150,"Tw":11,"Tf":18,"C":15,"A":8002},{"pn":"HWO-L2-520x150x12x20x15","code":"L2","size":"520x150x12x20x15","am":"35","raw":"520,150,12,20,15","pt":"Angle","D":520,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":9000},{"pn":"HWO-L2-520x150x13x20x15","code":"L2","size":"520x150x13x20x15","am":"35","raw":"520,150,13,20,15","pt":"Angle","D":520,"Bf":150,"Tw":13,"Tf":20,"C":15,"A":9500},{"pn":"HWO-L2-540x150x12x40x15","code":"L2","size":"540x150x12x40x15","am":"35","raw":"540,150,12,40,15","pt":"Angle","D":540,"Bf":150,"Tw":12,"Tf":40,"C":15,"A":12000},{"pn":"HWO-L2-550x150x12x20x15","code":"L2","size":"550x150x12x20x15","am":"35","raw":"550,150,12,20,15","pt":"Angle","D":550,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":9360},{"pn":"HWO-L2-550x200x12x20x15","code":"L2","size":"550x200x12x20x15","am":"35","raw":"550,200,12,20,15","pt":"Angle","D":550,"Bf":200,"Tw":12,"Tf":20,"C":15,"A":10360},{"pn":"HWO-L2-558x200x13x18x15","code":"L2","size":"558x200x13x18x15","am":"35","raw":"558,200,13,18,15","pt":"Angle","D":558,"Bf":200,"Tw":13,"Tf":18,"C":15,"A":10620},{"pn":"HWO-L2-580x170x13x20x15","code":"L2","size":"580x170x13x20x15","am":"35","raw":"580,170,13,20,15","pt":"Angle","D":580,"Bf":170,"Tw":13,"Tf":20,"C":15,"A":10680},{"pn":"HWO-L2-580x180x12x20x15","code":"L2","size":"580x180x12x20x15","am":"35","raw":"580,180,12,20,15","pt":"Angle","D":580,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":10320},{"pn":"HWO-L2-580x150x12x20x15","code":"L2","size":"580x150x12x20x15","am":"35","raw":"580,150,12,20,15","pt":"Angle","D":580,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":9720},{"pn":"HWO-L2-600x180x12x20x15","code":"L2","size":"600x180x12x20x15","am":"35","raw":"600,180,12,20,15","pt":"Angle","D":600,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":10560},{"pn":"HWO-L2-620x180x12x20x15","code":"L2","size":"620x180x12x20x15","am":"35","raw":"620,180,12,20,15","pt":"Angle","D":620,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":10800},{"pn":"HWO-L2-620x200x12x20x15","code":"L2","size":"620x200x12x20x15","am":"35","raw":"620,200,12,20,15","pt":"Angle","D":620,"Bf":200,"Tw":12,"Tf":20,"C":15,"A":11200},{"pn":"HWO-L2-640x180x12x20x15","code":"L2","size":"640x180x12x20x15","am":"35","raw":"640,180,12,20,15","pt":"Angle","D":640,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":11040},{"pn":"HWO-L2-660x180x12x20x15","code":"L2","size":"660x180x12x20x15","am":"35","raw":"660,180,12,20,15","pt":"Angle","D":660,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":11280},{"pn":"HWO-L2-680x180x12x20x15","code":"L2","size":"680x180x12x20x15","am":"35","raw":"680,180,12,20,15","pt":"Angle","D":680,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":11520},{"pn":"HWO-L2-720x180x13x20x15","code":"L2","size":"720x180x13x20x15","am":"35","raw":"720,180,13,20,15","pt":"Angle","D":720,"Bf":180,"Tw":13,"Tf":20,"C":15,"A":12700},{"pn":"HWO-L2-740x180x13x20x15","code":"L2","size":"740x180x13x20x15","am":"35","raw":"740,180,13,20,15","pt":"Angle","D":740,"Bf":180,"Tw":13,"Tf":20,"C":15,"A":12960},{"pn":"HWO-L2-1000x200x12x20x15","code":"L2","size":"1000x200x12x20x15","am":"35","raw":"1000,200,12,20,15","pt":"Angle","D":1000,"Bf":200,"Tw":12,"Tf":20,"C":15,"A":15760},{"pn":"HWO-L3-350x150x10x15x15","code":"L3","size":"350x150x10x15x15","am":"36","raw":"350,150,10,15,15","pt":"Angle","D":350,"Bf":150,"Tw":10,"Tf":15,"C":15,"A":5600},{"pn":"HWO-L3-400x150x10x15x15","code":"L3","size":"400x150x10x15x15","am":"36","raw":"400,150,10,15,15","pt":"Angle","D":400,"Bf":150,"Tw":10,"Tf":15,"C":15,"A":6100},{"pn":"HWO-L3-425x150x12.5x25x15","code":"L3","size":"425x150x12.5x25x15","am":"36","raw":"425,150,12.5,25,15","pt":"Angle","D":425,"Bf":150,"Tw":12.5,"Tf":25,"C":15,"A":8750.0},{"pn":"HWO-L3-450x180x11x18x15","code":"L3","size":"450x180x11x18x15","am":"36","raw":"450,180,11,18,15","pt":"Angle","D":450,"Bf":180,"Tw":11,"Tf":18,"C":15,"A":7992},{"pn":"HWO-L3-460x170x13x20x15","code":"L3","size":"460x170x13x20x15","am":"36","raw":"460,170,13,20,15","pt":"Angle","D":460,"Bf":170,"Tw":13,"Tf":20,"C":15,"A":9120},{"pn":"HWO-L3-460x220x13x20x15","code":"L3","size":"460x220x13x20x15","am":"36","raw":"460,220,13,20,15","pt":"Angle","D":460,"Bf":220,"Tw":13,"Tf":20,"C":15,"A":10120},{"pn":"HWO-L3-470x150x12x20x15","code":"L3","size":"470x150x12x20x15","am":"36","raw":"470,150,12,20,15","pt":"Angle","D":470,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":8400},{"pn":"HWO-L3-470x160x13x20x15","code":"L3","size":"470x160x13x20x15","am":"36","raw":"470,160,13,20,15","pt":"Angle","D":470,"Bf":160,"Tw":13,"Tf":20,"C":15,"A":9050},{"pn":"HWO-L3-500x150x11x18x15","code":"L3","size":"500x150x11x18x15","am":"36","raw":"500,150,11,18,15","pt":"Angle","D":500,"Bf":150,"Tw":11,"Tf":18,"C":15,"A":8002},{"pn":"HWO-L3-520x150x12x20x15","code":"L3","size":"520x150x12x20x15","am":"36","raw":"520,150,12,20,15","pt":"Angle","D":520,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":9000},{"pn":"HWO-L3-520x150x13x20x15","code":"L3","size":"520x150x13x20x15","am":"36","raw":"520,150,13,20,15","pt":"Angle","D":520,"Bf":150,"Tw":13,"Tf":20,"C":15,"A":9500},{"pn":"HWO-L3-540x150x12x40x15","code":"L3","size":"540x150x12x40x15","am":"36","raw":"540,150,12,40,15","pt":"Angle","D":540,"Bf":150,"Tw":12,"Tf":40,"C":15,"A":12000},{"pn":"HWO-L3-550x150x12x20x15","code":"L3","size":"550x150x12x20x15","am":"36","raw":"550,150,12,20,15","pt":"Angle","D":550,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":9360},{"pn":"HWO-L3-550x200x12x20x15","code":"L3","size":"550x200x12x20x15","am":"36","raw":"550,200,12,20,15","pt":"Angle","D":550,"Bf":200,"Tw":12,"Tf":20,"C":15,"A":10360},{"pn":"HWO-L3-558x200x13x18x15","code":"L3","size":"558x200x13x18x15","am":"36","raw":"558,200,13,18,15","pt":"Angle","D":558,"Bf":200,"Tw":13,"Tf":18,"C":15,"A":10620},{"pn":"HWO-L3-580x170x13x20x15","code":"L3","size":"580x170x13x20x15","am":"36","raw":"580,170,13,20,15","pt":"Angle","D":580,"Bf":170,"Tw":13,"Tf":20,"C":15,"A":10680},{"pn":"HWO-L3-580x180x12x20x15","code":"L3","size":"580x180x12x20x15","am":"36","raw":"580,180,12,20,15","pt":"Angle","D":580,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":10320},{"pn":"HWO-L3-580x150x12x20x15","code":"L3","size":"580x150x12x20x15","am":"36","raw":"580,150,12,20,15","pt":"Angle","D":580,"Bf":150,"Tw":12,"Tf":20,"C":15,"A":9720},{"pn":"HWO-L3-600x180x12x20x15","code":"L3","size":"600x180x12x20x15","am":"36","raw":"600,180,12,20,15","pt":"Angle","D":600,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":10560},{"pn":"HWO-L3-620x180x12x20x15","code":"L3","size":"620x180x12x20x15","am":"36","raw":"620,180,12,20,15","pt":"Angle","D":620,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":10800},{"pn":"HWO-L3-620x200x12x20x15","code":"L3","size":"620x200x12x20x15","am":"36","raw":"620,200,12,20,15","pt":"Angle","D":620,"Bf":200,"Tw":12,"Tf":20,"C":15,"A":11200},{"pn":"HWO-L3-640x180x12x20x15","code":"L3","size":"640x180x12x20x15","am":"36","raw":"640,180,12,20,15","pt":"Angle","D":640,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":11040},{"pn":"HWO-L3-660x180x12x20x15","code":"L3","size":"660x180x12x20x15","am":"36","raw":"660,180,12,20,15","pt":"Angle","D":660,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":11280},{"pn":"HWO-L3-680x180x12x20x15","code":"L3","size":"680x180x12x20x15","am":"36","raw":"680,180,12,20,15","pt":"Angle","D":680,"Bf":180,"Tw":12,"Tf":20,"C":15,"A":11520},{"pn":"HWO-L3-720x180x13x20x15","code":"L3","size":"720x180x13x20x15","am":"36","raw":"720,180,13,20,15","pt":"Angle","D":720,"Bf":180,"Tw":13,"Tf":20,"C":15,"A":12700},{"pn":"HWO-L3-740x180x13x20x15","code":"L3","size":"740x180x13x20x15","am":"36","raw":"740,180,13,20,15","pt":"Angle","D":740,"Bf":180,"Tw":13,"Tf":20,"C":15,"A":12960},{"pn":"HWO-L3-1000x200x12x20x15","code":"L3","size":"1000x200x12x20x15","am":"36","raw":"1000,200,12,20,15","pt":"Angle","D":1000,"Bf":200,"Tw":12,"Tf":20,"C":15,"A":15760},{"pn":"HWO-TR-350x150x10x15","code":"TR","size":"350x150x10x15","am":"40","raw":"350,150,10,15","pt":"Tee","D":350,"Bf":150,"Tw":10,"Tf":15,"A":5600},{"pn":"HWO-TR-400x150x10x15","code":"TR","size":"400x150x10x15","am":"40","raw":"400,150,10,15","pt":"Tee","D":400,"Bf":150,"Tw":10,"Tf":15,"A":6100},{"pn":"HWO-TR-425x150x12.5x25","code":"TR","size":"425x150x12.5x25","am":"40","raw":"425,150,12.5,25","pt":"Tee","D":425,"Bf":150,"Tw":12.5,"Tf":25,"A":8750.0},{"pn":"HWO-TR-450x180x11x18","code":"TR","size":"450x180x11x18","am":"40","raw":"450,180,11,18","pt":"Tee","D":450,"Bf":180,"Tw":11,"Tf":18,"A":7992},{"pn":"HWO-TR-460x170x13x20","code":"TR","size":"460x170x13x20","am":"40","raw":"460,170,13,20","pt":"Tee","D":460,"Bf":170,"Tw":13,"Tf":20,"A":9120},{"pn":"HWO-TR-460x220x13x20","code":"TR","size":"460x220x13x20","am":"40","raw":"460,220,13,20","pt":"Tee","D":460,"Bf":220,"Tw":13,"Tf":20,"A":10120},{"pn":"HWO-TR-470x150x12x20","code":"TR","size":"470x150x12x20","am":"40","raw":"470,150,12,20","pt":"Tee","D":470,"Bf":150,"Tw":12,"Tf":20,"A":8400},{"pn":"HWO-TR-470x160x13x20","code":"TR","size":"470x160x13x20","am":"40","raw":"470,160,13,20","pt":"Tee","D":470,"Bf":160,"Tw":13,"Tf":20,"A":9050},{"pn":"HWO-TR-500x150x11x18","code":"TR","size":"500x150x11x18","am":"40","raw":"500,150,11,18","pt":"Tee","D":500,"Bf":150,"Tw":11,"Tf":18,"A":8002},{"pn":"HWO-TR-520x150x12x20","code":"TR","size":"520x150x12x20","am":"40","raw":"520,150,12,20","pt":"Tee","D":520,"Bf":150,"Tw":12,"Tf":20,"A":9000},{"pn":"HWO-TR-520x150x13x20","code":"TR","size":"520x150x13x20","am":"40","raw":"520,150,13,20","pt":"Tee","D":520,"Bf":150,"Tw":13,"Tf":20,"A":9500},{"pn":"HWO-TR-540x150x12x40","code":"TR","size":"540x150x12x40","am":"40","raw":"540,150,12,40","pt":"Tee","D":540,"Bf":150,"Tw":12,"Tf":40,"A":12000},{"pn":"HWO-TR-550x150x12x20","code":"TR","size":"550x150x12x20","am":"40","raw":"550,150,12,20","pt":"Tee","D":550,"Bf":150,"Tw":12,"Tf":20,"A":9360},{"pn":"HWO-TR-550x200x12x20","code":"TR","size":"550x200x12x20","am":"40","raw":"550,200,12,20","pt":"Tee","D":550,"Bf":200,"Tw":12,"Tf":20,"A":10360},{"pn":"HWO-TR-558x200x13x18","code":"TR","size":"558x200x13x18","am":"40","raw":"558,200,13,18","pt":"Tee","D":558,"Bf":200,"Tw":13,"Tf":18,"A":10620},{"pn":"HWO-TR-580x170x13x20","code":"TR","size":"580x170x13x20","am":"40","raw":"580,170,13,20","pt":"Tee","D":580,"Bf":170,"Tw":13,"Tf":20,"A":10680},{"pn":"HWO-TR-580x180x12x20","code":"TR","size":"580x180x12x20","am":"40","raw":"580,180,12,20","pt":"Tee","D":580,"Bf":180,"Tw":12,"Tf":20,"A":10320},{"pn":"HWO-TR-580x150x12x20","code":"TR","size":"580x150x12x20","am":"40","raw":"580,150,12,20","pt":"Tee","D":580,"Bf":150,"Tw":12,"Tf":20,"A":9720},{"pn":"HWO-TR-600x180x12x20","code":"TR","size":"600x180x12x20","am":"40","raw":"600,180,12,20","pt":"Tee","D":600,"Bf":180,"Tw":12,"Tf":20,"A":10560},{"pn":"HWO-TR-620x180x12x20","code":"TR","size":"620x180x12x20","am":"40","raw":"620,180,12,20","pt":"Tee","D":620,"Bf":180,"Tw":12,"Tf":20,"A":10800},{"pn":"HWO-TR-620x200x12x20","code":"TR","size":"620x200x12x20","am":"40","raw":"620,200,12,20","pt":"Tee","D":620,"Bf":200,"Tw":12,"Tf":20,"A":11200},{"pn":"HWO-TR-640x180x12x20","code":"TR","size":"640x180x12x20","am":"40","raw":"640,180,12,20","pt":"Tee","D":640,"Bf":180,"Tw":12,"Tf":20,"A":11040},{"pn":"HWO-TR-660x180x12x20","code":"TR","size":"660x180x12x20","am":"40","raw":"660,180,12,20","pt":"Tee","D":660,"Bf":180,"Tw":12,"Tf":20,"A":11280},{"pn":"HWO-TR-680x180x12x20","code":"TR","size":"680x180x12x20","am":"40","raw":"680,180,12,20","pt":"Tee","D":680,"Bf":180,"Tw":12,"Tf":20,"A":11520},{"pn":"HWO-TR-720x180x13x20","code":"TR","size":"720x180x13x20","am":"40","raw":"720,180,13,20","pt":"Tee","D":720,"Bf":180,"Tw":13,"Tf":20,"A":12700},{"pn":"HWO-TR-740x180x13x20","code":"TR","size":"740x180x13x20","am":"40","raw":"740,180,13,20","pt":"Tee","D":740,"Bf":180,"Tw":13,"Tf":20,"A":12960},{"pn":"HWO-TR-1000x200x12x20","code":"TR","size":"1000x200x12x20","am":"40","raw":"1000,200,12,20","pt":"Tee","D":1000,"Bf":200,"Tw":12,"Tf":20,"A":15760},{"pn":"HWO-TW-350x150x10x15","code":"TW","size":"350x150x10x15","am":"43","raw":"350,150,10,15","pt":"Tee","D":350,"Bf":150,"Tw":10,"Tf":15,"A":5600},{"pn":"HWO-TW-400x150x10x15","code":"TW","size":"400x150x10x15","am":"43","raw":"400,150,10,15","pt":"Tee","D":400,"Bf":150,"Tw":10,"Tf":15,"A":6100},{"pn":"HWO-TW-425x150x12.5x25","code":"TW","size":"425x150x12.5x25","am":"43","raw":"425,150,12.5,25","pt":"Tee","D":425,"Bf":150,"Tw":12.5,"Tf":25,"A":8750.0},{"pn":"HWO-TW-450x180x11x18","code":"TW","size":"450x180x11x18","am":"43","raw":"450,180,11,18","pt":"Tee","D":450,"Bf":180,"Tw":11,"Tf":18,"A":7992},{"pn":"HWO-TW-460x170x13x20","code":"TW","size":"460x170x13x20","am":"43","raw":"460,170,13,20","pt":"Tee","D":460,"Bf":170,"Tw":13,"Tf":20,"A":9120},{"pn":"HWO-TW-460x220x13x20","code":"TW","size":"460x220x13x20","am":"43","raw":"460,220,13,20","pt":"Tee","D":460,"Bf":220,"Tw":13,"Tf":20,"A":10120},{"pn":"HWO-TW-470x150x12x20","code":"TW","size":"470x150x12x20","am":"43","raw":"470,150,12,20","pt":"Tee","D":470,"Bf":150,"Tw":12,"Tf":20,"A":8400},{"pn":"HWO-TW-470x160x13x20","code":"TW","size":"470x160x13x20","am":"43","raw":"470,160,13,20","pt":"Tee","D":470,"Bf":160,"Tw":13,"Tf":20,"A":9050},{"pn":"HWO-TW-500x150x11x18","code":"TW","size":"500x150x11x18","am":"43","raw":"500,150,11,18","pt":"Tee","D":500,"Bf":150,"Tw":11,"Tf":18,"A":8002},{"pn":"HWO-TW-520x150x12x20","code":"TW","size":"520x150x12x20","am":"43","raw":"520,150,12,20","pt":"Tee","D":520,"Bf":150,"Tw":12,"Tf":20,"A":9000},{"pn":"HWO-TW-520x150x13x20","code":"TW","size":"520x150x13x20","am":"43","raw":"520,150,13,20","pt":"Tee","D":520,"Bf":150,"Tw":13,"Tf":20,"A":9500},{"pn":"HWO-TW-540x150x12x40","code":"TW","size":"540x150x12x40","am":"43","raw":"540,150,12,40","pt":"Tee","D":540,"Bf":150,"Tw":12,"Tf":40,"A":12000},{"pn":"HWO-TW-550x150x12x20","code":"TW","size":"550x150x12x20","am":"43","raw":"550,150,12,20","pt":"Tee","D":550,"Bf":150,"Tw":12,"Tf":20,"A":9360},{"pn":"HWO-TW-550x200x12x20","code":"TW","size":"550x200x12x20","am":"43","raw":"550,200,12,20","pt":"Tee","D":550,"Bf":200,"Tw":12,"Tf":20,"A":10360},{"pn":"HWO-TW-558x200x13x18","code":"TW","size":"558x200x13x18","am":"43","raw":"558,200,13,18","pt":"Tee","D":558,"Bf":200,"Tw":13,"Tf":18,"A":10620},{"pn":"HWO-TW-580x170x13x20","code":"TW","size":"580x170x13x20","am":"43","raw":"580,170,13,20","pt":"Tee","D":580,"Bf":170,"Tw":13,"Tf":20,"A":10680},{"pn":"HWO-TW-580x180x12x20","code":"TW","size":"580x180x12x20","am":"43","raw":"580,180,12,20","pt":"Tee","D":580,"Bf":180,"Tw":12,"Tf":20,"A":10320},{"pn":"HWO-TW-580x150x12x20","code":"TW","size":"580x150x12x20","am":"43","raw":"580,150,12,20","pt":"Tee","D":580,"Bf":150,"Tw":12,"Tf":20,"A":9720},{"pn":"HWO-TW-600x180x12x20","code":"TW","size":"600x180x12x20","am":"43","raw":"600,180,12,20","pt":"Tee","D":600,"Bf":180,"Tw":12,"Tf":20,"A":10560},{"pn":"HWO-TW-620x180x12x20","code":"TW","size":"620x180x12x20","am":"43","raw":"620,180,12,20","pt":"Tee","D":620,"Bf":180,"Tw":12,"Tf":20,"A":10800},{"pn":"HWO-TW-620x200x12x20","code":"TW","size":"620x200x12x20","am":"43","raw":"620,200,12,20","pt":"Tee","D":620,"Bf":200,"Tw":12,"Tf":20,"A":11200},{"pn":"HWO-TW-640x180x12x20","code":"TW","size":"640x180x12x20","am":"43","raw":"640,180,12,20","pt":"Tee","D":640,"Bf":180,"Tw":12,"Tf":20,"A":11040},{"pn":"HWO-TW-660x180x12x20","code":"TW","size":"660x180x12x20","am":"43","raw":"660,180,12,20","pt":"Tee","D":660,"Bf":180,"Tw":12,"Tf":20,"A":11280},{"pn":"HWO-TW-680x180x12x20","code":"TW","size":"680x180x12x20","am":"43","raw":"680,180,12,20","pt":"Tee","D":680,"Bf":180,"Tw":12,"Tf":20,"A":11520},{"pn":"HWO-TW-720x180x13x20","code":"TW","size":"720x180x13x20","am":"43","raw":"720,180,13,20","pt":"Tee","D":720,"Bf":180,"Tw":13,"Tf":20,"A":12700},{"pn":"HWO-TW-740x180x13x20","code":"TW","size":"740x180x13x20","am":"43","raw":"740,180,13,20","pt":"Tee","D":740,"Bf":180,"Tw":13,"Tf":20,"A":12960},{"pn":"HWO-TW-1000x200x12x20","code":"TW","size":"1000x200x12x20","am":"43","raw":"1000,200,12,20","pt":"Tee","D":1000,"Bf":200,"Tw":12,"Tf":20,"A":15760},{"pn":"HWO-ZB-400x100x13x18","code":"ZB","size":"400x100x13x18","am":"56","raw":"400,100,13,18","pt":"Zee","D":400,"Bf":100,"Tw":13,"Tf":18,"A":8332},{"pn":"HWO-RB-9","code":"RB","size":"9","am":"60","raw":"9","pt":"RoundBar","vxm":4.5,"A":63.6},{"pn":"HWO-RB-12","code":"RB","size":"12","am":"60","raw":"12","pt":"RoundBar","vxm":6.0,"A":113.1},{"pn":"HWO-RB-15","code":"RB","size":"15","am":"60","raw":"15","pt":"RoundBar","vxm":7.5,"A":176.7},{"pn":"HWO-RB-16","code":"RB","size":"16","am":"60","raw":"16","pt":"RoundBar","vxm":8.0,"A":201.1},{"pn":"HWO-RB-19","code":"RB","size":"19","am":"60","raw":"19","pt":"RoundBar","vxm":9.5,"A":283.5},{"pn":"HWO-RB-22","code":"RB","size":"22","am":"60","raw":"22","pt":"RoundBar","vxm":11.0,"A":380.1},{"pn":"HWO-RB-25","code":"RB","size":"25","am":"60","raw":"25","pt":"RoundBar","vxm":12.5,"A":490.9},{"pn":"HWO-RB-30","code":"RB","size":"30","am":"60","raw":"30","pt":"RoundBar","vxm":15.0,"A":706.9},{"pn":"HWO-RB-32","code":"RB","size":"32","am":"60","raw":"32","pt":"RoundBar","vxm":16.0,"A":804.2},{"pn":"HWO-RB-40","code":"RB","size":"40","am":"60","raw":"40","pt":"RoundBar","vxm":20.0,"A":1256.6},{"pn":"HWO-RB-50","code":"RB","size":"50","am":"60","raw":"50","pt":"RoundBar","vxm":25.0,"A":1963.5},{"pn":"HWO-RB-55","code":"RB","size":"55","am":"60","raw":"55","pt":"RoundBar","vxm":27.5,"A":2375.8},{"pn":"HWO-RB-60","code":"RB","size":"60","am":"60","raw":"60","pt":"RoundBar","vxm":30.0,"A":2827.4},{"pn":"HWO-RB-70","code":"RB","size":"70","am":"60","raw":"70","pt":"RoundBar","vxm":35.0,"A":3848.5},{"pn":"HWO-RB-75","code":"RB","size":"75","am":"60","raw":"75","pt":"RoundBar","vxm":37.5,"A":4417.9},{"pn":"HWO-RB-80","code":"RB","size":"80","am":"60","raw":"80","pt":"RoundBar","vxm":40.0,"A":5026.5},{"pn":"HWO-RB-90","code":"RB","size":"90","am":"60","raw":"90","pt":"RoundBar","vxm":45.0,"A":6361.7},{"pn":"HWO-RB-100","code":"RB","size":"100","am":"60","raw":"100","pt":"RoundBar","vxm":50.0,"A":7854.0},{"pn":"HWO-RB-130","code":"RB","size":"130","am":"60","raw":"130","pt":"RoundBar","vxm":65.0,"A":13273.2},{"pn":"HWO-RB-150","code":"RB","size":"150","am":"60","raw":"150","pt":"RoundBar","vxm":75.0,"A":17671.5},{"pn":"HWO-HRB-50x25","code":"HRB","size":"50x25","am":"61","raw":"50,25","pt":"HalfRound","D":25,"Bf":50,"A":981.7},{"pn":"HWO-HRB-60x30","code":"HRB","size":"60x30","am":"61","raw":"60,30","pt":"HalfRound","D":30,"Bf":60,"A":1413.7},{"pn":"HWO-HRB-75x37.5","code":"HRB","size":"75x37.5","am":"61","raw":"75,37.5","pt":"HalfRound","D":37.5,"Bf":75,"A":2208.9},{"pn":"HWO-HOB-50x25","code":"HOB","size":"50x25","am":"62","raw":"50,25","pt":"HalfOval","D":25,"Bf":50,"A":981.7},{"pn":"HWO-HOB-60x30","code":"HOB","size":"60x30","am":"62","raw":"60,30","pt":"HalfOval","D":30,"Bf":60,"A":1413.7},{"pn":"HWO-HOB-75x37.5","code":"HOB","size":"75x37.5","am":"62","raw":"75,37.5","pt":"HalfOval","D":37.5,"Bf":75,"A":2208.9},{"pn":"HWO-SQ-16","code":"SQ","size":"16","am":"63","raw":"16","pt":"RectangularBar","D":16,"Bf":16,"A":256},{"pn":"HWO-SQ-19","code":"SQ","size":"19","am":"63","raw":"19","pt":"RectangularBar","D":19,"Bf":19,"A":361},{"pn":"HWO-SQ-22","code":"SQ","size":"22","am":"63","raw":"22","pt":"RectangularBar","D":22,"Bf":22,"A":484},{"pn":"HWO-HEX-16","code":"HEX","size":"16","am":"64","raw":"16","pt":"Hexagon","D":16,"A":221.7},{"pn":"HWO-HEX-19","code":"HEX","size":"19","am":"64","raw":"19","pt":"Hexagon","D":19,"A":312.6},{"pn":"HWO-HEX-22","code":"HEX","size":"22","am":"64","raw":"22","pt":"Hexagon","D":22,"A":419.2},{"pn":"HWO-OCT-16","code":"OCT","size":"16","am":"65","raw":"16","pt":"Octagon","D":16,"A":212.1},{"pn":"HWO-OCT-19","code":"OCT","size":"19","am":"65","raw":"19","pt":"Octagon","D":19,"A":299.1},{"pn":"HWO-OCT-22","code":"OCT","size":"22","am":"65","raw":"22","pt":"Octagon","D":22,"A":401.0},{"pn":"HWO-STP-10.5x1.7","code":"STP","size":"10.5x1.7","am":"70/71/72","raw":"10.5,1.7","pt":"Pipe","vxm":5.25,"WallThickness":1.7,"A":47.0},{"pn":"HWO-STP-10.5x2.2","code":"STP","size":"10.5x2.2","am":"70/71/72","raw":"10.5,2.2","pt":"Pipe","vxm":5.25,"WallThickness":2.2,"A":57.4},{"pn":"HWO-STP-10.5x2.4","code":"STP","size":"10.5x2.4","am":"70/71/72","raw":"10.5,2.4","pt":"Pipe","vxm":5.25,"WallThickness":2.4,"A":61.1},{"pn":"HWO-STP-13.8x2.2","code":"STP","size":"13.8x2.2","am":"70/71/72","raw":"13.8,2.2","pt":"Pipe","vxm":6.9,"WallThickness":2.2,"A":80.2},{"pn":"HWO-STP-13.8x2.4","code":"STP","size":"13.8x2.4","am":"70/71/72","raw":"13.8,2.4","pt":"Pipe","vxm":6.9,"WallThickness":2.4,"A":86.0},{"pn":"HWO-STP-13.8x3","code":"STP","size":"13.8x3","am":"70/71/72","raw":"13.8,3.0","pt":"Pipe","vxm":6.9,"WallThickness":3,"A":101.8},{"pn":"HWO-STP-17.3x2.3","code":"STP","size":"17.3x2.3","am":"70/71/72","raw":"17.3,2.3","pt":"Pipe","vxm":8.65,"WallThickness":2.3,"A":108.4},{"pn":"HWO-STP-17.3x2.8","code":"STP","size":"17.3x2.8","am":"70/71/72","raw":"17.3,2.8","pt":"Pipe","vxm":8.65,"WallThickness":2.8,"A":127.5},{"pn":"HWO-STP-17.3x3.2","code":"STP","size":"17.3x3.2","am":"70/71/72","raw":"17.3,3.2","pt":"Pipe","vxm":8.65,"WallThickness":3.2,"A":141.7},{"pn":"HWO-STP-21.7x2.8","code":"STP","size":"21.7x2.8","am":"70/71/72","raw":"21.7,2.8","pt":"Pipe","vxm":10.85,"WallThickness":2.8,"A":166.3},{"pn":"HWO-STP-27.2x2.9","code":"STP","size":"27.2x2.9","am":"70/71/72","raw":"27.2,2.9","pt":"Pipe","vxm":13.6,"WallThickness":2.9,"A":221.4},{"pn":"HWO-STP-34x3.4","code":"STP","size":"34x3.4","am":"70/71/72","raw":"34,3.4","pt":"Pipe","vxm":17.0,"WallThickness":3.4,"A":326.9},{"pn":"HWO-STP-42.7x3.6","code":"STP","size":"42.7x3.6","am":"70/71/72","raw":"42.7,3.6","pt":"Pipe","vxm":21.35,"WallThickness":3.6,"A":442.2},{"pn":"HWO-STP-48.6x3.7","code":"STP","size":"48.6x3.7","am":"70/71/72","raw":"48.6,3.7","pt":"Pipe","vxm":24.3,"WallThickness":3.7,"A":521.9},{"pn":"HWO-STP-60.5x3.2","code":"STP","size":"60.5x3.2","am":"70/71/72","raw":"60.5,3.2","pt":"Pipe","vxm":30.25,"WallThickness":3.2,"A":576.0},{"pn":"HWO-STP-76.3x4.5","code":"STP","size":"76.3x4.5","am":"70/71/72","raw":"76.3,4.5","pt":"Pipe","vxm":38.15,"WallThickness":4.5,"A":1015.0},{"pn":"HWO-STP-89.1x4.5","code":"STP","size":"89.1x4.5","am":"70/71/72","raw":"89.1,4.5","pt":"Pipe","vxm":44.55,"WallThickness":4.5,"A":1196.0},{"pn":"HWO-STP-101x4.5","code":"STP","size":"101x4.5","am":"70/71/72","raw":"101,4.5","pt":"Pipe","vxm":50.5,"WallThickness":4.5,"A":1364.2},{"pn":"HWO-STP-114.3x4.9","code":"STP","size":"114.3x4.9","am":"70/71/72","raw":"114.3,4.9","pt":"Pipe","vxm":57.15,"WallThickness":4.9,"A":1684.1},{"pn":"HWO-STP-139.8x5.1","code":"STP","size":"139.8x5.1","am":"70/71/72","raw":"139.8,5.1","pt":"Pipe","vxm":69.9,"WallThickness":5.1,"A":2158.2},{"pn":"HWO-STP-165.2x5.5","code":"STP","size":"165.2x5.5","am":"70/71/72","raw":"165.2,5.5","pt":"Pipe","vxm":82.6,"WallThickness":5.5,"A":2759.4},{"pn":"HWO-STP-216.3x6.4","code":"STP","size":"216.3x6.4","am":"70/71/72","raw":"216.3,6.4","pt":"Pipe","vxm":108.15,"WallThickness":6.4,"A":4220.3},{"pn":"HWO-STP-267.4x6.4","code":"STP","size":"267.4x6.4","am":"70/71/72","raw":"267.4,6.4","pt":"Pipe","vxm":133.7,"WallThickness":6.4,"A":5247.7},{"pn":"HWO-STP-318.5x6.4","code":"STP","size":"318.5x6.4","am":"70/71/72","raw":"318.5,6.4","pt":"Pipe","vxm":159.25,"WallThickness":6.4,"A":6275.1},{"pn":"HWO-STP-355.6x6.4","code":"STP","size":"355.6x6.4","am":"70/71/72","raw":"355.6,6.4","pt":"Pipe","vxm":177.8,"WallThickness":6.4,"A":7021.1},{"pn":"HWO-STP-406.4x6.4","code":"STP","size":"406.4x6.4","am":"70/71/72","raw":"406.4,6.4","pt":"Pipe","vxm":203.2,"WallThickness":6.4,"A":8042.5},{"pn":"HWO-STP-457.2x6.4","code":"STP","size":"457.2x6.4","am":"70/71/72","raw":"457.2,6.4","pt":"Pipe","vxm":228.6,"WallThickness":6.4,"A":9063.9},{"pn":"HWO-STP-508x6.4","code":"STP","size":"508x6.4","am":"70/71/72","raw":"508,6.4","pt":"Pipe","vxm":254.0,"WallThickness":6.4,"A":10085.3},{"pn":"HWO-RTU-30x20x1.2","code":"RTU","size":"30x20x1.2","am":"74","raw":"30,20,1.2","pt":"RectangularHollow","D":30,"Bf":20,"WallThickness":1.2,"A":114.2},{"pn":"HWO-RTU-30x20x1.6","code":"RTU","size":"30x20x1.6","am":"74","raw":"30,20,1.6","pt":"RectangularHollow","D":30,"Bf":20,"WallThickness":1.6,"A":149.8},{"pn":"HWO-RTU-40x20x1.2","code":"RTU","size":"40x20x1.2","am":"74","raw":"40,20,1.2","pt":"RectangularHollow","D":40,"Bf":20,"WallThickness":1.2,"A":138.2},{"pn":"HWO-RTU-40x20x1.6","code":"RTU","size":"40x20x1.6","am":"74","raw":"40,20,1.6","pt":"RectangularHollow","D":40,"Bf":20,"WallThickness":1.6,"A":181.8},{"pn":"HWO-RTU-50x20x1.6","code":"RTU","size":"50x20x1.6","am":"74","raw":"50,20,1.6","pt":"RectangularHollow","D":50,"Bf":20,"WallThickness":1.6,"A":213.8},{"pn":"HWO-RTU-50x20x2.3","code":"RTU","size":"50x20x2.3","am":"74","raw":"50,20,2.3","pt":"RectangularHollow","D":50,"Bf":20,"WallThickness":2.3,"A":300.8},{"pn":"HWO-RTU-50x30x1.6","code":"RTU","size":"50x30x1.6","am":"74","raw":"50,30,1.6","pt":"RectangularHollow","D":50,"Bf":30,"WallThickness":1.6,"A":245.8},{"pn":"HWO-RTU-50x30x2.3","code":"RTU","size":"50x30x2.3","am":"74","raw":"50,30,2.3","pt":"RectangularHollow","D":50,"Bf":30,"WallThickness":2.3,"A":346.8},{"pn":"HWO-RTU-60x30x1.6","code":"RTU","size":"60x30x1.6","am":"74","raw":"60,30,1.6","pt":"RectangularHollow","D":60,"Bf":30,"WallThickness":1.6,"A":277.8},{"pn":"HWO-RTU-60x30x2.3","code":"RTU","size":"60x30x2.3","am":"74","raw":"60,30,2.3","pt":"RectangularHollow","D":60,"Bf":30,"WallThickness":2.3,"A":392.8},{"pn":"HWO-RTU-60x30x3.2","code":"RTU","size":"60x30x3.2","am":"74","raw":"60,30,3.2","pt":"RectangularHollow","D":60,"Bf":30,"WallThickness":3.2,"A":535.0},{"pn":"HWO-RTU-75x20x1.6","code":"RTU","size":"75x20x1.6","am":"74","raw":"75,20,1.6","pt":"RectangularHollow","D":75,"Bf":20,"WallThickness":1.6,"A":293.8},{"pn":"HWO-RTU-75x20x2.3","code":"RTU","size":"75x20x2.3","am":"74","raw":"75,20,2.3","pt":"RectangularHollow","D":75,"Bf":20,"WallThickness":2.3,"A":415.8},{"pn":"HWO-RTU-75x45x1.6","code":"RTU","size":"75x45x1.6","am":"74","raw":"75,45,1.6","pt":"RectangularHollow","D":75,"Bf":45,"WallThickness":1.6,"A":373.8},{"pn":"HWO-RTU-75x45x2.3","code":"RTU","size":"75x45x2.3","am":"74","raw":"75,45,2.3","pt":"RectangularHollow","D":75,"Bf":45,"WallThickness":2.3,"A":530.8},{"pn":"HWO-RTU-75x45x3.2","code":"RTU","size":"75x45x3.2","am":"74","raw":"75,45,3.2","pt":"RectangularHollow","D":75,"Bf":45,"WallThickness":3.2,"A":727.0},{"pn":"HWO-RTU-80x40x1.6","code":"RTU","size":"80x40x1.6","am":"74","raw":"80,40,1.6","pt":"RectangularHollow","D":80,"Bf":40,"WallThickness":1.6,"A":373.8},{"pn":"HWO-RTU-80x40x2.3","code":"RTU","size":"80x40x2.3","am":"74","raw":"80,40,2.3","pt":"RectangularHollow","D":80,"Bf":40,"WallThickness":2.3,"A":530.8},{"pn":"HWO-RTU-80x40x3.2","code":"RTU","size":"80x40x3.2","am":"74","raw":"80,40,3.2","pt":"RectangularHollow","D":80,"Bf":40,"WallThickness":3.2,"A":727.0},{"pn":"HWO-RTU-90x45x2.3","code":"RTU","size":"90x45x2.3","am":"74","raw":"90,45,2.3","pt":"RectangularHollow","D":90,"Bf":45,"WallThickness":2.3,"A":599.8},{"pn":"HWO-RTU-90x45x3.2","code":"RTU","size":"90x45x3.2","am":"74","raw":"90,45,3.2","pt":"RectangularHollow","D":90,"Bf":45,"WallThickness":3.2,"A":823.0},{"pn":"HWO-RTU-100x20x1.6","code":"RTU","size":"100x20x1.6","am":"74","raw":"100,20,1.6","pt":"RectangularHollow","D":100,"Bf":20,"WallThickness":1.6,"A":373.8},{"pn":"HWO-RTU-100x20x2.3","code":"RTU","size":"100x20x2.3","am":"74","raw":"100,20,2.3","pt":"RectangularHollow","D":100,"Bf":20,"WallThickness":2.3,"A":530.8},{"pn":"HWO-RTU-100x40x1.6","code":"RTU","size":"100x40x1.6","am":"74","raw":"100,40,1.6","pt":"RectangularHollow","D":100,"Bf":40,"WallThickness":1.6,"A":437.8},{"pn":"HWO-RTU-100x40x2.3","code":"RTU","size":"100x40x2.3","am":"74","raw":"100,40,2.3","pt":"RectangularHollow","D":100,"Bf":40,"WallThickness":2.3,"A":622.8},{"pn":"HWO-RTU-100x40x4.2","code":"RTU","size":"100x40x4.2","am":"74","raw":"100,40,4.2","pt":"RectangularHollow","D":100,"Bf":40,"WallThickness":4.2,"A":1105.4},{"pn":"HWO-RTU-100x50x1.6","code":"RTU","size":"100x50x1.6","am":"74","raw":"100,50,1.6","pt":"RectangularHollow","D":100,"Bf":50,"WallThickness":1.6,"A":469.8},{"pn":"HWO-RTU-100x50x2.3","code":"RTU","size":"100x50x2.3","am":"74","raw":"100,50,2.3","pt":"RectangularHollow","D":100,"Bf":50,"WallThickness":2.3,"A":668.8},{"pn":"HWO-RTU-100x50x3.2","code":"RTU","size":"100x50x3.2","am":"74","raw":"100,50,3.2","pt":"RectangularHollow","D":100,"Bf":50,"WallThickness":3.2,"A":919.0},{"pn":"HWO-RTU-100x50x4.5","code":"RTU","size":"100x50x4.5","am":"74","raw":"100,50,4.5","pt":"RectangularHollow","D":100,"Bf":50,"WallThickness":4.5,"A":1269.0},{"pn":"HWO-RTU-125x40x1.6","code":"RTU","size":"125x40x1.6","am":"74","raw":"125,40,1.6","pt":"RectangularHollow","D":125,"Bf":40,"WallThickness":1.6,"A":517.8},{"pn":"HWO-RTU-125x40x2.3","code":"RTU","size":"125x40x2.3","am":"74","raw":"125,40,2.3","pt":"RectangularHollow","D":125,"Bf":40,"WallThickness":2.3,"A":737.8},{"pn":"HWO-RTU-125x75x2.3","code":"RTU","size":"125x75x2.3","am":"74","raw":"125,75,2.3","pt":"RectangularHollow","D":125,"Bf":75,"WallThickness":2.3,"A":898.8},{"pn":"HWO-RTU-125x75x3.2","code":"RTU","size":"125x75x3.2","am":"74","raw":"125,75,3.2","pt":"RectangularHollow","D":125,"Bf":75,"WallThickness":3.2,"A":1239.0},{"pn":"HWO-RTU-125x75x4","code":"RTU","size":"125x75x4","am":"74","raw":"125,75,4.0","pt":"RectangularHollow","D":125,"Bf":75,"WallThickness":4,"A":1536},{"pn":"HWO-RTU-125x75x4.5","code":"RTU","size":"125x75x4.5","am":"74","raw":"125,75,4.5","pt":"RectangularHollow","D":125,"Bf":75,"WallThickness":4.5,"A":1719.0},{"pn":"HWO-RTU-125x75x6","code":"RTU","size":"125x75x6","am":"74","raw":"125,75,6.0","pt":"RectangularHollow","D":125,"Bf":75,"WallThickness":6,"A":2256},{"pn":"HWO-RTU-150x75x3.2","code":"RTU","size":"150x75x3.2","am":"74","raw":"150,75,3.2","pt":"RectangularHollow","D":150,"Bf":75,"WallThickness":3.2,"A":1399.0},{"pn":"HWO-RTU-150x80x4.5","code":"RTU","size":"150x80x4.5","am":"74","raw":"150,80,4.5","pt":"RectangularHollow","D":150,"Bf":80,"WallThickness":4.5,"A":1989.0},{"pn":"HWO-RTU-150x80x5","code":"RTU","size":"150x80x5","am":"74","raw":"150,80,5.0","pt":"RectangularHollow","D":150,"Bf":80,"WallThickness":5,"A":2200},{"pn":"HWO-RTU-150x80x6","code":"RTU","size":"150x80x6","am":"74","raw":"150,80,6.0","pt":"RectangularHollow","D":150,"Bf":80,"WallThickness":6,"A":2616},{"pn":"HWO-RTU-150x100x3.2","code":"RTU","size":"150x100x3.2","am":"74","raw":"150,100,3.2","pt":"RectangularHollow","D":150,"Bf":100,"WallThickness":3.2,"A":1559.0},{"pn":"HWO-RTU-150x100x4.5","code":"RTU","size":"150x100x4.5","am":"74","raw":"150,100,4.5","pt":"RectangularHollow","D":150,"Bf":100,"WallThickness":4.5,"A":2169.0},{"pn":"HWO-RTU-150x100x6","code":"RTU","size":"150x100x6","am":"74","raw":"150,100,6.0","pt":"RectangularHollow","D":150,"Bf":100,"WallThickness":6,"A":2856},{"pn":"HWO-RTU-150x100x9","code":"RTU","size":"150x100x9","am":"74","raw":"150,100,9.0","pt":"RectangularHollow","D":150,"Bf":100,"WallThickness":9,"A":4176},{"pn":"HWO-RTU-200x100x4.5","code":"RTU","size":"200x100x4.5","am":"74","raw":"200,100,4.5","pt":"RectangularHollow","D":200,"Bf":100,"WallThickness":4.5,"A":2619.0},{"pn":"HWO-RTU-200x100x6","code":"RTU","size":"200x100x6","am":"74","raw":"200,100,6.0","pt":"RectangularHollow","D":200,"Bf":100,"WallThickness":6,"A":3456},{"pn":"HWO-RTU-200x100x9","code":"RTU","size":"200x100x9","am":"74","raw":"200,100,9.0","pt":"RectangularHollow","D":200,"Bf":100,"WallThickness":9,"A":5076},{"pn":"HWO-RTU-200x150x4.5","code":"RTU","size":"200x150x4.5","am":"74","raw":"200,150,4.5","pt":"RectangularHollow","D":200,"Bf":150,"WallThickness":4.5,"A":3069.0},{"pn":"HWO-RTU-200x150x6","code":"RTU","size":"200x150x6","am":"74","raw":"200,150,6.0","pt":"RectangularHollow","D":200,"Bf":150,"WallThickness":6,"A":4056},{"pn":"HWO-RTU-200x150x9","code":"RTU","size":"200x150x9","am":"74","raw":"200,150,9.0","pt":"RectangularHollow","D":200,"Bf":150,"WallThickness":9,"A":5976},{"pn":"HWO-RTU-300x200x6","code":"RTU","size":"300x200x6","am":"74","raw":"300,200,6.0","pt":"RectangularHollow","D":300,"Bf":200,"WallThickness":6,"A":5856},{"pn":"HWO-RTU-300x200x9","code":"RTU","size":"300x200x9","am":"74","raw":"300,200,9.0","pt":"RectangularHollow","D":300,"Bf":200,"WallThickness":9,"A":8676},{"pn":"HWO-RTU-300x200x12","code":"RTU","size":"300x200x12","am":"74","raw":"300,200,12.0","pt":"RectangularHollow","D":300,"Bf":200,"WallThickness":12,"A":11424}],"shapes":[["FB","Flat Bar","10","RectangularBar","Catalog",""],["BP","Bulb Bar","20","Bulb","Catalog","머리(Bulb) 치수가 a×s에 없음 → 규격 치수표로 스케치 보완 필요 (데모 형상은 근사)"],["JB","Jumbo Bulb Bar","23","Bulb","Catalog","BP와 동일"],["EA","Angle (Equal thk.)","30","Angle","Catalog",""],["UA","Angle (Unequal thk.)","31","Angle","Catalog",""],["L2","Built-up L2 (T-bar L2)","35","Angle","Catalog","C = Flange 끝단~Web 거리(15). Web/Flange 분리 추출 요구(1.1 Built-up)"],["L3","Built-up L3 (T-bar L3)","36","Angle","Catalog","C 의미 확인 필요 (L2와 Size 목록 동일)"],["TR","Rolled T-bar","40","Tee","Catalog",""],["TW","Welded T-bar (Built-up)","43","Tee","Catalog","Built-up: Web/Flange 분리 추출 요구"],["ZB","Z-bar","56","Zee","Catalog","Size 1개뿐"],["RB","Round Bar","60","RoundBar","Catalog",""],["HRB","Half Round Bar","61","HalfRound","Catalog","HOB와 Size 목록 동일"],["HOB","Half Oval Bar","62","HalfOval","Catalog",""],["SQ","Square Bar","63","RectangularBar","Catalog",""],["HEX","Hexagon Bar","64","Hexagon","Catalog",""],["OCT","Octagon Bar","65","Octagon","Catalog",""],["STP","Steel Pipe (Seamless/Welded/Cast)","70/71/72","Pipe","Catalog","AM 70/71/72 Size 목록 동일 → Section 1세트 + 제조법 속성으로 구분"],["RTU","Rectangular Tube","74","RectangularHollow","Catalog","a·b 방향 확인 필요 (1.1 OI-06)"],["UB","U-bar","50","Channel","Hold",""],["IB","I-beam","51","Beam","Hold",""],["IPE","IPE-beam","52","Beam","Hold",""],["HA","HE-A beam","53","Beam","Hold",""],["HBB","HE-B beam","54","Beam","Hold",""],["HM","HE-M beam","55","Beam","Hold",""],["SQT","Square Tube","73","RectangularHollow","Hold",""]],"hold":190};
+const S = 0.001, PL = 3000, PW = 2400, PT = 12;
+const $ = id => document.getElementById(id);
+const fmt = (n, d=0) => (n==null||isNaN(n)) ? '—' : Number(n).toLocaleString('en-US',{maximumFractionDigits:d, minimumFractionDigits:0});
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SEC = DATA.sections, BYPN = {}; SEC.forEach(s=>BYPN[s.pn]=s);
+const SHAPES = DATA.shapes.filter(s=>s[4]==='Catalog'), HOLD = DATA.shapes.filter(s=>s[4]==='Hold');
+const SHN = {}; DATA.shapes.forEach(s=>SHN[s[0]]=s);
+const bySh = c => SEC.filter(s=>s.code===c);
+const MATS = ['HWO_A','HWO_A32','HWO_A36','HWO_A40','HWO_B','HWO_D','HWO_D27','HWO_AH32Z'];
+const PREF = new Set(['FB','BP','EA','UA','TR','L2','L3','TW']);
+const kgm = s => s.A ? s.A*7850/1e6 : null;
+const DTCOLS = c => { const cs=bySh(c); return ['D','Bf','Tw','Tf','C','vxm','WallThickness'].filter(k=>cs.some(s=>s[k]!=null)); };
+
+const st = { code:'TR', pn:null, rep:'SDD', anchor:'w0', flip:false, pos:300, mat:'HWO_A', stiff:[], sel:-1, seq:1, resolved:new Set(), dims:true, pick:false,
+  open:new Set(['root','sys','panel','ds','std','sh:TR']), tbSel:null };
+
+/* ---------- section geometry (mm; x across, y up; molded web face x=0, panel top y=0) ---------- */
+function circ(cx,cy,r,n=48){ const p=[]; for(let i=0;i<n;i++){const t=i/n*Math.PI*2; p.push([cx+r*Math.cos(t), cy+r*Math.sin(t)]);} return p; }
+function geom(s){
+  const D=s.D, B=s.Bf, w=s.Tw, f=s.Tf, C=s.C||0; let poly=[], holes=[], simp=[], est=false;
+  switch(s.code){
+    case 'FB': poly=[[0,0],[w,0],[w,D],[0,D]]; simp=[{k:'WebInner',p:[[0,0],[0,D]]}]; break;
+    case 'BP': case 'JB': { est=true; const hh=Math.max(0.17*D,10), hw=w+Math.max(0.09*D,5);
+      poly=[[0,0],[w,0],[w,D-hh],[w+(hw-w)*0.55,D-hh*0.72],[hw,D-hh*0.35],[hw-0.6,D-hh*0.08],[hw-3,D],[0,D]];
+      simp=[{k:'WebInner',p:[[0,0],[0,D]]}]; break; }
+    case 'EA': case 'UA': case 'L3': poly=[[0,0],[w,0],[w,D-f],[B,D-f],[B,D],[0,D]]; simp=[{k:'WebInner',p:[[0,0],[0,D]]},{k:'MoldedFlange2',p:[[0,D],[B,D]]}]; break;
+    case 'L2': poly=[[0,0],[w,0],[w,D-f],[B-C,D-f],[B-C,D],[-C,D],[-C,D-f],[0,D-f]]; simp=[{k:'WebInner',p:[[0,0],[0,D]]},{k:'MoldedFlange2',p:[[-C,D],[B-C,D]]}]; break;
+    case 'TR': case 'TW': { const l=w/2-B/2, r=w/2+B/2; poly=[[0,0],[w,0],[w,D-f],[r,D-f],[r,D],[l,D],[l,D-f],[0,D-f]]; simp=[{k:'WebInner',p:[[w/2,0],[w/2,D]]},{k:'MoldedFlange2',p:[[l,D],[r,D]]}]; break; }
+    case 'ZB': poly=[[-(B-w),0],[w,0],[w,D-f],[B,D-f],[B,D],[0,D],[0,f],[-(B-w),f]]; simp=[{k:'MoldedFlange1',p:[[-(B-w),0],[w,0]]},{k:'WebInner',p:[[0,0],[0,D]]},{k:'MoldedFlange2',p:[[0,D],[B,D]]}]; break;
+    case 'RB': { const r=s.vxm; poly=circ(r,r,r); simp=[{k:'Outer',p:[...poly,poly[0]]}]; break; }
+    case 'HRB': case 'HOB': { for(let i=0;i<=32;i++){const t=i/32*Math.PI; poly.push([B/2+B/2*Math.cos(t), D*Math.sin(t)]);} simp=[{k:'Outer',p:[...poly,poly[0]]}]; break; }
+    case 'SQ': poly=[[0,0],[D,0],[D,D],[0,D]]; simp=[{k:'Outer',p:[...poly,poly[0]]}]; break;
+    case 'HEX': { const R=D/Math.sqrt(3), cx=R, cy=D/2; for(let i=0;i<6;i++){const t=i*Math.PI/3; poly.push([cx+R*Math.cos(t), cy+R*Math.sin(t)]);} simp=[{k:'Outer',p:[...poly,poly[0]]}]; break; }
+    case 'OCT': { const R=D/2/Math.cos(Math.PI/8), cx=D/2, cy=D/2; for(let i=0;i<8;i++){const t=Math.PI/8+i*Math.PI/4; poly.push([cx+R*Math.cos(t), cy+R*Math.sin(t)]);} simp=[{k:'Outer',p:[...poly,poly[0]]}]; break; }
+    case 'STP': { const r=s.vxm, t=s.WallThickness; poly=circ(r,r,r); holes=[circ(r,r,r-t)]; simp=[{k:'Outer',p:[...poly,poly[0]]}]; break; }
+    case 'RTU': { const t=s.WallThickness; poly=[[0,0],[B,0],[B,D],[0,D]]; holes=[[[t,t],[B-t,t],[B-t,D-t],[t,D-t]]]; simp=[{k:'Outer',p:[...poly,poly[0]]}]; break; }
+  }
+  const xs=poly.map(p=>p[0]), ys=poly.map(p=>p[1]);
+  return {poly, holes, simp, est, bb:{x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys)}};
+}
+function anchorPt(g, a){ const b=g.bb; return a==='w0'?[0,0]: a==='bc'?[(b.x0+b.x1)/2,b.y0]: a==='bl'?[b.x0,b.y0]: a==='br'?[b.x1,b.y0]:[(b.x0+b.x1)/2,(b.y0+b.y1)/2]; }
+function xform(g, a, flip){ const [ax,ay]=anchorPt(g,a); const T=p=>[(flip?-1:1)*(p[0]-ax), p[1]-ay];
+  return {poly:g.poly.map(T), holes:g.holes.map(h=>h.map(T)), simp:g.simp.map(s=>({k:s.k,p:s.p.map(T)})), est:g.est}; }
+
+/* ---------- three.js scene ---------- */
+const vp=$('vp'), labelsEl=$('labels');
+const renderer=new THREE.WebGLRenderer({antialias:true, alpha:true}); renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); vp.insertBefore(renderer.domElement, labelsEl);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(38,1,0.01,100);
+const controls=new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping=true; controls.dampingFactor=.12;
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,.85)); const dl=new THREE.DirectionalLight(0xffffff,.75); dl.position.set(3,6,4); scene.add(dl);
+const panelRoot=new THREE.Group(), stRoot=new THREE.Group(); scene.add(panelRoot, stRoot);
+const triEl=$('triad'); const tri=new THREE.WebGLRenderer({antialias:true, alpha:true}); tri.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tri.setSize(84,84); triEl.appendChild(tri.domElement);
+const triScene=new THREE.Scene(), triCam=new THREE.PerspectiveCamera(40,1,.1,10);
+const AX=[{v:new THREE.Vector3(1,0,0),c:0xd23c3c,t:'X',css:'#d23c3c'},{v:new THREE.Vector3(0,0,1),c:0x2f9a4a,t:'Y',css:'#2f9a4a'},{v:new THREE.Vector3(0,1,0),c:0x2f6fd0,t:'Z',css:'#2f6fd0'}];
+AX.forEach(a=>{ triScene.add(new THREE.ArrowHelper(a.v,new THREE.Vector3(),1,a.c,.3,.16)); const el=document.createElement('span'); el.className='tx'; el.textContent=a.t; el.style.color=a.css; triEl.appendChild(el); a.el=el; });
+let labels=[]; const v3=new THREE.Vector3();
+function addLabel(t,pos,cls){ const el=document.createElement('div'); el.className='lb '+(cls||''); el.textContent=t; labelsEl.appendChild(el); labels.push({el,pos}); }
+function clearLabels(){ labels.forEach(L=>L.el.remove()); labels=[]; }
+function placeLabels(){ const w=vp.clientWidth,h=vp.clientHeight; labels.forEach(L=>{ v3.copy(L.pos).project(camera); if(v3.z>1||v3.z<-1){L.el.style.display='none';return;} L.el.style.display=''; L.el.style.left=((v3.x+1)/2*w)+'px'; L.el.style.top=((1-v3.y)/2*h)+'px'; }); }
+const zOf = pos => (-PW/2 + pos);
+
+function buildPanel(){
+  while(panelRoot.children.length) panelRoot.remove(panelRoot.children[0]);
+  if(st.rep==='SDD'){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(PL*S, PT*S, PW*S), new THREE.MeshStandardMaterial({color:0x8f9aa6, roughness:.85}));
+    m.position.y=-PT/2*S; m.userData.panel=true; panelRoot.add(m);
+  } else {
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(PL*S, PW*S), new THREE.MeshStandardMaterial({color:0x5fa0d0, transparent:true, opacity:.35, side:THREE.DoubleSide, depthWrite:false}));
+    m.rotation.x=-Math.PI/2; m.userData.panel=true; panelRoot.add(m);
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PL*S,PW*S)), new THREE.LineBasicMaterial({color:0x2f6fb5})); e.rotation.x=-Math.PI/2; panelRoot.add(e);
+  }
+  const g=new THREE.GridHelper(4,8,0x5d6975,0x77838f); g.position.y=-(PT+2)*S; g.material.opacity=.18; g.material.transparent=true; panelRoot.add(g);
+}
+function ribbon(pts, z, color){
+  const pos=[], idx=[]; const x0=-PL/2*S, x1=PL/2*S;
+  pts.forEach(p=>{ pos.push(x0, p[1]*S, z+p[0]*S, x1, p[1]*S, z+p[0]*S); });
+  for(let i=0;i<pts.length-1;i++){ const a=i*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshStandardMaterial({color, side:THREE.DoubleSide, transparent:true, opacity:.75}));
+}
+function buildStiff(){
+  while(stRoot.children.length) stRoot.remove(stRoot.children[0]);
+  clearLabels();
+  st.stiff.forEach((it,i)=>{
+    const s=BYPN[it.pn], g=xform(geom(s), it.anchor, it.flip), z=zOf(it.pos)*S, selc=i===st.sel;
+    const grp=new THREE.Group(); grp.userData.idx=i;
+    if(st.rep==='SDD'){
+      const sh=new THREE.Shape(g.poly.map(p=>new THREE.Vector2(p[0],p[1])));
+      g.holes.forEach(h=>sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1])))));
+      const geo=new THREE.ExtrudeGeometry(sh,{depth:PL, bevelEnabled:false, curveSegments:24}); geo.scale(S,S,S);
+      const m=new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color: selc?0xef8a00:(s.code==='BP'||s.code==='JB'?0xb08f5a:0x4f7da8), roughness:.55, metalness:.15}));
+      m.rotation.y=-Math.PI/2; m.position.set(PL/2*S, 0, z); m.userData.idx=i; grp.add(m);
+      const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,30), new THREE.LineBasicMaterial({color:0x1d2730, transparent:true, opacity:.35})); e.rotation.y=-Math.PI/2; e.position.copy(m.position); grp.add(e);
+    } else {
+      g.simp.forEach(sg=>{ const m=ribbon(sg.p, z, selc?0xef8a00:0xd9822b); m.userData.idx=i; grp.add(m); });
+    }
+    stRoot.add(grp);
+    const top=Math.max(...g.poly.map(p=>p[1]));
+    addLabel(it.name+' · '+s.code+' '+s.size, new THREE.Vector3(-PL/2*S, (top+40)*S, z), selc?'pc':'');
+    if(selc && st.dims){
+      const xs=g.poly.map(p=>p[0]); const xm=(Math.min(...xs)+Math.max(...xs))/2, xe=PL/2*S;
+      if(s.D!=null) addLabel('D '+fmt(s.D,1), new THREE.Vector3(xe, s.D/2*S, z+(Math.max(...xs)+30)*S), 'ft');
+      if(s.Bf!=null && !['SQ','HRB','HOB'].includes(s.code)) addLabel('Bf '+fmt(s.Bf,1), new THREE.Vector3(xe, (top+15)*S, z+xm*S), 'ft');
+      if(s.Tw!=null) addLabel('Tw '+fmt(s.Tw,1), new THREE.Vector3(xe, top*0.35*S, z+(Math.min(...xs)-35)*S), 'sp');
+      if(s.Tf!=null) addLabel('Tf '+fmt(s.Tf,1), new THREE.Vector3(xe, (top-s.Tf/2)*S, z+(Math.max(...xs)+60)*S), 'sp');
+      if(s.vxm!=null) addLabel('Ø '+fmt(s.vxm*2,1)+(s.WallThickness?' × t'+fmt(s.WallThickness,1):''), new THREE.Vector3(xe,(top+15)*S,z+xm*S),'ft');
+      if(s.code==='RTU') addLabel('t '+fmt(s.WallThickness,1), new THREE.Vector3(xe, top*0.5*S, z+(Math.max(...xs)+40)*S),'sp');
+    }
+  });
+}
+function rebuild(){ buildPanel(); buildStiff(); }
+function resize(){ const w=vp.clientWidth,h=vp.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/Math.max(h,1); camera.updateProjectionMatrix(); }
+function viewIso(){ camera.position.set(2.6,1.7,2.9); controls.target.set(0,0.1,0); controls.update(); }
+function viewEnd(){ const it=st.stiff[st.sel]; const z=it?zOf(it.pos)*S:0; const s=it?BYPN[it.pn]:null; const h=s?(s.D||s.vxm*2||300)*S:0.3;
+  camera.position.set(PL/2*S+Math.max(h*2.6,0.6), h*0.5, z); controls.target.set(PL/2*S, h*0.45, z); controls.update(); }
+new ResizeObserver(resize).observe(vp);
+(function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene,camera);
+  triCam.position.copy(camera.position).sub(controls.target).setLength(3.2); triCam.lookAt(0,0,0); tri.render(triScene,triCam);
+  AX.forEach(a=>{ const p=a.v.clone().multiplyScalar(1.35).project(triCam); a.el.style.left=((p.x+1)/2*84)+'px'; a.el.style.top=((1-p.y)/2*84)+'px'; });
+  placeLabels(); })();
+
+/* picking */
+const ray=new THREE.Raycaster(), mv=new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4) return; const r=renderer.domElement.getBoundingClientRect();
+  mv.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(mv,camera);
+  if(st.pick){ const hit=ray.intersectObjects(panelRoot.children.filter(o=>o.userData.panel),false)[0];
+    if(hit){ const p=Math.round((hit.point.z/S+PW/2)/10)*10; st.pos=Math.max(0,Math.min(PW,p)); $('pos').value=st.pos; setPick(false); prompt('위치 '+fmt(st.pos)+' mm 지정 — Apply로 생성'); preview(); }
+    return; }
+  const hit=ray.intersectObjects(stRoot.children,true).find(h=>h.object.userData.idx!=null);
+  selectStiff(hit?hit.object.userData.idx:-1);
+});
+
+/* ---------- UI state ---------- */
+function curSec(){ return BYPN[st.pn] || bySh(st.code)[0]; }
+function fillShapeSel(el, withAll){ el.innerHTML=(withAll?'<option value="">(전체)</option>':'')+SHAPES.map(s=>`<option value="${s[0]}">${s[0]} · ${esc(s[1])}</option>`).join(''); }
+function fillSizeSel(el, code){ el.innerHTML=bySh(code).map(s=>`<option value="${s.pn}">${s.size}</option>`).join(''); }
+function setSection(pn, from){
+  const s=BYPN[pn]; if(!s) return; const chg=s.code!==st.code; st.code=s.code; st.pn=pn;
+  if(chg){ fillSizeSel($('dSize'),s.code); fillSizeSel($('tSize'),s.code); st.open.add('sh:'+s.code); }
+  $('dShape').value=s.code; $('tShape').value=s.code; $('dSize').value=pn; $('tSize').value=pn;
+  renderSec(); renderDT(); renderTree(); preview();
+  $('hudSec').textContent=s.pn;
+}
+function preview(){
+  const s=curSec(), el=$('pre'), t=$('preT');
+  if(s.code==='BP'||s.code==='JB'){ el.className='pre bad'; t.textContent=`${s.pn} · Bulb 머리 치수 없음 (AM a×s) → 형상 근사, 규격표 필요`; return; }
+  el.className='pre ok'; t.textContent=`${s.pn} · ${s.pt} · A ${fmt(s.A,1)} mm² · ${fmt(kgm(s),2)} kg/m · ${st.mat} · 위치 ${fmt(st.pos)}`;
+}
+function prompt(t){ $('prompt').textContent=t; }
+function toast(t,cls){ const el=$('toast'); el.textContent=t; el.className='toast '+(cls||'info'); el.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>el.hidden=true,2200); }
+function logLine(k,t,cls){ const d=document.createElement('div'); d.className='l '+(cls||'info'); d.innerHTML=`<span class="k">${esc(k)}</span><span>${esc(t)}</span>`; $('log').prepend(d); }
+
+/* section panel (SVG) */
+function renderSec(){
+  const s=curSec(), g0=geom(s), g=xform(g0, st.anchor, st.flip);
+  $('secH').textContent=s.pn; const rb=$('secRep'); rb.textContent=st.rep; rb.className='g2'+(st.rep==='SFD'?' sfd':'');
+  const pts=[...g.poly, ...g.simp.flatMap(x=>x.p), [0,0]]; const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const W=320, H=256, m=46, sc=Math.min((W-2*m)/Math.max(x1-x0,1),(H-2*m)/Math.max(y1-y0,1));
+  const X=x=>m+(x-x0)*sc+((W-2*m)-(x1-x0)*sc)/2, Y=y=>H-m-(y-y0)*sc-((H-2*m)-(y1-y0)*sc)/2;
+  const path=p=>'M'+p.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('L')+'Z';
+  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.pn)} 단면">`;
+  o+=`<line x1="8" y1="${Y(0)}" x2="${W-8}" y2="${Y(0)}" stroke="#7d8a97" stroke-width="1" stroke-dasharray="4 3"/><text x="10" y="${Y(0)+12}" font-size="9" fill="#7d8a97">Panel (MoldedFlange1 기준)</text>`;
+  o+=`<path d="${path(g.poly)}${g.holes.map(h=>path(h)).join('')}" fill="#8aa4bd" fill-opacity="${st.rep==='SDD'?.85:.25}" fill-rule="evenodd" stroke="#4d6a86" stroke-width="1"/>`;
+  g.simp.forEach(sg=>{ o+=`<polyline points="${sg.p.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="#ef8a00" stroke-width="${st.rep==='SFD'?2.6:1.6}"/>`;
+    const mid=sg.p[Math.floor(sg.p.length/2)]; const a=sg.p[0], b=sg.p[sg.p.length-1]; const lx=sg.k==='Outer'?X(Math.max(...sg.p.map(q=>q[0])))+4:(X((a[0]+b[0])/2)+(a[0]===b[0]?5:0)); const ly=sg.k==='Outer'?Y(Math.max(...sg.p.map(q=>q[1])))+2:Y((a[1]+b[1])/2)-4;
+    o+=`<text x="${lx}" y="${ly}" font-size="9" fill="#c46f00" font-family="IBM Plex Mono,monospace">${sg.k}</text>`; });
+  const dim=(xa,ya,xb,yb,t,v)=>{ const vert=Math.abs(xa-xb)<1; o+=`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke="#2f6fb5" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+    o+= vert?`<text x="${xa-5}" y="${(ya+yb)/2}" font-size="10" fill="#2f6fb5" text-anchor="end" font-family="IBM Plex Mono,monospace">${t} ${v}</text>`:`<text x="${(xa+xb)/2}" y="${ya-5}" font-size="10" fill="#2f6fb5" text-anchor="middle" font-family="IBM Plex Mono,monospace">${t} ${v}</text>`; };
+  o=o.replace('<svg ','<svg ')+'<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,2L10,5L0,8z" fill="#2f6fb5"/></marker></defs>';
+  const gx0=Math.min(...g.poly.map(p=>p[0])), gx1=Math.max(...g.poly.map(p=>p[0])), gy1=Math.max(...g.poly.map(p=>p[1])), gy0=Math.min(...g.poly.map(p=>p[1]));
+  if(s.D!=null && !['HEX','OCT'].includes(s.code)) dim(X(gx0)-16,Y(gy0),X(gx0)-16,Y(gy1),'D',fmt(s.D,1));
+  if(['HEX','OCT','SQ'].includes(s.code)) dim(X(gx0)-16,Y(gy0),X(gx0)-16,Y(gy1),s.code==='SQ'?'a':'a (평행면)',fmt(s.D,1));
+  if(s.Bf!=null && !['SQ'].includes(s.code)) dim(X(gx0),Y(gy1)-12,X(gx1),Y(gy1)-12,'Bf',fmt(s.Bf,1));
+  if(s.vxm!=null) dim(X(gx0),Y(gy1)-12,X(gx1),Y(gy1)-12,'Ø',fmt(s.vxm*2,1));
+  let tx=[]; if(s.Tw!=null) tx.push('Tw '+fmt(s.Tw,1)); if(s.Tf!=null) tx.push('Tf '+fmt(s.Tf,1)); if(s.C!=null) tx.push('C '+fmt(s.C,1)); if(s.WallThickness!=null) tx.push('WT '+fmt(s.WallThickness,1));
+  o+=`<text x="${W-8}" y="${H-10}" font-size="10" text-anchor="end" fill="#2f6fb5" font-family="IBM Plex Mono,monospace">${tx.join(' · ')}</text>`;
+  o+=`<circle cx="${X(0)}" cy="${Y(0)}" r="4" fill="#c8362f"/><text x="${X(0)+6}" y="${Y(0)+12}" font-size="9" fill="#c8362f">Anchor</text>`;
+  if(g.est) o+=`<text x="${W/2}" y="16" font-size="10" text-anchor="middle" fill="#c8362f">Bulb 머리 형상 = 근사 (규격표 필요)</text>`;
+  o+='</svg>'; $('secSvg').innerHTML=o;
+  const rows=[['PartNumber',s.pn],['Section Standard','HWO'],['Shape',s.code+' · '+SHN[s.code][1]],['Section size',s.size],['ProfileType',s.pt],
+    ...['D','Bf','Tw','Tf','C','vxm','WallThickness'].filter(k=>s[k]!=null).map(k=>[k,fmt(s[k],2)+' mm']),
+    ['A (단면적)', s.A?fmt(s.A,1)+' mm²':'규격표 필요'],['단위 중량', kgm(s)?fmt(kgm(s),2)+' kg/m (7,850 kg/m³)':'—'],['AM Type / Size',s.am+' / '+s.raw],
+    ['Design Table','DT_HWO_'+s.code+'.xlsx'],['Resolve', st.resolved.has(s.pn)?'Resolved (Standard Naming)':'미 Resolve']];
+  $('secT').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="m">${esc(r[1])}</td></tr>`).join('');
+  $('secNote').textContent=(SHN[s.code][5]||'')+(st.rep==='SFD'?' · SFD는 Simplified Representation(주황 선)만 3D에 표시':' · SDD는 상세 스케치를 Solid로 표시');
+}
+function renderDT(){
+  const c=st.code, cols=DTCOLS(c), rows=bySh(c);
+  $('dtH').textContent=`Design Table · ${c} (${rows.length} 행)`; $('dtFile').textContent='DT_HWO_'+c+'.xlsx';
+  $('dtHd').innerHTML='<tr><th>Section size</th>'+cols.map(k=>`<th>${k}</th>`).join('')+'<th>A</th><th>ProfileType</th></tr>';
+  $('dtT').innerHTML=rows.map(s=>`<tr data-pn="${s.pn}" class="${s.pn===st.pn?'act':''}"><td class="m">${s.size}</td>${cols.map(k=>`<td class="n">${s[k]!=null?fmt(s[k],2):''}</td>`).join('')}<td class="n">${s.A?fmt(s.A,1):''}</td><td>${s.pt}</td></tr>`).join('');
+  const a=$('dtT').querySelector('tr.act'); if(a && !$('tp-dt').hidden) a.scrollIntoView({block:'nearest'});
+}
+$('dtT').addEventListener('click',e=>{ const tr=e.target.closest('tr'); if(tr) setSection(tr.dataset.pn); });
+$('bCopyDT').onclick=()=>{ const c=st.code, cols=DTCOLS(c); const txt=[['Section size','PartNumber',...cols,'A','CatalogName','ProfileType'].join('\t'),...bySh(c).map(s=>[s.size,s.pn,...cols.map(k=>s[k]??''),s.A??'','HWO',s.pt].join('\t'))].join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Design Table 복사됨 ('+bySh(c).length+' 행)','ok')).catch(()=>toast('복사 실패 — 브라우저 권한 확인','bad')); };
+
+/* tree */
+function node(id,depth,icon,label,meta,opts={}){ return {id,depth,icon,label,meta,...opts}; }
+const ICON={prod:'<svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6h12" stroke="currentColor" stroke-width="1.4"/></svg>',
+  sys:'<svg viewBox="0 0 16 16"><path d="M2 12h12M4 12V5h8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  st:'<svg viewBox="0 0 16 16"><path d="M5 14V4h7" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  ds:'<svg viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  std:'<svg viewBox="0 0 16 16"><path d="M3 2h10v12H3z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5h6M5 8h6M5 11h4" stroke="currentColor" stroke-width="1.2"/></svg>',
+  shape:'<svg viewBox="0 0 16 16"><path d="M3 13h10M6 13V4h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  size:'<svg viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
+  hold:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4v5M8 11v1" stroke="currentColor" stroke-width="1.5"/></svg>'};
+function renderTree(){
+  const N=[], O=st.open;
+  N.push(node('root',0,'prod','HWO_Hull_Profile_Demo','',{cls:'i-prod',kids:1}));
+  if(O.has('root')){
+    N.push(node('sys',1,'sys','Structure System.1','',{cls:'i-prod',kids:1}));
+    if(O.has('sys')){ N.push(node('panel',2,'sys',`Panel DECK.1 (${PT} · HWO_A)`,st.stiff.length+'',{cls:'i-ds',kids:st.stiff.length}));
+      if(O.has('panel')) st.stiff.forEach((it,i)=>N.push(node('st:'+i,3,'st',it.name+' · '+BYPN[it.pn].code,BYPN[it.pn].size,{cls:'i-st',sel:i===st.sel,stIdx:i}))); }
+    N.push(node('ds',1,'ds','Data Setup · Structure Resources','',{cls:'i-ds',kids:1}));
+    if(O.has('ds')){
+      N.push(node('std',2,'std','Section Standard: HWO',SEC.length+'',{cls:'i-std',kids:1}));
+      if(O.has('std')) SHAPES.forEach(sh=>{ const n=bySh(sh[0]).length, rn=bySh(sh[0]).filter(s=>st.resolved.has(s.pn)).length;
+        N.push(node('sh:'+sh[0],3,'shape',sh[0]+' · '+sh[1], rn?`${rn}/${n}`:n+'',{cls:'i-shape',kids:n,shape:sh[0],sel:false}));
+        if(O.has('sh:'+sh[0])) bySh(sh[0]).forEach(s=>N.push(node('pn:'+s.pn,4,'size',s.size,'',{cls:'i-size',pn:s.pn,sel:s.pn===st.pn,res:st.resolved.has(s.pn)}))); });
+      N.push(node('hold',2,'hold',`보류 (${HOLD.length} Shape · ${DATA.hold} Size)`,'',{cls:'i-hold',kids:1,hold:true}));
+      if(O.has('hold')) HOLD.forEach(h=>N.push(node('hd:'+h[0],3,'shape',h[0]+' · '+h[1],'보류',{cls:'i-hold',hold:true})));
+      N.push(node('mt',2,'std','Material Table (Grade '+MATS.length+')','',{cls:'i-std'}));
+    }
+  }
+  $('tree').innerHTML=N.map(n=>`<div class="tn${n.sel?' sel':''}${n.hold?' hold':''}" role="treeitem" data-id="${n.id}" style="padding-left:${6+n.depth*14}px">
+    <span class="cv">${n.kids?(O.has(n.id)?'▾':'▸'):''}</span><span class="ti ${n.cls}">${ICON[n.icon]}</span><span class="tl">${esc(n.label)}</span>${n.res?'<span class="dot2" title="Resolved"></span>':''}<span class="tm">${esc(n.meta||'')}</span></div>`).join('');
+  $('treeCnt').textContent=`${SHAPES.length} Shape · ${SEC.length} Section`;
+  const sel=$('tree').querySelector('.tn.sel'); if(sel) sel.scrollIntoView({block:'nearest'});
+}
+$('tree').addEventListener('click',e=>{ const tn=e.target.closest('.tn'); if(!tn) return; const id=tn.dataset.id;
+  if(e.target.classList.contains('cv')||id==='root'||id==='sys'||id==='ds'||id==='std'||id==='hold'||id==='panel'){ st.open.has(id)?st.open.delete(id):st.open.add(id); renderTree(); return; }
+  if(id.startsWith('sh:')){ const c=id.slice(3); if(st.code===c){ st.open.has(id)?st.open.delete(id):st.open.add(id); renderTree(); } else setSection(bySh(c)[0].pn); prompt(c+' Shape 선택 — Size를 고르세요'); return; }
+  if(id.startsWith('pn:')){ setSection(id.slice(3)); prompt(id.slice(3)+' 선택 — Apply로 Stiffener 생성'); return; }
+  if(id.startsWith('st:')){ selectStiff(+id.slice(3)); return; }
+  if(id.startsWith('hd:')){ toast(id.slice(3)+' — AM Size 목록이 다른 Type 복사본으로 보여 보류','bad'); return; }
+  if(id==='mt'){ openTB(); }
+});
+
+/* stiffener ops */
+function selectStiff(i){ st.sel=i; if(i>=0){ const it=st.stiff[i]; st.anchor=it.anchor; st.flip=it.flip; $('anc').value=it.anchor; $('flipV').textContent=it.flip?'Flipped':'Normal'; setSection(it.pn); prompt(it.name+' 선택 · '+it.pn); } else { renderTree(); }
+  buildStiff(); }
+function apply(){ const s=curSec(); const it={name:'Stiffener.'+st.seq, pn:s.pn, mat:st.mat, anchor:st.anchor, flip:st.flip, pos:+$('pos').value||0};
+  st.stiff.push(it); st.seq++; st.sel=st.stiff.length-1; st.open.add('panel');
+  logLine('OK', `${it.name} 생성 · ${s.pn} · ${it.mat} · Anchor ${it.anchor} · ${fmt(it.pos)} mm`, 'pass');
+  st.pos=Math.min(PW, it.pos+400); $('pos').value=st.pos; $('stName').textContent='Stiffener.'+st.seq;
+  rebuild(); renderTree(); preview(); toast(it.name+' 생성 — '+s.pn,'ok'); }
+function del(){ if(st.sel<0){ toast('삭제할 Stiffener를 선택하세요','bad'); return; } const it=st.stiff.splice(st.sel,1)[0]; logLine('DEL',it.name+' 삭제','cut'); st.sel=-1; rebuild(); renderTree(); }
+function setPick(on){ st.pick=on; $('bPick').setAttribute('aria-pressed',on); $('mode').textContent=on?'위치 지정':st.rep; $('mode').classList.toggle('on',on); if(on) prompt('3D Panel 위를 클릭해 Stiffener 위치를 지정하세요'); }
+function setRep(r){ st.rep=r; document.querySelectorAll('#repSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r)); $('abRep').setAttribute('aria-pressed',r==='SFD'); $('mode').textContent=r; rebuild(); renderSec();
+  prompt(r==='SFD'?'SFD: 같은 Section의 Simplified Representation(Molded 선)으로 표시':'SDD: 같은 Section의 상세 스케치를 Solid로 표시'); }
+
+/* table browser */
+function openTB(){ $('tbw').hidden=false; $('tbMat').value=st.mat; $('tbShape').value=st.code; st.tbSel=st.pn; renderTB(); }
+function renderTB(){ const sh=$('tbShape').value, q=$('tbQ').value.trim().toLowerCase(), pf=$('tbPref').checked, m=$('tbMat').value;
+  let rs=SEC.filter(s=>(!sh||s.code===sh)&&(!q||(s.code+' '+s.size).toLowerCase().includes(q))&&(!pf||PREF.has(s.code)));
+  $('tbCnt').textContent=rs.length+' 행'; rs=rs.slice(0,400);
+  $('tbT').innerHTML=rs.map(s=>`<tr data-pn="${s.pn}" class="${s.pn===st.tbSel?'on':''}"><td>${m}</td><td>HWO</td><td>${s.code}</td><td class="m">${s.size}</td><td>${s.pt}</td><td class="n">${s.A?fmt(s.A,1):'—'}</td><td class="n">${kgm(s)?fmt(kgm(s),2):'—'}</td><td class="${PREF.has(s.code)?'pf-y':'pf-n'}">${PREF.has(s.code)?'Yes':'No'}</td></tr>`).join(''); }
+['tbShape','tbQ','tbPref','tbMat'].forEach(id=>$(id).addEventListener('input',renderTB));
+$('tbT').addEventListener('click',e=>{ const tr=e.target.closest('tr'); if(!tr) return; st.tbSel=tr.dataset.pn; renderTB(); });
+$('tbT').addEventListener('dblclick',e=>{ const tr=e.target.closest('tr'); if(tr){ st.tbSel=tr.dataset.pn; $('tbOK').click(); } });
+$('tbOK').onclick=()=>{ if(st.tbSel){ st.mat=$('tbMat').value; $('mat').value=st.mat; setSection(st.tbSel); logLine('TB','Table Browser 선택 · '+st.mat+' × '+st.tbSel,'info'); } $('tbw').hidden=true; };
+$('tbCancel').onclick=$('tbwX').onclick=()=>{$('tbw').hidden=true;};
+
+/* resolve */
+function resolve(codes){ let n=0; codes.forEach(c=>{ const rs=bySh(c); rs.forEach(s=>{ if(!st.resolved.has(s.pn)){ st.resolved.add(s.pn); n++; } });
+    logLine('RES',`${c}: Generic Model SHARED → Resolve Items (Standard Naming) ${rs.length} 건 · 예 ${rs[0].pn}`,'pass'); });
+  $('resCnt').textContent=`Resolved ${st.resolved.size} / ${SEC.length}`; renderTree(); renderSec(); toast(`Resolve 완료 — 새로 ${n} Section`,'ok'); }
+$('bResolve').onclick=()=>resolve([st.code]); $('bResolveAll').onclick=()=>resolve(SHAPES.map(s=>s[0]));
+
+/* wiring */
+fillShapeSel($('dShape')); fillShapeSel($('tShape')); fillShapeSel($('tbShape'),true);
+$('mat').innerHTML=$('tbMat').innerHTML=MATS.map(m=>`<option>${m}</option>`).join('');
+$('dShape').onchange=$('tShape').onchange=e=>setSection(bySh(e.target.value)[0].pn);
+$('dSize').onchange=$('tSize').onchange=e=>setSection(e.target.value);
+$('mat').onchange=e=>{st.mat=e.target.value; preview();};
+$('anc').onchange=e=>{st.anchor=e.target.value; renderSec(); prompt('Anchor Point: '+e.target.selectedOptions[0].text);};
+$('bFlip').onclick=()=>{st.flip=!st.flip; $('flipV').textContent=st.flip?'Flipped':'Normal'; renderSec();};
+$('pos').oninput=e=>{st.pos=+e.target.value||0; preview();};
+$('bMore').onclick=$('abTB').onclick=openTB;
+$('bPick').onclick=()=>setPick(!st.pick);
+$('bApply').onclick=apply; $('bOK').onclick=()=>{apply(); $('dlg').hidden=true; $('abStiff').setAttribute('aria-pressed',false); prompt('Stiffener 명령 종료');};
+$('bCancel').onclick=$('dlgX').onclick=()=>{$('dlg').hidden=true; setPick(false); $('abStiff').setAttribute('aria-pressed',false); prompt('명령 취소');};
+$('abStiff').onclick=()=>{ const h=!$('dlg').hidden; $('dlg').hidden=h; $('abStiff').setAttribute('aria-pressed',!h); };
+$('bDel').onclick=$('abDel').onclick=del;
+$('abUndo').onclick=()=>{ if(!st.stiff.length) return; const it=st.stiff.pop(); st.sel=-1; logLine('UNDO',it.name+' 되돌림','cut'); rebuild(); renderTree(); };
+$('abFit').onclick=$('abFit2').onclick=$('abIso').onclick=viewIso; $('abEnd').onclick=viewEnd;
+$('abRep').onclick=()=>setRep(st.rep==='SDD'?'SFD':'SDD');
+document.querySelectorAll('#repSeg button').forEach(b=>b.onclick=()=>setRep(b.dataset.r));
+$('abDim').onclick=()=>{st.dims=!st.dims; $('abDim').setAttribute('aria-pressed',st.dims); buildStiff();};
+function tab(t){ document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); ['sec','dt','log','fg'].forEach(k=>$('tp-'+k).hidden=k!==t); if(t==='dt') renderDT(); }
+document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$('abResolve').onclick=()=>{tab('log'); resolve([st.code]);}; $('abDT').onclick=()=>tab('dt'); $('abFG').onclick=()=>tab('fg'); $('abRes').onclick=()=>{ st.open.add('ds'); st.open.add('std'); renderTree(); toast('Structure Resources: Section Standard HWO · Material Table 로드됨 (데모)','info'); };
+document.querySelectorAll('.ab .secs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.ab .secs button').forEach(x=>x.setAttribute('aria-selected',x===b)); document.querySelectorAll('.ab .grp').forEach(g=>g.classList.toggle('on',g.dataset.g===b.dataset.s)); });
+$('q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.trim().toLowerCase().replace(/\s+/g,'').replace('*','x'); if(!q) return;
+  const hit=SEC.find(s=>(s.code+s.size).toLowerCase().replace('-','').includes(q.replace('-',''))||s.pn.toLowerCase().includes(q));
+  if(hit){ setSection(hit.pn); prompt('검색: '+hit.pn); } else toast('일치하는 Section 없음','bad'); });
+/* drag dialog */
+(function(){ const d=$('dlg'), b=$('dlgBar'); let s=null; b.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; s=[e.clientX-d.offsetLeft,e.clientY-d.offsetTop]; b.setPointerCapture(e.pointerId); });
+  b.addEventListener('pointermove',e=>{ if(!s) return; const p=d.parentElement; d.style.left=Math.max(0,Math.min(p.clientWidth-60,e.clientX-s[0]))+'px'; d.style.top=Math.max(0,Math.min(p.clientHeight-40,e.clientY-s[1]))+'px'; });
+  b.addEventListener('pointerup',()=>s=null); })();
+
+/* initial content */
+const pick=(c,pre)=>(bySh(c).find(s=>s.size.startsWith(pre))||bySh(c)[0]).pn;
+[[pick('TR','450x'),300],[pick('L2','400x'),900],[pick('BP','200x'),1500],[pick('FB','150x12'),2100]].forEach(([pn,pos],i)=>{ st.stiff.push({name:'Stiffener.'+(i+1),pn,mat:i===1?'HWO_A32':'HWO_A',anchor:'w0',flip:false,pos}); });
+st.seq=st.stiff.length+1; $('stName').textContent='Stiffener.'+st.seq; st.pos=600; $('pos').value=600; st.sel=0;
+logLine('LOAD',`Section Standard HWO 로드 · ${SHAPES.length} Shape · ${SEC.length} Section (보류 ${HOLD.length} Shape)`,'info');
+st.stiff.forEach(it=>logLine('OK',`${it.name} · ${it.pn}`,'pass'));
+setSection(st.stiff[0].pn); resize(); rebuild(); viewIso(); renderTree();
+})();
+
+</script>
+</body>
+</html>

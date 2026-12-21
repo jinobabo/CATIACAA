@@ -1,0 +1,203 @@
+'==============================================================================
+' HWO_Create_Hull_Grade_Materials_v01.CATScript
+'
+' 목적 : CSV(HWO_Hull_Grade_Materials_v01.csv)의 선체 Grade마다
+'        3DEXPERIENCE Core Material을 1개씩 일괄 생성
+'          - Simulation domain (Density, Isotropic Elasticity: E, nu)
+'          - (옵션) Rendering / Drafting domain 추가
+'          - Title / Description 속성 입력
+' 근거 : CAA Automation 예제 CAAScdMatCreateMat, CAAScdFeaSimulationMaterialDomain
+'        (Source/win_b64.doc/English/CAAScdMat, R2026x)
+'        -> MD/DEEP_INDEX/CATIA_MATERIAL_DEFINITION.md 8.2장
+'
+' 실행 : 1) CATIA(3DEXPERIENCE)를 Leader 역할로 실행
+'        2) 아래 CSV_PATH를 수정
+'        3) Tools > Macro > Macros... 에서 이 파일을 실행 (CATMain)
+'        4) 끝나면 Share > Save > Save with Options 로 DB에 저장
+'           (DO_SAVE = True 로 두면 스크립트가 저장까지 시도함)
+'
+' 주의 : - 같은 이름의 재질이 DB에 있는지 확인하지 않음. 두 번 실행하면 중복 생성됨.
+'        - 처음에는 DRY_RUN = True 로 CSV 검증만 하고, 1~2개 행만 남긴 CSV로 시험 생성 권장.
+'        - 단위는 SI (kg/m3, Pa).
+'==============================================================================
+Option Explicit
+
+' ---------------- 설정 ----------------
+Const CSV_PATH        = "C:\Claude\OUTPUT\TECHNICAL\HWO_Material_Batch_v01\HWO_Hull_Grade_Materials_v01.csv"
+Const DRY_RUN         = False   ' True: CSV만 읽고 로그로 검증 (재질 생성 안 함)
+Const ADD_RENDERING   = True    ' Rendering domain 추가
+Const ADD_DRAFTING    = True    ' Drafting domain 추가 (hatch는 생성 후 수동 지정)
+Const NAME_PREFIX     = ""      ' 예: "HWO_" -> HWO_A32
+Const DO_SAVE         = False   ' True: 끝에 PLMPropagateService.Save 시도 (Estimate API)
+
+Dim gLog, gFso
+
+Sub CATMain()
+    Set gFso = CreateObject("Scripting.FileSystemObject")
+    If Not gFso.FileExists(CSV_PATH) Then
+        MsgBox "CSV 파일이 없습니다:" & vbCrLf & CSV_PATH, vbCritical, "HWO Material Batch"
+        Exit Sub
+    End If
+
+    Dim logPath
+    logPath = gFso.GetParentFolderName(CSV_PATH) & "\HWO_Material_Batch_" & StampNow() & ".log"
+    Set gLog = gFso.CreateTextFile(logPath, True)
+    WriteLog "START  csv=" & CSV_PATH & "  dryRun=" & DRY_RUN
+
+    Dim matSvc
+    If Not DRY_RUN Then
+        Set matSvc = CATIA.GetSessionService("MATPLMService")
+    End If
+
+    Dim ts, line, f, lineNo, nOk, nFail
+    Set ts = gFso.OpenTextFile(CSV_PATH, 1)   ' ForReading
+    lineNo = 0 : nOk = 0 : nFail = 0
+
+    Do While Not ts.AtEndOfStream
+        line = Trim(ts.ReadLine)
+        lineNo = lineNo + 1
+        If lineNo = 1 Or Len(line) = 0 Or Left(line, 1) = "#" Then
+            ' 헤더 / 빈 줄 / 주석 건너뜀
+        Else
+            f = Split(line, ",")
+            If UBound(f) < 5 Then
+                WriteLog "FAIL   line " & lineNo & " : 열 개수 부족 -> " & line
+                nFail = nFail + 1
+            ElseIf Not (IsNumeric(f(1)) And IsNumeric(f(2)) And IsNumeric(f(3))) Then
+                WriteLog "FAIL   line " & lineNo & " : 숫자 형식 오류 -> " & line
+                nFail = nFail + 1
+            ElseIf DRY_RUN Then
+                WriteLog "CHECK  " & NAME_PREFIX & Trim(f(0)) & "  rho=" & f(1) & "  E=" & f(2) & "  nu=" & f(3)
+                nOk = nOk + 1
+            Else
+                If CreateOneMaterial(matSvc, Trim(f(0)), CDbl(f(1)), CDbl(f(2)), CDbl(f(3)), Trim(f(4)), Trim(f(5))) Then
+                    nOk = nOk + 1
+                Else
+                    nFail = nFail + 1
+                End If
+            End If
+        End If
+    Loop
+    ts.Close
+
+    If DO_SAVE And Not DRY_RUN And nOk > 0 Then TrySave
+
+    WriteLog "END    ok=" & nOk & "  fail=" & nFail
+    gLog.Close
+    MsgBox "완료: 성공 " & nOk & " / 실패 " & nFail & vbCrLf & _
+           IfStr(DRY_RUN, "(DRY RUN - 생성 안 함)", "Save with Options로 저장하세요.") & vbCrLf & _
+           "로그: " & logPath, vbInformation, "HWO Material Batch"
+End Sub
+
+'------------------------------------------------------------------------------
+' 재질 1개 생성
+'------------------------------------------------------------------------------
+Function CreateOneMaterial(matSvc, grade, rho, youngs, nu, yieldMPa, tensileMPa)
+    CreateOneMaterial = False
+    Dim matName : matName = NAME_PREFIX & grade
+    On Error Resume Next
+
+    ' 1) Core Material
+    Dim matRef, matEditor
+    matSvc.PLMCreate "dsc_matref_ref_Core", matRef, matEditor
+    If Err.Number <> 0 Or matRef Is Nothing Then
+        WriteLog "FAIL   " & matName & " : PLMCreate - " & Err.Description
+        Err.Clear : Exit Function
+    End If
+
+    ' 2) 이름 / 설명 (Title 속성 이름 V_Name은 Estimate -> 실패하면 로그에 남기고 계속 진행)
+    matRef.SetAttributeValue "V_Name", matName
+    If Err.Number <> 0 Then
+        WriteLog "WARN   " & matName & " : V_Name 설정 실패(" & Err.Description & ") - Title은 수동 확인"
+        Err.Clear
+    End If
+    matRef.SetAttributeValue "V_description", _
+        "Hull grade " & grade & " / ReH>=" & yieldMPa & " MPa / Rm " & tensileMPa & " MPa (HWO REQ 1.1, values TBC)"
+    If Err.Number <> 0 Then
+        WriteLog "WARN   " & matName & " : V_description 설정 실패 - " & Err.Description
+        Err.Clear
+    End If
+
+    ' 3) Domains
+    Dim doms, domSim, domTmp
+    matRef.GetDomains doms
+    doms.Add "dsc_matref_rep_SmaOptions", domSim
+    If Err.Number <> 0 Then
+        WriteLog "FAIL   " & matName & " : Simulation domain 추가 실패(라이선스 확인) - " & Err.Description
+        Err.Clear : Exit Function
+    End If
+    If ADD_RENDERING Then
+        doms.Add "dsc_matref_rep_Rendering", domTmp
+        If Err.Number <> 0 Then WriteLog "WARN   " & matName & " : Rendering domain - " & Err.Description : Err.Clear
+    End If
+    If ADD_DRAFTING Then
+        doms.Add "dsc_matref_rep_Drafting", domTmp
+        If Err.Number <> 0 Then WriteLog "WARN   " & matName & " : Drafting domain - " & Err.Description : Err.Clear
+    End If
+
+    ' 4) Simulation 물성
+    Dim sim, opts, optDen, optEla, col
+    Set sim = domSim.MaterialDomainContent
+    Set opts = sim.Options
+
+    Set optDen = opts.Add("SimDensity")
+    Set col = optDen.GetMaterialTableColumn(SimDensityDensity)
+    col.SetCellData 1, rho
+
+    Set optEla = opts.Add("SimElasticity")
+    optEla.ElasticType = SimElasticIsotropic
+    Set col = optEla.GetMaterialTableColumn(SimElasticYoungsModulus)
+    col.SetCellData 1, youngs
+    Set col = optEla.GetMaterialTableColumn(SimElasticPoissonsRatio)
+    col.SetCellData 1, nu
+
+    Dim beh, bOpts
+    Set beh = sim.Behaviors.Add
+    Set bOpts = beh.BehaviorOptions
+    bOpts.Add optDen, 1
+    bOpts.Add optEla, 2
+    sim.DefaultBehavior = beh
+    sim.SyncAllBehaviors
+
+    If Err.Number <> 0 Then
+        WriteLog "FAIL   " & matName & " : 물성 입력 실패 - " & Err.Description
+        Err.Clear : Exit Function
+    End If
+
+    On Error GoTo 0
+    WriteLog "OK     " & matName & "  rho=" & rho & "  E=" & youngs & "  nu=" & nu
+    CreateOneMaterial = True
+End Function
+
+'------------------------------------------------------------------------------
+' (옵션) 저장 - PLMPropagateService는 CAA 문서로 확인하지 못한 API(Estimate).
+' 실패하면 수동으로 Save with Options 하면 됨.
+'------------------------------------------------------------------------------
+Sub TrySave()
+    On Error Resume Next
+    Dim svc
+    Set svc = CATIA.GetSessionService("PLMPropagateService")
+    svc.Save
+    If Err.Number <> 0 Then
+        WriteLog "WARN   자동 저장 실패 - Save with Options로 수동 저장 필요 (" & Err.Description & ")"
+        Err.Clear
+    Else
+        WriteLog "SAVE   PLMPropagateService.Save 완료"
+    End If
+    On Error GoTo 0
+End Sub
+
+'------------------------------------------------------------------------------
+Sub WriteLog(msg)
+    gLog.WriteLine Now() & "  " & msg
+End Sub
+
+Function StampNow()
+    Dim d : d = Now()
+    StampNow = Year(d) & Right("0" & Month(d), 2) & Right("0" & Day(d), 2) & "_" & _
+               Right("0" & Hour(d), 2) & Right("0" & Minute(d), 2) & Right("0" & Second(d), 2)
+End Function
+
+Function IfStr(c, a, b)
+    If c Then IfStr = a Else IfStr = b
+End Function

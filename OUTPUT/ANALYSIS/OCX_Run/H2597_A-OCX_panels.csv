@@ -1,0 +1,327 @@
+﻿no,id,name,description,functionType,tightness,plates,brackets,stiffeners,edge_reinf,seams,openings,openings_placed,dry_weight_kg,worst_status,line
+1,nplcid111,A_DKSK,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,4,201,0,0,7,7,97633.4,INFO,23163
+2,nplcid320,A_DKSG,General Deck,UNDEFINED: Miscellaneous,WaterTight,12,25,48,0,11,8,8,77523.9,WARN,30400
+3,nplcid406,A_ASTR,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,24,0,0,0,2,2,11532.1,INFO,38888
+4,nplcid434,A_DKUR_BTM,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,0,5,0,0,0,0,5403.2,INFO,40213
+5,nplcid441,A_DK23.5,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,0,4,0,0,0,0,638.8,INFO,40524
+6,nplcid449,A_DKUP_BX1,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,0,20,0,0,4,4,1492.7,INFO,40761
+7,nplcid474,A_DK8600,General Deck,UNDEFINED: Miscellaneous,WaterTight,2,1,0,0,1,4,4,3123.9,INFO,41498
+8,nplcid480,A_DK7300,General Deck,UNDEFINED: Miscellaneous,WaterTight,2,0,0,0,1,1,1,921.0,INFO,43714
+9,nplcid485,A_DKUR_TOP,Inner bottom,UNDEFINED: Miscellaneous,WaterTight,1,0,5,0,0,0,0,3512.3,INFO,45254
+10,nplcid492,A_DKSK_B1_Y10_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,45569
+11,nplcid496,A_DSKG_BKT1_Z10.21_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,22.1,INFO,45699
+12,nplcid498,A_DK6500,General Deck,UNDEFINED: Miscellaneous,WaterTight,2,0,0,0,1,5,5,748.0,INFO,46231
+13,nplcid503,A_DK5700,General Deck,UNDEFINED: Miscellaneous,WaterTight,3,2,0,0,2,5,5,1031.0,INFO,47791
+14,nplcid511,A_DK2800,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,11,11,2593.8,INFO,49536
+15,nplcid515,A_DKSG_BKT_Z1623_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,117.2,INFO,50922
+16,nplcid518,A_DKSG_BKT_Z1623_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,117.2,INFO,51478
+17,nplcid521,A_DK86_SCTOP_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,0,0,278.8,INFO,52034
+18,nplcid525,A_Z4.4_P,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,0,0,180.0,INFO,52179
+19,nplcid529,A_Z4.4_S,General Deck,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,0,0,180.0,INFO,52344
+20,nplcid533,A_Z4.4_BKT4_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,34.1,INFO,52509
+21,nplcid537,A_Z4.4_BKT4_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,34.1,INFO,53061
+22,nplcid541,A_Z4.4_BKT3_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,52.0,INFO,53613
+23,nplcid545,A_Z4.4_BKT2_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,68.5,INFO,54255
+24,nplcid549,A_Z4.4_BKT2_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,68.5,INFO,54915
+25,nplcid553,A_Z4.4_BKT1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,85.4,INFO,55575
+26,nplcid557,A_Z4.4_BKT3_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,52.0,INFO,56184
+27,nplcid561,A_Z4.4_BKT1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,85.4,INFO,56826
+28,nplcid565,A_SKG_BTM,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,1,1,1909.3,INFO,57435
+29,nplcid569,A_DKSK_TUG_B1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,142.5,INFO,58226
+30,nplcid572,A_DKSK_TUG_B1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,142.5,INFO,58489
+31,nplcid575,A_DKSG_TUG_B1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,122.8,INFO,58752
+32,nplcid580,A_DKSG_TUG_B1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,161.0,INFO,59134
+33,nplcid585,A_DKSG_NW1_Y0,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,9,6,9,0,6,18,18,14430.0,INFO,59660
+34,nplcid610,A_DKSG_NW1_Y14_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,4,11,0,0,14,14,5543.7,INFO,61857
+35,nplcid629,A_DKSG_NW1_Y6_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,5,0,6,0,4,22,22,6582.4,WARN,63768
+36,nplcid643,A_DKSG_NW1_Y6_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,5,3,7,0,4,18,18,6758.5,WARN,65634
+37,nplcid659,A_DKSG_NW1_Y14_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,5,11,0,0,14,14,5552.4,INFO,67675
+38,nplcid677,A_DKSK_WT1_Y15_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,10,11,0,0,4,4,5398.4,INFO,69606
+39,nplcid700,A_DKSK_LGIR1_Y0,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,938.4,INFO,70776
+40,nplcid704,A_DKSK_LGIR1_Y6_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,1566.4,INFO,70973
+41,nplcid707,A_DKSK_VGIR1_Y6_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,383.2,INFO,71148
+42,nplcid710,A_DKSK_VGIR1_Y6_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,383.2,INFO,71304
+43,nplcid715,A_DKSK_LGIR1_Y6_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,0,1,0,0,0,1597.9,INFO,71460
+44,nplcid721,A_DKSK_LGIR1_Y15_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,1074.4,INFO,71743
+45,nplcid724,A_DKUP_TW1_Y2_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,1,0,0,0,0,778.8,INFO,72358
+46,nplcid727,A_DKUP_TW1_Y0,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,2,0,0,0,0,1621.6,INFO,72484
+47,nplcid731,A_DKUP_TW1_Y2_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,1,0,0,0,0,778.8,INFO,72656
+48,nplcid736,A_DKSK_PL1_Y0,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,743.9,INFO,72787
+49,nplcid740,A_DKUR_TW1_Y13_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,4,2,0,0,0,0,2269.8,INFO,72947
+50,nplcid748,A_DK23.5_NW1_Y7_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,3,0,0,1,1,309.2,INFO,73332
+51,nplcid753,A_DKSK_LGIR1_Y10_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,1596.0,INFO,73526
+52,nplcid756,A_DKSK_LGIR1_Y20_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,574.2,INFO,73693
+53,nplcid759,A_DKSK_VGIR1_Y11_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,391.1,INFO,73839
+54,nplcid764,A_DKSK_VGIR1_Y11_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,391.1,INFO,73995
+55,nplcid769,A_DKSK_VGIR2_Y6_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,367.4,INFO,74145
+56,nplcid772,A_DKSK_VGIR2_Y10_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,367.4,INFO,74295
+57,nplcid775,A_DKSK_B2_Y0,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,25.8,INFO,74444
+58,nplcid777,A_DKSK_B1_Y6_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,74570
+59,nplcid781,A_DKSK_B1_Y6_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,74700
+60,nplcid783,A_DKSK_B2_Y6_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,74830
+61,nplcid785,A_DKSK_B2_Y10_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,74960
+62,nplcid787,A_DKSK_B1_Y20_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,44.0,INFO,75090
+63,nplcid790,A_DKUP_BX1_Y4_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,2,0,0,0,0,924.9,INFO,75243
+64,nplcid797,A_DKUP_BX1_Y4_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,2,0,0,0,0,924.9,INFO,75455
+65,nplcid806,A_DKSK_B4_Y6_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,75672
+66,nplcid808,A_DKSK_B3_Y6_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,75800
+67,nplcid810,A_DKSG_NW2_Y6_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,4,4,608.1,INFO,75928
+68,nplcid813,A_DKSG_LGIR1_Y6_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,0,1,0,0,0,228.1,INFO,76417
+69,nplcid817,A_DKSG_VGIR1_Y6_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,274.9,INFO,76649
+70,nplcid820,A_DKSG_VGIR1_Y6_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,279.8,INFO,77250
+71,nplcid825,A_DKSG_LGIR1_Y6_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,0,1,0,0,0,228.1,INFO,78019
+72,nplcid831,A_DKSG_NW2_Y6_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,4,4,608.1,INFO,78257
+73,nplcid836,A_DKSK_B3_Y6_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,78746
+74,nplcid840,A_DKSK_B3_Y11_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,78874
+75,nplcid844,A_DKSK_B3_Y11_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,79002
+76,nplcid848,A_DKSK_B4_Y10_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,79130
+77,nplcid850,A_DKSK_VGIR1_Y20_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,5,0,1,0,0,0,649.8,INFO,79258
+78,nplcid860,A_DKSK_B3_Y20_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,40.0,INFO,79630
+79,nplcid864,A_DKSK_B2_Y20_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,39.9,INFO,79758
+80,nplcid868,A_DKSK_B2_Y20_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,39.9,INFO,79888
+81,nplcid872,A_DKSK_B3_Y20_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,40.0,INFO,80018
+82,nplcid876,A_DKSK_VGIR1_Y20_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,5,0,1,0,0,0,649.8,INFO,80146
+83,nplcid886,A_ASTR_NW1_Y2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,187.4,INFO,80518
+84,nplcid889,A_ASTR_NW1_Y1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,2,2,189.0,INFO,80730
+85,nplcid891,A_ASTR_NW1_Y1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,187.4,INFO,80846
+86,nplcid896,A_ASTR_NW1_Y2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,187.4,INFO,81058
+87,nplcid901,A_ASTR_NW1_Y3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,187.4,INFO,81270
+88,nplcid906,A_ASTR_NW1_Y4_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,180.0,INFO,81487
+89,nplcid911,A_ASTR_NW1_Y5_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,164.1,INFO,81758
+90,nplcid916,A_ASTR_NW1_Y3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,187.4,INFO,82014
+91,nplcid919,A_ASTR_NW1_Y4_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,180.0,INFO,82231
+92,nplcid922,A_ASTR_NW1_Y5_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,164.1,INFO,82496
+93,nplcid925,A_DKSK_LGIR2_Y0,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,1,1,0,0,0,269.6,INFO,82752
+94,nplcid929,A_DKSK_VGIR1_Y0,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,681.0,INFO,82975
+95,nplcid932,A_DKUR_TW1_Y6_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,2,2,0,0,0,0,2262.0,INFO,83537
+96,nplcid938,A_DKSK_WT1_Y20_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,5,5,0,0,0,0,2407.3,INFO,83825
+97,nplcid950,A_DKSK_1WEB1_Y6_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,84345
+98,nplcid952,A_DKSK_1WEB6_Y6_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,38.9,INFO,84806
+99,nplcid954,A_DKSK_1WEB4_Y6_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,54.8,INFO,85537
+100,nplcid957,A_DKSK_1WEB5_Y6_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,70.7,INFO,86035
+101,nplcid960,A_DKSK_1WEB2_Y6_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,86539
+102,nplcid962,A_DKSK_1WEB3_Y6_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,28.4,INFO,87000
+103,nplcid964,A_DKSK_1WEB5_Y13_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,99.6,INFO,87726
+104,nplcid967,A_DKSK_1WEB2_Y13_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,88231
+105,nplcid969,A_DKSK_1WEB3_Y13_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,28.4,INFO,88692
+106,nplcid971,A_DKSK_1WEB1_Y13_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,89413
+107,nplcid973,A_DKSK_1WEB4_Y13_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,79.0,INFO,89874
+108,nplcid976,A_DKSK_1WEB6_Y13_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,65.9,INFO,90373
+109,nplcid979,A_DKSK_B1_Y10_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,24.7,INFO,90878
+110,nplcid983,A_DKSK_LGIR1_Y10_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,1590.8,INFO,91008
+111,nplcid989,A_DKSK_LGIR3_Y10_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,394.4,INFO,91217
+112,nplcid992,A_DKSK_LGIR2_Y10_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,366.8,INFO,91360
+113,nplcid995,A_DKSK_1WEB7_Y10_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,28.4,INFO,91503
+114,nplcid997,A_DKSK_1WEB2_Y10_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,92224
+115,nplcid999,A_DKSK_1WEB6_Y10_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,86.9,INFO,92685
+116,nplcid1002,A_DKSK_1WEB4_Y10_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,74.0,INFO,93256
+117,nplcid1005,A_DKSK_1WEB3_Y10_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,68.3,INFO,93833
+118,nplcid1008,A_DKSK_1WEB1_Y10_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,94404
+119,nplcid1010,A_DKSK_1WEB5_Y10_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,86.9,INFO,94865
+120,nplcid1013,A_DKSK_LGIR1_Y15_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,1074.4,INFO,95436
+121,nplcid1018,A_DKSK_WT1_Y15_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,4,11,0,0,2,2,5355.0,INFO,96051
+122,nplcid1036,A_DKSK_LGIR1_Y20_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,1,1,0,0,0,869.9,INFO,96823
+123,nplcid1040,A_DKSG_1WEB1_Y4_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,282.3,INFO,97051
+124,nplcid1045,A_DKSG_1WEB1_Y4_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,282.3,INFO,97727
+125,nplcid1048,A_ASTR_NW1_Y8_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,147.3,INFO,98403
+126,nplcid1053,A_ASTR_NW1_Y7_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,150.2,INFO,98659
+127,nplcid1058,A_ASTR_NW1_Y7_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,150.2,INFO,98915
+128,nplcid1061,A_ASTR_NW1_Y8_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,147.3,INFO,99171
+129,nplcid1064,A_ASTR_NW1_Y9_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,144.8,INFO,99427
+130,nplcid1067,A_ASTR_NW1_Y10_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,141.3,INFO,99683
+131,nplcid1070,A_ASTR_NW1_Y11_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,135.7,INFO,99939
+132,nplcid1073,A_ASTR_NW1_Y12_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,135.1,INFO,100195
+133,nplcid1076,A_ASTR_NW1_Y13_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,120.6,INFO,100451
+134,nplcid1079,A_ASTR_NW1_Y9_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,144.8,INFO,100707
+135,nplcid1084,A_ASTR_NW1_Y10_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,141.3,INFO,100963
+136,nplcid1089,A_ASTR_NW1_Y11_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,135.7,INFO,101219
+137,nplcid1094,A_ASTR_NW1_Y12_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,135.1,INFO,101475
+138,nplcid1099,A_ASTR_NW1_Y13_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,1,0,0,0,2,2,120.6,INFO,101731
+139,nplcid1104,A_DK8250_NW1_Y0,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,0,0,2,7,7,777.1,INFO,101987
+140,nplcid1107,A_DK8250_NW2_Y0,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,11,11,3443.1,INFO,102227
+141,nplcid1109,A_ASTR_NW3_Y1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,1,1,118.0,INFO,103159
+142,nplcid1111,A_ASTR_NW2_Y1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,2,2,478.6,INFO,103267
+143,nplcid1113,A_ASTR_NW3_Y1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,1,1,118.0,INFO,103450
+144,nplcid1117,A_ASTR_NW2_Y1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,2,2,478.6,INFO,103558
+145,nplcid1121,A_DKSK_BKT1_Y15_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,157.2,INFO,103741
+146,nplcid1126,A_DKSK_BKT1_Y15_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,157.2,INFO,104388
+147,nplcid1129,A_DKSG_BKT1_Y9_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,45.9,INFO,105035
+148,nplcid1132,A_DKSG_BKT1_Y9_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,45.9,INFO,105578
+149,nplcid1137,A_DKSK_VGIR2_Y20_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,1,1,0,0,0,656.2,INFO,106124
+150,nplcid1141,A_DKSK_QGIR1_Y12_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,326.6,INFO,106344
+151,nplcid1144,A_SKG_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,0,0,3682.0,INFO,106474
+152,nplcid1324,A_SKG_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,0,0,3682.0,INFO,107604
+153,nplcid1504,A_DKSK_LGIR1_Y73_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,352.4,INFO,108734
+154,nplcid1509,A_DKSK_LGIR2_Y73_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,352.4,INFO,109246
+155,nplcid1514,A_DKSK_LGIR2_Y71_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,286.3,INFO,109758
+156,nplcid1519,A_DKSK_LGIR1_Y71_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,311.4,INFO,110306
+157,nplcid1524,A_DKSK_LGIR3_Y71_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,286.3,INFO,110854
+158,nplcid1529,A_DKSK_LGIR4_Y71_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,311.4,INFO,111403
+159,nplcid1534,A_DKSK_LGIR6_Y71_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,286.3,INFO,111951
+160,nplcid1539,A_DKSK_LGIR3_Y73_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,352.4,INFO,112505
+161,nplcid1544,A_DKSK_LGIR5_Y71_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,286.3,INFO,113018
+162,nplcid1549,A_DKSK_BKT4_Y71_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,48.8,INFO,113571
+163,nplcid1553,A_DKSK_BKT3_Y71_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,48.8,INFO,113835
+164,nplcid1557,A_DKSK_BKT6_Y71_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,36.3,INFO,114099
+165,nplcid1561,A_DKSK_BKT5_Y71_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,36.3,INFO,114363
+166,nplcid1565,A_DKSK_BKT2_Y71_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,48.8,INFO,114627
+167,nplcid1569,A_DKSK_BKT1_Y71_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,48.8,INFO,114891
+168,nplcid1573,A_DKSK_BKT1_Y73_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,67.4,INFO,115155
+169,nplcid1578,A_SKG_BB_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,6388.0,INFO,115528
+170,nplcid1583,A_SKG_BB_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,6388.0,INFO,116202
+171,nplcid1664,A_SKG_NW1_Y0,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,751.7,INFO,116853
+172,nplcid1666,A_SKG_NW2_Y0,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,761.0,INFO,117038
+173,nplcid1668,A_DKSG_NW1_X5_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,2444.4,INFO,117218
+174,nplcid1678,A_DKSG_NW1_X5.1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,2264.2,INFO,117954
+175,nplcid1688,A_DKSG_NW1_X5.2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,5,0,0,6,6,1559.4,INFO,118702
+176,nplcid1697,A_DKSG_NW1_X5.1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,2264.2,INFO,119361
+177,nplcid1707,A_DKSG_NW1_X5_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,2444.4,INFO,120109
+178,nplcid1717,A_DKSG_NW1_X5.2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,5,0,0,6,6,1559.4,INFO,120845
+179,nplcid1726,A_DKSG_NW2_X5_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,5,0,0,2,2,1066.1,INFO,121507
+180,nplcid1735,A_DKSG_NW2_X5_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,5,0,0,2,2,1066.1,INFO,122071
+181,nplcid1744,A_DKSK_TGIR1_X5_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,1,1,0,0,0,1370.7,INFO,122635
+182,nplcid1751,A_DKSK_TGIR1_X5_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,1,1,0,0,0,1370.7,INFO,122951
+183,nplcid1758,A_DKSK_1WB1_X5_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,3,1,0,0,0,1277.5,INFO,123237
+184,nplcid1768,A_DKSK_1WB1_X5_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,3,1,0,0,0,1277.5,INFO,124863
+185,nplcid1778,A_DKSG_NW1_X4.3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,4,0,1,5,5,2455.6,INFO,126489
+186,nplcid1787,A_DKSG_NW1_X4.2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,4,0,1,5,5,2454.5,INFO,127066
+187,nplcid1794,A_DKSG_NW1_X4.1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,4,0,1,4,4,2584.1,INFO,127619
+188,nplcid1801,A_DKSG_NW1_X4_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,7,7,2911.0,INFO,128152
+189,nplcid1809,A_DKSG_NW1_X4_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,7,7,2911.0,INFO,128884
+190,nplcid1817,A_DKSG_NW1_X4.1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,4,0,1,4,4,2584.1,INFO,129616
+191,nplcid1824,A_DKSG_NW1_X4.2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,4,0,1,5,5,2454.5,INFO,130149
+192,nplcid1831,A_DKSG_NW1_X4.3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,4,0,1,5,5,2455.6,INFO,130702
+193,nplcid1840,A_DKSG_NW2_X4_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,9,0,0,3,3,2096.9,INFO,131279
+194,nplcid1851,A_DKSG_NW2_X4_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,9,0,0,3,3,2096.9,INFO,132006
+195,nplcid1862,A_DKSK_TGIR1_X4_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,3,0,1,0,0,0,1656.6,INFO,132733
+196,nplcid1868,A_DKSK_TGIR1_X4_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,2,0,1,0,0,0,1649.3,INFO,133094
+197,nplcid1873,A_DKSK_1WB1_X4_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,3,1,0,0,0,1238.0,INFO,133432
+198,nplcid1881,A_DKSK_1WB1_X4_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,3,1,0,0,0,1238.0,INFO,134809
+199,nplcid1889,A_DKSK_PL1_X4_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,733.6,INFO,136186
+200,nplcid1893,A_DKSK_PL1_X4_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,733.6,INFO,136350
+201,nplcid1897,A_DKSG_NW1_X3.1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,5,5,2754.4,INFO,136514
+202,nplcid1905,A_DKSG_NW1_X3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,5,5,2870.6,INFO,137227
+203,nplcid1913,A_DKSG_NW1_X3.3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,3181.5,INFO,137940
+204,nplcid1921,A_DKSG_NW1_X3.2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,3315.6,INFO,138664
+205,nplcid1929,A_DKSG_NW1_X3.2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,3315.6,INFO,139388
+206,nplcid1937,A_DKSG_NW1_X3.3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,6,6,3181.5,INFO,140112
+207,nplcid1945,A_DKSG_NW1_X3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,5,5,2870.6,INFO,140836
+208,nplcid1953,A_DKSG_NW1_X3.1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,5,0,1,5,5,2754.4,INFO,141549
+209,nplcid1961,A_DKSG_NW2_X3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,3,0,0,1,1,536.4,INFO,142262
+210,nplcid1966,A_DKSG_NW2_X3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,3,0,0,1,1,536.4,INFO,142676
+211,nplcid1971,A_DKSK_TGIR1_X3_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,3,0,2,0,0,0,1601.3,INFO,143090
+212,nplcid1978,A_DKSK_TGIR1_X3_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,3,0,2,0,0,0,1601.3,INFO,143499
+213,nplcid1985,A_DKSK_1WB1_X3_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,3,1,0,0,0,1237.6,INFO,143907
+214,nplcid1993,A_DKSK_1WB1_X3_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,3,1,0,0,0,1237.6,INFO,145272
+215,nplcid2001,A_DKSK_PL1_X3_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,743.3,INFO,146637
+216,nplcid2005,A_DKSK_PL1_X3_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,743.3,INFO,146801
+217,nplcid2009,A_DKSG_NW1_X2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,5,9,0,0,3,3,3547.6,INFO,146965
+218,nplcid2026,A_DKSG_NW1_X2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,9,0,0,9,9,3313.4,INFO,148270
+219,nplcid2038,A_DKSG_NW2_X2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,5,0,0,1,1,1321.5,INFO,149348
+220,nplcid2045,A_DKSG_NW2_X2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,5,0,0,1,1,1321.5,INFO,149877
+221,nplcid2052,A_DKSG_NW1_X1.3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,7,0,0,6,5,1216.7,WARN,150406
+222,nplcid2062,A_DKSG_NW1_X1.2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,7,1,0,7,7,1862.4,WARN,151803
+223,nplcid2073,A_DKSG_NW1_X1.1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,7,1,1,9,9,2542.8,WARN,153681
+224,nplcid2084,A_DKSG_NW1_X1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,3,1,12,0,2,11,11,5500.7,WARN,156146
+225,nplcid2101,A_DKSG_NW1_X1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,3,10,12,1,2,12,11,5948.7,WARN,158675
+226,nplcid2128,A_DKSG_NW1_X1.1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,7,0,1,10,6,2425.9,WARN,161828
+227,nplcid2138,A_DKSG_NW1_X1.2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,7,1,0,7,5,1862.4,WARN,164132
+228,nplcid2149,A_DKSG_NW1_X1.3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,0,7,0,0,6,5,1216.7,WARN,166049
+229,nplcid2159,A_DKSK_TW1_X2_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,6,13,0,0,0,0,5477.2,INFO,167446
+230,nplcid2180,A_DKSK_TGIR1_X2_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,2,0,1,0,0,0,1102.5,INFO,168497
+231,nplcid2185,A_DKSK_TW1_X2_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,7,13,0,0,0,0,5495.1,INFO,168746
+232,nplcid2207,A_DKSG_NW2_X1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,27,7,0,1,3,3,5257.8,INFO,169935
+233,nplcid2244,A_DKSG_NW2_X1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,2,27,7,0,1,3,3,5257.8,INFO,172639
+234,nplcid2281,A_DKSK_TGIR1_X1_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,2,1,1,0,0,0,1211.4,INFO,175366
+235,nplcid2286,A_DKSK_TGIR1_X1_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,2,0,1,0,0,0,1102.5,INFO,175652
+236,nplcid2291,A_DKSK_1WB1_X1_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,4,2,1,0,1,1,1442.4,INFO,175901
+237,nplcid2300,A_DKSG_NW1_X.1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,6,6,1228.3,INFO,177991
+238,nplcid2302,A_DKSG_NW1_X.2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,4,0,7,0,3,8,8,3894.4,WARN,178331
+239,nplcid2314,A_DKSG_NW1_X.3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,4,0,7,0,3,11,11,3306.8,WARN,180593
+240,nplcid2326,A_DKSG_NW1_X.1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,6,6,1228.3,INFO,182831
+241,nplcid2328,A_DKSG_NW1_X.2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,4,0,7,0,3,7,6,3934.6,WARN,183176
+242,nplcid2340,A_DKSG_NW1_X.3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,4,0,7,0,3,12,11,3266.3,WARN,185415
+243,nplcid2352,A_DKSG_NW2_X.2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,7,0,0,7,7,1298.6,INFO,187646
+244,nplcid2361,A_DKSG_NW2_X.1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,7,7,1228.5,INFO,188262
+245,nplcid2363,A_DKSG_NW2_X.3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,7,0,0,4,4,1199.3,INFO,188711
+246,nplcid2372,A_DKSG_NW2_X.3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,7,0,0,4,4,1199.3,INFO,189312
+247,nplcid2381,A_DKSG_NW2_X.1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,7,7,1228.5,INFO,189913
+248,nplcid2383,A_DKSG_NW2_X.2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,7,0,0,7,7,1298.6,INFO,190362
+249,nplcid2392,A_DKSK_VGIR1_X1_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,3,1,0,0,0,505.5,INFO,190978
+250,nplcid2398,A_DKSK_PL1_X2_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,2,0,0,0,753.0,INFO,191276
+251,nplcid2402,A_DKSK_TW1_X.2_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,1,0,0,0,0,811.8,INFO,191439
+252,nplcid2405,A_DKSK_TW1_X.2_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,1,0,0,0,0,811.8,INFO,191566
+253,nplcid2408,A_TRANSOM,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,2,26,34,0,1,0,0,29456.5,INFO,191693
+254,nplcid2473,A_DKUP_BX1_X16_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,3,0,0,1,1,1097.0,INFO,197926
+255,nplcid2478,A_DKUP_BX1_X16_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,3,0,0,1,1,1097.0,INFO,198131
+256,nplcid2483,A_DK23.5_X16_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,4,0,0,0,0,1119.6,INFO,198336
+257,nplcid2489,A_APBHD,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,7,127,75,0,6,4,4,64935.1,INFO,198553
+258,nplcid2696,A_DKSK_B1_X1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,68.7,INFO,214144
+259,nplcid2699,A_DKSG_NW2_X5.3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,107.2,INFO,214301
+260,nplcid2703,A_DKSG_NW2_X5.2_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,108.3,INFO,214936
+261,nplcid2707,A_DKSG_NW2_X5.1_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,96.0,INFO,215521
+262,nplcid2711,A_DKSG_NW2_X5.1_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,98.7,INFO,216052
+263,nplcid2716,A_DKSG_NW2_X5.2_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,110.9,INFO,216617
+264,nplcid2721,A_DKSG_NW2_X5.3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,107.2,INFO,217236
+265,nplcid2725,A_DKSG_B1_X4.3_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,114.9,INFO,217871
+266,nplcid2729,A_DKSG_B1_X4.3_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,114.9,INFO,218548
+267,nplcid2733,A_DKSG_B1_X4.1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,88.7,INFO,219225
+268,nplcid2735,A_DKSG_B1_X4.1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,88.7,INFO,219764
+269,nplcid2737,A_DKSG_NW2_X3.3_S,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,1,1,174.1,INFO,220303
+270,nplcid2739,A_DKSG_NW2_X3.3_P,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,1,1,174.1,INFO,220541
+271,nplcid2741,A_DKSG_B1_X3.2_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,119.6,INFO,220779
+272,nplcid2743,A_DKSG_B1_X3.2_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,119.6,INFO,221295
+273,nplcid2745,A_DKSG_B1_X3.1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,127.0,INFO,221811
+274,nplcid2747,A_DKSG_B1_X3.1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,127.0,INFO,222449
+275,nplcid2749,A_DKSG_B1_X2.3_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,66.3,INFO,223087
+276,nplcid2751,A_DKSG_B1_X2.3_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,66.3,INFO,223518
+277,nplcid2753,A_DKSG_B1_X2.2_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,55.2,INFO,223949
+278,nplcid2755,A_DKSG_B1_X2.2_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,55.2,INFO,224389
+279,nplcid2757,A_DKSG_B1_X2.1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,69.6,INFO,224829
+280,nplcid2759,A_DKSG_B1_X2.1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,69.6,INFO,225269
+281,nplcid2761,A_DKSG_B1_X1.3_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,70.6,INFO,225709
+282,nplcid2763,A_DKSG_B1_X1.3_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,70.6,INFO,226140
+283,nplcid2765,A_DKSG_B1_X1.2_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,56.9,INFO,226571
+284,nplcid2767,A_DKSG_B1_X1.2_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,56.9,INFO,227011
+285,nplcid2769,A_DKSG_B1_X1.1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,69.2,INFO,227451
+286,nplcid2771,A_DKSG_B1_X1.1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,69.2,INFO,227873
+287,nplcid2773,A_DKSG_B1_X.3_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,64.7,INFO,228295
+288,nplcid2775,A_DKSG_B1_X.3_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,64.7,INFO,228717
+289,nplcid2777,A_DKSG_B1_X.2_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,47.5,INFO,229139
+290,nplcid2779,A_DKSG_B1_X.2_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,47.5,INFO,229561
+291,nplcid2781,A_DKSG_B1_X.1_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,57.6,INFO,229983
+292,nplcid2783,A_DKSG_B1_X.1_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,57.6,INFO,230405
+293,nplcid2785,A_DKSG_B1_X4.2_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,102.5,INFO,230827
+294,nplcid2787,A_DKSG_B1_X4.2_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,102.5,INFO,231375
+295,nplcid2789,A_DKSK_WT1_X14_P,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,5,0,0,0,0,3595.6,INFO,231923
+296,nplcid2796,A_DKUR_TW1_X2_S,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,12,3,0,0,3,3,2560.9,INFO,232199
+297,nplcid2813,A_DKSG_4WB1_X3_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,7,0,0,0,0,2139.3,WARN,233013
+298,nplcid2824,A_DKSG_4WB1_X3_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,2,7,0,0,0,0,2139.3,WARN,233949
+299,nplcid2835,A_DKSK_TGIR1_X2_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,0,4,0,0,0,1041.7,INFO,234885
+300,nplcid2842,A_DKSK_1WEB1_X2_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,36.5,INFO,235227
+301,nplcid2844,A_DKSK_1WEB2_X2_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,36.5,INFO,235698
+302,nplcid2846,A_DKSK_1WEB3_X2_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,37.2,INFO,236169
+303,nplcid2848,A_DKSG_4WEB1_X2_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,4,9,0,0,1,1,2257.0,WARN,236894
+304,nplcid2863,A_DKSG_4WEB1_X2_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,4,9,0,0,1,1,2261.3,WARN,238097
+305,nplcid2878,A_DKSK_TGIR2_X1_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,1,0,1,0,0,0,978.6,INFO,239305
+306,nplcid2882,A_DKSK_TGIR2_X1_P,Girder,UNDEFINED: Miscellaneous,NonTight,1,2,1,1,0,0,0,485.4,INFO,239545
+307,nplcid2887,A_DKSK_1WEB1_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,7,0,1,0,0,0,1454.0,INFO,239866
+308,nplcid2897,A_DKSG_2WB1_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,9,0,0,1,1,1936.8,WARN,241979
+309,nplcid2908,A_DKSG_2WB1_X1_P,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,9,0,0,1,1,1936.8,WARN,242985
+310,nplcid2919,A_DKSK_TGIR3_X1_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,364.5,INFO,243996
+311,nplcid2922,A_DKSK_TGIR4_X1_S,Girder,UNDEFINED: Miscellaneous,NonTight,1,0,0,1,0,0,0,339.0,INFO,244138
+312,nplcid2925,A_DKSK_1WB7_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,38.2,INFO,244280
+313,nplcid2927,A_DKSK_1WB6_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,38.2,INFO,244751
+314,nplcid2929,A_DKSK_1WB4_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,86.9,INFO,245222
+315,nplcid2932,A_DKSK_1WB5_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,86.9,INFO,245799
+316,nplcid2935,A_DKSK_1WB3_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,246376
+317,nplcid2937,A_DKSK_1WB2_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,246842
+318,nplcid2939,A_DKSK_1WB1_X1_S,Web frame,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,27.7,INFO,247308
+319,nplcid2941,A_DKSK_B1_X2_P,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,67.5,INFO,247774
+320,nplcid2944,A_DKSK_B1_X2_S,Bracket,UNDEFINED: Miscellaneous,NonTight,1,0,1,0,0,0,0,67.5,INFO,247931
+321,nplcid2947,A_SKG_TRSM,Tight Wall,UNDEFINED: Miscellaneous,WaterTight,1,0,0,0,0,0,0,88.1,INFO,248088
+322,nplcid2951,A_SKG_#-4,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,404.6,INFO,248245
+323,nplcid2955,A_SKG_#-3,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,565.0,INFO,248510
+324,nplcid2959,A_SKG_#-2,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,704.9,INFO,248823
+325,nplcid2963,A_SKG_#2,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,638.1,INFO,249188
+326,nplcid2965,A_SKG_#3,Non_Tight Wall,UNDEFINED: Miscellaneous,NonTight,1,0,0,0,0,0,0,397.1,INFO,249663

@@ -1,0 +1,633 @@
+#!/usr/bin/env python3
+"""
+paragon.py  (HWO Catalogue Migration v01) - AVEVA Paragon catalogue DATAL -> neutral Feature Plan
+
+Reference implementation (the C++ core HWOCataPlan must produce the same dump byte for byte).
+
+  python3 paragon.py <datal.txt|folder> [--dump out.plan] [--report out.csv] [--angle 90]
+
+Feature Plan per SCOMPONENT (component frame, mm, degrees):
+  PORT   n  pos  dir  conn  bore            P-points with a connection code (piping ports)
+  PPT    n  pos  dir                        other P-points (construction)
+  CYL    base axis height radius            SCYLINDER / LCYLINDER  (NEG flag for NSCYLINDER)
+  SNOUT  base axis height rBottom rTop offset(vec)      LSNOUT (POFF along PBAX)
+  CTORUS center axis start sweep R r        SCTORUS (circular section)
+  RTORUS center axis start sweep R width height          SRTORUS (rectangular section)
+  DISH   base axis height radius knuckle    SDSH
+  SPHERE center radius                      SSPHERE
+  BOX    center lx ly lz                    SBOX (component axes)
+  PYR    base A B C dBottom dTop bB cB bT cT offB offC  LPYRAMID
+  EXTR   origin Z X height  n (x y rad)*n   SEXTRUSION (+SLOOP/SVERTEX)
+  REV    origin axis X angle n (x y rad)*n SREVOLUTION
+  SKIP   type reason                        excluded primitive (centreline marker, symbol line ...)
+Representation rule: a primitive is solid geometry when TUFL true, or when it is neither
+centreline-only (CLFL without TUFL) nor OBST 0 without TUFL. LINE = drawing symbol (never solid).
+Design-time values (not in the catalogue): ANGL / DDANGLE (default --angle, else PARA titled
+'...Angle'), DDRADIUS (default 1.5 x PARA[2]), DESP[n] = 0, IPAR[n] = 0 (insulation).
+"""
+import math, os, re, sys, csv, argparse
+from collections import OrderedDict
+
+# ------------------------------------------------------------------ DATAL blocks
+class Node:
+    __slots__ = ('type', 'name', 'attrs', 'kids', 'file')
+    def __init__(s, t, n, f): s.type, s.name, s.attrs, s.kids, s.file = t, n, [], [], f
+    def get(s, k, d=None):
+        for kk, v in s.attrs:
+            if kk == k: return v
+        return d
+
+def parse_datal(path):
+    """returns (list of top-level nodes, dict OLD name -> attrs)"""
+    lines = open(path, encoding='latin-1').read().replace('\r', '').split('\n')
+    root = Node('ROOT', '', path); stack = [root]; old = OrderedDict(); cur_old = None; i = 0
+    while i < len(lines):
+        l = lines[i].strip(); i += 1
+        if not l or l.startswith('INPUT '): continue
+        m = re.match(r'NEW (\w+)\s*(/\S+)?\s*$', l)
+        if m:
+            n = Node(m.group(1), m.group(2) or '', path); stack[-1].kids.append(n); stack.append(n); cur_old = None; continue
+        m = re.match(r'OLD (\w+)\s+(/\S+)', l)
+        if m: cur_old = old.setdefault(m.group(2), OrderedDict()); continue
+        if l == 'END':
+            if len(stack) > 1: stack.pop()
+            cur_old = None if len(stack) == 1 and cur_old is None else cur_old
+            continue
+        # continuation: '$' at end, or unbalanced parentheses
+        while (l.endswith('$') or l.count('(') > l.count(')')) and i < len(lines):
+            nxt = lines[i].strip(); i += 1
+            l = (l[:-1].rstrip() if l.endswith('$') else l) + ' ' + nxt
+        k, _, v = l.partition(' ')
+        if cur_old is not None and len(stack) == 1: cur_old[k] = v.strip()
+        else: stack[-1].attrs.append((k, v.strip()))
+    return root.kids, old
+
+# ------------------------------------------------------------------ expressions
+TOK = re.compile(r"\s*(?:(?P<num>\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)(?P<unit>mm|degree|deg)?|(?P<id>:?[A-Za-z_][A-Za-z_0-9]*)|(?P<op>\[|\]|\(|\)|,|\+|-|\*|/))")
+
+class EvalError(Exception): pass
+class Degenerate(EvalError): pass      # zero-size geometry for this size: AVEVA draws nothing -> SKIP
+
+def tokenize(s):
+    out, pos = [], 0
+    s = s.strip()
+    if s.lower() == 'unset': s = 'UNSET'
+    while pos < len(s):
+        m = TOK.match(s, pos)
+        if not m or m.end() == pos: raise EvalError(f'bad token at {s[pos:pos+12]!r}')
+        pos = m.end()
+        if m.group('num') is not None: out.append(('n', float(m.group('num'))))
+        elif m.group('id'): out.append(('i', m.group('id').upper() if not m.group('id').startswith(':') else m.group('id')))
+        else: out.append(('o', m.group('op')))
+    return out
+
+class Ctx:
+    def __init__(s, para, design, rpro=None):
+        s.para, s.design, s.rpro = para, design, rpro or {}
+    def P(s, n):
+        if n < 1 or n > len(s.para): raise EvalError(f'PARA[{n}] not set')
+        v = s.para[n - 1]
+        return v
+
+class Parser:
+    def __init__(s, toks, ctx): s.t, s.i, s.c = toks, 0, ctx
+    def peek(s, k=0): return s.t[s.i + k] if s.i + k < len(s.t) else (None, None)
+    def take(s): tok = s.peek(); s.i += 1; return tok
+    def expect(s, v):
+        t = s.take()
+        if t[1] != v: raise EvalError(f'expected {v} got {t[1]}')
+    def num(s, v):
+        if isinstance(v, str):
+            try: return float(v)
+            except ValueError: raise EvalError(f'non-numeric value {v!r}')
+        return v
+    # comparison < additive < multiplicative < unary < primary
+    def expr(s):
+        a = s.add()
+        t = s.peek()
+        if t[0] == 'i' and t[1] in ('EQ', 'NE', 'GT', 'LT', 'GE', 'LE'):
+            s.take(); b = s.add()
+            if t[1] == 'EQ': return a == b
+            if t[1] == 'NE': return a != b
+            a, b = s.num(a), s.num(b)
+            return {'GT': a > b, 'LT': a < b, 'GE': a >= b, 'LE': a <= b}[t[1]]
+        return a
+    def add(s):
+        a = s.mul()
+        while s.peek()[1] in ('+', '-'):
+            op = s.take()[1]; b = s.mul(); a = s.num(a) + s.num(b) if op == '+' else s.num(a) - s.num(b)
+        return a
+    def mul(s):
+        a = s.unary()
+        while s.peek()[1] in ('*', '/', 'TIMES'):
+            op = s.take()[1]; b = s.unary()
+            if op == '/':
+                if s.num(b) == 0: raise EvalError('division by zero')
+                a = s.num(a) / s.num(b)
+            else: a = s.num(a) * s.num(b)
+        return a
+    def unary(s):
+        if s.peek()[1] == '-': s.take(); return -s.num(s.unary())
+        if s.peek()[1] == '+': s.take(); return s.num(s.unary())
+        return s.primary()
+    def index(s):
+        s.expect('['); v = s.expr(); s.expect(']'); return int(round(s.num(v)))
+    def primary(s):
+        kind, v = s.take()
+        if kind == 'n': return v
+        if v == '(':
+            r = s.expr(); s.expect(')'); return r
+        if kind != 'i': raise EvalError(f'unexpected {v!r}')
+        c = s.c
+        if v == 'ATTRIB':
+            _, a = s.take()
+            if a == 'PARA': return c.P(s.index())
+            if a == 'IPAR': s.index(); return 0.0
+            if a == 'DESP': s.index(); return 0.0
+            if a in ('ANGL', 'DDANGLE'): return c.design['ANGL']
+            if a in ('RADI', 'DDRADIUS'): return c.design['RADI']
+            if a == 'RPRO':
+                _, key = s.take()
+                if key not in c.rpro: raise EvalError(f'RPRO {key} not in DTSET')
+                return evaluate(c.rpro[key], c)
+            raise EvalError(f'ATTRIB {a} not supported')
+        if v == 'PARAM': return c.P(int(round(s.num(s.primary()))))
+        if v in ('IPARAM', 'IPAR'): s.primary(); return 0.0
+        if v in ('DESP', 'DESIGN'): s.primary(); return 0.0
+        if v == 'DDANGLE': return c.design['ANGL']
+        if v == 'DDRADIUS': return c.design['RADI']
+        if v == 'DDHEIGHT': return c.design.get('HEIG', 0.0)
+        if v == 'UNSET' and s.peek()[1] != '(': return 0.0      # 'PX unset' = default 0 [E]
+        if v == 'UNSET':
+            s.expect('('); depth = 1
+            while depth:
+                t = s.take()[1]
+                if t is None: raise EvalError('unbalanced UNSET(')
+                depth += (t == '(') - (t == ')')
+            return False                                        # user attribute assumed set
+        if v == 'TRUE': return True
+        if v == 'FALSE': return False
+        if v in ('SUM', 'TANF', 'DIFFERENCE', 'PRODUCT', 'QUOTIENT'):
+            a = s.num(s.unary()); b = s.num(s.unary())
+            if v == 'SUM': return a + b
+            if v == 'DIFFERENCE': return a - b
+            if v == 'PRODUCT': return a * b
+            if v == 'QUOTIENT': return a / b
+            return a * math.tan(math.radians(b) / 2)
+        if v in ('TWICE', 'HALF', 'NEGATE'):
+            a = s.num(s.unary()); return {'TWICE': 2 * a, 'HALF': a / 2, 'NEGATE': -a}[v]
+        if v in ('SIN', 'COS', 'TAN', 'ASIN', 'ACOS', 'ATAN', 'SQRT', 'ABS', 'INT', 'NINT'):
+            s.expect('('); a = s.num(s.expr()); s.expect(')')
+            if v == 'SIN': return math.sin(math.radians(a))
+            if v == 'COS': return math.cos(math.radians(a))
+            if v == 'TAN': return math.tan(math.radians(a))
+            if v == 'ASIN': return math.degrees(math.asin(a))
+            if v == 'ACOS': return math.degrees(math.acos(a))
+            if v == 'ATAN': return math.degrees(math.atan(a))
+            if v == 'SQRT':
+                if a < 0: raise EvalError('sqrt of negative')
+                return math.sqrt(a)
+            if v == 'ABS': return abs(a)
+            if v == 'INT': return float(int(a))
+            return float(round(a))
+        if v in ('POW', 'ATANT', 'MAX', 'MIN'):
+            s.expect('('); a = s.num(s.expr()); s.expect(','); b = s.num(s.expr()); s.expect(')')
+            if v == 'POW': return a ** b
+            if v == 'ATANT': return math.degrees(math.atan2(a, b))
+            return max(a, b) if v == 'MAX' else min(a, b)
+        if v == 'IFTRUE':
+            s.expect('('); cnd = s.expr(); s.expect(','); a = s.expr(); s.expect(','); b = s.expr(); s.expect(')')
+            return a if cnd else b
+        raise EvalError(f'unknown word {v}')
+
+def evaluate(text, ctx):
+    if text is None: raise EvalError('missing value')
+    p = Parser(tokenize(text), ctx)
+    v = p.expr()
+    if p.i != len(p.t): raise EvalError(f'trailing tokens in {text!r}')
+    return v
+
+def evalnum(text, ctx, default=None):
+    if text is None:
+        if default is None: raise EvalError('missing value')
+        return default
+    v = evaluate(text, ctx)
+    if isinstance(v, bool): return 1.0 if v else 0.0
+    if isinstance(v, str):
+        try: return float(v)
+        except ValueError: raise EvalError(f'non-numeric {v!r}')
+    return float(v)
+
+# ------------------------------------------------------------------ vectors
+def vadd(a, b): return (a[0]+b[0], a[1]+b[1], a[2]+b[2])
+def vsub(a, b): return (a[0]-b[0], a[1]-b[1], a[2]-b[2])
+def vmul(a, s): return (a[0]*s, a[1]*s, a[2]*s)
+def vdot(a, b): return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+def vcross(a, b): return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+def vlen(a): return math.sqrt(vdot(a, a))
+def vunit(a):
+    l = vlen(a)
+    if l < 1e-12: raise EvalError('zero-length direction')
+    return vmul(a, 1.0 / l)
+def perp(a):
+    """a unit vector perpendicular to a (deterministic)"""
+    t = (0.0, 0.0, 1.0) if abs(a[2]) < 0.9 else (1.0, 0.0, 0.0)
+    return vunit(vcross(t, a))
+
+AXV = {'X': (1.0, 0.0, 0.0), 'Y': (0.0, 1.0, 0.0), 'Z': (0.0, 0.0, 1.0),
+       'E': (1.0, 0.0, 0.0), 'N': (0.0, 1.0, 0.0), 'U': (0.0, 0.0, 1.0),
+       'W': (-1.0, 0.0, 0.0), 'S': (0.0, -1.0, 0.0), 'D': (0.0, 0.0, -1.0)}
+
+# ------------------------------------------------------------------ directions / axes
+def parse_direction(text, ctx, ppts):
+    """-> (origin or None, unit dir). origin = P-point position when the axis is a P-point."""
+    s = text.strip()
+    s = re.sub(r'^AXIS\s+', '', s)
+    m = re.match(r'^FROM\s+PP\s+(\d+)\s+TO\s+PP\s+(\d+)$', s)
+    if m:
+        a, b = int(m.group(1)), int(m.group(2))
+        if a not in ppts or b not in ppts: raise EvalError(f'P-point {a}/{b} not defined')
+        v = vsub(ppts[b]['pos'], ppts[a]['pos'])
+        if vlen(v) < 1e-9: raise Degenerate('FROM/TO points coincide')
+        return ppts[a]['pos'], vunit(v)
+    m = re.match(r'^(-?)P(\d+)$', s)
+    if m:
+        n = int(m.group(2))
+        if n not in ppts: raise EvalError(f'P{n} not defined')
+        d = ppts[n]['dir']
+        return ppts[n]['pos'], (vmul(d, -1) if m.group(1) else d)
+    # compact form like -Z45X
+    m = re.match(r'^(-?[XYZENUWSD])(\d+\.?\d*)(-?[XYZENUWSD])$', s)
+    if m: s = f'{m.group(1)} ( {m.group(2)} ) {m.group(3)}'
+    toks = tokenize(s)
+    p = Parser(toks, ctx); axes, angles = [], []
+    def axis():
+        sign = 1.0
+        if p.peek()[1] == '-': p.take(); sign = -1.0
+        k, v = p.take()
+        if k != 'i' or v not in AXV: raise EvalError(f'bad axis in {text!r}')
+        return vmul(AXV[v], sign)
+    axes.append(axis())
+    while p.i < len(toks):
+        # angle: '( expr )' or a bare word expression (DDANGLE, PARAM n, ATTRIB x)
+        if p.peek()[1] == '(':
+            p.take(); ang = p.num(p.expr()); p.expect(')')
+        else:
+            ang = p.num(p.unary())
+        angles.append(ang); axes.append(axis())
+    d = axes[0]
+    for k, ang in enumerate(angles):
+        a = math.radians(ang)
+        d = vadd(vmul(d, math.cos(a)), vmul(axes[k + 1], math.sin(a)))
+    return None, vunit(d)
+
+def pos_from(text_x, text_y, text_z, ctx):
+    return (evalnum(text_x, ctx, 0.0), evalnum(text_y, ctx, 0.0), evalnum(text_z, ctx, 0.0))
+
+def eval_ppoints(ptset, ctx, gtyp=''):
+    ppts = OrderedDict(); pending = list(ptset.kids) if ptset else []; errors = []
+    for _ in range(4):                       # PTPOS may reference later P-points
+        rest = []
+        for n in pending:
+            try:
+                num = int(evalnum(n.get('NUMB'), ctx))
+                a = dict(n.attrs)
+                if n.type == 'PTAXIS':
+                    dflt = 'Y'   # PAXI omitted by the export = default Y [E] (TEE branch P3, fixed-angle ELBO P2)
+                    _, d = parse_direction(a.get('PAXI', dflt), ctx, ppts)
+                    pos = vmul(d, evalnum(a.get('PDIS'), ctx, 0.0))
+                elif n.type == 'PTCAR':
+                    pos = pos_from(a.get('PX'), a.get('PY'), a.get('PZ'), ctx)
+                    _, d = parse_direction(a.get('PTCDI', 'X'), ctx, ppts)
+                elif n.type == 'PTMIX':
+                    pos = pos_from(a.get('PX'), a.get('PY'), a.get('PZ'), ctx)
+                    _, d = parse_direction(a.get('PAXI', 'X'), ctx, ppts)
+                elif n.type == 'PTPOS':
+                    m = re.match(r'^PP\s+(\d+)$', a.get('PTCPOS', '').strip())
+                    if not m or int(m.group(1)) not in ppts: raise EvalError('PTCPOS not resolved yet')
+                    pos = ppts[int(m.group(1))]['pos']
+                    try: _, d = parse_direction(a.get('PTCDI', 'X'), ctx, ppts)
+                    except Degenerate: d = ppts[int(m.group(1))]['dir']      # coincident FROM/TO [E]
+                else:
+                    continue
+                conn = a.get('PCON')
+                if conn is not None and re.match(r'^PARAM\s+\d+$', conn):
+                    conn = ctx.P(int(conn.split()[1]))
+                conn = '' if conn in (None, 'NULL', 'unset') else str(conn)
+                if isinstance(conn, str) and re.match(r'^-?\d+(\.0+)?$', conn) and float(conn) == 0: conn = ''
+                bore = 0.0
+                try: bore = evalnum(a.get('PBOR'), ctx, 0.0)
+                except EvalError: bore = 0.0
+                ppts[num] = dict(pos=pos, dir=d, conn=str(conn), bore=bore, type=n.type)
+            except EvalError as e:
+                rest.append((n, str(e)))
+        if not rest: return ppts, errors
+        if len(rest) == len(pending): break
+        pending = [n for n, _m in rest]
+    errors = [f'{n.type} {n.get("NUMB")}: {msg}' for n, msg in rest]
+    return ppts, errors
+
+# ------------------------------------------------------------------ primitives -> features
+def is_solid(a):
+    tufl = a.get('TUFL', '').lower() == 'true'
+    clfl = a.get('CLFL', '').lower() == 'true'
+    obst = a.get('OBST')
+    if tufl: return True
+    if clfl: return False
+    if obst is not None and obst.strip() == '0': return False
+    return True
+
+def axis_of(a, key, ctx, ppts, default='Z'):
+    o, d = parse_direction(a.get(key, default), ctx, ppts)
+    return (o or (0.0, 0.0, 0.0)), d
+
+def profile(node, ctx):
+    loops = [k for k in node.kids if k.type == 'SLOOP']
+    if not loops: raise EvalError('no SLOOP')
+    pts = []
+    for v in loops[0].kids:
+        if v.type != 'SVERTEX': continue
+        a = dict(v.attrs)
+        pts.append((evalnum(a.get('PX'), ctx, 0.0), evalnum(a.get('PY'), ctx, 0.0), evalnum(a.get('PRAD'), ctx, 0.0)))
+    if len(pts) < 3: raise EvalError('profile with < 3 vertices')
+    return pts, len(loops)
+
+def torus_from(pa, da, pb, db):
+    """circular arc from pa (end normal da) to pb (end normal db). Returns center, axis, start, sweep, R"""
+    n = vcross(da, db)
+    if vlen(n) < 1e-9:
+        w = vsub(pb, pa); L = vlen(w)
+        if L < 1e-6: raise Degenerate('torus ends coincide')
+        if vdot(da, db) < 0 or abs(vdot(w, da)) > 1e-3 * L: raise EvalError('torus end directions are parallel')
+        c = vmul(vadd(pa, pb), 0.5); sa = vunit(vsub(pa, c))      # U-shape, both ends open towards da
+        return c, vunit(vcross(da, sa)), sa, 180.0, L / 2
+    n = vunit(n)
+    ua = vunit(vcross(n, da))               # in-plane, perpendicular to da
+    ub = vunit(vcross(n, db))
+    # center = pa + s*ua = pb + t*ub  (least squares in plane)
+    w = vsub(pb, pa)
+    a11, a12, a22 = vdot(ua, ua), -vdot(ua, ub), vdot(ub, ub)
+    b1, b2 = vdot(w, ua), -vdot(w, ub)
+    det = a11 * a22 - a12 * a12
+    if abs(det) < 1e-12: raise EvalError('torus axes do not intersect')
+    s_ = (b1 * a22 - a12 * b2) / det
+    c = vadd(pa, vmul(ua, s_))
+    ra, rb = vlen(vsub(pa, c)), vlen(vsub(pb, c))
+    if ra < 1e-6: raise Degenerate('torus radius 0')
+    if abs(ra - rb) > max(0.5, 1e-3 * ra): raise EvalError(f'torus ends not equidistant ({ra:.3f}/{rb:.3f})')
+    sa, sb = vunit(vsub(pa, c)), vunit(vsub(pb, c))
+    axis = vunit(vcross(sa, sb)) if vlen(vcross(sa, sb)) > 1e-9 else n
+    sweep = math.degrees(math.atan2(vdot(vcross(sa, sb), axis), vdot(sa, sb)))
+    if sweep < 0: axis = vmul(axis, -1); sweep = -sweep
+    return c, axis, sa, sweep, ra
+
+def build_features(gmset, ctx, ppts):
+    feats, errors = [], []
+    for g in (gmset.kids if gmset else []):
+        a = dict(g.attrs); t = g.type
+        try:
+            if t == 'LINE':
+                feats.append(('SKIP', t, 'drawing symbol line')); continue
+            if not is_solid(a):
+                feats.append(('SKIP', t, 'centreline / non-obstruction marker')); continue
+            neg = t.startswith('N') and t not in ('NULL',)
+            base_t = t[1:] if neg else t
+            if base_t == 'SCYLINDER':
+                o, d = axis_of(a, 'PAXI', ctx, ppts)
+                dist, h, dia = evalnum(a.get('PDIS'), ctx, 0.0), evalnum(a.get('PHEI'), ctx), evalnum(a.get('PDIA'), ctx)
+                base = vadd(o, vmul(d, dist))
+                if h < 0: base, h = vadd(base, vmul(d, h)), -h
+                feats.append(('CYL', neg, base, d, h, dia / 2))
+            elif base_t == 'LCYLINDER':
+                o, d = axis_of(a, 'PAXI', ctx, ppts)
+                b, tt, dia = evalnum(a.get('PBDI'), ctx, 0.0), evalnum(a.get('PTDI'), ctx), evalnum(a.get('PDIA'), ctx)
+                lo, hi = min(b, tt), max(b, tt)
+                feats.append(('CYL', neg, vadd(o, vmul(d, lo)), d, hi - lo, dia / 2))
+            elif base_t == 'LSNOUT':
+                o, d = axis_of(a, 'PAAX', ctx, ppts)
+                b, tt = evalnum(a.get('PBDI'), ctx, 0.0), evalnum(a.get('PTDI'), ctx)
+                rb, rt = evalnum(a.get('PBDM'), ctx) / 2, evalnum(a.get('PTDM'), ctx) / 2
+                off = evalnum(a.get('POFF'), ctx, 0.0)
+                bdir = parse_direction(a['PBAX'], ctx, ppts)[1] if a.get('PBAX') else perp(d)
+                bdir = vunit(vsub(bdir, vmul(d, vdot(bdir, d))))
+                if tt < b: b, tt, rb, rt, off = tt, b, rt, rb, -off      # bottom must be below top
+                base = vadd(o, vmul(d, b))
+                feats.append(('SNOUT', neg, base, d, tt - b, rb, rt, vmul(bdir, off)))
+            elif base_t in ('SCTORUS', 'SRTORUS'):
+                oa, da = axis_of(a, 'PAAX', ctx, ppts)
+                ob, db = axis_of(a, 'PBAX', ctx, ppts)
+                c, ax, st, sw, R = torus_from(oa, da, ob, db)
+                if base_t == 'SCTORUS':
+                    feats.append(('CTORUS', neg, c, ax, st, sw, R, evalnum(a.get('PDIA'), ctx) / 2))
+                else:
+                    feats.append(('RTORUS', neg, c, ax, st, sw, R, evalnum(a.get('PDIA'), ctx), evalnum(a.get('PHEI'), ctx)))
+            elif base_t == 'SDSH':
+                o, d = axis_of(a, 'PAXI', ctx, ppts)
+                base = vadd(o, vmul(d, evalnum(a.get('PDIS'), ctx, 0.0)))
+                h = evalnum(a.get('PHEI'), ctx); dia = evalnum(a.get('PDIA'), ctx); kr = evalnum(a.get('PRAD'), ctx, 0.0)
+                if h < 0: d, h = vmul(d, -1), -h
+                feats.append(('DISH', neg, base, d, h, dia / 2, kr))
+            elif base_t == 'SSPHERE':
+                o, d = axis_of(a, 'PAXI', ctx, ppts)
+                feats.append(('SPHERE', neg, vadd(o, vmul(d, evalnum(a.get('PDIS'), ctx, 0.0))), evalnum(a.get('PDIA'), ctx) / 2))
+            elif base_t == 'SBOX':
+                c = pos_from(a.get('PX'), a.get('PY'), a.get('PZ'), ctx)
+                feats.append(('BOX', neg, c, abs(evalnum(a.get('PXLE'), ctx)), abs(evalnum(a.get('PYLE'), ctx)), abs(evalnum(a.get('PZLE'), ctx))))
+            elif base_t == 'LPYRAMID':
+                o, A = axis_of(a, 'PAAX', ctx, ppts)
+                B = parse_direction(a['PBAX'], ctx, ppts)[1] if a.get('PBAX') else perp(A)
+                B = vunit(vsub(B, vmul(A, vdot(B, A))))
+                C = parse_direction(a['PCAX'], ctx, ppts)[1] if a.get('PCAX') else vcross(A, B)
+                C = vunit(vsub(vsub(C, vmul(A, vdot(C, A))), vmul(B, vdot(C, B))))
+                vals = [evalnum(a.get(k), ctx, 0.0) for k in ('PBDI', 'PTDI', 'PBBT', 'PCBT', 'PBTP', 'PCTP', 'PBOF', 'PCOF')]
+                feats.append(('PYR', neg, o, A, B, C) + tuple(vals))
+            elif base_t == 'SEXTRUSION':
+                org = pos_from(a.get('PX'), a.get('PY'), a.get('PZ'), ctx)
+                Z = parse_direction(a.get('PAAX', 'Z'), ctx, ppts)[1]
+                X = parse_direction(a['PBAX'], ctx, ppts)[1] if a.get('PBAX') else perp(Z)
+                X = vsub(X, vmul(Z, vdot(X, Z)))
+                X = vunit(X) if vlen(X) > 1e-9 else perp(Z)
+                h = evalnum(a.get('PHEI'), ctx)
+                pts, nl = profile(g, ctx)
+                if h < 0: org, h = vadd(org, vmul(Z, h)), -h
+                feats.append(('EXTR', neg, org, Z, X, h, pts))
+            elif base_t == 'SREVOLUTION':
+                org = pos_from(a.get('PX'), a.get('PY'), a.get('PZ'), ctx)
+                Z = parse_direction(a.get('PAAX', 'Z'), ctx, ppts)[1]
+                X = parse_direction(a['PBAX'], ctx, ppts)[1] if a.get('PBAX') else perp(Z)
+                X = vsub(X, vmul(Z, vdot(X, Z)))
+                X = vunit(X) if vlen(X) > 1e-9 else perp(Z)
+                pts, nl = profile(g, ctx)
+                feats.append(('REV', neg, org, Z, X, evalnum(a.get('PANG'), ctx, 360.0), pts))
+            else:
+                errors.append(f'{t}: primitive not supported')
+        except Degenerate as e:
+            feats.append(('SKIP', t, f'zero size ({e})'))
+        except (EvalError, ZeroDivisionError, ValueError, OverflowError) as e:
+            errors.append(f'{t}: {e}')
+    return feats, errors
+
+# ------------------------------------------------------------------ canonical dump (shared with C++)
+def f4(v):
+    s = '%.4f' % v
+    return '0.0000' if s == '-0.0000' else s
+def fv(v): return ' '.join(f4(x) for x in v)
+
+def dump_feature(f):
+    t = f[0]
+    if t == 'SKIP': return f'SKIP {f[1]} {f[2]}'
+    neg = ' NEG' if f[1] else ''
+    if t == 'CYL':    return f'CYL{neg} {fv(f[2])} {fv(f[3])} {f4(f[4])} {f4(f[5])}'
+    if t == 'SNOUT':  return f'SNOUT{neg} {fv(f[2])} {fv(f[3])} {f4(f[4])} {f4(f[5])} {f4(f[6])} {fv(f[7])}'
+    if t == 'CTORUS': return f'CTORUS{neg} {fv(f[2])} {fv(f[3])} {fv(f[4])} {f4(f[5])} {f4(f[6])} {f4(f[7])}'
+    if t == 'RTORUS': return f'RTORUS{neg} {fv(f[2])} {fv(f[3])} {fv(f[4])} {f4(f[5])} {f4(f[6])} {f4(f[7])} {f4(f[8])}'
+    if t == 'DISH':   return f'DISH{neg} {fv(f[2])} {fv(f[3])} {f4(f[4])} {f4(f[5])} {f4(f[6])}'
+    if t == 'SPHERE': return f'SPHERE{neg} {fv(f[2])} {f4(f[3])}'
+    if t == 'BOX':    return f'BOX{neg} {fv(f[2])} {f4(f[3])} {f4(f[4])} {f4(f[5])}'
+    if t == 'PYR':    return f'PYR{neg} {fv(f[2])} {fv(f[3])} {fv(f[4])} {fv(f[5])} ' + ' '.join(f4(x) for x in f[6:14])
+    if t in ('EXTR', 'REV'):
+        pts = ' '.join(f'{f4(x)} {f4(y)} {f4(r)}' for x, y, r in f[6])
+        mid = f4(f[5])
+        return f'{t}{neg} {fv(f[2])} {fv(f[3])} {fv(f[4])} {mid} {len(f[6])} {pts}'
+    raise ValueError(t)
+
+# ------------------------------------------------------------------ checks
+def end_disks(f):
+    """(center, normal, radius) of planar end faces, used to test port consistency"""
+    t = f[0]
+    if t == 'CYL':
+        b, d, h, r = f[2], f[3], f[4], f[5]; return [(b, d, r), (vadd(b, vmul(d, h)), d, r)]
+    if t == 'SNOUT':
+        b, d, h, rb, rt, off = f[2], f[3], f[4], f[5], f[6], f[7]; return [(b, d, rb), (vadd(vadd(b, vmul(d, h)), off), d, rt)]
+    if t in ('CTORUS', 'RTORUS'):
+        c, ax, st, sw, R = f[2], f[3], f[4], f[5], f[6]
+        rr = f[7] if t == 'CTORUS' else max(f[7], f[8]) / 2
+        e = vunit(vadd(vmul(st, math.cos(math.radians(sw))), vmul(vcross(ax, st), math.sin(math.radians(sw)))))
+        return [(vadd(c, vmul(st, R)), vcross(ax, st), rr), (vadd(c, vmul(e, R)), vcross(ax, e), rr)]
+    if t == 'DISH': return [(f[2], f[3], f[5])]
+    if t == 'SPHERE': return [(f[2], (0, 0, 1), f[3])]
+    if t == 'BOX':
+        c = f[2]; return [(vadd(c, vmul(ax, s * L / 2)), ax, math.hypot(*[q for q in (f[3], f[4], f[5]) if True]) / 2) for ax, L in (((1, 0, 0), f[3]), ((0, 1, 0), f[4]), ((0, 0, 1), f[5])) for s in (1, -1)]
+    if t == 'PYR':
+        o, A = f[2], f[3]; return [(vadd(o, vmul(A, f[6])), A, math.hypot(f[8], f[9]) / 2), (vadd(o, vmul(A, f[7])), A, math.hypot(f[10], f[11]) / 2)]
+    if t == 'EXTR':
+        o, Z, X, h, pts = f[2], f[3], f[4], f[5], f[6]; Y = vcross(Z, X)
+        cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
+        rr = max(math.hypot(p[0] - cx, p[1] - cy) for p in pts)
+        c0 = vadd(o, vadd(vmul(X, cx), vmul(Y, cy)))
+        return [(c0, Z, rr), (vadd(c0, vmul(Z, h)), Z, rr)]
+    return []
+
+def dist_point_disk(p, c, n, r):
+    n = vunit(n); w = vsub(p, c); h = vdot(w, n); q = vsub(w, vmul(n, h)); rq = vlen(q)
+    return math.hypot(h, max(0.0, rq - r))
+
+def check_ports(ports, feats, tol=1.0):
+    solid = [f for f in feats if f[0] != 'SKIP' and not f[1]]
+    if not solid: return 0, len(ports)
+    disks = [d for f in solid for d in end_disks(f)]
+    bad = 0
+    for p in ports:
+        dmin = min(dist_point_disk(p['pos'], *d) for d in disks) if disks else 1e9
+        if dmin > tol: bad += 1
+    return len(ports) - bad, bad
+
+# ------------------------------------------------------------------ driver
+STD_ANGLES = (11.25, 15.0, 22.5, 30.0, 45.0, 60.0, 90.0, 180.0)
+
+def default_design(cat_texts, para, angle):
+    """design-time values [E]. A PARA titled 'Angle' is used only when it holds a standard fitting angle;
+    some catalogues (e.g. P5332S(VAR)) carry other numbers in that column."""
+    ang = angle
+    if ang is None:
+        ang = 90.0
+        for i, t in sorted(cat_texts.items()):
+            if 'ANGLE' in t.upper() and i <= len(para) and isinstance(para[i - 1], float):
+                if any(abs(para[i - 1] - a) < 1e-6 for a in STD_ANGLES): ang = para[i - 1]
+                break
+    radi = 1.5 * float(para[1]) if len(para) > 1 and isinstance(para[1], float) else 100.0
+    return {'ANGL': ang, 'RADI': radi}
+
+def para_values(text):
+    out = []
+    for tok in text.split():
+        try: out.append(float(re.sub(r'mm$', '', tok)))
+        except ValueError: out.append(tok.strip("'"))
+    return out
+
+def process(paths, angle=None):
+    nodes, old = [], OrderedDict()
+    for p in paths:
+        n, o = parse_datal(p); nodes += [(x, p) for x in n]; old.update(o)
+    sets = {}
+    cats = []
+    def walk(n, cat, path):
+        if n.type in ('PTSET', 'GMSET', 'DTSET', 'NGMSET', 'BTSET') and n.name: sets[n.name] = n
+        if n.type == 'CATEGORY': cat = n; cats.append((n, path))
+        for k in n.kids: walk(k, cat, path)
+    for n, p in nodes: walk(n, None, p)
+    results = []
+    for cat, path in cats:
+        texts = {}
+        for k in cat.kids:
+            if k.type == 'TEXT':
+                m = re.search(r'-PA(\d+)$', k.name)
+                if m: texts[int(m.group(1))] = (k.get('STEX') or '').strip("'")
+        for sc in [k for k in cat.kids if k.type == 'SCOMPONENT']:
+            o = old.get(sc.name, {})
+            ref = lambda key: sets.get((o.get(key) or '').split(' ', 1)[-1].strip()) if o.get(key) else None
+            pt, gm, dt = ref('PTRE'), ref('GMRE'), ref('DTRE')
+            para = para_values(sc.get('PARA', ''))
+            design = default_design(texts, para, angle)
+            rpro = {}
+            if dt:
+                for d in dt.kids:
+                    if d.type == 'DATA' and d.get('DKEY') and d.get('DPRO'):
+                        e = d.get('DPRO').strip()
+                        e = re.sub(r'^\(\s*ATTRIB\s+', '( ATTRIB ', e)
+                        rpro[d.get('DKEY')] = e
+            ctx = Ctx(para, design, rpro)
+            errors = []
+            if pt is None: errors.append('PTSET not found')
+            if gm is None: errors.append('GMSET not found')
+            ppts, e1 = eval_ppoints(pt, ctx, sc.get('GTYP') or cat.get('GTYP') or '') if pt else ({}, [])
+            feats, e2 = build_features(gm, ctx, ppts) if gm else ([], [])
+            errors += e1 + e2
+            ports = [dict(n=k, **v) for k, v in ppts.items() if v['conn']]
+            ok, bad = check_ports(ports, feats)
+            results.append(dict(file=os.path.relpath(path), category=cat.name, gtyp=sc.get('GTYP') or cat.get('GTYP'), name=sc.name,
+                                desc=(sc.get('DESC') or '').strip("'"), para=para, design=design, ppts=ppts, ports=ports,
+                                feats=feats, errors=errors, port_ok=ok, port_bad=bad, bolt=o.get('BLRF', '')))
+    return results
+
+def dump(results, out):
+    with open(out, 'w', encoding='utf-8', newline='\n') as f:
+        for r in results:
+            f.write(f"COMP {r['name']} {r['category']} {r['gtyp']}\n")
+            f.write(f"DESIGN ANGL {f4(r['design']['ANGL'])} RADI {f4(r['design']['RADI'])}\n")
+            for k, p in r['ppts'].items():
+                tag = 'PORT' if p['conn'] else 'PPT'
+                extra = f" {p['conn']} {f4(p['bore'])}" if p['conn'] else ''
+                f.write(f"{tag} {k} {fv(p['pos'])} {fv(p['dir'])}{extra}\n")
+            for ft in r['feats']: f.write(dump_feature(ft) + '\n')
+            for e in r['errors']: f.write(f'ERROR {e}\n')
+            f.write('END\n')
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('--dump'); ap.add_argument('--report'); ap.add_argument('--angle', type=float)
+    a = ap.parse_args()
+    paths = [a.src] if os.path.isfile(a.src) else sorted(os.path.join(d, f) for d, _, fs in os.walk(a.src) for f in fs if f.lower().endswith('.txt'))
+    res = process(paths, a.angle)
+    if a.dump: dump(res, a.dump)
+    n = len(res); err = sum(1 for r in res if r['errors']); nosolid = sum(1 for r in res if not any(f[0] != 'SKIP' for f in r['feats']))
+    pb = sum(r['port_bad'] for r in res); pt = sum(r['port_ok'] + r['port_bad'] for r in res)
+    print(f'components {n}  with errors {err}  without solid {nosolid}  ports {pt} (not on an end face {pb})')
+    if a.report:
+        with open(a.report, 'w', newline='', encoding='utf-8-sig') as f:
+            w = csv.writer(f); w.writerow(['file', 'category', 'gtyp', 'component', 'desc', 'features', 'skipped', 'ports', 'ports_off_face', 'errors'])
+            for r in res:
+                w.writerow([r['file'], r['category'], r['gtyp'], r['name'], r['desc'], sum(1 for x in r['feats'] if x[0] != 'SKIP'), sum(1 for x in r['feats'] if x[0] == 'SKIP'),
+                            len(r['ports']), r['port_bad'], ' | '.join(r['errors'])])
+
+if __name__ == '__main__':
+    main()

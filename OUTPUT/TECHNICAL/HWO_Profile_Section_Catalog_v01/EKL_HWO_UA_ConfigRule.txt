@@ -1,0 +1,10 @@
+/* HWO UA — Angle (Unequal thk.) */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_UA\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_UA\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_UA\Configuration = Relations\DT_HWO_UA\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

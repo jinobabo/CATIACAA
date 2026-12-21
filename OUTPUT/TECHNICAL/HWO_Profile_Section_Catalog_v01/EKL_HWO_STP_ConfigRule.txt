@@ -1,0 +1,10 @@
+/* HWO STP — Steel Pipe (Seamless/Welded/Cast) */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_STP\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_STP\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_STP\Configuration = Relations\DT_HWO_STP\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

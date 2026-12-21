@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Storm Rail Modeling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* CAD workbench mock-up: top bar · spec tree | 3D viewport + floating command dialog | side panel · action bar · status/prompt bar */
+:root{
+  --bg:#e7ebef; --panel:#ffffff; --panel-2:#f3f5f7; --line:#cdd4db; --fg:#1d2730; --muted:#5f6b77;
+  --sel:#d6e7f6; --sel-line:#4a8fc6; --accent:#0f6db3; --hl:#ef8a00; --hl-soft:#fdf0dc;
+  --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3; --info:#2f6fb5; --info-soft:#e3edf8;
+  --vp-top:#c7d4e2; --vp-bot:#f5f7f9; --label-bg:rgba(255,255,255,.93); --label-fg:#1d2730;
+  --bar:#ffffff; --ab:#f8f9fa; --shadow:0 6px 22px rgba(20,35,50,.18);
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:12.5px;line-height:1.4}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:11px}
+
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+
+/* ---------- top bar ---------- */
+.tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--bar);border-bottom:1px solid var(--line);min-width:0}
+.badge{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.tb .ttl{display:flex;flex-direction:column;min-width:0}
+.tb .ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .ttl span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:var(--panel-2)}
+.search input{flex:1;border:none;background:none;font:inherit;color:var(--fg);outline:none;min-width:0}
+.search:focus-within{border-color:var(--sel-line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.mock{border-color:var(--hl);color:var(--hl)}
+
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.pane{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.pane.l{border-right:1px solid var(--line)}
+.pane.r{border-left:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:600;font-size:12px}
+
+/* tree */
+.tree{overflow:auto;padding:4px 0 10px;flex:1}
+.tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;cursor:default;white-space:nowrap;border:1px solid transparent;user-select:none}
+.tn:hover{background:var(--panel-2)}
+.tn.sel{background:var(--sel);border-color:var(--sel-line)}
+.tn .cv{width:14px;flex:none;text-align:center;color:var(--muted);font-size:10px;cursor:pointer}
+.tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center}
+.tn .ti svg{width:15px;height:15px}
+.tn .tl{overflow:hidden;text-overflow:ellipsis}
+.tn .tm{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);padding-left:6px}
+.tn.off .tl{color:var(--muted);text-decoration:line-through}
+.tn.hit .tm{color:var(--warn);font-weight:600}
+.tn.empty .tl{color:var(--muted);font-style:italic}
+.i-prod{color:var(--accent)} .i-deck{color:#6b7f95} .i-space{color:#3a7f98} .i-wall{color:#2c6f8f}
+.i-folder{color:#c49a3a} .i-item{color:#b07a4a} .i-rail{color:var(--hl)} .i-piece{color:#7da63a}
+
+/* viewport */
+.vpcell{position:relative;min-width:0;min-height:0}
+#vp{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--vp-top),var(--vp-bot))}
+#vp>canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line)}
+.lb.ft{background:var(--info);color:#fff;border-color:var(--info);font-weight:600}
+.lb.sp{font-size:10px;border-color:var(--info);color:var(--info)}
+.lb.pc{background:var(--hl);color:#1b1206;border-color:var(--hl);font-weight:600}
+.lb.op{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.cut{border-color:var(--warn);color:var(--warn)}
+#triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none}
+#triad canvas{width:84px;height:84px;display:block}
+.tx{position:absolute;font-family:var(--mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.hud{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:var(--muted);pointer-events:none;text-align:right}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:var(--shadow);z-index:5}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+
+/* command dialog */
+.dlg{position:absolute;left:12px;top:12px;width:340px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:4}
+.dlg[hidden]{display:none}
+.dlg .bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--panel-2);border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.dlg .bar b{font-size:12.5px;font-weight:600;flex:1}
+.dlg .bar svg{width:16px;height:16px;color:var(--hl)}
+.x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--muted)}
+.x:hover{background:var(--line);color:var(--fg)}
+.dlg .bd{overflow:auto;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+fieldset{border:1px solid var(--line);border-radius:3px;margin:0;padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+legend{font-size:11.5px;font-weight:600;padding:0 4px;color:var(--fg)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>label:first-child{min-width:92px;color:var(--muted)}
+select,input[type=number]{font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:78px;font-family:var(--mono)}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{font-size:12px;padding:3px 9px;border:none;background:var(--panel);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--fg);font-weight:600}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font-size:12px;font-weight:500;padding:4px 12px;border-radius:2px;border:1px solid var(--line);background:var(--panel);cursor:pointer;min-width:64px}
+.btn:hover{border-color:var(--sel-line)}
+.btn.sm{padding:3px 9px;font-size:11.5px;min-width:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pick[aria-pressed="true"]{border-color:var(--hl);background:var(--hl-soft)}
+.btn.danger{color:var(--warn)}
+.btn:focus-visible,.seg button:focus-visible,.ab button:focus-visible,.tabs button:focus-visible,.x:focus-visible{outline:2px solid var(--sel-line);outline-offset:1px}
+.items{display:flex;flex-direction:column;gap:3px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:11.5px}
+.item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tag{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.item.hit{border-color:var(--warn);background:var(--warn-soft)}
+.item.hit .tag{color:var(--warn);font-weight:600}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:2px;font-size:11.5px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)} .pre.bad{background:var(--warn-soft);color:var(--warn)} .pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:7px;height:7px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.dlg .ft{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-top:1px solid var(--line);background:var(--panel-2);border-radius:0 0 4px 4px;flex-wrap:wrap}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,60%{box-shadow:0 0 0 2px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* side panel */
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.tabs button{flex:1;border:none;background:none;padding:7px 6px;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--accent);background:var(--panel)}
+.tp{overflow:auto;flex:1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.tp[hidden]{display:none}
+.tp h3{margin:0;font-size:12px;font-weight:600}
+.log{font-family:var(--mono);font-size:11px;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:2px;padding:4px 6px;background:var(--panel-2)}
+.log .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600}
+.log .pass .k{color:var(--ok)} .log .fail .k{color:var(--warn)} .log .info .k{color:var(--muted)} .log .cut .k{color:var(--warn)} .log .opp .k{color:var(--ok)}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11px;background:var(--panel-2)}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono)}
+td.deck{font-weight:600;font-family:var(--mono);vertical-align:top;border-right:1px solid var(--line)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+tr.act td{background:var(--hl-soft)}
+.req{display:flex;flex-direction:column;gap:6px}
+.req div{border:1px solid var(--line);border-radius:3px;padding:7px 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.req b{font-size:12px;font-weight:600}
+.req .hint{grid-column:1}
+.g{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:2px;grid-row:1/3;grid-column:2}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--hl-soft);color:var(--hl)} .g.ootb{background:var(--ok-soft);color:var(--ok)}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
+
+/* ---------- action bar ---------- */
+.ab{display:flex;flex-direction:column;align-items:center;background:var(--ab);border-top:1px solid var(--line);padding:4px 8px 0;min-width:0}
+.ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ab .grp{display:none;gap:2px}
+.ab .grp.on{display:flex}
+.ab .sep{width:1px;background:var(--line);margin:4px 4px}
+.ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--fg);flex:none}
+.ab .ib:hover{background:var(--panel);border-color:var(--line)}
+.ab .ib[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line)}
+.ab .ib svg{width:26px;height:26px}
+.ab .ib span{white-space:nowrap}
+.ab .secs{display:flex;gap:0;border-top:1px solid var(--line);margin-top:1px}
+.ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px}
+.ab .secs button[aria-selected="true"]{color:var(--accent);font-weight:600;border-top-color:var(--accent)}
+.c-hl{color:var(--hl)} .c-ac{color:var(--accent)} .c-wr{color:var(--warn)} .c-ok{color:var(--ok)}
+
+/* ---------- status / prompt bar ---------- */
+.sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--panel-2);border-top:1px solid var(--line);font-size:11.5px;min-width:0}
+.sb #prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb #prompt::before{content:"▸ ";color:var(--accent)}
+.sb .mode{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.sb .mode.on{border-color:var(--hl);color:var(--hl)}
+.sb .r{color:var(--muted);white-space:nowrap;font-family:var(--mono);font-size:10.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){.main{grid-template-columns:220px minmax(0,1fr) 320px}.chips .chip:not(.mock){display:none}}
+@media (max-width:980px){
+  .app{height:auto;min-height:100vh}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .vpcell{order:-1;display:flex;flex-direction:column;gap:8px}
+  #vp{position:relative;inset:auto;height:62vh;min-height:340px}
+  .dlg{position:static;width:auto;max-height:none;margin:0 12px 4px}
+  .pane.l{border-right:none;border-top:1px solid var(--line);max-height:340px}
+  .pane.r{border-left:none;border-top:1px solid var(--line)}
+  .search{display:none}
+  .sb .r.hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="tb">
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h18"/><path d="M6 9v9M12 9v9M18 9v9"/></svg></div>
+  <div class="ttl"><b>Storm Rail 모델링 · 선실 설계</b><span>HWO_Accom_StormRail_Demo A.1</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Tree 검색 (예: Door, SR-NAV)" aria-label="Tree 검색"></label>
+  <div class="chips">
+    <span class="chip">Scope <b>OUT-120</b></span>
+    <span class="chip">ER <b>ER180829</b></span>
+    <span class="chip">L5 <b>AC.3.2.2.6</b></span>
+    <span class="chip mock">Demo mock-up</span>
+  </div>
+</header>
+
+<div class="main">
+  <aside class="pane l" aria-label="Spec Tree">
+    <div class="ph">Tree<span class="hint" id="treeCnt"></span></div>
+    <div class="tree" id="tree" role="tree"></div>
+  </aside>
+
+  <div class="vpcell">
+    <div id="vp">
+      <div id="labels"></div>
+      <div id="triad"></div>
+      <div class="hud">드래그 회전 · 휠 확대 · 우클릭 이동<br>Rail · 간섭 Item 클릭 선택</div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+
+    <section class="dlg" id="dlg" aria-label="Storm Rail Definition">
+      <div class="bar" id="dlgBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18"/><path d="M6 9v9M12 9v9M18 9v9"/></svg>
+        <b>Storm Rail Definition</b>
+        <button class="x" id="dlgX" aria-label="닫기">✕</button>
+      </div>
+      <div class="bd">
+        <fieldset>
+          <legend>Deck · 벽면</legend>
+          <div class="row"><label>Deck</label><div class="seg" id="deckSeg"></div></div>
+          <div class="row"><label>벽면</label><div class="seg" id="wallSeg">
+            <button data-w="A" aria-pressed="true">A면 (P)</button><button data-w="B" aria-pressed="false">B면 (S)</button></div></div>
+        </fieldset>
+        <fieldset id="fsFT">
+          <legend>From / To</legend>
+          <div class="row"><label for="from">From</label><input type="range" id="from" step="50"><span class="mono" id="fromV"></span></div>
+          <div class="row"><label for="to">To</label><input type="range" id="to" step="50"><span class="mono" id="toV"></span></div>
+          <div class="btns"><button class="btn sm pick" id="pickFT" aria-pressed="false">3D에서 From → To 클릭</button></div>
+        </fieldset>
+        <fieldset id="fsRule">
+          <legend>생성 조건</legend>
+          <div class="row"><label for="h">Bottom 기준 높이</label><input type="number" id="h" value="900" step="50"><span class="hint">mm, Bracket Center</span></div>
+          <div class="row"><label for="sp">Bracket 간격</label><input type="number" id="sp" value="1200" step="50"><span class="hint">mm, 근사값 균등 배분</span></div>
+          <div class="row"><label for="eo">끝단 Bracket</label><input type="number" id="eo" value="15" step="5"><span class="hint">mm, End Point 이격</span></div>
+          <div class="row"><label for="clr">간섭 이격</label><input type="number" id="clr" value="50" step="10"><span class="hint">mm, 간섭 Item 끝단</span></div>
+          <div class="row"><label for="maxL">1-Piece 최대</label><input type="number" id="maxL" value="6000" step="500"><span class="hint">mm, 초과 시 분할</span></div>
+        </fieldset>
+        <fieldset id="fsItems">
+          <legend>간섭 Item</legend>
+          <div class="items" id="items"></div>
+          <label class="row"><input type="checkbox" id="opp" checked> 간섭 구간 반대 면에 Cutting 길이만큼 생성</label>
+        </fieldset>
+        <div id="pre" class="pre info"><span class="dot"></span><span id="preT">—</span></div>
+      </div>
+      <div class="ft">
+        <button class="btn sm danger" id="bDel">선택 Rail 삭제</button>
+        <div class="btns">
+          <button class="btn primary" id="bOK">OK</button>
+          <button class="btn" id="bCancel">Cancel</button>
+          <button class="btn" id="bMake">Apply</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pane r" aria-label="결과 패널">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="hist" aria-selected="true">생성 이력</button>
+      <button role="tab" data-t="rep" aria-selected="false">물량 Report</button>
+      <button role="tab" data-t="fg" aria-selected="false">Fit / Gap</button>
+    </div>
+    <div class="tp" id="tp-hist" role="tabpanel">
+      <h3 id="pieceH">선택 Rail Piece</h3>
+      <div class="tblw"><table><thead><tr><th>Piece</th><th>벽면</th><th>Length</th><th>간격</th><th>L</th><th>C</th><th>R</th><th>구분</th></tr></thead><tbody id="pieceT"></tbody></table></div>
+      <h3>Rule 실행 Log</h3>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="tp" id="tp-rep" role="tabpanel" hidden>
+      <div class="row" style="justify-content:space-between"><h3>Deck별 Storm Rail 물량</h3><button class="btn sm" id="bCopy">Excel용 복사</button></div>
+      <div class="tblw"><table><thead><tr><th>Deck</th><th>Length</th><th>수량</th><th>Left</th><th>Center</th><th>Right</th></tr></thead><tbody id="repT"></tbody></table></div>
+      <p class="note">Bracket 수는 1-Piece 기준입니다. 같은 길이의 Piece는 수량으로 묶습니다.</p>
+    </div>
+    <div class="tp" id="tp-fg" role="tabpanel" hidden>
+      <h3>데모가 보여주는 HWO 요구 항목</h3>
+      <div class="req">
+        <div><b>From / To 지정 Rail 생성</b><span class="hint">Creating Railings</span><span class="g ootb">OOTB</span></div>
+        <div><b>높이 · Bracket 균등 배분</b><span class="hint">1200 입력 → 근사값 균등 배분, 양 끝단 End Point</span><span class="g part">Partial</span></div>
+        <div><b>간섭 구간 Cutting · 반대면 생성</b><span class="hint">간섭 판정, 이격 기본값, 반대 면 보충</span><span class="g gap">Gap</span></div>
+        <div><b>6m 분할 · Deck별 Report</b><span class="hint">초과 시 분할, L/C/R Bracket 집계</span><span class="g gap">Gap</span></div>
+      </div>
+      <p class="note">통로 치수, 간섭 Item 위치, 끝단 이격(15 mm), 간섭 이격(50 mm)은 HWO 원문(Storm rail 모델링.pdf) 화면 예시를 바탕으로 정한 데모용 가정값입니다. 6m 초과 Rail은 원문 예시(8m → 4m × 2)대로 등분하며, 12m를 넘으면 6m 이하가 될 때까지 등분하도록 가정했습니다. 판정(OOTB / Partial / Gap)은 선실 UC Fit/Gap 기준입니다.</p>
+      <p class="note">화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="ab" aria-label="Action Bar">
+  <div class="icons">
+    <div class="grp" data-g="std">
+      <button class="ib" id="abUndo" title="마지막 생성 Rail 되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="c-ac"/></svg><span>Undo</span></button>
+      <button class="ib" id="abFit2" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+    </div>
+    <div class="grp on" data-g="sr">
+      <button class="ib" id="abSR" aria-pressed="true" title="Storm Rail 정의 Dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 20h20" opacity=".45"/><path d="M3 8h18" class="c-hl" stroke-width="2.4"/><path d="M6 8v9M12 8v9M18 8v9"/></svg><span>Storm Rail</span></button>
+      <button class="ib" id="abPick" aria-pressed="false" title="3D에서 From → To 지정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="5" cy="17" r="2.2" class="c-ac"/><circle cx="19" cy="7" r="2.2" class="c-ac"/><path d="M7 15.5l9.5-7"/><path d="M13 8h4v4"/></svg><span>From / To</span></button>
+      <button class="ib" id="abItems" title="간섭 Item 지정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="1"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/><path d="M3 10h18" class="c-wr" stroke-dasharray="2 2"/></svg><span>간섭 Item</span></button>
+      <button class="ib" id="abSplit" title="1-Piece 최대 길이 · 분할 Rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12h8M14 12h8" class="c-hl" stroke-width="2.4"/><path d="M12 5v14" stroke-dasharray="2 2"/><path d="M5 9v6M19 9v6"/></svg><span>6m 분할</span></button>
+      <div class="sep"></div>
+      <button class="ib" id="abDel" title="선택 Rail 삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="c-wr"/></svg><span>삭제</span></button>
+    </div>
+    <div class="grp" data-g="view">
+      <button class="ib" id="abIso" title="Isometric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="c-ac"/></svg><span>Iso</span></button>
+      <button class="ib" id="abTop" title="Top (Plan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="c-ac"/></svg><span>Top</span></button>
+      <button class="ib" id="abFront" title="Front (B면 쪽에서)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="14" rx="1"/><path d="M23 11h-6M20 8l-3 3 3 3" class="c-ac"/></svg><span>Front</span></button>
+      <button class="ib" id="abWall" aria-pressed="false" title="B면 벽 숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="c-ac"/></svg><span>B면 숨김</span></button>
+      <button class="ib" id="abFit" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+    </div>
+    <div class="grp" data-g="rep">
+      <button class="ib" id="abRep" title="Deck별 물량 Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11M15 9v11" class="c-ac"/></svg><span>물량 Report</span></button>
+      <button class="ib" id="abCopy" title="Excel용 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/><path d="M11 8l6 6M17 8l-6 6" class="c-ok"/></svg><span>Excel 복사</span></button>
+      <button class="ib" id="abFG" title="HWO 요구 Fit/Gap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="c-ok"/><path d="M17 17l4 2M21 17l-4 2" class="c-wr"/></svg><span>Fit / Gap</span></button>
+    </div>
+  </div>
+  <div class="secs" role="tablist" aria-label="Action Bar Section">
+    <button role="tab" data-s="std" aria-selected="false">Standard</button>
+    <button role="tab" data-s="sr" aria-selected="true">Storm Rail</button>
+    <button role="tab" data-s="view" aria-selected="false">View</button>
+    <button role="tab" data-s="rep" aria-selected="false">Report</button>
+  </div>
+</nav>
+
+<footer class="sb">
+  <span id="prompt">명령 또는 객체를 선택하세요</span>
+  <span class="mode" id="mode">대기</span>
+  <span class="r hide-m" id="hudDeck"></span>
+  <span class="r">Unit mm</span>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const S = 0.001;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Deck / corridor data (demo assumptions) ---------- */
+const WIDTH = 1600, WALL_H = 2400, RAIL_OFF = 80;
+const DECKS = {
+  'NAV-DK':{ len:18000, items:[
+    {id:'D-N01', wall:'A', kind:'door', name:'Door (Wheel House)', x:4200, w:900, y0:0, y1:2000},
+    {id:'FB-N01', wall:'A', kind:'box', name:'Fire Hose Box', x:11000, w:600, y0:600, y1:1400},
+    {id:'NB-N01', wall:'A', kind:'board', name:'Notice Board', x:14500, w:1000, y0:1500, y1:2100},
+    {id:'D-N02', wall:'B', kind:'door', name:'Door (Radio Room)', x:9000, w:900, y0:0, y1:2000}]},
+  'D-DK':{ len:22000, items:[
+    {id:'D-D01', wall:'A', kind:'door', name:'Door (Cabin 101)', x:6000, w:800, y0:0, y1:2000},
+    {id:'D-D02', wall:'A', kind:'door', name:'Door (Cabin 103)', x:15500, w:800, y0:0, y1:2000},
+    {id:'D-D03', wall:'B', kind:'door', name:'Door (Cabin 102)', x:6200, w:800, y0:0, y1:2000},
+    {id:'EB-D01', wall:'B', kind:'box', name:'Elec. Panel', x:18000, w:700, y0:700, y1:1600}]}
+};
+Object.values(DECKS).forEach(d=>d.items.forEach(i=>i.on=true));
+const st = { deck:'NAV-DK', wall:'A', rails:[], active:-1, seq:{}, rseq:{}, pick:0, dlg:true, selKey:'', selItem:'', hideB:false,
+  open:new Set(['root','deck:NAV-DK','deck:D-DK','its:NAV-DK','its:D-DK','rs:NAV-DK','rs:D-DK']) };
+let railCounter = 0;
+
+/* ---------- Scene ---------- */
+const vp = $('vp'), labelsEl = $('labels');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2)); vp.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, .85));
+const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(-4,8,6); scene.add(dl);
+const deckRoot = new THREE.Group(); scene.add(deckRoot);
+const railRoot = new THREE.Group(); scene.add(railRoot);
+const previewRoot = new THREE.Group(); scene.add(previewRoot);
+let wallMeshes = {}, itemMeshes = {};
+const wallZ = w => (w==='A' ? -WIDTH/2 : WIDTH/2);
+const railZ = w => (w==='A' ? -WIDTH/2 + RAIL_OFF : WIDTH/2 - RAIL_OFF);
+const X0 = () => -DECKS[st.deck].len/2;
+const wx = x => (X0() + x) * S;
+
+/* axis triad (ship coordinates: X longitudinal, Y transverse, Z vertical) */
+const triEl = $('triad');
+const tri = new THREE.WebGLRenderer({antialias:true, alpha:true}); tri.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tri.setSize(84,84); triEl.appendChild(tri.domElement);
+const triScene = new THREE.Scene(), triCam = new THREE.PerspectiveCamera(40,1,.1,10);
+const AX = [{v:new THREE.Vector3(1,0,0), c:0xd23c3c, t:'X', css:'#d23c3c'},{v:new THREE.Vector3(0,0,1), c:0x2f9a4a, t:'Y', css:'#2f9a4a'},{v:new THREE.Vector3(0,1,0), c:0x2f6fd0, t:'Z', css:'#2f6fd0'}];
+AX.forEach(a=>{ triScene.add(new THREE.ArrowHelper(a.v, new THREE.Vector3(0,0,0), 1, a.c, .3, .16)); const el=document.createElement('span'); el.className='tx'; el.textContent=a.t; el.style.color=a.css; triEl.appendChild(el); a.el=el; });
+
+let labels = [];
+function addLabel(text, pos, cls, group){ const el=document.createElement('div'); el.className='lb '+(cls||''); el.textContent=text; labelsEl.appendChild(el); labels.push({el,pos,group}); }
+function clearLabels(group){ labels = labels.filter(L=>{ if(!group || L.group===group || (group.endsWith('*') && L.group.startsWith(group.slice(0,-1)))){ L.el.remove(); return false; } return true; }); }
+const v3 = new THREE.Vector3();
+function placeLabels(){ const w=vp.clientWidth, h=vp.clientHeight; labels.forEach(L=>{ v3.copy(L.pos).project(camera); if(v3.z>1||v3.z<-1){L.el.style.display='none';return;} L.el.style.display=''; L.el.style.left=((v3.x+1)/2*w)+'px'; L.el.style.top=((1-v3.y)/2*h)+'px'; }); }
+
+function buildDeck(){
+  while(deckRoot.children.length) deckRoot.remove(deckRoot.children[0]);
+  clearLabels('deck');
+  const D = DECKS[st.deck], L = D.len*S;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(L+0.6, 0.02, WIDTH*S+0.2), new THREE.MeshStandardMaterial({color:0x8f99a3, roughness:.9}));
+  floor.position.set(0,-0.01,0); deckRoot.add(floor);
+  const g = new THREE.GridHelper(Math.ceil(L)+2, Math.ceil(L)+2, 0x5d6975, 0x77838f); g.position.y=0.001; g.material.opacity=.25; g.material.transparent=true; deckRoot.add(g);
+  wallMeshes = {}; itemMeshes = {};
+  ['A','B'].forEach(w=>{
+    const m = new THREE.MeshStandardMaterial({color: w==='A'?0x2c6f8f:0x3a7f98, roughness:.8, transparent: w==='B', opacity: w==='B'?.32:1, side:THREE.DoubleSide, depthWrite: w!=='B'});
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(L, WALL_H*S, 0.04), m);
+    wall.position.set(0, WALL_H/2*S, (wallZ(w) + (w==='A'?-20:20))*S); wall.userData.wall = w; deckRoot.add(wall); wallMeshes[w] = wall;
+  });
+  wallMeshes.B.visible = !st.hideB;
+  D.items.forEach(it=>{
+    const color = it.kind==='door'?0xb07a4a:(it.kind==='box'?0xc0392b:0xd9d4c7);
+    const depth = it.kind==='door'?30:(it.kind==='box'?180:20);
+    const zc = wallZ(it.wall) + (it.wall==='A'?1:-1)*depth/2;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(it.w*S, (it.y1-it.y0)*S, depth*S), new THREE.MeshStandardMaterial({color, roughness:.6, transparent:it.wall==='B', opacity:it.wall==='B'?.75:1}));
+    mesh.position.set(wx(it.x + it.w/2), (it.y0+it.y1)/2*S, zc*S); mesh.userData.item = it.id; deckRoot.add(mesh); itemMeshes[it.id] = mesh;
+    addLabel(it.id, new THREE.Vector3(wx(it.x+it.w/2), (it.y1+60)*S, zc*S), '', 'deck');
+  });
+  addLabel('A면 (P)', new THREE.Vector3(wx(-400), 2.2, wallZ('A')*S), '', 'deck');
+  addLabel('B면 (S)', new THREE.Vector3(wx(-400), 2.2, wallZ('B')*S), '', 'deck');
+  view('iso');
+  $('hudDeck').textContent = `${st.deck} · Corridor ${fmt(D.len)} × ${fmt(WIDTH)}`;
+  hlItems();
+}
+function hlItems(){ Object.entries(itemMeshes).forEach(([id,m])=> m.material.emissive.setHex(id===st.selItem?0x9a5200:0x000000)); }
+function view(k){
+  const L = DECKS[st.deck].len*S; controls.target.set(0, 0.8, 0);
+  if(k==='top') camera.position.set(0, L*0.85, 0.01);
+  else if(k==='front') camera.position.set(0, 1.3, L*0.62);
+  else camera.position.set(-L*0.25, 5.2, 7.2);
+  controls.update();
+}
+
+/* ---------- Rule: storm rail computation ---------- */
+function subtract(seg, cuts){
+  let out = [[seg[0], seg[1]]];
+  cuts.forEach(([c0,c1])=>{ out = out.flatMap(([a,b])=>{ if(c1<=a||c0>=b) return [[a,b]]; const r=[]; if(c0>a) r.push([a,c0]); if(c1<b) r.push([c1,b]); return r; }); });
+  return out;
+}
+function merge(iv){ iv.sort((p,q)=>p[0]-q[0]); const o=[]; iv.forEach(i=>{ if(o.length && i[0]<=o[o.length-1][1]) o[o.length-1][1]=Math.max(o[o.length-1][1],i[1]); else o.push([...i]); }); return o; }
+function hitItems(wall, a, b, h, clr, onlyOn){
+  return DECKS[st.deck].items.filter(it=> it.wall===wall && (onlyOn? it.on : true) && h >= it.y0 - clr && h <= it.y1 + clr && it.x - clr < b && it.x + it.w + clr > a);
+}
+function pieces(L, s, eo, maxL){
+  const n = Math.max(1, Math.ceil(L / maxL)), pl = L / n, inner = Math.max(pl - 2*eo, 1);
+  const k = Math.max(1, Math.round(inner / s)), gap = inner / k;
+  return {n, pl, gap, left:1, center:k-1, right:1};
+}
+function compute(p){
+  const steps = [], push=(k,m,c)=>steps.push({k,m,c});
+  const a = Math.min(p.from,p.to), b = Math.max(p.from,p.to);
+  const MIN = 300;
+  push('FR/TO', `${p.wall}면 · From ${fmt(p.from)} → To ${fmt(p.to)} · 길이 ${fmt(b-a)} mm · 높이 ${fmt(p.h)} mm`, 'info');
+  if(b - a < MIN){ push('STOP', `길이가 ${MIN} mm 미만이라 생성하지 않습니다`, 'fail'); return {ok:false, steps}; }
+  const hits = hitItems(p.wall, a, b, p.h, p.clr, true);
+  const clashes = hitItems(p.wall, a, b, p.h, p.clr, false).filter(it=>!it.on);
+  const cuts = merge(hits.map(it=>[Math.max(a, it.x - p.clr), Math.min(b, it.x + it.w + p.clr)]));
+  hits.forEach(it=> push('CUT', `${it.id} ${it.name} (${fmt(it.x)}~${fmt(it.x+it.w)}, EL ${fmt(it.y0)}~${fmt(it.y1)}) → 이격 ${p.clr} mm 포함 ${fmt(it.w+2*p.clr)} mm Cutting`, 'cut'));
+  clashes.forEach(it=> push('CLASH', `${it.id} ${it.name}: 간섭 Item 지정 해제 → Rail이 관통합니다`, 'fail'));
+  const segs = [];
+  subtract([a,b], cuts).forEach(([s0,s1])=>{ if(s1-s0>=MIN) segs.push({wall:p.wall, x0:s0, x1:s1, opp:false}); else push('SKIP', `${fmt(s1-s0)} mm 짧은 구간 생략`, 'info'); });
+  if(p.opp && cuts.length){
+    const ow = p.wall==='A'?'B':'A';
+    cuts.forEach(([c0,c1])=>{
+      const oh = hitItems(ow, c0, c1, p.h, p.clr, true);
+      const oc = merge(oh.map(it=>[it.x - p.clr, it.x + it.w + p.clr]));
+      subtract([c0,c1], oc).forEach(([s0,s1])=>{ if(s1-s0>=MIN){ segs.push({wall:ow, x0:s0, x1:s1, opp:true}); push('OPP', `${ow}면 ${fmt(s0)}~${fmt(s1)} · Cutting 길이만큼 ${fmt(s1-s0)} mm 생성`, 'opp'); } });
+      oh.forEach(it=> push('OPP', `${ow}면 ${it.id}도 간섭 → 해당 구간 제외`, 'cut'));
+    });
+  }
+  segs.forEach(sg=>{ const L = sg.x1 - sg.x0, pc = pieces(L, p.sp, p.eo, p.maxL); sg.pc = pc;
+    push(sg.opp?'OPP':'RAIL', `${sg.wall}면 ${fmt(L)} mm` + (pc.n>1?` → ${fmt(p.maxL)} mm 초과, ${pc.n}분할 ${fmt(pc.pl)} mm × ${pc.n}`:'') + ` · 간격 ${fmt(p.sp)} → ${pc.gap.toFixed(0)} 균등 · Bracket L1 / C${pc.center} / R1`, sg.opp?'opp':'pass'); });
+  return {ok: segs.length>0, steps, segs, cuts, clashes};
+}
+function params(){ return {deck:st.deck, wall:st.wall, from:+$('from').value, to:+$('to').value, h:+$('h').value||0, sp:Math.max(200,+$('sp').value||1200), eo:Math.max(0,+$('eo').value||0), clr:Math.max(0,+$('clr').value||0), maxL:Math.max(1000,+$('maxL').value||6000), opp:$('opp').checked}; }
+
+/* ---------- Geometry ---------- */
+const railMat = new THREE.MeshStandardMaterial({color:0x9ad14b, roughness:.4, metalness:.3, emissive:0x1d2a0a});
+const railMatA = new THREE.MeshStandardMaterial({color:0xf08c00, roughness:.4, metalness:.3, emissive:0x3a2000});
+const brMat = new THREE.MeshStandardMaterial({color:0xcfd5dc, roughness:.35, metalness:.7});
+function railGeom(rail, active){
+  const g = new THREE.Group(); const p = rail.p;
+  rail.res.segs.forEach(sg=>{
+    const pc = sg.pc, z = railZ(sg.wall)*S, wz = wallZ(sg.wall), dir = sg.wall==='A'?1:-1;
+    for(let k=0;k<pc.n;k++){
+      const a = sg.x0 + k*pc.pl + (k?3:0), b = sg.x0 + (k+1)*pc.pl - (k<pc.n-1?3:0), L = b - a;
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, L*S, 16), active?railMatA:railMat);
+      tube.rotation.z = Math.PI/2; tube.position.set(wx((a+b)/2), p.h*S, z); g.add(tube);
+      const n = pc.center + 2;
+      for(let j=0;j<n;j++){
+        const bx = a + p.eo + j*pc.gap;
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.006), brMat); plate.position.set(wx(bx), p.h*S, (wz + dir*3)*S); g.add(plate);
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,(RAIL_OFF-21)*S,8), brMat); arm.rotation.x = Math.PI/2; arm.position.set(wx(bx), p.h*S, (wz + dir*(RAIL_OFF-21)/2)*S); g.add(arm);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.004, 6, 18), brMat); ring.rotation.y = Math.PI/2; ring.position.set(wx(bx), p.h*S, z); g.add(ring);
+      }
+    }
+  });
+  g.traverse(o=>o.userData.rid = rail.id);
+  return g;
+}
+function labelRail(rail, active){
+  const grp = 'rail'+rail.id; clearLabels(grp);
+  rail.res.segs.forEach((sg,si)=>{
+    const pc = sg.pc;
+    for(let k=0;k<pc.n;k++){
+      const a = sg.x0 + k*pc.pl, b = a + pc.pl;
+      addLabel(`${rail.pieceNames[si][k]} · ${fmt(pc.pl)}`, new THREE.Vector3(wx((a+b)/2), (rail.p.h+130)*S, railZ(sg.wall)*S), sg.opp?'op':'pc', grp);
+      if(active){
+        addLabel(String(rail.p.eo), new THREE.Vector3(wx(a + rail.p.eo/2 + 60), (rail.p.h-70)*S, railZ(sg.wall)*S), 'sp', grp);
+        for(let j=0;j<pc.center+1;j++){ const x = a + rail.p.eo + (j+0.5)*pc.gap; addLabel(pc.gap.toFixed(0), new THREE.Vector3(wx(x), (rail.p.h-70)*S, railZ(sg.wall)*S), 'sp', grp); }
+      }
+    }
+  });
+  if(active){
+    addLabel('FR', new THREE.Vector3(wx(rail.p.from), (rail.p.h+260)*S, railZ(rail.p.wall)*S), 'ft', grp);
+    addLabel('TO', new THREE.Vector3(wx(rail.p.to), (rail.p.h+260)*S, railZ(rail.p.wall)*S), 'ft', grp);
+    rail.res.cuts.forEach(([c0,c1])=> addLabel(`Cutting ${fmt(c1-c0)}`, new THREE.Vector3(wx((c0+c1)/2), (rail.p.h-140)*S, railZ(rail.p.wall)*S), 'cut', grp));
+    rail.res.clashes.forEach(it=> addLabel('간섭', new THREE.Vector3(wx(it.x+it.w/2), (rail.p.h+40)*S, railZ(it.wall)*S), 'err', grp));
+  }
+}
+function redrawRails(){
+  while(railRoot.children.length) railRoot.remove(railRoot.children[0]);
+  clearLabels('rail*');
+  st.rails.forEach((r,i)=>{ if(r.p.deck!==st.deck) return; const act = i===st.active; railRoot.add(railGeom(r, act)); labelRail(r, act); });
+}
+
+/* ---------- Preview of From/To (only while the command is active) ---------- */
+const prevMat = new THREE.MeshBasicMaterial({color:0x2f6fb5, transparent:true, opacity:.55});
+function drawPreview(){
+  while(previewRoot.children.length) previewRoot.remove(previewRoot.children[0]);
+  clearLabels('prev');
+  if(!st.dlg) return;
+  const p = params(), a=Math.min(p.from,p.to), b=Math.max(p.from,p.to);
+  const line = new THREE.Mesh(new THREE.BoxGeometry(Math.max(b-a,1)*S, 0.008, 0.008), prevMat); line.position.set(wx((a+b)/2), p.h*S, railZ(p.wall)*S); previewRoot.add(line);
+  [p.from, p.to].forEach(x=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.3, 0.01), prevMat); m.position.set(wx(x), p.h*S, railZ(p.wall)*S); previewRoot.add(m); });
+  addLabel('From', new THREE.Vector3(wx(p.from), (p.h+200)*S, railZ(p.wall)*S), 'ft', 'prev');
+  addLabel('To', new THREE.Vector3(wx(p.to), (p.h+200)*S, railZ(p.wall)*S), 'ft', 'prev');
+}
+
+/* ---------- Tree ---------- */
+const IC = {
+  prod:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l6 3.3v7.4L8 15l-6-3.3V4.3z" opacity=".25"/><path d="M8 1l6 3.3v7.4L8 15l-6-3.3V4.3zM8 8l6-3.7M8 8v7M8 8L2 4.3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
+  deck:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 11h14M2 7h12M3 3h10"/></svg>',
+  space:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="4" width="13" height="8" rx="1"/><path d="M1.5 8h13" stroke-dasharray="2 1.5"/></svg>',
+  wall:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="1" opacity=".3"/><rect x="2" y="2" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
+  folder:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 4a1 1 0 011-1h4l1.5 1.5H14a1 1 0 011 1V12a1 1 0 01-1 1H2a1 1 0 01-1-1z" opacity=".85"/></svg>',
+  item:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="1.5" width="8" height="13" rx=".8"/><circle cx="10" cy="8" r=".7" fill="currentColor"/></svg>',
+  rail:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 5h13" stroke-width="2.2"/><path d="M4 5v8M8 5v8M12 5v8"/></svg>',
+  piece:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8h12"/></svg>'
+};
+function treeModel(){
+  const decks = Object.keys(DECKS).map(d=>{
+    const D = DECKS[d], rails = st.rails.filter(r=>r.p.deck===d);
+    const pcs = rails.reduce((s,r)=>s+r.res.segs.reduce((t,g)=>t+g.pc.n,0),0);
+    const hitIds = new Set();
+    if(d===st.deck && st.dlg){ const p=params(), a=Math.min(p.from,p.to), b=Math.max(p.from,p.to); hitItems(p.wall,a,b,p.h,p.clr,false).forEach(i=>hitIds.add(i.id)); }
+    return {key:'deck:'+d, label:d, icon:'deck', meta:d===st.deck?'현재':'', kids:[
+      {key:'cor:'+d, label:`Corridor_${d.replace('-DK','')}`, icon:'space', meta:`${fmt(D.len)}×${fmt(WIDTH)}`, kids:[
+        {key:'wall:'+d+'|A', label:'Wall A (P)', icon:'wall'}, {key:'wall:'+d+'|B', label:'Wall B (S)', icon:'wall'}]},
+      {key:'its:'+d, label:`Interference Items (${D.items.length})`, icon:'folder', kids: D.items.map(it=>({key:'it:'+it.id, label:`${it.id} · ${it.name}`, icon:'item', meta: hitIds.has(it.id)?'간섭':it.wall+'면', cls:(it.on?'':'off')+(hitIds.has(it.id)?' hit':'')}))},
+      {key:'rs:'+d, label:`Storm Rails (${pcs})`, icon:'folder', kids: rails.length ? rails.map(r=>({key:'r:'+r.id, label:`StormRail.${r.no}`, icon:'rail', meta:`${r.p.wall}면`,
+        kids: r.res.segs.flatMap((sg,si)=> r.pieceNames[si].map(nm=>({key:'pc:'+r.id+'|'+nm, label:nm, icon:'piece', meta:`${fmt(sg.pc.pl)}${sg.opp?' · 반대면':''}`})))})) : [{key:'none:'+d, label:'생성된 Rail 없음', icon:'', cls:'empty'}]}
+    ]};
+  });
+  return [{key:'root', label:'HWO_Accom_StormRail_Demo A.1', icon:'prod', kids:decks}];
+}
+function renderTree(){
+  const q = $('q').value.trim().toLowerCase(); let html='', n=0;
+  const match = node => !q || node.label.toLowerCase().includes(q) || (node.meta||'').toLowerCase().includes(q) || (node.kids||[]).some(match);
+  const walk = (node, depth) => {
+    if(!match(node)) return;
+    const has = !!(node.kids && node.kids.length), open = q ? true : st.open.has(node.key);
+    n++;
+    html += `<div class="tn ${node.key===st.selKey?'sel':''} ${node.cls||''}" role="treeitem" data-k="${esc(node.key)}" data-h="${has?1:0}" ${has?`aria-expanded="${open}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(open?'▾':'▸'):''}</span><span class="ti i-${node.icon}">${IC[node.icon]||''}</span><span class="tl">${esc(node.label)}</span>${node.meta?`<span class="tm">${esc(node.meta)}</span>`:''}</div>`;
+    if(has && open) node.kids.forEach(k=>walk(k, depth+1));
+  };
+  treeModel().forEach(r=>walk(r,0));
+  $('tree').innerHTML = html || '<div class="tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+  $('treeCnt').textContent = q ? `${n}개 일치` : '';
+  const s = $('tree').querySelector('.tn.sel'); if(s && s.scrollIntoViewIfNeeded) s.scrollIntoViewIfNeeded(false);
+}
+$('q').addEventListener('input', renderTree);
+$('tree').addEventListener('click', e=>{
+  const nd = e.target.closest('.tn'); if(!nd || !nd.dataset.k) return;
+  const k = nd.dataset.k;
+  if(e.target.closest('[data-cv]') && nd.dataset.h==='1'){ st.open.has(k)?st.open.delete(k):st.open.add(k); renderTree(); return; }
+  selectNode(k);
+});
+$('tree').addEventListener('dblclick', e=>{ const nd=e.target.closest('.tn'); if(nd && nd.dataset.h==='1'){ const k=nd.dataset.k; st.open.has(k)?st.open.delete(k):st.open.add(k); renderTree(); } });
+const deckOfItem = id => Object.keys(DECKS).find(d=>DECKS[d].items.some(i=>i.id===id));
+function selectRail(i){
+  const r = st.rails[i]; if(!r) return;
+  if(r.p.deck!==st.deck) setDeck(r.p.deck, true);
+  st.active = i; st.selKey = 'r:'+r.id; st.selItem=''; st.open.add('rs:'+r.p.deck); st.open.add('r:'+r.id);
+  hlItems(); redrawRails(); refresh();
+  setPrompt(`StormRail.${r.no} 선택 · ${r.p.wall}면 ${fmt(Math.min(r.p.from,r.p.to))}~${fmt(Math.max(r.p.from,r.p.to))} mm`);
+}
+function selectNode(k){
+  const t = k.split(':')[0], v = k.slice(t.length+1);
+  if(t==='r' || t==='pc'){ const id = t==='r'?v:v.split('|')[0]; const i = st.rails.findIndex(r=>r.id===id); if(i>=0){ selectRail(i); if(t==='pc'){ st.selKey=k; renderTree(); } } return; }
+  st.selKey = k;
+  if(t==='deck'||t==='cor'||t==='its'||t==='rs'){ if(st.deck!==v) setDeck(v); else refresh(); setPrompt(`${v} 선택`); return; }
+  if(t==='wall'){ const [d,w]=v.split('|'); if(st.deck!==d) setDeck(d); setWall(w); setPrompt(`${d} · Wall ${w} 선택 → Storm Rail 벽면으로 지정`); return; }
+  if(t==='it'){ const d = deckOfItem(v); if(d!==st.deck) setDeck(d); st.selItem=v; hlItems(); refresh(); const it=DECKS[d].items.find(i=>i.id===v); setPrompt(`${it.id} ${it.name} · ${it.wall}면 X ${fmt(it.x)}~${fmt(it.x+it.w)} · EL ${fmt(it.y0)}~${fmt(it.y1)} · 간섭 Item ${it.on?'지정':'해제'}`); return; }
+  renderTree();
+}
+
+/* ---------- UI ---------- */
+function setPrompt(t){ $('prompt').textContent = t; }
+function setMode(t, on){ $('mode').textContent = t; $('mode').classList.toggle('on', !!on); }
+function logLine(k, m, c){ const el=document.createElement('div'); el.className='l '+c; el.innerHTML=`<span class="k">${esc(k)}</span><span>${esc(m)}</span>`; $('log').appendChild(el); $('log').scrollTop=$('log').scrollHeight; }
+let toastT; function toast(m,k){ const t=$('toast'); t.textContent=m; t.className='toast '+k; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3200); }
+Object.keys(DECKS).forEach(d=>{ const b=document.createElement('button'); b.textContent=d; b.dataset.d=d; b.setAttribute('aria-pressed', d===st.deck); b.onclick=()=>{ st.selKey='deck:'+d; setDeck(d); }; $('deckSeg').appendChild(b); });
+function setWall(w){ st.wall=w; document.querySelectorAll('#wallSeg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.w===w)); refresh(); }
+document.querySelectorAll('#wallSeg button').forEach(b=> b.onclick=()=>setWall(b.dataset.w));
+function setDeck(d, keepActive){
+  st.deck = d; document.querySelectorAll('#deckSeg button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.d===d));
+  const L = DECKS[d].len; ['from','to'].forEach(id=>{ $(id).min=0; $(id).max=L; });
+  $('from').value = 300; $('to').value = L - 300;
+  if(!keepActive) st.active = st.rails.findIndex(r=>r.p.deck===d);
+  if(st.selItem && deckOfItem(st.selItem)!==d) st.selItem='';
+  buildDeck(); redrawRails(); refresh();
+}
+function renderItems(p){
+  const a=Math.min(p.from,p.to), b=Math.max(p.from,p.to);
+  const hits = new Set(hitItems(p.wall, a, b, p.h, p.clr, false).map(i=>i.id));
+  $('items').innerHTML='';
+  DECKS[st.deck].items.forEach(it=>{
+    const hit = hits.has(it.id) && it.wall===p.wall;
+    const el=document.createElement('label'); el.className='item'+(hit?' hit':'');
+    el.innerHTML = `<input type="checkbox" ${it.on?'checked':''}><span class="nm">${esc(it.id)} · ${esc(it.name)}</span><span class="tag">${it.wall}면 ${hit?'간섭':'EL '+fmt(it.y0)+'~'+fmt(it.y1)}</span>`;
+    el.querySelector('input').onchange = e=>{ it.on = e.target.checked; refresh(); };
+    $('items').appendChild(el);
+  });
+}
+function refresh(){
+  const p = params();
+  $('fromV').textContent = fmt(p.from)+' mm'; $('toV').textContent = fmt(p.to)+' mm';
+  renderItems(p); drawPreview();
+  const r = compute(p), pre = $('pre');
+  if(!r.ok){ pre.className='pre bad'; $('preT').textContent = r.steps[r.steps.length-1].m; }
+  else {
+    const n = r.segs.reduce((s,g)=>s+g.pc.n,0), cutN = r.cuts.length, oppN = r.segs.filter(s=>s.opp).length;
+    pre.className = r.clashes.length ? 'pre bad' : 'pre ok';
+    $('preT').textContent = `미리보기: Piece ${n}개 · Cutting ${cutN}구간` + (oppN?` · 반대면 ${oppN}구간`:'') + (r.clashes.length?` · 간섭 해제 Item ${r.clashes.length}개가 Rail과 겹칩니다`:'');
+  }
+  renderPieces(); renderReport(); renderTree();
+}
+['from','to','h','sp','eo','clr','maxL','opp'].forEach(id=> $(id).addEventListener('input', refresh));
+
+function make(){
+  const p = params(), r = compute(p);
+  logLine('────','','info'); r.steps.forEach(s=>logLine(s.k, s.m, s.c));
+  if(!r.ok){ toast('Storm Rail을 생성하지 않았습니다','bad'); setPrompt(r.steps[r.steps.length-1].m); return false; }
+  st.seq[p.deck] = st.seq[p.deck]||0; st.rseq[p.deck] = (st.rseq[p.deck]||0)+1;
+  const pieceNames = r.segs.map(sg=> Array.from({length:sg.pc.n}, ()=> `SR-${p.deck.replace('-DK','')}-${String(++st.seq[p.deck]).padStart(2,'0')}`));
+  const rail = {id:'R'+(++railCounter), no:st.rseq[p.deck], p, res:r, pieceNames};
+  st.rails.push(rail); st.active = st.rails.length-1; st.selKey='r:'+rail.id; st.open.add('rs:'+p.deck); st.open.add('r:'+rail.id);
+  const n = r.segs.reduce((s,g)=>s+g.pc.n,0);
+  logLine('MAKE', `StormRail.${rail.no} 생성 완료 · Piece ${n}개 (${pieceNames.flat().join(', ')})`, 'pass');
+  toast(`StormRail.${rail.no} · ${n} Piece 생성`, 'ok');
+  setPrompt(`StormRail.${rail.no} 생성 완료 · Piece ${n}개`);
+  redrawRails(); refresh();
+  return true;
+}
+function delActive(){
+  const r = st.rails[st.active]; if(!r || r.p.deck!==st.deck){ toast('선택된 Rail이 없습니다','info'); return; }
+  st.rails.splice(st.active,1); logLine('DEL', `StormRail.${r.no} (${r.pieceNames.flat().join(', ')}) 삭제`, 'info');
+  st.active = st.rails.findIndex(x=>x.p.deck===st.deck); st.selKey = st.active>=0 ? 'r:'+st.rails[st.active].id : '';
+  setPrompt(`StormRail.${r.no} 삭제`); redrawRails(); refresh();
+}
+$('bMake').onclick = make;
+$('bOK').onclick = ()=>{ if(make()) openDlg(false); };
+$('bCancel').onclick = $('dlgX').onclick = ()=>openDlg(false);
+$('bDel').onclick = $('abDel').onclick = delActive;
+
+function renderPieces(){
+  const r = st.rails[st.active], T = $('pieceT');
+  if(!r || r.p.deck!==st.deck){ $('pieceH').textContent='선택 Rail Piece'; T.innerHTML = '<tr><td colspan="8" class="hint">이 Deck에서 선택된 Rail이 없습니다. Tree나 3D에서 Rail을 선택하세요.</td></tr>'; return; }
+  $('pieceH').textContent = `StormRail.${r.no} Piece · ${r.p.deck}`;
+  const selPc = st.selKey.startsWith('pc:') ? st.selKey.split('|')[1] : '';
+  T.innerHTML = r.res.segs.flatMap((sg,si)=> r.pieceNames[si].map(nm=>`<tr class="${nm===selPc?'act':''}"><td class="m">${nm}</td><td>${sg.wall}면</td><td class="n">${fmt(sg.pc.pl)}</td><td class="n">${sg.pc.gap.toFixed(0)}</td><td class="n">${sg.pc.left}</td><td class="n">${sg.pc.center}</td><td class="n">${sg.pc.right}</td><td>${sg.opp?'반대면':(sg.pc.n>1?'분할':'본선')}</td></tr>`)).join('');
+}
+function reportRows(){
+  const rows = [];
+  Object.keys(DECKS).forEach(d=>{
+    const agg = {};
+    st.rails.filter(r=>r.p.deck===d).forEach(r=> r.res.segs.forEach(sg=>{ const key = Math.round(sg.pc.pl)+'|'+sg.pc.center; agg[key] = agg[key] || {len:Math.round(sg.pc.pl), qty:0, l:1, c:sg.pc.center, r:1}; agg[key].qty += sg.pc.n; }));
+    const list = Object.values(agg).sort((a,b)=>b.len-a.len);
+    if(list.length) rows.push({deck:d, list});
+  });
+  return rows;
+}
+function renderReport(){
+  const rows = reportRows(), T = $('repT');
+  if(!rows.length){ T.innerHTML = '<tr><td colspan="6" class="hint">생성된 Storm Rail이 없습니다. Storm Rail 명령으로 먼저 생성하세요.</td></tr>'; return; }
+  let html=''; let tq=0, tl=0, tL=0, tC=0, tR=0;
+  rows.forEach(g=> g.list.forEach((x,i)=>{ tq+=x.qty; tl+=x.len*x.qty; tL+=x.l*x.qty; tC+=x.c*x.qty; tR+=x.r*x.qty;
+    html += `<tr>${i===0?`<td class="deck" rowspan="${g.list.length}">${g.deck}</td>`:''}<td class="n">${fmt(x.len)}</td><td class="n">${x.qty}</td><td class="n">${x.l}</td><td class="n">${x.c||''}</td><td class="n">${x.r}</td></tr>`; }));
+  html += `<tr class="tot"><td>합계</td><td class="n">${fmt(tl)}</td><td class="n">${tq}</td><td class="n">${tL}</td><td class="n">${tC}</td><td class="n">${tR}</td></tr>`;
+  T.innerHTML = html;
+}
+function copyReport(){
+  const rows = reportRows(); const lines = ['DECK\tLENGTH\t수량\tLEFT BRACKET\tCENTER BRACKET\tRIGHT BRACKET'];
+  rows.forEach(g=> g.list.forEach(x=> lines.push([g.deck,x.len,x.qty,x.l,x.c,x.r].join('\t'))));
+  const txt = lines.join('\n');
+  try{ navigator.clipboard.writeText(txt).then(()=>toast('Report를 복사했습니다. Excel에 붙여넣으세요','ok'), ()=>toast('복사가 막혀 있습니다. 표를 직접 선택해 복사하세요','bad')); }catch(e){ toast('복사가 막혀 있습니다. 표를 직접 선택해 복사하세요','bad'); }
+}
+$('bCopy').onclick = $('abCopy').onclick = copyReport;
+
+/* ---------- side tabs ---------- */
+function sideTab(t){ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===t)); ['hist','rep','fg'].forEach(x=>$('tp-'+x).hidden = x!==t); }
+document.querySelectorAll('.tabs button').forEach(b=> b.onclick=()=>sideTab(b.dataset.t));
+$('abRep').onclick = ()=>sideTab('rep');
+$('abFG').onclick = ()=>sideTab('fg');
+
+/* ---------- action bar ---------- */
+document.querySelectorAll('.secs button').forEach(b=> b.onclick=()=>{
+  document.querySelectorAll('.secs button').forEach(x=>x.setAttribute('aria-selected', x===b));
+  document.querySelectorAll('.ab .grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s));
+});
+function openDlg(on){
+  st.dlg = on; $('dlg').hidden = !on; $('abSR').setAttribute('aria-pressed', on);
+  if(!on){ setPick(0); setPrompt('명령 또는 객체를 선택하세요'); setMode('대기'); }
+  else { setPrompt('Storm Rail: From/To와 생성 조건을 입력하고 OK 또는 Apply를 누르세요'); setMode('Storm Rail', true); }
+  refresh();
+}
+function focusFS(id, input){ if(!st.dlg) openDlg(true); const f=$(id); f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash'); f.scrollIntoView({block:'nearest'}); if(input) $(input).focus(); }
+$('abSR').onclick = ()=>openDlg(!st.dlg);
+$('abItems').onclick = ()=>{ focusFS('fsItems'); setPrompt('간섭 Item: Cutting에 쓸 Item을 체크하세요. 체크 해제한 Item은 Rail이 관통합니다'); };
+$('abSplit').onclick = ()=>{ focusFS('fsRule','maxL'); setPrompt('1-Piece 최대 길이를 넘는 Rail은 등분 분할됩니다'); };
+$('abPick').onclick = ()=>{ if(!st.dlg) openDlg(true); setPick(st.pick?0:1); };
+$('abIso').onclick = ()=>view('iso'); $('abTop').onclick = ()=>view('top'); $('abFront').onclick = ()=>view('front');
+$('abFit').onclick = $('abFit2').onclick = ()=>view('iso');
+$('abWall').onclick = ()=>{ st.hideB = !st.hideB; wallMeshes.B.visible = !st.hideB; $('abWall').setAttribute('aria-pressed', st.hideB); };
+$('abUndo').onclick = ()=>{ if(!st.rails.length){ toast('되돌릴 생성 이력이 없습니다','info'); return; } const r = st.rails.pop(); logLine('UNDO', `StormRail.${r.no} (${r.p.deck}) 생성 취소`, 'info'); if(r.p.deck!==st.deck) setDeck(r.p.deck); st.active = st.rails.findIndex(x=>x.p.deck===st.deck); st.selKey=''; setPrompt(`Undo: StormRail.${r.no} 생성 취소`); redrawRails(); refresh(); };
+
+/* ---------- dialog drag ---------- */
+(function(){
+  const dlg = $('dlg'), bar = $('dlgBar'); let drag = null;
+  bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return;
+    const r = dlg.getBoundingClientRect(), pr = dlg.offsetParent.getBoundingClientRect(); drag = {dx:e.clientX-r.left, dy:e.clientY-r.top, pr}; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e=>{ if(!drag) return; const pr = drag.pr;
+    const x = Math.max(0, Math.min(pr.width - dlg.offsetWidth, e.clientX - pr.left - drag.dx)), y = Math.max(0, Math.min(pr.height - 40, e.clientY - pr.top - drag.dy));
+    dlg.style.left = x+'px'; dlg.style.top = y+'px'; });
+  bar.addEventListener('pointerup', ()=>drag=null); bar.addEventListener('pointercancel', ()=>drag=null);
+})();
+
+/* ---------- Picking ---------- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down=null;
+function setPick(v){
+  st.pick = v; $('pickFT').setAttribute('aria-pressed', !!v); $('abPick').setAttribute('aria-pressed', !!v);
+  if(v===1){ setMode('From 지정', true); setPrompt('From 지점: 통로 벽면(A면 또는 B면)을 클릭하세요'); }
+  else if(v===2){ setMode('To 지정', true); }
+  else if(st.dlg){ setMode('Storm Rail', true); }
+}
+$('pickFT').onclick = ()=> setPick(st.pick ? 0 : 1);
+renderer.domElement.addEventListener('pointerdown', e=>{ down=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if(!down || Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; down=null;
+  const rc = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX-rc.left)/rc.width)*2-1, -((e.clientY-rc.top)/rc.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  if(st.pick){
+    const h = ray.intersectObjects(Object.values(wallMeshes).filter(m=>m.visible))[0]; if(!h) return;
+    const w = h.object.userData.wall, x = Math.round((h.point.x/S - X0())/50)*50, L = DECKS[st.deck].len;
+    const xc = Math.max(0, Math.min(L, x));
+    if(st.pick===1){ $('from').value = xc; setWall(w); setPick(2); setPrompt(`From ${fmt(xc)} mm (${w}면) 지정 · To 지점을 클릭하세요`); }
+    else { $('to').value = xc; setPick(0); setPrompt(`To ${fmt(xc)} mm 지정 · OK 또는 Apply로 Storm Rail을 생성하세요`); toast(`From ${fmt(+$('from').value)} → To ${fmt(xc)} mm`,'info'); refresh(); }
+    return;
+  }
+  const hr = ray.intersectObjects(railRoot.children, true)[0];
+  if(hr){ const i = st.rails.findIndex(r=>r.id===hr.object.userData.rid); if(i>=0){ selectRail(i); return; } }
+  const hi = ray.intersectObjects(Object.values(itemMeshes))[0];
+  if(hi){ selectNode('it:'+hi.object.userData.item); st.open.add('its:'+st.deck); renderTree(); return; }
+  st.selItem=''; hlItems();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(st.pick) setPick(0); else if(st.dlg) openDlg(false); } });
+
+/* ---------- loop ---------- */
+function resize(){ const w=vp.clientWidth, h=vp.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vp); resize();
+const tv = new THREE.Vector3();
+(function loop(){
+  controls.update(); renderer.render(scene,camera); placeLabels();
+  triCam.position.copy(camera.position).sub(controls.target).setLength(3.4); triCam.lookAt(0,0,0); tri.render(triScene, triCam);
+  AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(triCam); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- Seed: example rails on both decks so tree and report open filled ---------- */
+setDeck('D-DK'); $('from').value = 300; $('to').value = 21700; st.wall='A'; make();
+setDeck('NAV-DK'); $('from').value = 300; $('to').value = 17700; make();
+document.querySelectorAll('#wallSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.w===st.wall));
+$('log').innerHTML=''; logLine('INFO','예시 Rail 2개(D-DK, NAV-DK)를 미리 생성해 두었습니다','info');
+st.rails.forEach(r=>logLine('MAKE', `StormRail.${r.no} · ${r.p.deck} · Piece ${r.pieceNames.flat().join(', ')}`, 'pass'));
+openDlg(true);
+})();
+</script>
+</body>
+</html>

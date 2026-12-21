@@ -1,0 +1,161 @@
+'==============================================================================
+' HWO_Set_Core_Density_v04.CATScript
+'
+' v04 (2026-12-04): v03으로 31종 생성/채움 완료 후, 재질 Properties > Reference 탭의
+'   "Density" 가 0 kg_m3 로 남은 문제 보완.
+'   - v03은 Simulation domain(SimDensity 표)에만 밀도를 넣었음.
+'   - Reference 탭 Density = Core Material 밀도(질량 계산용) 는 별도 속성임.
+'     (SimDensity.CoreMaterialDensity / CoreMaterialDensityFlag 가 이 값을 가리킴
+'      - generated/interfaces/SMAMatMaterialIDLItf/interface_SimDensity)
+'   - 이 속성의 내부 이름은 문서에 없음 -> 후보 이름을 차례로 시험해서 읽히는 것을 사용.
+'
+' 동작 : 세션 재질 중 V_Name 이 CSV Grade 와 같은 재질을 찾아
+'        Reference Density 속성에 CSV 밀도를 입력하고, 다시 읽어서 로그에 기록.
+'        PROBE_ONLY = True 이면 첫 재질에서 후보 속성 이름만 시험 (변경 없음).
+'==============================================================================
+Option Explicit
+
+Const CSV_PATH   = "C:\Claude\OUTPUT\TECHNICAL\HWO_Material_Batch_v01\HWO_Hull_Grade_Materials_v01.csv"
+Const PROBE_ONLY = True     ' True: 속성 이름 탐색만 / False: 실제 입력
+Const NAME_PREFIX = ""
+
+Dim gLog, gFso
+Dim CANDIDATES
+CANDIDATES = Array("Density", "V_Density", "V_MatDensity", "V_Mat_Density", "MatDensity", _
+                   "CATMatDensity", "V_CoreDensity", "V_matref_Density", "PLM_Density", "Material_Density")
+
+Sub CATMain()
+    Set gFso = CreateObject("Scripting.FileSystemObject")
+    Dim logPath
+    logPath = gFso.GetParentFolderName(CSV_PATH) & "\HWO_Core_Density_" & StampNow() & ".log"
+    Set gLog = gFso.CreateTextFile(logPath, True, True)
+    WriteLog "START  probeOnly=" & PROBE_ONLY
+
+    ' 세션 재질 목록
+    Dim matSvc, lst, m, n, i
+    Set matSvc = CATIA.GetSessionService("MATPLMService")
+    matSvc.SetDisplayMsgBox False
+    matSvc.GetMaterialsInSession lst
+    Dim mats() : ReDim mats(-1)
+    n = 0
+    On Error Resume Next
+    Do
+        Set m = Nothing
+        Set m = lst.Get(n + 1)
+        If Err.Number <> 0 Or m Is Nothing Then Exit Do
+        ReDim Preserve mats(n) : Set mats(n) = m
+        n = n + 1
+        If n > 5000 Then Exit Do
+    Loop
+    Err.Clear
+    On Error GoTo 0
+    WriteLog "SESSION materials=" & n
+
+    ' CSV 읽어서 Grade -> 밀도
+    Dim ts, line, f, lineNo, nOk, nFail, nMiss, k, mat, attr, before, after
+    nOk = 0 : nFail = 0 : nMiss = 0 : lineNo = 0
+    Set ts = gFso.OpenTextFile(CSV_PATH, 1)
+    Do While Not ts.AtEndOfStream
+        line = Trim(ts.ReadLine) : lineNo = lineNo + 1
+        If lineNo > 1 And Len(line) > 0 And Left(line, 1) <> "#" Then
+            f = Split(line, ",")
+            If UBound(f) >= 1 Then
+                Set mat = FindByName(mats, n, NAME_PREFIX & Trim(f(0)))
+                If mat Is Nothing Then
+                    WriteLog "MISS   " & Trim(f(0)) & " : not in session"
+                    nMiss = nMiss + 1
+                ElseIf PROBE_ONLY Then
+                    ProbeAttrs mat, Trim(f(0))
+                    Exit Do
+                Else
+                    attr = FirstReadable(mat)
+                    If attr = "" Then
+                        WriteLog "FAIL   " & Trim(f(0)) & " : no readable density attribute (run PROBE first)"
+                        nFail = nFail + 1
+                    Else
+                        before = SafeGet(mat, attr)
+                        On Error Resume Next
+                        mat.SetAttributeValue attr, CDbl(f(1))
+                        If Err.Number <> 0 Then
+                            WriteLog "FAIL   " & Trim(f(0)) & " : Set " & attr & " - " & Err.Description
+                            Err.Clear : nFail = nFail + 1
+                        Else
+                            after = SafeGet(mat, attr)
+                            WriteLog "OK     " & Trim(f(0)) & " : " & attr & "  " & before & " -> " & after
+                            nOk = nOk + 1
+                        End If
+                        On Error GoTo 0
+                    End If
+                End If
+            End If
+        End If
+    Loop
+    ts.Close
+
+    WriteLog "END    ok=" & nOk & "  fail=" & nFail & "  miss=" & nMiss
+    gLog.Close
+    MsgBox IfStr(PROBE_ONLY, "PROBE done (nothing changed). Send the log.", _
+                 "Done: OK " & nOk & " / FAIL " & nFail & " / MISS " & nMiss & vbCrLf & _
+                 "Check Properties > Density, then Save with Options.") & vbCrLf & _
+           "Log: " & logPath, vbInformation, "HWO Core Density"
+End Sub
+
+Sub ProbeAttrs(mat, grade)
+    Dim i, v
+    WriteLog "PROBE  material=" & grade
+    For i = 0 To UBound(CANDIDATES)
+        v = SafeGet(mat, CANDIDATES(i))
+        WriteLog "  " & CANDIDATES(i) & " = " & v
+    Next
+End Sub
+
+Function FirstReadable(mat)
+    Dim i, v
+    FirstReadable = ""
+    For i = 0 To UBound(CANDIDATES)
+        v = SafeGet(mat, CANDIDATES(i))
+        If Left(v, 1) <> "<" Then FirstReadable = CANDIDATES(i) : Exit Function
+    Next
+End Function
+
+Function FindByName(mats, n, nm)
+    Dim i
+    Set FindByName = Nothing
+    For i = 0 To n - 1
+        If UCase(SafeGet(mats(i), "V_Name")) = UCase(nm) Then Set FindByName = mats(i) : Exit Function
+    Next
+End Function
+
+Function SafeGet(obj, attr)
+    On Error Resume Next
+    Dim v
+    v = obj.GetAttributeValue(attr)
+    If Err.Number <> 0 Then
+        SafeGet = "<n/a: " & Err.Description & ">"
+        Err.Clear
+    Else
+        SafeGet = CStr(v)
+    End If
+End Function
+
+Sub WriteLog(msg)
+    On Error Resume Next
+    gLog.WriteLine StampIso() & "  " & msg
+    Err.Clear
+End Sub
+
+Function StampIso()
+    Dim d : d = Now()
+    StampIso = Year(d) & "-" & Right("0" & Month(d), 2) & "-" & Right("0" & Day(d), 2) & " " & _
+               Right("0" & Hour(d), 2) & ":" & Right("0" & Minute(d), 2) & ":" & Right("0" & Second(d), 2)
+End Function
+
+Function StampNow()
+    Dim d : d = Now()
+    StampNow = Year(d) & Right("0" & Month(d), 2) & Right("0" & Day(d), 2) & "_" & _
+               Right("0" & Hour(d), 2) & Right("0" & Minute(d), 2) & Right("0" & Second(d), 2)
+End Function
+
+Function IfStr(c, a, b)
+    If c Then IfStr = a Else IfStr = b
+End Function

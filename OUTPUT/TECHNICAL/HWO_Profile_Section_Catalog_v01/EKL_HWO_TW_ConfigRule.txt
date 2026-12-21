@@ -1,0 +1,10 @@
+/* HWO TW — Welded T-bar (Built-up) */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_TW\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_TW\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_TW\Configuration = Relations\DT_HWO_TW\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

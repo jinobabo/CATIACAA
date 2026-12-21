@@ -1,0 +1,181 @@
+[2026-12-08 16:16:08.23] HWOSchemeImport v02.1 build
+[1/4] unzip
+[2/4] copy framework into workspace
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        16        16         0         0         0         0
+   Files :        30        30         0         0         0         0
+   Bytes :   286.4 k   286.4 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           3,963,378 Bytes/sec.
+   Speed :             226.786 MegaBytes/min.
+   Ended : 2026? 12? 8? ??? ?? 4:16:12
+
+* mkmk version 6.428.0.26210 64-bit (built Wed, Jul 29, 2026 at 20:00) *
+* mkmk runtime path "C:\DS\B428_R~1\win_b64" *
+* Operating system Microsoft Windows [Version 10.0.26200.9974] 64-bit *
+* mkmk targeting  Windows_NT 64-bit mode (win_b64) *
+WARNING: Cannot determine the location of the Semeru Java Development Kit v21.0.4 64-bit folder.
+* Microsoft Reference Assemblies detected (C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2).
+* Microsoft.NET Framework detected (C:\Windows\Microsoft.NET\Framework64\v4.0.30319).
+* Visual Studio Professional 2022 v17.14.37906.3 detected [expecting v17.4.33603.86] ("C:\Program Files\Microsoft Visual Studio\2022\Professional") *
+* Visual Studio Professional 2022 v17.14.37906.3 profile detected ("C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvarsall.bat") *
+* Setting Microsoft Visual C++ v17.14.37906.3 arch=amd64 Windows SDK v10.0.22621.0 environment *
+********************************************************************** 
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+********************************************************************** 
+[vcvarsall.bat] Environment initialized for: 'x64'
+* Microsoft Visual C++ Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64).
+* Microsoft Visual Build Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\amd64).
+* Microsoft.NET Framework Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\Roslyn).
+* Microsoft Windows Kit v10.0.22621.0 detected (C:\Program Files (x86)\Windows Kits\10) *
+* Microsoft Windows Kit Tools located (C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64).
+* Microsoft Windows SDK detected (C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools) *
+* Microsoft Windows SDK Tools located (C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64) *
+WARNING: Cannot determine the location of the Intel FORTRAN Compiler v2024.2.1083 folder.
+* Version DSx.Dev Visual Compiler: 1.0-1.5 *
+[3/4] mkmk -a HWOSchemeImport
+## Populating 2 workspace(s) with frameworks and modules ...
+## Concatenation of Workspaces is:
+## - Workspace[1]: Pathname= drwxrwxrwx      4096 12 08 2026 16:16 "C:\CAA_WS\HWO_R2026x"
+## - Workspace[2]: Pathname= drwxrwxrwx    262144 11 25 2026 08:51 "C:\DS\B428"
+## 2 workspace(s) populated with 515 frameworks and 3046 modules.
+
+## start step: CIbuild   at 12/08/2026-16:16:24
+# make: HWOSchemeImport HWOSchemeImport\IdentityCard\IdentityCard.xml
+## end   step: CIbuild   at 12/08/2026-16:16:24
+
+## start step: DataUpdate   at 12/08/2026-16:16:24
+# make:  HWOSchemeImport\IdentityCard\Objects\win_b64\.mkdata.mkb
+## end   step: DataUpdate   at 12/08/2026-16:16:25
+
+## start step: DataUpdate   at 12/08/2026-16:16:25
+# make:  HWOSchemeImport\HWOSchemeCAA.m\Objects\win_b64\.mkdata.mkb
+# make:  HWOSchemeImport\HWOSchemeImportRsc.m\Objects\win_b64\.mkdata.mkb
+## end   step: DataUpdate   at 12/08/2026-16:16:25
+
+## start step: fwcleanup   at 12/08/2026-16:16:25
+## end   step: fwcleanup   at 12/08/2026-16:16:25
+
+## start step: headerlist   at 12/08/2026-16:16:25
+# make:  HWOSchemeImport\various\win_b64\HList\PrivateInterfaces.hl
+# make:  HWOSchemeImport\various\win_b64\HList\ProtectedInterfaces.hl
+# make:  HWOSchemeImport\various\win_b64\HList\PublicInterfaces.hl
+## end   step: headerlist   at 12/08/2026-16:16:25
+
+## start step: headermap   at 12/08/2026-16:16:25
+# make:  HWOSchemeImport\ImportedInterfaces\win_b64\.HeaderTable.map
+## end   step: headermap   at 12/08/2026-16:16:25
+
+## start step: buildtimedata   at 12/08/2026-16:16:25
+## end   step: buildtimedata   at 12/08/2026-16:16:25
+
+## start step: fwgrammar   at 12/08/2026-16:16:25
+## end   step: fwgrammar   at 12/08/2026-16:16:25
+
+## start step: cppgrammar   at 12/08/2026-16:16:25
+# make:  tools\data\mkCAAV5Licensing.cpp.CPP
+mkCAAV5Licensing.cpp.CPP
+## end   step: cppgrammar   at 12/08/2026-16:16:25
+
+## start step: headerlist   at 12/08/2026-16:16:25
+## end   step: headerlist   at 12/08/2026-16:16:25
+
+## start step: headermap   at 12/08/2026-16:16:25
+## end   step: headermap   at 12/08/2026-16:16:25
+
+## start step: grammar1st   at 12/08/2026-16:16:25
+## end   step: grammar1st   at 12/08/2026-16:16:26
+
+## start step: typelibgrammar   at 12/08/2026-16:16:26
+## end   step: typelibgrammar   at 12/08/2026-16:16:26
+
+## start step: headerruler   at 12/08/2026-16:16:26
+## end   step: headerruler   at 12/08/2026-16:16:26
+
+## start step: compilation   at 12/08/2026-16:16:26
+# make:  HWOSchemeImport\HWOSchemeCAA.m: creates the precompiled header
+mkmksourceforpch.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchApiBridge.cpp
+HWOSchApiBridge.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchBase.cpp
+HWOSchBase.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchBuilderCAA.cpp
+HWOSchBuilderCAA.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchemeAddin.cpp
+HWOSchemeAddin.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchemeCmd.cpp
+HWOSchemeCmd.cpp
+C:\CAA_WS\HWO_R2026x\HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchemeCmd.cpp(48): error C2664: 'void CATDlgFile::SetFilterStrings(CATUnicodeString *,CATString *,int)': cannot convert argument 2 from 'CATUnicodeString [1]' to 'CATString *'
+C:\CAA_WS\HWO_R2026x\HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchemeCmd.cpp(48): note: Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+C:\DS\B428\.\Dialog\PublicInterfaces\CATDlgFile.h(490): note: see declaration of 'CATDlgFile::SetFilterStrings'
+C:\CAA_WS\HWO_R2026x\HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchemeCmd.cpp(48): note: while trying to match the argument list '(CATUnicodeString [1], CATUnicodeString [1], int)'
+# make-ERROR: HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchemeCmd.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchPlanner.cpp
+HWOSchPlanner.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchResolver.cpp
+HWOSchResolver.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSchSlotJson.cpp
+HWOSchSlotJson.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSddApiBridge.cpp
+HWOSddApiBridge.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSddNav.cpp
+HWOSddNav.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\src\HWOSfdApiBridge.cpp
+HWOSfdApiBridge.cpp
+# make:  HWOSchemeImport\HWOSchemeCAA.m\LocalGenerated\win_b64\mkCAAV5Licensing.cpp
+mkCAAV5Licensing.cpp
+## end   step: compilation   at 12/08/2026-16:16:56
+
+## start step: headerlist   at 12/08/2026-16:16:56
+## end   step: headerlist   at 12/08/2026-16:16:56
+
+## start step: headermap   at 12/08/2026-16:16:56
+## end   step: headermap   at 12/08/2026-16:16:57
+
+## start step: sourceruler   at 12/08/2026-16:16:57
+## end   step: sourceruler   at 12/08/2026-16:16:57
+
+## start step: link1st   at 12/08/2026-16:16:57
+# make: HWOSchemeImport\HWOSchemeCAA.m win_b64\code\lib\HWOSchemeCAA.lib
+# syst-ERROR: C:\CAA_WS\HWO_R2026x\.\HWOSchemeImport\HWOSchemeCAA.m\Objects\win_b64\HWOSchemeCmd.obj: No such file or directory
+# make-ERROR: win_b64\code\lib\HWOSchemeCAA.lib
+## end   step: link1st   at 12/08/2026-16:16:57
+
+## start step: link2nd   at 12/08/2026-16:16:57
+# make: HWOSchemeImport\HWOSchemeCAA.m win_b64\code\bin\HWOSchemeCAA.dll
+# syst-ERROR: C:\CAA_WS\HWO_R2026x\.\HWOSchemeImport\HWOSchemeCAA.m\Objects\win_b64\HWOSchemeCmd.obj: No such file or directory
+# syst-ERROR: C:\CAA_WS\HWO_R2026x\.\win_b64\code\lib\HWOSchemeCAA.exp: No such file or directory
+# make-ERROR: win_b64\code\bin\HWOSchemeCAA.dll
+## end   step: link2nd   at 12/08/2026-16:16:57
+
+## start step: webgrammar1st   at 12/08/2026-16:16:57
+## end   step: webgrammar1st   at 12/08/2026-16:16:57
+
+## start step: webgrammar2nd   at 12/08/2026-16:16:57
+## end   step: webgrammar2nd   at 12/08/2026-16:16:57
+
+## start step: runtimedata   at 12/08/2026-16:16:57
+# make:  HWOSchemeImport\HWOSchemeImportRsc.m\src\CNext\resources\graphic\icons\normal\I_HWOSchemeSdd.png
+# make:  HWOSchemeImport\HWOSchemeImportRsc.m\src\CNext\resources\graphic\icons\normal\I_HWOSchemeCheck.png
+# make:  HWOSchemeImport\HWOSchemeImportRsc.m\src\CNext\code\dictionary\HWOSchemeImport.dico
+# make: Treating CATNls HWOSchemeImport\HWOSchemeImportRsc.m\src\CNext\resources\msgcatalog\HWOSchemeAddin.CATNls
+# make:  HWOSchemeImport\HWOSchemeImportRsc.m\src\CNext\resources\msgcatalog\HWOSchemeHeader.CATRsc
+# make: Treating CATNls HWOSchemeImport\HWOSchemeImportRsc.m\src\CNext\resources\msgcatalog\HWOSchemeHeader.CATNls
+# make:  HWOSchemeImport\HWOSchemeImportRsc.m\src\CNext\resources\graphic\icons\normal\I_HWOSchemeSfd.png
+## end   step: runtimedata   at 12/08/2026-16:16:57
+
+## start step: moddummynls   at 12/08/2026-16:16:57
+# make: HWOSchemeImport\HWOSchemeImportRsc.m win_b64\resources\msgcatalog\HWOSchemeAddin.CATNls
+# make: HWOSchemeImport\HWOSchemeImportRsc.m win_b64\resources\msgcatalog\HWOSchemeHeader.CATNls
+## end   step: moddummynls   at 12/08/2026-16:16:57
+
+## start step: dummynls   at 12/08/2026-16:16:57
+## end   step: dummynls   at 12/08/2026-16:16:57
+[ERROR] BUILD FAILED - HWOSchemeCAA.dll not created - see compiler errors above 

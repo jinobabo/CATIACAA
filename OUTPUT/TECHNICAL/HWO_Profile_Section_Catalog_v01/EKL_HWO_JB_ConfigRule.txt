@@ -1,0 +1,10 @@
+/* HWO JB — Jumbo Bulb Bar */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_JB\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_JB\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_JB\Configuration = Relations\DT_HWO_JB\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

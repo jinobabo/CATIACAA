@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HWO SFD Import from STEP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* CAD workbench mock-up: top bar · spec tree | 3D viewport + floating command dialog | side panel · action bar · status/prompt bar */
+:root{
+  --bg:#e7ebef; --panel:#ffffff; --panel-2:#f3f5f7; --line:#cdd4db; --fg:#1d2730; --muted:#5f6b77;
+  --sel:#d6e7f6; --sel-line:#4a8fc6; --accent:#0f6db3; --hl:#ef8a00; --hl-soft:#fdf0dc;
+  --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3; --info:#2f6fb5; --info-soft:#e3edf8;
+  --vp-top:#c7d4e2; --vp-bot:#f5f7f9; --label-bg:rgba(255,255,255,.93); --label-fg:#1d2730;
+  --bar:#ffffff; --ab:#f8f9fa; --shadow:0 6px 22px rgba(20,35,50,.18);
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:12.5px;line-height:1.4}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:11px}
+
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+
+/* ---------- top bar ---------- */
+.tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--bar);border-bottom:1px solid var(--line);min-width:0}
+.badge{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.tb .ttl{display:flex;flex-direction:column;min-width:0}
+.tb .ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .ttl span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:var(--panel-2)}
+.search input{flex:1;border:none;background:none;font:inherit;color:var(--fg);outline:none;min-width:0}
+.search:focus-within{border-color:var(--sel-line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.mock{border-color:var(--hl);color:var(--hl)}
+
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.pane{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.pane.l{border-right:1px solid var(--line)}
+.pane.r{border-left:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:600;font-size:12px}
+
+/* tree */
+.tree{overflow:auto;padding:4px 0 10px;flex:1}
+.tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;cursor:default;white-space:nowrap;border:1px solid transparent;user-select:none}
+.tn:hover{background:var(--panel-2)}
+.tn.sel{background:var(--sel);border-color:var(--sel-line)}
+.tn .cv{width:14px;flex:none;text-align:center;color:var(--muted);font-size:10px;cursor:pointer}
+.tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center}
+.tn .ti svg{width:15px;height:15px}
+.tn .tl{overflow:hidden;text-overflow:ellipsis}
+.tn .tm{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);padding-left:6px}
+.tn.off .tl{color:var(--muted);text-decoration:line-through}
+.tn.hit .tm{color:var(--warn);font-weight:600}
+.tn.empty .tl{color:var(--muted);font-style:italic}
+.i-prod{color:var(--accent)} .i-deck{color:#6b7f95} .i-space{color:#3a7f98} .i-wall{color:#2c6f8f}
+.i-folder{color:#c49a3a} .i-item{color:#b07a4a} .i-rail{color:var(--hl)} .i-piece{color:#7da63a}
+
+/* viewport */
+.vpcell{position:relative;min-width:0;min-height:0}
+#vp{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--vp-top),var(--vp-bot))}
+#vp>canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line)}
+.lb.ft{background:var(--info);color:#fff;border-color:var(--info);font-weight:600}
+.lb.sp{font-size:10px;border-color:var(--info);color:var(--info)}
+.lb.pc{background:var(--hl);color:#1b1206;border-color:var(--hl);font-weight:600}
+.lb.op{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.cut{border-color:var(--warn);color:var(--warn)}
+#triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none}
+#triad canvas{width:84px;height:84px;display:block}
+.tx{position:absolute;font-family:var(--mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.hud{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:var(--muted);pointer-events:none;text-align:right}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:var(--shadow);z-index:5}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+
+/* command dialog */
+.dlg{position:absolute;left:12px;top:12px;width:340px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:4}
+.dlg[hidden]{display:none}
+.dlg .bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--panel-2);border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.dlg .bar b{font-size:12.5px;font-weight:600;flex:1}
+.dlg .bar svg{width:16px;height:16px;color:var(--hl)}
+.x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--muted)}
+.x:hover{background:var(--line);color:var(--fg)}
+.dlg .bd{overflow:auto;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+fieldset{border:1px solid var(--line);border-radius:3px;margin:0;padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+legend{font-size:11.5px;font-weight:600;padding:0 4px;color:var(--fg)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>label:first-child{min-width:92px;color:var(--muted)}
+select,input[type=number]{font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:78px;font-family:var(--mono)}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{font-size:12px;padding:3px 9px;border:none;background:var(--panel);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--fg);font-weight:600}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font-size:12px;font-weight:500;padding:4px 12px;border-radius:2px;border:1px solid var(--line);background:var(--panel);cursor:pointer;min-width:64px}
+.btn:hover{border-color:var(--sel-line)}
+.btn.sm{padding:3px 9px;font-size:11.5px;min-width:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pick[aria-pressed="true"]{border-color:var(--hl);background:var(--hl-soft)}
+.btn.danger{color:var(--warn)}
+.btn:focus-visible,.seg button:focus-visible,.ab button:focus-visible,.tabs button:focus-visible,.x:focus-visible{outline:2px solid var(--sel-line);outline-offset:1px}
+.items{display:flex;flex-direction:column;gap:3px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:11.5px}
+.item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tag{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.item.hit{border-color:var(--warn);background:var(--warn-soft)}
+.item.hit .tag{color:var(--warn);font-weight:600}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:2px;font-size:11.5px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)} .pre.bad{background:var(--warn-soft);color:var(--warn)} .pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:7px;height:7px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.dlg .ft{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-top:1px solid var(--line);background:var(--panel-2);border-radius:0 0 4px 4px;flex-wrap:wrap}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,60%{box-shadow:0 0 0 2px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* side panel */
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.tabs button{flex:1;border:none;background:none;padding:7px 6px;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--accent);background:var(--panel)}
+.tp{overflow:auto;flex:1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.tp[hidden]{display:none}
+.tp h3{margin:0;font-size:12px;font-weight:600}
+.log{font-family:var(--mono);font-size:11px;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:2px;padding:4px 6px;background:var(--panel-2)}
+.log .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600}
+.log .pass .k{color:var(--ok)} .log .fail .k{color:var(--warn)} .log .info .k{color:var(--muted)} .log .cut .k{color:var(--warn)} .log .opp .k{color:var(--ok)}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11px;background:var(--panel-2)}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono)}
+td.deck{font-weight:600;font-family:var(--mono);vertical-align:top;border-right:1px solid var(--line)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+tr.act td{background:var(--hl-soft)}
+.req{display:flex;flex-direction:column;gap:6px}
+.req div{border:1px solid var(--line);border-radius:3px;padding:7px 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.req b{font-size:12px;font-weight:600}
+.req .hint{grid-column:1}
+.g{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:2px;grid-row:1/3;grid-column:2}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--hl-soft);color:var(--hl)} .g.ootb{background:var(--ok-soft);color:var(--ok)}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
+
+/* ---------- action bar ---------- */
+.ab{display:flex;flex-direction:column;align-items:center;background:var(--ab);border-top:1px solid var(--line);padding:4px 8px 0;min-width:0}
+.ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ab .grp{display:none;gap:2px}
+.ab .grp.on{display:flex}
+.ab .sep{width:1px;background:var(--line);margin:4px 4px}
+.ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--fg);flex:none}
+.ab .ib:hover{background:var(--panel);border-color:var(--line)}
+.ab .ib[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line)}
+.ab .ib svg{width:26px;height:26px}
+.ab .ib span{white-space:nowrap}
+.ab .secs{display:flex;gap:0;border-top:1px solid var(--line);margin-top:1px}
+.ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px}
+.ab .secs button[aria-selected="true"]{color:var(--accent);font-weight:600;border-top-color:var(--accent)}
+.c-hl{color:var(--hl)} .c-ac{color:var(--accent)} .c-wr{color:var(--warn)} .c-ok{color:var(--ok)}
+
+/* ---------- status / prompt bar ---------- */
+.sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--panel-2);border-top:1px solid var(--line);font-size:11.5px;min-width:0}
+.sb #prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb #prompt::before{content:"▸ ";color:var(--accent)}
+.sb .mode{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.sb .mode.on{border-color:var(--hl);color:var(--hl)}
+.sb .r{color:var(--muted);white-space:nowrap;font-family:var(--mono);font-size:10.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){.main{grid-template-columns:220px minmax(0,1fr) 320px}.chips .chip:not(.mock){display:none}}
+@media (max-width:980px){
+  .app{height:auto;min-height:100vh}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .vpcell{order:-1;display:flex;flex-direction:column;gap:8px}
+  #vp{position:relative;inset:auto;height:62vh;min-height:340px}
+  .dlg{position:static;width:auto;max-height:none;margin:0 12px 4px}
+  .pane.l{border-right:none;border-top:1px solid var(--line);max-height:340px}
+  .pane.r{border-left:none;border-top:1px solid var(--line)}
+  .search{display:none}
+  .sb .r.hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- SFD Import demo additions ---- */
+.dlg{width:360px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:3px 8px;font-size:11.5px}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv span:nth-child(even){font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:2px;padding:3px 6px;background:var(--panel-2);font-family:var(--mono);font-size:11px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.steps{display:flex;flex-direction:column;gap:2px}
+.stp{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:11.5px;padding:2px 4px;border-radius:2px}
+.stp .s{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}
+.stp.run{background:var(--hl-soft)} .stp.run .s{border-color:var(--hl);background:var(--hl)}
+.stp.ok .s{border-color:var(--ok);background:var(--ok)}
+.stp .t{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.prog{height:4px;background:var(--panel-2);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;font-size:11.5px}
+.chk .v{font-family:var(--mono);font-size:11px}
+.okb{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:2px;background:var(--ok-soft);color:var(--ok);font-weight:600}
+.pend{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:2px;background:var(--panel-2);color:var(--muted)}
+.g.c{background:var(--ok-soft);color:var(--ok)} .g.d{background:var(--info-soft);color:var(--info)} .g.e{background:var(--hl-soft);color:var(--hl)}
+.i-part{color:#6b7f95} .i-set{color:#c49a3a} .i-geo{color:#7d8a96} .i-panel{color:#3a7f98} .i-plate{color:#2c6f8f} .i-stf{color:var(--hl)} .i-parm{color:#8a6bb0}
+.tn.new .tl{font-weight:600}
+.tn.new .tm{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="tb">
+  <div class="badge"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 7v3M21 7v3"/><path d="M7 7v10M12 7v10M17 7v10" opacity=".85"/></svg></div>
+  <div class="ttl"><b>SFD Import from STEP · Structure Functional Design</b><span>HWO_DK14550_SFD A.1 · CARLING_LGSP-3</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Tree 검색 (예: Trace, FB100x10)" aria-label="Tree 검색"></label>
+  <div class="chips">
+    <span class="chip">Source <b>CARLING_LGSP-3.stp</b></span>
+    <span class="chip">CAA <b>HWOSfdImport v02</b></span>
+    <span class="chip">Release <b>R2026x</b></span>
+    <span class="chip mock">Demo mock-up · 기대 결과</span>
+  </div>
+</header>
+
+<div class="main">
+  <aside class="pane l" aria-label="Spec Tree">
+    <div class="ph">Tree<span class="hint" id="treeCnt"></span></div>
+    <div class="tree" id="tree" role="tree"></div>
+  </aside>
+
+  <div class="vpcell">
+    <div id="vp">
+      <div id="labels"></div>
+      <div id="triad"></div>
+      <div class="hud">드래그 회전 · 휠 확대 · 우클릭 이동<br>Stiffener · Panel 클릭 선택</div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+
+    <section class="dlg" id="dlg" aria-label="Import SFD from STEP params">
+      <div class="bar" id="dlgBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 15h8M12 11v8" /></svg>
+        <b>Import SFD from STEP params</b>
+        <button class="x" id="dlgX" aria-label="닫기">✕</button>
+      </div>
+      <div class="bd">
+        <fieldset>
+          <legend>입력</legend>
+          <div class="row"><label>Parameter CSV</label><span class="file">params/CARLING_LGSP-3_SFD_Params.csv</span></div>
+          <div class="row"><label>Grid CSV</label><span class="file" style="color:var(--muted)">— (없음, 절대 좌표 사용)</span></div>
+          <div class="row"><label>대상 System</label><span class="file">HWO_DK14550_SFD (UI-active 3D Part)</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>Import 옵션</legend>
+          <div class="row"><label>Support 면</label><div class="seg" id="sideSeg"><button data-v="max" aria-pressed="true">max (상단 Z)</button><button data-v="min" aria-pressed="false">min (하단 Z)</button></div></div>
+          <label class="row"><input type="checkbox" id="optSup" checked> Support Panel 없으면 임시 Panel 생성 (t10)</label>
+          <div class="row"><label for="mat">기본 재질</label><select id="mat"><option>Steel AH32</option><option>Steel A42</option><option>Steel AH36</option></select><span class="hint">STEP에 없음 (A4)</span></div>
+          <div class="row"><label for="anc">Anchor</label><select id="anc"><option>catStrWebCenter</option><option>catStrWebSideLeft</option><option>catStrWebSideRight</option></select></div>
+        </fieldset>
+        <fieldset>
+          <legend>생성 계획 (Dry-run 3건)</legend>
+          <div class="tblw"><table><thead><tr><th>Member</th><th>Section</th><th>Y From→To</th><th>Web</th></tr></thead><tbody id="planT"></tbody></table></div>
+        </fieldset>
+        <fieldset>
+          <legend>실행 단계</legend>
+          <div class="prog"><i id="progI"></i></div>
+          <div class="steps" id="steps"></div>
+        </fieldset>
+        <div id="pre" class="pre info"><span class="dot"></span><span id="preT">Apply를 누르면 CSV를 읽어 SFD 객체를 생성합니다</span></div>
+      </div>
+      <div class="ft">
+        <button class="btn sm" id="bReset">초기 상태</button>
+        <div class="btns">
+          <button class="btn primary" id="bOK">OK</button>
+          <button class="btn" id="bCancel">Cancel</button>
+          <button class="btn" id="bApply">Apply</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pane r" aria-label="결과 패널">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="log" aria-selected="true">실행 Log</button>
+      <button role="tab" data-t="rep" aria-selected="false">Import Report</button>
+      <button role="tab" data-t="chk" aria-selected="false">검증</button>
+      <button role="tab" data-t="map" aria-selected="false">CAA 매핑</button>
+    </div>
+    <div class="tp" id="tp-log" role="tabpanel">
+      <h3 id="propH">선택 객체</h3>
+      <div class="kv" id="props"><span>—</span><span>Tree 또는 3D에서 선택하세요</span></div>
+      <h3>CAA 호출 Log</h3>
+      <div class="log" id="log" style="max-height:none"></div>
+    </div>
+    <div class="tp" id="tp-rep" role="tabpanel" hidden>
+      <div class="row" style="justify-content:space-between"><h3>CARLING_LGSP-3_SFD_Params_import_report.csv</h3><button class="btn sm" id="bCopy">Excel용 복사</button></div>
+      <div class="tblw"><table><thead><tr><th>Member</th><th>SFD 객체</th><th>Section</th><th>Length</th><th>Support</th><th>Status</th></tr></thead><tbody id="repT"></tbody></table></div>
+      <p class="note">Report는 CSV 1행 = Member 1개입니다. 실제 파일에는 Trace 시작·끝 좌표, Web 방향, 재질, 메시지 열이 더 있습니다.</p>
+    </div>
+    <div class="tp" id="tp-chk" role="tabpanel" hidden>
+      <h3>README §6 검증 기준</h3>
+      <div class="chk" id="chk"></div>
+      <p class="note">중량은 밀도 7.85e-6 kg/mm³ 가정: 908 × 100 × 10 mm³ × 3개 × 7.85e-6 = 21.38 kg. Bounding Box는 GetBoundingBoxMm() helper 값입니다.</p>
+    </div>
+    <div class="tp" id="tp-map" role="tabpanel" hidden>
+      <h3>이번 실행에 쓰인 CAA API (v02)</h3>
+      <div class="req" id="mapL"></div>
+      <p class="note">C = 매뉴얼에서 시그니처와 사용 예 확인 · D = 여러 페이지를 조합해 도출 · E = 첫 실행 때 확인할 추정 항목. 이 화면은 E 항목이 모두 예상대로 동작했다고 가정한 결과입니다.</p>
+      <p class="note">화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품 화면이나 아이콘이 아닙니다.</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="ab" aria-label="Action Bar">
+  <div class="icons">
+    <div class="grp" data-g="std">
+      <button class="ib" id="abFitS" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+      <button class="ib" id="abUndo" title="Import 전체 되돌리기 (EndTransaction rollback)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="c-ac"/></svg><span>Undo</span></button>
+    </div>
+    <div class="grp on" data-g="sfd">
+      <button class="ib" id="abImp" aria-pressed="true" title="Import SFD from STEP params"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 15h8M12 11v8" class="c-hl"/></svg><span>SFD Import</span></button>
+      <button class="ib" id="abRun" title="다시 실행"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M20 4v5h-5" class="c-ac"/></svg><span>다시 실행</span></button>
+      <div class="sep"></div>
+      <button class="ib" id="abStep" aria-pressed="false" title="STEP 원본 형상 비교 (Wireframe)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 2"><rect x="4" y="6" width="16" height="12" rx="1" class="c-ok"/></svg><span>STEP 비교</span></button>
+      <button class="ib" id="abRef" aria-pressed="true" title="Reference 형상 표시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 16l6-8h12l-6 8z"/><path d="M6 20L18 4" class="c-hl"/></svg><span>Ref 형상</span></button>
+      <button class="ib" id="abPanel" aria-pressed="true" title="Support Panel 표시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h18v3H3z" class="c-ac"/><path d="M7 12v6M12 12v6M17 12v6"/></svg><span>Panel</span></button>
+    </div>
+    <div class="grp" data-g="view">
+      <button class="ib" id="abIso" title="Isometric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="c-ac"/></svg><span>Iso</span></button>
+      <button class="ib" id="abSide" title="Side (X 방향에서, Y-Z 단면)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="14" rx="1"/><path d="M23 11h-6M20 8l-3 3 3 3" class="c-ac"/></svg><span>Side</span></button>
+      <button class="ib" id="abSec" title="Section (Y 방향에서, FB 단면)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v3H4z"/><path d="M11 9h2v10h-2z" class="c-hl"/></svg><span>단면</span></button>
+      <button class="ib" id="abBot" title="Bottom (아래에서)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="12" rx="1"/><path d="M12 22v-6M9 19l3-3 3 3" class="c-ac"/></svg><span>Bottom</span></button>
+      <button class="ib" id="abFit" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+    </div>
+    <div class="grp" data-g="rep">
+      <button class="ib" id="abRep" title="Import Report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11M15 9v11" class="c-ac"/></svg><span>Report</span></button>
+      <button class="ib" id="abChk" title="검증 결과"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h10"/><path d="M16 12l2 2 4-4" class="c-ok"/></svg><span>검증</span></button>
+      <button class="ib" id="abMap" title="CAA 매핑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6" class="c-ac"/><path d="M14 4l-4 16"/></svg><span>CAA 매핑</span></button>
+    </div>
+  </div>
+  <div class="secs" role="tablist" aria-label="Action Bar Section">
+    <button role="tab" data-s="std" aria-selected="false">Standard</button>
+    <button role="tab" data-s="sfd" aria-selected="true">SFD Import</button>
+    <button role="tab" data-s="view" aria-selected="false">View</button>
+    <button role="tab" data-s="rep" aria-selected="false">Report</button>
+  </div>
+</nav>
+
+<footer class="sb">
+  <span id="prompt">HWO SFD Import · Apply를 누르세요</span>
+  <span class="mode" id="mode">대기</span>
+  <span class="r hide-m" id="hudSel"></span>
+  <span class="r">Unit mm</span>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const S = 0.001;
+const $ = id => document.getElementById(id);
+const f1 = n => (Math.round(n*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Input (CARLING_LGSP-3_SFD_Params.csv, README §2) ---------- */
+const SRC = 'CARLING_LGSP-3.stp';
+const MEMBERS = [
+  {id:'CARLING_LGSP-3_001', sec:'FB100x10', p1:[26120,7360,14550], p2:[26120,8268,14550]},
+  {id:'CARLING_LGSP-3_002', sec:'FB100x10', p1:[26120,8280,14550], p2:[26120,9188,14550]},
+  {id:'CARLING_LGSP-3_003', sec:'FB100x10', p1:[26120,9200,14550], p2:[26120,10108,14550]}
+];
+const H = 100, T = 10, RHO = 7.85e-6, SUPZ = 14550, PT = 10;
+const LIM = {x0:25720, x1:26520, y0:7310, y1:10158};          // 임시 Panel 범위 (데모 가정: Trace BBox + margin)
+const O = [26120, 8734, 14500];                                // view origin (ship mm)
+const W = (x,y,z) => new THREE.Vector3((x-O[0])*S, (z-O[2])*S, -(y-O[1])*S);  // ship → three
+const len = m => Math.hypot(m.p2[0]-m.p1[0], m.p2[1]-m.p1[1], m.p2[2]-m.p1[2]);
+
+/* ---------- state ---------- */
+const st = { done:0, running:false, built:{}, selKey:'', showStep:false, showRef:true, showPanel:true, side:'max',
+  open:new Set(['prod','part','ref','panels','panel','stfset','plates']) };
+
+/* ---------- Scene ---------- */
+const vp = $('vp'), labelsEl = $('labels');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2)); vp.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, .85));
+const dl = new THREE.DirectionalLight(0xffffff, .75); dl.position.set(-3,5,4); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff, .35); dl2.position.set(3,-4,-2); scene.add(dl2);
+const refRoot = new THREE.Group(), panelRoot = new THREE.Group(), stfRoot = new THREE.Group(), stepRoot = new THREE.Group();
+scene.add(refRoot, panelRoot, stfRoot, stepRoot);
+const grid = new THREE.GridHelper(4, 40, 0x5d6975, 0x8a96a2); grid.position.y = -0.25; grid.material.transparent = true; grid.material.opacity = .22; scene.add(grid);
+
+/* triad : ship X (red), Y (green), Z (blue, up) */
+const triEl = $('triad');
+const tri = new THREE.WebGLRenderer({antialias:true, alpha:true}); tri.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tri.setSize(84,84); triEl.appendChild(tri.domElement);
+const triScene = new THREE.Scene(), triCam = new THREE.PerspectiveCamera(40,1,.1,10);
+const AX = [{v:new THREE.Vector3(1,0,0), c:0xd23c3c, t:'X', css:'#d23c3c'},{v:new THREE.Vector3(0,0,-1), c:0x2f9a4a, t:'Y', css:'#2f9a4a'},{v:new THREE.Vector3(0,1,0), c:0x2f6fd0, t:'Z', css:'#2f6fd0'}];
+AX.forEach(a=>{ triScene.add(new THREE.ArrowHelper(a.v, new THREE.Vector3(), 1, a.c, .3, .16)); const el=document.createElement('span'); el.className='tx'; el.textContent=a.t; el.style.color=a.css; triEl.appendChild(el); a.el=el; });
+
+let labels = [];
+function addLabel(text, pos, cls, group){ const el=document.createElement('div'); el.className='lb '+(cls||''); el.textContent=text; labelsEl.appendChild(el); labels.push({el,pos,group}); }
+function clearLabels(){ labels.forEach(L=>L.el.remove()); labels=[]; }
+const v3 = new THREE.Vector3();
+function placeLabels(){ const w=vp.clientWidth, h=vp.clientHeight; labels.forEach(L=>{
+  const vis = (L.group==='ref'?st.showRef:true) && (L.group==='panel'?st.showPanel:true);
+  v3.copy(L.pos).project(camera); if(!vis||v3.z>1||v3.z<-1){L.el.style.display='none';return;} L.el.style.display=''; L.el.style.left=((v3.x+1)/2*w)+'px'; L.el.style.top=((1-v3.y)/2*h)+'px'; }); }
+
+const meshByKey = {};
+const MAT = {
+  stf: ()=> new THREE.MeshStandardMaterial({color:0xe08a1e, roughness:.5, metalness:.15}),
+  panel: ()=> new THREE.MeshStandardMaterial({color:0x5f8fb0, roughness:.7, transparent:true, opacity:.55, side:THREE.DoubleSide, depthWrite:false}),
+};
+function box(x0,x1,y0,y1,z0,z1,mat){
+  const a = W(x0,y0,z0), b = W(x1,y1,z1);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(b.x-a.x), Math.abs(b.y-a.y), Math.abs(b.z-a.z)), mat);
+  m.position.set((a.x+b.x)/2, (a.y+b.y)/2, (a.z+b.z)/2); return m;
+}
+function planeOutline(pts, color, dashed){
+  const g = new THREE.BufferGeometry().setFromPoints(pts.concat([pts[0]]));
+  const mat = dashed ? new THREE.LineDashedMaterial({color, dashSize:.03, gapSize:.02}) : new THREE.LineBasicMaterial({color});
+  const l = new THREE.Line(g, mat); if(dashed) l.computeLineDistances(); return l;
+}
+
+/* builders (one per created object) */
+const B = {
+  supPlane(){ const m=320; const z=SUPZ, p=[W(LIM.x0-m,LIM.y0-m,z),W(LIM.x1+m,LIM.y0-m,z),W(LIM.x1+m,LIM.y1+m,z),W(LIM.x0-m,LIM.y1+m,z)];
+    const g = new THREE.Group(); g.add(planeOutline(p, 0xc8862a, true));
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(p[1].x-p[0].x, p[0].z-p[3].z), new THREE.MeshBasicMaterial({color:0xf0b45a, transparent:true, opacity:.10, side:THREE.DoubleSide, depthWrite:false}));
+    q.rotation.x = -Math.PI/2; q.position.set((p[0].x+p[1].x)/2, p[0].y, (p[0].z+p[3].z)/2); g.add(q);
+    refRoot.add(g); addLabel('HWO_SUPPORT_Z=14550.0', W(LIM.x1+m, LIM.y1+m, z), '', 'ref'); return g; },
+  limits(){ const g=new THREE.Group(), zA=SUPZ-180, zB=SUPZ+120;
+    [[LIM.x0,'x'],[LIM.x1,'x'],[LIM.y0,'y'],[LIM.y1,'y']].forEach(([v,ax])=>{
+      const p = ax==='x' ? [W(v,LIM.y0-120,zA),W(v,LIM.y1+120,zA),W(v,LIM.y1+120,zB),W(v,LIM.y0-120,zB)]
+                         : [W(LIM.x0-120,v,zA),W(LIM.x1+120,v,zA),W(LIM.x1+120,v,zB),W(LIM.x0-120,v,zB)];
+      g.add(planeOutline(p, 0x9aa6b2, true)); });
+    refRoot.add(g); return g; },
+  panel(){ const g = new THREE.Group();
+    const m = box(LIM.x0,LIM.x1,LIM.y0,LIM.y1,SUPZ,SUPZ+PT, MAT.panel()); m.userData.key='panel'; g.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({color:0x2c6f8f})); e.position.copy(m.position); g.add(e);
+    panelRoot.add(g); meshByKey.panel = m; addLabel('Panel t10 · Plate.1', W(LIM.x0, LIM.y0, SUPZ+PT), 'sp', 'panel'); return g; },
+  trace(i){ const M=MEMBERS[i]; const g=new THREE.Group();
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([W(...M.p1),W(...M.p2)]), new THREE.LineBasicMaterial({color:0xd0021b}));
+    g.add(l); [M.p1,M.p2].forEach(p=>{ const s=new THREE.Mesh(new THREE.SphereGeometry(.009,10,8), new THREE.MeshBasicMaterial({color:0xd0021b})); s.position.copy(W(...p)); g.add(s); });
+    refRoot.add(g); return g; },
+  stf(i){ const M=MEMBERS[i];
+    // FB100x10 · anchor catStrWebCenter on trace · web toward -Z (StrGlobalOrientation_Zm)
+    const zTop = st.side==='max' ? M.p1[2] : M.p1[2]+H, zBot = zTop - H;
+    const m = box(M.p1[0]-T/2, M.p1[0]+T/2, M.p1[1], M.p2[1], zBot, zTop, MAT.stf()); m.userData.key='stf'+i; stfRoot.add(m); meshByKey['stf'+i]=m;
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({color:0x7a4400})); e.position.copy(m.position); stfRoot.add(e);
+    addLabel(M.id.slice(-3)+' · FB100x10', W(M.p1[0], (M.p1[1]+M.p2[1])/2, zBot-20), 'pc', 'stf'); return m; },
+  step(){ MEMBERS.forEach(M=>{ const m = box(M.p1[0]-T/2, M.p1[0]+T/2, M.p1[1], M.p2[1], M.p1[2]-H, M.p1[2], new THREE.MeshBasicMaterial({visible:false}));
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineDashedMaterial({color:0x1f8a5b, dashSize:.012, gapSize:.008}));
+      e.position.copy(m.position); e.scale.set(1.25,1.02,1.002); e.computeLineDistances(); stepRoot.add(e); }); }
+};
+B.step(); stepRoot.visible = false;
+
+function view(k){
+  controls.target.set(0, 0, 0);
+  if(k==='side') camera.position.set(3.2, 0.05, 0.001);
+  else if(k==='sec') camera.position.set(0.001, 0.0, 3.0);
+  else if(k==='bot') camera.position.set(0.001, -3.4, 0.002);
+  else camera.position.set(1.85, 1.05, 2.15);
+  controls.update();
+}
+view('iso');
+
+/* ---------- run sequence (Bridge calls, success path) ---------- */
+const STEPS = [];
+function defSteps(){
+  STEPS.length = 0;
+  const side = st.side, mat = $('mat').value, anc = $('anc').value;
+  STEPS.push({k:'begin', t:'BeginTransaction', log:[['CORE','CSV 3행 읽기 · Validator 통과 (Section FB100x10, Trace 길이 908.0 × 3)','pass'],['CAA','HWOSfdApiBridge::BeginTransaction()','info']]});
+  STEPS.push({k:'root', t:'GetActiveSfdRoot', log:[['CAA','CATFrmEditor::GetUIActiveObject → CATIMmiUsePrtPart OK','pass'],['CAA','CATISfdUsePart::IsSFDSystem → SfdDisciplineAlreadyStructure','pass'],['CAA','CATIMmiUseSetFactory::CreateGeometricalSet("HWO_SFD_Import_Ref")','pass']], build:()=>{ st.built.ref=1; }});
+  STEPS.push({k:'find', t:'FindPanelOnPlane Z=14550', log:[['CAA','CATISfdUsePart::GetPanels → 0 Panel on Z=14550 (tol 0.5)','info'],['RULE','S_FALSE → createMissingSupport = ON → 임시 Support Panel 생성 (A3)','info']]});
+  STEPS.push({k:'plane', t:'CreateRefPlane ×5', log:[['CAA','CATIGSMUseFactory::CreatePlane(0,0,1,14.55 m) → HWO_SUPPORT_Z=14550.0','pass'],['CAA',`Limit Plane 4개 (X ${fmt(LIM.x0)}/${fmt(LIM.x1)}, Y ${fmt(LIM.y0)}/${fmt(LIM.y1)}) · InsertInProceduralView`,'pass']], build:()=>{ st.built.sup=B.supPlane(); st.built.lim=B.limits(); }});
+  STEPS.push({k:'panel', t:'CreatePanel + Plate', log:[['CAA','CATISfdUseFunctionFactory::CreatePanel · Category SldPanel','pass'],['CAA','SetSupport · Thickness 10mm · OffsetMode catStrPlateOffset · Limit ×4 SetOrientation','pass'],['CAA','CATISfdUsePlatesMngt::Run() → Plate.1','pass']], build:()=>{ st.built.panel=B.panel(); }});
+  MEMBERS.forEach((M,i)=> STEPS.push({k:'m'+i, t:'Stiffener '+M.id.slice(-3), log:[
+    ['CAA',`CreateRefLine (${M.p1.join(',')})→(${M.p2.join(',')}) · ${M.id}_Trace`,'pass'],
+    ['CAA',`AddStiffener · SetType(catStrProfileCrv) · SetReference(Panel DMS) · SetCurve(Trace)`,'pass'],
+    ['CAA',`SetSectionName("FB100x10") · Anchor ${anc} · Web StrGlobalOrientation_Zm · ${mat}`,'pass'],
+    ['CAA',`SetTraceAttributes HWO_SourceName=${M.id} · Update → S_OK`,'pass']],
+    build:()=>{ st.built['tr'+i]=B.trace(i); st.built['stf'+i]=B.stf(i); }}));
+  STEPS.push({k:'verify', t:'검증 (BBox · 길이 · 중량)', log:[['CHK','Stiffener 3 · 길이 908.0 · BBox X 26115–26125 / Z 14450–14550 · 21.38 kg','pass']], build:()=>{ st.built.verify=1; }});
+  STEPS.push({k:'end', t:'EndTransaction (commit)', log:[['CAA','HWOSfdApiBridge::EndTransaction(commit=1)','pass'],['OUT','params/CARLING_LGSP-3_SFD_Params_import_report.csv 저장','pass']], build:()=>{ st.built.end=1; }});
+  if(side==='min') STEPS[STEPS.length-2].log[0] = ['CHK','Support 면 min → Z 14550–14650 생성 · STEP 원본(14450–14550)과 불일치','fail'];
+}
+
+function renderSteps(){
+  $('steps').innerHTML = STEPS.map((s,i)=>`<div class="stp ${i<st.done?'ok':(st.running&&i===st.done?'run':'')}"><span class="s"></span><span>${esc(s.t)}</span><span class="t">${i<st.done?'S_OK':''}</span></div>`).join('');
+  $('progI').style.width = (STEPS.length? st.done/STEPS.length*100:0)+'%';
+}
+function logLine(k,m,c){ const d=document.createElement('div'); d.className='l '+(c||'info'); d.innerHTML=`<span class="k">${esc(k)}</span><span>${esc(m)}</span>`; $('log').appendChild(d); $('log').scrollTop = 1e6; }
+
+function clearModel(){
+  [refRoot,panelRoot,stfRoot].forEach(g=>{ while(g.children.length) g.remove(g.children[0]); });
+  Object.keys(meshByKey).forEach(k=>delete meshByKey[k]);
+  clearLabels(); st.built = {}; st.done = 0; st.selKey=''; $('log').innerHTML='';
+}
+let timer = null;
+function run(closeAfter){
+  if(st.running) return;
+  clearModel(); defSteps(); st.running = true; renderSteps(); renderTree(); renderRep(); renderChk(); showProps();
+  setMode('Import 실행', true); setPrompt('HWO SFD Import 실행 중 · CSV → SFD 객체 생성');
+  $('pre').className='pre info'; $('preT').textContent='실행 중…';
+  const stepOnce = ()=>{
+    const s = STEPS[st.done]; s.log.forEach(l=>logLine(...l)); if(s.build) s.build();
+    st.done++; renderSteps(); renderTree(); renderRep(); renderChk();
+    if(st.done < STEPS.length){ timer = setTimeout(stepOnce, 520); return; }
+    st.running = false; setMode('완료', false);
+    const ok = st.side==='max';
+    $('pre').className = 'pre '+(ok?'ok':'bad');
+    $('preT').textContent = ok ? 'Import 완료 · Panel 1 · Plate 1 · Stiffener 3 생성, 검증 6/6 통과' : 'Import 완료 · Support 면 min은 STEP 원본과 Z가 어긋납니다 (A1 확인 필요)';
+    toast(ok?'Import 완료 · Stiffener 3개 생성':'Support 면 확인 필요', ok?'ok':'bad');
+    setPrompt(ok?'Import 완료 · Stiffener를 선택해 속성을 확인하세요':'Support 면을 max로 바꿔 다시 실행하세요');
+    selectKey('stf0');
+    if(closeAfter) openDlg(false);
+  };
+  timer = setTimeout(stepOnce, 300);
+}
+function reset(){ clearTimeout(timer); st.running=false; clearModel(); defSteps(); renderSteps(); renderTree(); renderRep(); renderChk(); showProps();
+  $('pre').className='pre info'; $('preT').textContent='Apply를 누르면 CSV를 읽어 SFD 객체를 생성합니다'; setMode('대기', false); setPrompt('HWO SFD Import · Apply를 누르세요'); }
+
+/* ---------- Tree ---------- */
+const IC = {
+  prod:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 6h12"/></svg>',
+  part:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/></svg>',
+  set:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 4h4l1 1.5h7V13H2z"/></svg>',
+  geo:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 11l3-6h9l-3 6z"/></svg>',
+  line:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13L13 3"/><circle cx="3" cy="13" r="1.3"/><circle cx="13" cy="3" r="1.3"/></svg>',
+  panel:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 6h12v3H2z"/></svg>',
+  plate:'<svg viewBox="0 0 16 16" fill="currentColor" opacity=".8"><rect x="2" y="6" width="12" height="3"/></svg>',
+  stf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12"/><path d="M7 4h2v9H7z" fill="currentColor"/></svg>',
+  parm:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 3h8M4 8h8M4 13h5"/></svg>'
+};
+function treeModel(){
+  const b = st.built, kids = [];
+  if(b.ref){
+    const rk = [];
+    if(b.sup) rk.push({key:'sup', label:'HWO_SUPPORT_Z=14550.0', icon:'geo', meta:'Plane', cls:'new'});
+    if(b.lim) ['X-','X+','Y-','Y+'].forEach(s=>rk.push({key:'lim'+s, label:'HWO_LIMIT_'+s, icon:'geo', meta:'Plane', cls:'new'}));
+    MEMBERS.forEach((M,i)=>{ if(b['tr'+i]) rk.push({key:'tr'+i, label:M.id+'_Trace', icon:'line', meta:'Line', cls:'new'}); });
+    kids.push({key:'ref', label:'HWO_SFD_Import_Ref', icon:'set', meta:'Geometrical Set', kids:rk});
+  }
+  const pk = [];
+  if(b.panel){
+    const sk = MEMBERS.map((M,i)=> b['stf'+i] ? {key:'stf'+i, label:M.id, icon:'stf', meta:'FB100x10', cls:'new', kids:[
+      {key:'pa'+i, label:'HWO_SourceName = '+M.id, icon:'parm'}, {key:'pf'+i, label:'HWO_SourceFile = '+SRC, icon:'parm'}]} : null).filter(Boolean);
+    pk.push({key:'panel', label:'HWO_SUPPORT_Z=14550.0', icon:'panel', meta:'Panel t10', cls:'new', kids:[
+      {key:'plates', label:'Plates', icon:'set', kids:[{key:'plate', label:'Plate.1', icon:'plate', meta:'t10', cls:'new'}]},
+      {key:'stfset', label:'StiffenerSet', icon:'set', meta:sk.length?sk.length+'':'', kids:sk}]});
+  }
+  kids.push({key:'panels', label:'Panels', icon:'set', meta:pk.length?'1':'0', kids:pk, cls:pk.length?'':'empty'});
+  kids.push({key:'members', label:'Members', icon:'set', meta:'0', cls:'empty'});
+  return [{key:'prod', label:'HWO_PILOT_DK14550', icon:'prod', meta:'Physical Product', kids:[
+    {key:'part', label:'HWO_DK14550_SFD', icon:'part', meta:'Structure System', kids}]}];
+}
+function renderTree(){
+  const q = $('q').value.trim().toLowerCase(); let html='', n=0;
+  const match = node => !q || node.label.toLowerCase().includes(q) || (node.meta||'').toLowerCase().includes(q) || (node.kids||[]).some(match);
+  const walk = (node, depth) => {
+    if(!match(node)) return;
+    const has = !!(node.kids && node.kids.length), open = q ? true : st.open.has(node.key); n++;
+    html += `<div class="tn ${node.key===st.selKey?'sel':''} ${node.cls||''}" role="treeitem" data-k="${esc(node.key)}" data-h="${has?1:0}" ${has?`aria-expanded="${open}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(open?'▾':'▸'):''}</span><span class="ti i-${node.icon}">${IC[node.icon]||''}</span><span class="tl" title="${esc(node.label)}">${esc(node.label)}</span>${node.meta?`<span class="tm">${esc(node.meta)}</span>`:''}</div>`;
+    if(has && open) node.kids.forEach(k=>walk(k, depth+1));
+  };
+  treeModel().forEach(r=>walk(r,0));
+  $('tree').innerHTML = html || '<div class="tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+  $('treeCnt').textContent = q ? `${n}개 일치` : '';
+}
+$('q').addEventListener('input', renderTree);
+$('tree').addEventListener('click', e=>{
+  const nd = e.target.closest('.tn'); if(!nd || !nd.dataset.k) return; const k = nd.dataset.k;
+  if(e.target.closest('[data-cv]') && nd.dataset.h==='1'){ st.open.has(k)?st.open.delete(k):st.open.add(k); renderTree(); return; }
+  selectKey(k);
+});
+
+/* ---------- selection / properties ---------- */
+function stfProps(i){ const M=MEMBERS[i], L=len(M), zTop = st.side==='max'?M.p1[2]:M.p1[2]+H;
+  return [['Name',M.id],['Type','SFD Stiffener (on curve)'],['Section','FB100x10'],['Anchor',$('anc').value],['Web 방향','StrGlobalOrientation_Zm (−Z)'],
+    ['Angle mode','catStrNormalToPlate'],['Support','HWO_SUPPORT_Z=14550.0 (DMS)'],['Trace',`${M.id}_Trace`],['Length',f1(L)+' mm'],
+    ['BBox X',`${f1(M.p1[0]-T/2)} – ${f1(M.p1[0]+T/2)}`],['BBox Y',`${f1(M.p1[1])} – ${f1(M.p2[1])}`],['BBox Z',`${f1(zTop-H)} – ${f1(zTop)}`],
+    ['Material',$('mat').value],['Weight',(L*H*T*RHO).toFixed(2)+' kg'],['HWO_SourceName',M.id],['HWO_SourceFile',SRC]]; }
+function showProps(){
+  const k = st.selKey; let rows = null, h='선택 객체';
+  if(/^stf\d$/.test(k) && st.built[k]) { rows = stfProps(+k[3]); h = MEMBERS[+k[3]].id; }
+  else if(k==='panel' && st.built.panel) { rows = [['Name','HWO_SUPPORT_Z=14550.0'],['Type','SFD Panel (임시 Support, A3)'],['Category','SldPanel'],['Support','Plane Z=14550.0'],['Thickness','10 mm'],['Offset mode','catStrPlateOffset · 0 mm'],['Throw','StrUnknownOrientation (molded)'],['Limits','HWO_LIMIT_X-/X+/Y-/Y+'],['Plates','Plate.1'],['Material',$('mat').value],['주의','실제 갑판 Panel로 교체 필요']]; h='HWO_SUPPORT_Z=14550.0 (Panel)'; }
+  else if(k==='plate' && st.built.panel) { rows = [['Name','Plate.1'],['Type','SFD Plate'],['Size',`${fmt(LIM.x1-LIM.x0)} × ${fmt(LIM.y1-LIM.y0)} × 10`],['Cutting elements','없음']]; h='Plate.1'; }
+  else if(/^tr\d$/.test(k) && st.built[k]) { const M=MEMBERS[+k[2]]; rows = [['Name',M.id+'_Trace'],['Type','GSD Line Pt-Pt (CATIGSMUseLinePtPt)'],['Start',M.p1.join(', ')],['End',M.p2.join(', ')],['Length',f1(len(M))+' mm'],['Parent','HWO_SFD_Import_Ref']]; h=M.id+'_Trace'; }
+  else if(k==='sup' && st.built.sup) { rows = [['Name','HWO_SUPPORT_Z=14550.0'],['Type','GSD Plane Equation'],['A, B, C','0, 0, 1'],['D','14550 mm']]; h='Support Plane'; }
+  $('propH').textContent = h;
+  $('props').innerHTML = rows ? rows.map(([a,b])=>`<span>${esc(a)}</span><span title="${esc(b)}">${esc(b)}</span>`).join('') : '<span>—</span><span>Tree 또는 3D에서 선택하세요</span>';
+  $('hudSel').textContent = rows ? h : '';
+}
+function hl(){
+  Object.entries(meshByKey).forEach(([k,m])=>{ const on = k===st.selKey || (st.selKey==='plate'&&k==='panel'); m.material.emissive && m.material.emissive.setHex(on?0x7a3d00:0x000000); if(k==='panel') m.material.opacity = on?.8:.55; });
+}
+function selectKey(k){
+  st.selKey = k; if(/^stf/.test(k)){ st.open.add('panel'); st.open.add('stfset'); }
+  renderTree(); showProps(); hl();
+  if(/^stf\d$/.test(k) && st.built[k]) setPrompt(`${MEMBERS[+k[3]].id} 선택 · FB100x10 · 길이 ${f1(len(MEMBERS[+k[3]]))} mm`);
+}
+
+/* ---------- report / checks ---------- */
+function renderRep(){
+  const rows = MEMBERS.map((M,i)=>{ const ok = !!st.built['stf'+i];
+    return `<tr class="${st.selKey==='stf'+i?'act':''}"><td class="m">${M.id.slice(-3)}</td><td>${ok?'Stiffener':'—'}</td><td class="m">${M.sec}</td><td class="n">${ok?f1(len(M)):'—'}</td><td class="m">${ok?'Z=14550 (임시)':'—'}</td><td>${ok?'<span class="okb">CREATED</span>':'<span class="pend">PENDING</span>'}</td></tr>`; }).join('');
+  $('repT').innerHTML = rows + (st.built.panel?`<tr><td class="m">SUP</td><td>Panel</td><td class="m">t10</td><td class="n">—</td><td class="m">Plane Z=14550</td><td><span class="okb">CREATED</span></td></tr>`:'');
+}
+function renderChk(){
+  const v = !!st.built.verify, ok = st.side==='max';
+  const L = MEMBERS.map(len), wt = L.reduce((a,b)=>a+b,0)*H*T*RHO;
+  const items = [
+    ['Stiffener 수', v?'3 / 3':'—', v],
+    ['Section', v?'FB100x10 × 3':'—', v],
+    ['길이 908 ±0.5 mm', v?L.map(f1).join(' / '):'—', v],
+    ['BBox X 26115–26125', v?'26115.0 – 26125.0':'—', v],
+    ['BBox Z 14450–14550', v?(ok?'14450.0 – 14550.0':'14550.0 – 14650.0'):'—', v&&ok],
+    ['중량 ≈ 21.38 kg', v?wt.toFixed(2)+' kg':'—', v]
+  ];
+  $('chk').innerHTML = items.map(([a,b,p])=>`<span>${a}</span><span class="v">${b}</span>${!v?'<span class="pend">대기</span>':(p?'<span class="okb">PASS</span>':'<span class="g gap" style="grid-row:auto;grid-column:auto">FAIL</span>')}`).join('');
+}
+const MAPL = [
+  ['GetActiveSfdRoot','GetUIActiveObject → CATIMmiUsePrtPart → CATISfdUsePart::IsSFDSystem','c'],
+  ['CreateRefPlane / Line','CATIGSMUseFactory::CreatePlane(A,B,C,D) · CreatePoint · CreateLine + InsertInProceduralView','c'],
+  ['GSD Factory 획득','CATIGSMUseFactory_var = spec container','e'],
+  ['FindPanelOnPlane','GetPanels → CATIStrUsePanelSurf::GetSupport → GetGeomCharacteristicPoints','d'],
+  ['CreatePanel','CATISfdUseFunctionFactory::CreatePanel · PlateExtrusion · PanelLimit + SetOrientation','c'],
+  ['CreatePlateOnPlane','CATISfdUsePlatesMngt::SetCuttingElements · Run','c'],
+  ['CreateStiffener','AddStiffener · SetType(catStrProfileCrv) · ProfileCrv::SetReference(DMS)/SetCurve · SectionMngt','c'],
+  ['SetTraceAttributes','CATICkeParmFactory::CreateString + CATIParmPublisher::AppendElement','e'],
+  ['Transaction','Commit = Command Undo · Rollback = DataCommonProtocolServices::Delete','d'],
+  ['Update','DataCommonProtocolServices::Update(CATIUseEntity*)','c'],
+  ['Add-in','CATIAfrGeneralWksAddin (CATAfrItf)','c']
+];
+$('mapL').innerHTML = MAPL.map(([a,b,g])=>`<div><b>${esc(a)}</b><span class="hint">${esc(b)}</span><span class="g ${g}">${g.toUpperCase()}</span></div>`).join('');
+$('planT').innerHTML = MEMBERS.map(M=>`<tr><td class="m">${M.id.slice(-3)}</td><td class="m">${M.sec}</td><td class="m">${fmt(M.p1[1])}→${fmt(M.p2[1])}</td><td class="m">−Z</td></tr>`).join('');
+
+/* ---------- UI plumbing ---------- */
+function setPrompt(t){ $('prompt').textContent = t; }
+function setMode(t,on){ const m=$('mode'); m.textContent=t; m.classList.toggle('on',!!on); }
+let tt=null; function toast(t,c){ const e=$('toast'); e.textContent=t; e.className='toast '+(c||'info'); e.hidden=false; clearTimeout(tt); tt=setTimeout(()=>e.hidden=true, 2200); }
+function openDlg(v){ $('dlg').hidden = !v; $('abImp').setAttribute('aria-pressed', !!v); if(v){ setMode(st.running?'Import 실행':'HWO SFD Import', true); } }
+$('dlgX').onclick = ()=>openDlg(false); $('bCancel').onclick = ()=>{ if(!st.running) openDlg(false); };
+$('bApply').onclick = ()=>run(false); $('bOK').onclick = ()=>{ if(st.done===STEPS.length && !st.running) openDlg(false); else run(true); };
+$('bReset').onclick = reset;
+$('abImp').onclick = ()=>openDlg($('dlg').hidden); $('abRun').onclick = ()=>{ openDlg(true); run(false); };
+$('abUndo').onclick = ()=>{ if(st.running) return; reset(); logLine('CAA','EndTransaction(commit=0) · 생성 객체 역순 Delete','info'); toast('Import 되돌림','info'); };
+document.querySelectorAll('#sideSeg button').forEach(b=>b.onclick=()=>{ if(st.running) return; st.side=b.dataset.v; document.querySelectorAll('#sideSeg button').forEach(x=>x.setAttribute('aria-pressed', x===b)); reset(); });
+['mat','anc'].forEach(id=>$(id).addEventListener('change', ()=>{ if(!st.running){ defSteps(); showProps(); } }));
+const tog = (id, key, root)=>{ $(id).onclick = ()=>{ st[key]=!st[key]; root.visible=st[key]; $(id).setAttribute('aria-pressed', st[key]); }; };
+tog('abStep','showStep',stepRoot); tog('abRef','showRef',refRoot); tog('abPanel','showPanel',panelRoot);
+$('abIso').onclick=()=>view('iso'); $('abSide').onclick=()=>view('side'); $('abSec').onclick=()=>view('sec'); $('abBot').onclick=()=>view('bot'); $('abFit').onclick=$('abFitS').onclick=()=>view('iso');
+const showTab = t => { document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===t)); document.querySelectorAll('.tp').forEach(p=>p.hidden = p.id!=='tp-'+t); };
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+$('abRep').onclick=()=>showTab('rep'); $('abChk').onclick=()=>showTab('chk'); $('abMap').onclick=()=>showTab('map');
+document.querySelectorAll('.secs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.secs button').forEach(x=>x.setAttribute('aria-selected', x===b)); document.querySelectorAll('.ab .grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); });
+$('bCopy').onclick = ()=>{
+  const lines = ['member\tsfd_object\tsection\ttrace_start\ttrace_end\tlength_mm\tweb_dir\tsupport\tmaterial\tstatus'];
+  MEMBERS.forEach((M,i)=>{ if(st.built['stf'+i]) lines.push([M.id,'Stiffener',M.sec,M.p1.join(','),M.p2.join(','),f1(len(M)),'-Z','HWO_SUPPORT_Z=14550.0',$('mat').value,'CREATED'].join('\t')); });
+  (navigator.clipboard ? navigator.clipboard.writeText(lines.join('\n')) : Promise.reject()).then(()=>toast('Report를 복사했습니다','ok'), ()=>toast('복사할 수 없습니다 (브라우저 권한)','bad'));
+};
+(function(){ const dlg=$('dlg'), bar=$('dlgBar'); let drag=null;
+  bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button')||window.innerWidth<=980) return; const r=dlg.getBoundingClientRect(), pr=dlg.offsetParent.getBoundingClientRect(); drag={dx:e.clientX-r.left, dy:e.clientY-r.top, pr}; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e=>{ if(!drag) return; const pr=drag.pr; dlg.style.left=Math.max(0,Math.min(pr.width-dlg.offsetWidth, e.clientX-pr.left-drag.dx))+'px'; dlg.style.top=Math.max(0,Math.min(pr.height-40, e.clientY-pr.top-drag.dy))+'px'; });
+  bar.addEventListener('pointerup', ()=>drag=null); bar.addEventListener('pointercancel', ()=>drag=null); })();
+
+/* picking */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown', e=>{ down=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if(!down || Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; down=null;
+  const rc = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX-rc.left)/rc.width)*2-1, -((e.clientY-rc.top)/rc.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  const objs = Object.values(meshByKey).filter(m=> m.parent && m.parent.visible !== false && (m.userData.key!=='panel' || st.showPanel));
+  const h = ray.intersectObjects(objs)[0];
+  if(h){ selectKey(h.object.userData.key); return; }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') openDlg(false); });
+
+/* loop */
+function resize(){ const w=vp.clientWidth, h=vp.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vp); resize();
+const tv = new THREE.Vector3();
+(function loop(){
+  controls.update(); renderer.render(scene,camera); placeLabels();
+  triCam.position.copy(camera.position).sub(controls.target).setLength(3.4); triCam.lookAt(0,0,0); tri.render(triScene, triCam);
+  AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(triCam); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+  requestAnimationFrame(loop);
+})();
+
+/* start : run once so the screen opens on the finished result */
+defSteps(); renderSteps(); renderTree(); renderRep(); renderChk(); openDlg(true);
+run(false);
+})();
+</script>
+</body>
+</html>

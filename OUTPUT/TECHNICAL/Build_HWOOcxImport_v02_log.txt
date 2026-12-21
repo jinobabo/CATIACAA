@@ -1,0 +1,183 @@
+[2026-12-08 10:44:32.39] HWOOcxImport v02 build
+[1/4] unzip
+[2/4] copy framework into workspace
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        17        17         0         0         0         0
+   Files :        34        34         0         0         0         0
+   Bytes :   170.8 k   170.8 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           1,881,720 Bytes/sec.
+   Speed :             107.673 MegaBytes/min.
+   Ended : 2026? 12? 8? ??? ?? 10:44:36
+
+* mkmk version 6.428.0.26210 64-bit (built Wed, Jul 29, 2026 at 20:00) *
+* mkmk runtime path "C:\DS\B428_R~1\win_b64" *
+* Operating system Microsoft Windows [Version 10.0.26200.9974] 64-bit *
+* mkmk targeting  Windows_NT 64-bit mode (win_b64) *
+WARNING: Cannot determine the location of the Semeru Java Development Kit v21.0.4 64-bit folder.
+* Microsoft Reference Assemblies detected (C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2).
+* Microsoft.NET Framework detected (C:\Windows\Microsoft.NET\Framework64\v4.0.30319).
+* Visual Studio Professional 2022 v17.14.37906.3 detected [expecting v17.4.33603.86] ("C:\Program Files\Microsoft Visual Studio\2022\Professional") *
+* Visual Studio Professional 2022 v17.14.37906.3 profile detected ("C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvarsall.bat") *
+* Setting Microsoft Visual C++ v17.14.37906.3 arch=amd64 Windows SDK v10.0.22621.0 environment *
+********************************************************************** 
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+********************************************************************** 
+[vcvarsall.bat] Environment initialized for: 'x64'
+* Microsoft Visual C++ Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64).
+* Microsoft Visual Build Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\amd64).
+* Microsoft.NET Framework Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\Roslyn).
+* Microsoft Windows Kit v10.0.22621.0 detected (C:\Program Files (x86)\Windows Kits\10) *
+* Microsoft Windows Kit Tools located (C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64).
+* Microsoft Windows SDK detected (C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools) *
+* Microsoft Windows SDK Tools located (C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64) *
+WARNING: Cannot determine the location of the Intel FORTRAN Compiler v2024.2.1083 folder.
+* Version DSx.Dev Visual Compiler: 1.0-1.5 *
+[3/4] mkmk -a HWOOcxImport
+## Populating 2 workspace(s) with frameworks and modules ...
+## Concatenation of Workspaces is:
+## - Workspace[1]: Pathname= drwxrwxrwx      4096 12 08 2026 10:44 "C:\CAA_WS\HWO_R2026x"
+## - Workspace[2]: Pathname= drwxrwxrwx    262144 11 25 2026 08:51 "C:\DS\B428"
+## 2 workspace(s) populated with 514 frameworks and 3044 modules.
+
+## start step: CIbuild   at 12/08/2026-10:44:49
+# make: HWOOcxImport HWOOcxImport\IdentityCard\IdentityCard.xml
+## end   step: CIbuild   at 12/08/2026-10:44:49
+
+## start step: DataUpdate   at 12/08/2026-10:44:49
+# make:  HWOOcxImport\IdentityCard\Objects\win_b64\.mkdata.mkb
+## end   step: DataUpdate   at 12/08/2026-10:44:50
+
+## start step: DataUpdate   at 12/08/2026-10:44:50
+# make:  HWOOcxImport\HWOOcxCAA.m\Objects\win_b64\.mkdata.mkb
+# make:  HWOOcxImport\HWOOcxImportRsc.m\Objects\win_b64\.mkdata.mkb
+## end   step: DataUpdate   at 12/08/2026-10:44:50
+
+## start step: fwcleanup   at 12/08/2026-10:44:50
+## end   step: fwcleanup   at 12/08/2026-10:44:50
+
+## start step: headerlist   at 12/08/2026-10:44:50
+# make:  HWOOcxImport\various\win_b64\HList\PrivateInterfaces.hl
+# make:  HWOOcxImport\various\win_b64\HList\ProtectedInterfaces.hl
+# make:  HWOOcxImport\various\win_b64\HList\PublicInterfaces.hl
+## end   step: headerlist   at 12/08/2026-10:44:50
+
+## start step: headermap   at 12/08/2026-10:44:50
+# make:  HWOOcxImport\ImportedInterfaces\win_b64\.HeaderTable.map
+## end   step: headermap   at 12/08/2026-10:44:50
+
+## start step: buildtimedata   at 12/08/2026-10:44:50
+## end   step: buildtimedata   at 12/08/2026-10:44:50
+
+## start step: fwgrammar   at 12/08/2026-10:44:50
+## end   step: fwgrammar   at 12/08/2026-10:44:51
+
+## start step: cppgrammar   at 12/08/2026-10:44:51
+# make:  tools\data\mkCAAV5Licensing.cpp.CPP
+mkCAAV5Licensing.cpp.CPP
+## end   step: cppgrammar   at 12/08/2026-10:44:51
+
+## start step: headerlist   at 12/08/2026-10:44:51
+## end   step: headerlist   at 12/08/2026-10:44:51
+
+## start step: headermap   at 12/08/2026-10:44:51
+## end   step: headermap   at 12/08/2026-10:44:51
+
+## start step: grammar1st   at 12/08/2026-10:44:51
+## end   step: grammar1st   at 12/08/2026-10:44:51
+
+## start step: typelibgrammar   at 12/08/2026-10:44:51
+## end   step: typelibgrammar   at 12/08/2026-10:44:51
+
+## start step: headerruler   at 12/08/2026-10:44:51
+## end   step: headerruler   at 12/08/2026-10:44:51
+
+## start step: compilation   at 12/08/2026-10:44:51
+# make:  HWOOcxImport\HWOOcxCAA.m: creates the precompiled header
+mkmksourceforpch.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxAddin.cpp
+HWOOcxAddin.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxCheck.cpp
+HWOOcxCheck.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxCheckCmd.cpp
+HWOOcxCheckCmd.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxPlan.cpp
+HWOOcxPlan.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxReader.cpp
+HWOOcxReader.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxRun.cpp
+HWOOcxRun.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxSfdBridge.cpp
+HWOOcxSfdBridge.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxSfdBuilder.cpp
+HWOOcxSfdBuilder.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxSfdCmd.cpp
+HWOOcxSfdCmd.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\src\HWOOcxXml.cpp
+HWOOcxXml.cpp
+# make:  HWOOcxImport\HWOOcxCAA.m\LocalGenerated\win_b64\mkCAAV5Licensing.cpp
+mkCAAV5Licensing.cpp
+## end   step: compilation   at 12/08/2026-10:45:16
+
+## start step: headerlist   at 12/08/2026-10:45:16
+## end   step: headerlist   at 12/08/2026-10:45:16
+
+## start step: headermap   at 12/08/2026-10:45:16
+## end   step: headermap   at 12/08/2026-10:45:16
+
+## start step: sourceruler   at 12/08/2026-10:45:16
+## end   step: sourceruler   at 12/08/2026-10:45:16
+
+## start step: link1st   at 12/08/2026-10:45:16
+# make: HWOOcxImport\HWOOcxCAA.m win_b64\code\lib\HWOOcxCAA.lib
+   Creating library C:\CAA_WS\HWO_R2026x\.\win_b64\code\lib\HWOOcxCAA.lib and object C:\CAA_WS\HWO_R2026x\.\win_b64\code\lib\HWOOcxCAA.exp
+## end   step: link1st   at 12/08/2026-10:45:17
+
+## start step: link2nd   at 12/08/2026-10:45:17
+# make: HWOOcxImport\HWOOcxCAA.m win_b64\code\bin\HWOOcxCAA.dll
+## end   step: link2nd   at 12/08/2026-10:45:28
+
+## start step: webgrammar1st   at 12/08/2026-10:45:28
+## end   step: webgrammar1st   at 12/08/2026-10:45:28
+
+## start step: webgrammar2nd   at 12/08/2026-10:45:28
+## end   step: webgrammar2nd   at 12/08/2026-10:45:28
+
+## start step: runtimedata   at 12/08/2026-10:45:28
+# make: Treating CATNls HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\msgcatalog\HWOOcxCheckDlg.CATNls
+# make: Treating CATNls HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\msgcatalog\Korean\HWOOcxCheckDlg.CATNls
+# make: Treating CATNls HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\msgcatalog\Korean\HWOOcxSfdDlg.CATNls
+# make: Treating CATNls HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\msgcatalog\HWOOcxAddin.CATNls
+# make:  HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\graphic\icons\normal\I_HWOOcxSfd.png
+# make: Treating CATNls HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\msgcatalog\HWOOcxSfdDlg.CATNls
+# make:  HWOOcxImport\HWOOcxImportRsc.m\src\CNext\code\dictionary\HWOOcxImport.dico
+# make: Treating CATNls HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\msgcatalog\HWOOcxHeader.CATNls
+# make:  HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\graphic\icons\normal\I_HWOOcxCheck.png
+# make:  HWOOcxImport\HWOOcxImportRsc.m\src\CNext\resources\msgcatalog\HWOOcxHeader.CATRsc
+## end   step: runtimedata   at 12/08/2026-10:45:28
+
+## start step: moddummynls   at 12/08/2026-10:45:28
+# make: HWOOcxImport\HWOOcxImportRsc.m win_b64\resources\msgcatalog\HWOOcxCheckDlg.CATNls
+# make: HWOOcxImport\HWOOcxImportRsc.m win_b64\resources\msgcatalog\HWOOcxHeader.CATNls
+# make: HWOOcxImport\HWOOcxImportRsc.m win_b64\resources\msgcatalog\HWOOcxAddin.CATNls
+# make: HWOOcxImport\HWOOcxImportRsc.m win_b64\resources\msgcatalog\HWOOcxSfdDlg.CATNls
+## end   step: moddummynls   at 12/08/2026-10:45:28
+
+## start step: dummynls   at 12/08/2026-10:45:28
+## end   step: dummynls   at 12/08/2026-10:45:29
+[4/4] mkCreateRuntimeView
+
+## start step: mkCreateRuntimeView   at 12/08/2026-10:45:29
+# make:  C:\CAA_WS\HWO_R2026x\win_b64\code\dictionary\DirForBinOMDictionary\ObjectModelerBinaryDictionary.bindict
+## end   step: mkCreateRuntimeView   at 12/08/2026-10:45:29
+
+[OK] HWOOcxCAA.dll 
+[OK] dictionary 
+[2026-12-08 10:45:29.91] BUILD DONE

@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="HWO Outfitting 6-Domain Overview Process" id="hwo-overview-process">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="lane_pm" value="1. Program &amp; Project Management  (전 과정 거버넌스 / Governance)" style="swimlane;horizontal=0;startSize=40;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+  <mxGeometry x="0" y="0" width="1800" height="120" as="geometry"/>
+</mxCell><mxCell id="pm2" value="요구사항 관리&#10;(Requirements Mgmt)&#10;HWO_ER_List" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_pm">
+  <mxGeometry x="60" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="pm3" value="프로젝트 관리&#10;(Scope/Schedule/Gate)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_pm">
+  <mxGeometry x="340" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="pm4" value="이슈 / 형상변경 관리&#10;(Issue &amp; Config Mgmt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_pm">
+  <mxGeometry x="620" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pm2" target="pm3">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pm3" target="pm4">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="lane_na" value="2. Naval Architecture  (개념설계 / Concept Development)" style="swimlane;horizontal=0;startSize=40;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+  <mxGeometry x="0" y="120" width="1800" height="120" as="geometry"/>
+</mxCell><mxCell id="na7" value="선주 요구사항 /&#10;사양 접수" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_na">
+  <mxGeometry x="60" y="45" width="200" height="60" as="geometry"/>
+</mxCell><mxCell id="na8" value="선형 / 개념설계&#10;(Hull Form, Initial Layout)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_na">
+  <mxGeometry x="320" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="na9" value="시스템 아키텍처 정의&#10;(주요장비, GA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_na">
+  <mxGeometry x="600" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="na7" target="na8">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="na8" target="na9">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="lane_eng" value="3. Engineering  (의장/구조 상세설계 — Basic Design → Detail Design)" style="swimlane;horizontal=0;startSize=40;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+  <mxGeometry x="0" y="240" width="1800" height="160" as="geometry"/>
+</mxCell><mxCell id="eng12" value="구조 (Structure)&#10;Basic → Detail Design&#10;(Panel/Stiffening → EBOM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_eng">
+  <mxGeometry x="60" y="45" width="320" height="90" as="geometry"/>
+</mxCell><mxCell id="eng13" value="강재의장 (Steel Layout)&#10;Basic → Detail Design&#10;(Foundation/Mast/Handrail)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_eng">
+  <mxGeometry x="400" y="45" width="320" height="90" as="geometry"/>
+</mxCell><mxCell id="eng14" value="배관/HVAC (Fluid)&#10;P&amp;ID/PFD → 3D Routing&#10;(Support/Hanger)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_eng">
+  <mxGeometry x="740" y="45" width="320" height="90" as="geometry"/>
+</mxCell><mxCell id="eng15" value="전장 (Electrical)&#10;Cable Diagram → 3D Cable&#10;Routing/Raceway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_eng">
+  <mxGeometry x="1080" y="45" width="320" height="90" as="geometry"/>
+</mxCell><mxCell id="eng16" value="거주구 (Accommodation)&#10;Basic → Detail Layout&#10;(Panel/Insulation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_eng">
+  <mxGeometry x="1420" y="45" width="320" height="90" as="geometry"/>
+</mxCell><mxCell id="lane_ec" value="4. Enterprise Collaboration  (설계 검증 / 협업 — Engineering과 상시 연계)" style="swimlane;horizontal=0;startSize=40;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+  <mxGeometry x="0" y="400" width="1800" height="120" as="geometry"/>
+</mxCell><mxCell id="ec17" value="설계 리뷰&#10;(Design Review / DMU)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_ec">
+  <mxGeometry x="200" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="ec18" value="간섭 / 관통 관리&#10;(Interference &amp; Penetration)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_ec">
+  <mxGeometry x="470" y="45" width="240" height="60" as="geometry"/>
+</mxCell><mxCell id="ec19" value="문서 / 파트 / 아이템 관리&#10;(PLM: Document·Item·Part)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_ec">
+  <mxGeometry x="760" y="45" width="260" height="60" as="geometry"/>
+</mxCell><mxCell id="lane_pe" value="5. Production Engineering  (생산설계)" style="swimlane;horizontal=0;startSize=40;fillColor=#FFE6CC;strokeColor=#D79B00;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+  <mxGeometry x="0" y="520" width="1800" height="120" as="geometry"/>
+</mxCell><mxCell id="pe20" value="작업 준비&#10;(Work Preparation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_pe">
+  <mxGeometry x="200" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="pe21" value="NC/로봇 프로그래밍&#10;(Nesting/Cutting/Bending)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_pe">
+  <mxGeometry x="470" y="45" width="240" height="60" as="geometry"/>
+</mxCell><mxCell id="pe22" value="공정 계획&#10;(Process Planning)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_pe">
+  <mxGeometry x="760" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="lane_mom" value="6. Manufacturing Operations Management (MOM)  (생산 실행)" style="swimlane;horizontal=0;startSize=40;fillColor=#F5F5F5;strokeColor=#666666;fontStyle=1;fontSize=13;whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+  <mxGeometry x="0" y="640" width="1800" height="120" as="geometry"/>
+</mxCell><mxCell id="mom23" value="작업지시&#10;(Work Order)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_mom">
+  <mxGeometry x="200" y="45" width="220" height="60" as="geometry"/>
+</mxCell><mxCell id="mom24" value="생산 스케줄링&#10;(Scheduling / Resource Balance)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_mom">
+  <mxGeometry x="470" y="45" width="260" height="60" as="geometry"/>
+</mxCell><mxCell id="mom25" value="생산 실행 / 모니터링&#10;(ERP 연계, KPI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;dashed=0;arcSize=12;" vertex="1" parent="lane_mom">
+  <mxGeometry x="780" y="45" width="240" height="60" as="geometry"/>
+</mxCell><mxCell id="e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="mom23" target="mom24">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="mom24" target="mom25">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="na9" target="eng12">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="na9" target="eng13">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="na9" target="eng14">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="na9" target="eng15">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="na9" target="eng16">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e33" value="간섭확인" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng12" target="ec18">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e34" value="간섭확인" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng14" target="ec18">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e35" value="간섭확인" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng15" target="ec18">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e36" value="재작업 요청" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="ec18" target="eng12">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e37" value="리뷰요청" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng12" target="ec17">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e38" value="리뷰요청" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng16" target="ec17">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng12" target="pe20">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng13" target="pe20">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng14" target="pe21">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng15" target="pe21">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="eng16" target="pe22">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pe20" target="mom23">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pe21" target="mom24">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pe22" target="mom24">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e47" value="요구사항 반영" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pm2" target="na7">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e48" value="일정/게이트 관리" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pm3" target="eng12">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell><mxCell id="e49" value="형상변경 반영" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=10;" edge="1" parent="1" source="pm4" target="ec19">
+  <mxGeometry relative="1" as="geometry"/>
+</mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

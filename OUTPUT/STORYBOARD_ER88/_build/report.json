@@ -1,0 +1,618 @@
+[
+ {
+  "uc": "OUT-007",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-007_DUCT Auto Routing & Pressure Loss Check_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-008",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-008_Heat Load Calculation Auto Data Extracti_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-009",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-009_Equipment Nozzle Symbol Spec. Verificati_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-013",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-013_Symbol Editing Functions_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-019",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-019_Pipe Line Equal Distribution_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-022",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-022_P&ID Comparison System_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-026",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-026_P&ID to 3D Model Tracking_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-027",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-027_Open Page Connector (OPC)_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-029",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-029_Hydro Test Package Data Linkage_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-034",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-034_Reducer Auto-Generation_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-035",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-035_Auto Pipe Class Reflection by Fluid Info_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-038",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-038_Multi-User Access on Same Project P&ID_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-045",
+  "n": 6,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-045_PIPE ISO Drawing_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-047",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-047_P&ID based ISO Drawing Automation_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-049",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-049_Piping and HVAC Model Splitting Automati_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-056",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-056_Piping Multi Branch Modeling_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-063",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-063_Piping Model Multi Editing_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-067",
+  "n": 6,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-067_LNGC Cargo Support Modeling Automation_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-068",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-068_Insulation Modeling Automation and Editi_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-069",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-069_Fire Integrity-based Piping Insulation M_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-070",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-070_Auto SPOOL Cutting_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-076",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-076_HVAC Support Modeling_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-084",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-084_Submarine DESIGN TEMPLATE-based BOLT Mod_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-085",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-085_Submarine BANK Support Modeling Program_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-108",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-108_P&ID Auto-Creation_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-214",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-214_Piping Shop Drawing Automation (2D, 3D)_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-217",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-217_DUCT Installation Drawing Utility_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-219",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-219_Submarine Dedicated SUPPORT Shop Drawing_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-227",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-227_Butt Welding Pipe Connection Welding Sea_V1.pptx",
+  "issues": [],
+  "trade": "배관"
+ },
+ {
+  "uc": "OUT-088",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-088_Fire Control & Safety Plan Drawing_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-091",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-091_Structure Model Split & Merge_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-093",
+  "n": 6,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-093_Platform Modeling Automation_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-095",
+  "n": 6,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-095_Lifting Lug Auto-Placement at COG for Mo_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-098",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-098_Handrail Modeling & Placement Automation_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-099",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-099_Connection (Endcut, Miter) Modeling_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-100",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-100_Anchoring System Placement Automation_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-101",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-101_Structure Hole Modeling_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-229",
+  "n": 6,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-229_Shop Drawing Automation (2D, 3D)_V1.pptx",
+  "issues": [],
+  "trade": "철의장"
+ },
+ {
+  "uc": "OUT-109",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-109_Spec-based Accom Room Standard Equipment_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-111",
+  "n": 6,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-111_Fire Category-based Insulation Model Gen_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-116",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-116_Accommodation Stairway Unit Modeling_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-119",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-119_Wall Panel Modeling and Cutting_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-120",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-120_Storm Rail Modeling_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-122",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-122_Insulation Modeling_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-124",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-124_Deck Covering Modeling_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-125",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-125_Ceiling Panel Modeling and Cutting_V1.pptx",
+  "issues": [],
+  "trade": "선실"
+ },
+ {
+  "uc": "OUT-128",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-128_Equipment Cable Type and Capacity Optimi_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-129",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-129_Cable Optimization Selection_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-133",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-133_Equipment 3D View and Connected Cable Li_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-134",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-134_Drawing Fine Adjustment_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-137",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-137_Diagram Search and PDFEXCEL File Generat_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-139",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-139_Auto-Modification on Template Change_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-140",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-140_Equipment Info Verification via Symbol_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-141",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-141_Rev. History Management_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-142",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-142_Rev. Alarm_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-150",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-150_Cable Connection Error Alarm_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-152",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-152_Cable Voltage Drop and Phase Balance Cal_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-157",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-157_Electrical Design Data Extraction and Dr_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-175",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-175_Cable Rev. Management_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-179",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-179_Modification Procedure After Discipline_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-185",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-185_Standard Structure, Spec, Cata Library_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-230",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-230_Historical Data-based Cable Tray Modelin_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-231",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-231_Based on cable list, automatic Cable Tra_V1.pptx",
+  "issues": [],
+  "trade": "전장"
+ },
+ {
+  "uc": "OUT-190",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-190_PDF Image Recognition and DWG Auto-Gener_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-191",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-191_PDF Image Recognition and Model Auto-Gen_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-194",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-194_Model & Tree Auto-Tracking_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-199",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-199_Model Clipping_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-206",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-206_Multi Model Copy & Paste & Delete_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-207",
+  "n": 6,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-207_Model approval system between outfitting_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-236",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-236_Painting SPEC. (CODE) Digitalization_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-238",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-238_Design Document-based Chatbot, RuleCheck_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-239",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-239_Design Check-off List Auto Review_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-241",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-241_Dimension Creation at Modeling Stage_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-244",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-244_3D Model-based Installation Drawing Auto_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-246",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-246_Dimension Toolbar_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-248",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-248_MISC Toolbar_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-252",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-252_2D Lock Toolbar_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-253",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-253_Modify Toolbar_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-268",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-268_Interference Prevention Program (IPP) Mo_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-270",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-270_Model Modification History (UserTime) Tr_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-271",
+  "n": 3,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-271_Mouse VIEW HANDLING Reconfiguration_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-272",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-272_Drawing Text SearchBatch Replace_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-273",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-273_UNDO & REDO Improvement_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-274",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-274_Hull Welding Seam Check_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-276",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-276_Clash Check_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-277",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-277_CAD Standard and Historical Vessel Migra_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-278",
+  "n": 5,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-278_3D Hatch Pattern_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ },
+ {
+  "uc": "OUT-280",
+  "n": 4,
+  "file": "HWO_VC_D6.01_StoryBoard_Outfitting_OUT-280_Alarm function in Desktop App_V1.pptx",
+  "issues": [],
+  "trade": "공통"
+ }
+]

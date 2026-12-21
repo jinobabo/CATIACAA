@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accommodation Design Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: CAD workbench — left = 선실 프로세스(L4) × Use Case 네비게이터 + 선택 UC 조작 패널, centre = 3D / 2D 도면 viewport, right = UC 결과 Report + 작업 이력 */
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --panel-2:#f5f7f9; --line:#d5dbe2; --fg:#18212b; --muted:#5b6876;
+  --accent:#d97a12; --accent-soft:#fbeedc; --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3;
+  --info:#2f6fb5; --info-soft:#e3edf8; --paper:#fbfcfd; --ink:#1d2733; --ink-2:#6b7886;
+  --vp-top:#dfe6ee; --vp-bot:#b9c5d2; --label-bg:rgba(255,255,255,.92); --label-fg:#18212b;
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#1a2129; --panel-2:#202933; --line:#2e3946; --fg:#e4e9ef; --muted:#9aa7b5;
+  --accent:#f0a040; --accent-soft:#3a2a14; --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a;
+  --info:#6aa8ec; --info-soft:#172a40; --paper:#161c23; --ink:#dfe6ee; --ink-2:#8d9aa8;
+  --vp-top:#2a3441; --vp-bot:#151b22; --label-bg:rgba(20,26,33,.9); --label-fg:#e4e9ef; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a2129; --panel-2:#202933; --line:#2e3946; --fg:#e4e9ef; --muted:#9aa7b5;
+  --accent:#f0a040; --accent-soft:#3a2a14; --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a;
+  --info:#6aa8ec; --info-soft:#172a40; --paper:#161c23; --ink:#dfe6ee; --ink-2:#8d9aa8;
+  --vp-top:#2a3441; --vp-bot:#151b22; --label-bg:rgba(20,26,33,.9); --label-fg:#e4e9ef; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:13px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 24px}
+h1,h2,h3{margin:0;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
+.top h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.top .sub{color:var(--muted);margin-top:2px;max-width:86ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.ok{color:var(--ok);border-color:var(--ok)} .chip.bad{color:var(--warn);border-color:var(--warn)} .chip.acc{color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr) 390px;gap:12px;align-items:start}
+@media (max-width:1320px){.grid{grid-template-columns:330px minmax(0,1fr)}.out{grid-column:1/-1}}
+@media (max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}.vpwrap{order:-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;min-width:0}
+.card>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.card>header h2{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;gap:12px}
+.left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.nav{display:flex;flex-direction:column;gap:2px;max-height:430px;overflow:auto;padding:6px}
+.nav .grp{font-size:10.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600;padding:8px 6px 3px;display:flex;justify-content:space-between;gap:6px}
+.nav .grp span{font-family:var(--mono);text-transform:none;letter-spacing:0;font-weight:500}
+.uc{display:grid;grid-template-columns:16px 58px minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 6px;border:1px solid transparent;border-radius:3px;cursor:pointer;background:none;font:inherit;color:inherit;text-align:left;width:100%}
+.uc:hover{background:var(--panel-2)}
+.uc[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.uc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff}
+.uc .ck.done{background:var(--ok);border-color:var(--ok)}
+.uc .id{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.uc .nm{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:2px;white-space:nowrap}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--accent-soft);color:var(--accent)} .g.ootb{background:var(--ok-soft);color:var(--ok)} .g.na{background:var(--panel-2);color:var(--muted);border:1px solid var(--line)}
+.sect{display:flex;flex-direction:column;gap:6px}
+.sect>.t{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row label.l{min-width:92px;color:var(--muted)}
+select,input[type=text],input[type=number]{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:78px;font-family:var(--mono)}
+input[type=text]{width:150px}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:3px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.btn.sm{padding:4px 9px;font-size:11.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1206}
+.btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.uc:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uchead{display:flex;flex-direction:column;gap:4px}
+.uchead h3{font-size:15px}
+.uchead .meta{display:flex;gap:6px;flex-wrap:wrap}
+.uchead p{margin:0;color:var(--muted);font-size:12px}
+.hint{color:var(--muted);font-size:11.5px}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border-radius:3px;font-size:12px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)} .pre.bad{background:var(--warn-soft);color:var(--warn)} .pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:8px;height:8px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.spec{font-family:var(--mono);font-size:11px;background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:8px;line-height:1.5}
+.spec mark{background:var(--accent-soft);color:var(--fg);padding:0 2px;border-radius:2px}
+.lib{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.lib select{width:100%}
+.prev{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.prev canvas,.prev svg{width:100%;height:110px;border:1px solid var(--line);border-radius:3px;background:var(--paper)}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mat{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:center;padding:4px 6px;border:1px solid var(--line);border-radius:3px;cursor:pointer;font-size:11px;background:var(--panel);color:var(--fg);text-align:left;font-family:inherit}
+.mat .s{width:22px;height:22px;border-radius:3px;border:1px solid var(--line)}
+.mat small{display:block;color:var(--muted);font-family:var(--mono);font-size:10px}
+.mat[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.vpwrap{position:relative;min-width:0;display:flex;flex-direction:column;gap:8px}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-size:12px;padding:5px 10px;border:none;background:var(--panel);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--fg);font-weight:600}
+#vp{position:relative;height:min(70vh,680px);min-height:400px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--vp-top),var(--vp-bot))}
+#vp canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#draw{position:absolute;inset:0;background:var(--paper);overflow:hidden}
+#draw svg{width:100%;height:100%;display:block}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line);line-height:1.3;text-align:center}
+.lb.nm{font-family:var(--sans);font-size:10px;font-weight:600}
+.lb.nm small{display:block;font-weight:500;font-size:9.5px}
+.lb.ac{background:var(--accent);color:#1b1206;border-color:var(--accent);font-weight:600}
+.lb.inf{background:var(--info);color:#fff;border-color:var(--info)}
+.lb.okk{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.sm{font-size:9.5px;padding:0 4px}
+.hud{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{font-size:11px;padding:2px 7px;border-radius:2px;background:var(--label-bg);color:var(--muted);border:1px solid var(--line)}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:9px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:5}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+.log{font-family:var(--mono);font-size:11.5px;display:flex;flex-direction:column;gap:3px;max-height:220px;overflow:auto}
+.log .l{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600;color:var(--info)}
+.log .pass .k{color:var(--ok)} .log .fail .k,.log .fail{color:var(--warn)} .log .info .k{color:var(--muted)}
+.empty{color:var(--muted);font-size:12px}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+td.okc{color:var(--ok);font-weight:600} td.badc{color:var(--warn);font-weight:600}
+.prog{display:flex;align-items:center;gap:8px}
+.bar{flex:1;height:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.foot{margin-top:12px;color:var(--muted);font-size:11.5px;max-width:120ch}
+/* 2D drawing */
+.dw-grid{stroke:var(--ink-2);stroke-width:8;stroke-dasharray:60 60;opacity:.45;fill:none}
+.dw-steel{stroke:var(--ink);stroke-width:60;fill:none;stroke-linecap:square}
+.dw-join{stroke:var(--ink);stroke-width:14;fill:none}
+.dw-thin{stroke:var(--ink);stroke-width:8;fill:none}
+.dw-ink{fill:var(--ink)}
+.dw-muted{fill:var(--ink-2)}
+.dw-txt{font-family:var(--mono);fill:var(--ink)}
+.dw-name{font-family:var(--sans);fill:var(--ink);font-weight:600}
+.dw-door{stroke:var(--ink);stroke-width:10;fill:none}
+.dw-acc{stroke:var(--accent);fill:none}
+.dw-ok{stroke:var(--ok);fill:none}
+.dw-bad{stroke:var(--warn);fill:none}
+.dw-info{stroke:var(--info);fill:none}
+.dw-fillbad{fill:var(--warn);opacity:.25}
+.dw-fillok{fill:var(--ok);opacity:.14}
+.dw-fillacc{fill:var(--accent);opacity:.2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+/* ===== CATIA-style workbench shell (demo mock-up) ===== */
+:root{
+  --cs-bg:#e7ebef; --cs-panel:#ffffff; --cs-panel2:#f3f5f7; --cs-line:#cdd4db; --cs-fg:#1d2730; --cs-muted:#5f6b77;
+  --cs-blue:#0f6db3; --cs-sel:#d6e7f6; --cs-selline:#4a8fc6; --cs-hl:#ef8a00; --cs-hl-soft:#fdf0dc;
+  --cs-vp-top:#c7d4e2; --cs-vp-bot:#f5f7f9; --cs-shadow:0 6px 22px rgba(20,35,50,.18);
+  --cs-sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --cs-mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --cs-bg:#14191f; --cs-panel:#1b222a; --cs-panel2:#212a33; --cs-line:#313c48; --cs-fg:#e3e8ee; --cs-muted:#97a3b0;
+  --cs-blue:#4a9be0; --cs-sel:#1d3a55; --cs-selline:#5aa2dc; --cs-hl:#f5a23a; --cs-hl-soft:#3a2a14;
+  --cs-vp-top:#2c3846; --cs-vp-bot:#12171d; --cs-shadow:0 6px 22px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{
+  --cs-bg:#14191f; --cs-panel:#1b222a; --cs-panel2:#212a33; --cs-line:#313c48; --cs-fg:#e3e8ee; --cs-muted:#97a3b0;
+  --cs-blue:#4a9be0; --cs-sel:#1d3a55; --cs-selline:#5aa2dc; --cs-hl:#f5a23a; --cs-hl-soft:#3a2a14;
+  --cs-vp-top:#2c3846; --cs-vp-bot:#12171d; --cs-shadow:0 6px 22px rgba(0,0,0,.5)}
+
+html,body.cs-on{height:100%}
+.cs-on [hidden]{display:none!important}
+.cs-search svg{width:14px;height:14px;flex:none;color:var(--cs-muted)}
+body.cs-on{margin:0!important;padding:0!important;background:var(--cs-bg);color:var(--cs-fg);font-family:var(--cs-sans);overflow:hidden}
+.cs-app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;font-size:12.5px;line-height:1.4}
+.cs-app button{font:inherit;color:inherit}
+
+/* top bar */
+.cs-tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--cs-panel);border-bottom:1px solid var(--cs-line);min-width:0}
+.cs-badge{width:28px;height:28px;border-radius:6px;background:var(--cs-blue);color:#fff;display:grid;place-items:center;flex:none}
+.cs-badge svg{width:18px;height:18px}
+.cs-ttl{display:flex;flex-direction:column;min-width:0}
+.cs-ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-ttl span{font-size:11px;color:var(--cs-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--cs-line);border-radius:14px;padding:3px 10px;background:var(--cs-panel2)}
+.cs-search input{flex:1;border:none;background:none;font:inherit;color:var(--cs-fg);outline:none;min-width:0}
+.cs-search:focus-within{border-color:var(--cs-selline)}
+.cs-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.cs-chips .chip{font-family:var(--cs-mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--cs-line);border-radius:3px;background:var(--cs-panel);color:var(--cs-muted);white-space:nowrap}
+.cs-chips .chip b{color:var(--cs-fg);font-weight:600}
+.cs-chips .cs-mock{border-color:var(--cs-hl);color:var(--cs-hl)}
+.cs-tbx{display:flex;gap:6px;align-items:center}
+
+/* main */
+.cs-main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.cs-pane{background:var(--cs-panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.cs-pane.l{border-right:1px solid var(--cs-line)}
+.cs-pane.r{border-left:1px solid var(--cs-line)}
+.cs-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--cs-line);background:var(--cs-panel2);font-weight:600;font-size:12px}
+.cs-ph .cs-hint{font-weight:400}
+.cs-hint{color:var(--cs-muted);font-size:11px}
+
+/* tree */
+.cs-tree{overflow:auto;padding:4px 0 10px;flex:1}
+.cs-tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;white-space:nowrap;border:1px solid transparent;user-select:none;cursor:default}
+.cs-tn:hover{background:var(--cs-panel2)}
+.cs-tn.sel{background:var(--cs-sel);border-color:var(--cs-selline)}
+.cs-tn .cv{width:14px;flex:none;text-align:center;color:var(--cs-muted);font-size:10px;cursor:pointer}
+.cs-tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--cs-muted)}
+.cs-tn .ti svg{width:15px;height:15px}
+.cs-tn .tl{overflow:hidden;text-overflow:ellipsis}
+.cs-tn .tm{margin-left:auto;font-family:var(--cs-mono);font-size:10px;color:var(--cs-muted);padding-left:6px}
+.cs-tn.off .tl{color:var(--cs-muted);text-decoration:line-through}
+.cs-tn.warn .tm{color:#c8362f;font-weight:600}
+.cs-tn.ok .tm{color:#1f8a5b;font-weight:600}
+.cs-tn.empty .tl{color:var(--cs-muted);font-style:italic}
+.cs-tn .sw{width:9px;height:9px;border-radius:2px;flex:none}
+.ti.c-prod{color:var(--cs-blue)} .ti.c-folder{color:#c49a3a} .ti.c-hl{color:var(--cs-hl)} .ti.c-ok{color:#5f9a2e} .ti.c-geo{color:#3a7f98} .ti.c-warn{color:#c8362f}
+
+/* viewport cell */
+.cs-vpcell{position:relative;min-width:0;min-height:0;overflow:hidden}
+.cs-vpcell #vp{position:absolute!important;inset:0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important;background:linear-gradient(var(--cs-vp-top),var(--cs-vp-bot))}
+.cs-vpcell .hud{left:auto!important;right:10px;bottom:8px!important;justify-content:flex-end}
+.cs-triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none;z-index:2}
+.cs-triad canvas{width:84px;height:84px;display:block}
+.cs-tx{position:absolute;font-family:var(--cs-mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.cs-vbar{position:absolute;top:8px;right:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px)}
+.cs-vbar>*{box-shadow:0 2px 8px rgba(20,35,50,.15)}
+.cs-vbar .vbar{display:grid!important;grid-template-columns:auto auto;gap:6px;justify-items:end;box-shadow:none}
+.cs-vbar .vbar #dwSeg{grid-column:1/-1}
+.cs-vbar .vbar #optSeg{display:none!important}
+.cs-vbar .seg button{font-size:12px}
+.cs-vbar .seg{background:var(--cs-panel)}
+
+/* command dialog */
+.cs-dlg{position:absolute;left:12px;top:12px;width:360px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--cs-panel);border:1px solid var(--cs-line);border-radius:4px;box-shadow:var(--cs-shadow);z-index:6}
+.cs-dlg[hidden]{display:none}
+.cs-dlg .cs-bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--cs-panel2);border-bottom:1px solid var(--cs-line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.cs-dlg .cs-bar b{font-size:12.5px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-dlg .cs-bar>svg{width:16px;height:16px;color:var(--cs-hl);flex:none}
+.cs-x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--cs-muted)}
+.cs-x:hover{background:var(--cs-line);color:var(--cs-fg)}
+.cs-dlg .cs-bd{overflow:auto;min-height:0}
+.cs-dlg .cs-ft{display:flex;justify-content:flex-end;gap:6px;padding:7px 10px;border-top:1px solid var(--cs-line);background:var(--cs-panel2);border-radius:0 0 4px 4px}
+.cs-btn{font-size:12px;padding:4px 14px;border-radius:2px;border:1px solid var(--cs-line);background:var(--cs-panel);cursor:pointer;min-width:64px}
+.cs-btn:hover{border-color:var(--cs-selline)}
+
+/* demo content restyled inside the dialog */
+.cs-dlg .card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.cs-dlg .card>header{display:none!important}
+.cs-dlg .body{padding:8px 10px!important;gap:8px!important}
+.cs-dlg .sect{border:1px solid var(--cs-line);border-radius:3px;padding:6px 8px 8px}
+.cs-dlg .sect>.t{text-transform:none!important;letter-spacing:0!important;color:var(--cs-fg)!important;font-size:11.5px!important}
+.cs-on .btn.primary{background:var(--cs-blue)!important;border-color:var(--cs-blue)!important;color:#fff!important}
+.cs-on .card>header h2{text-transform:none!important;letter-spacing:0!important}
+
+/* side panel */
+.cs-tabs{display:flex;border-bottom:1px solid var(--cs-line);background:var(--cs-panel2);overflow-x:auto}
+.cs-tabs button{flex:1;border:none;background:none;padding:7px 8px;font-size:12px;color:var(--cs-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.cs-tabs button[aria-selected="true"]{color:var(--cs-fg);font-weight:600;border-bottom-color:var(--cs-blue);background:var(--cs-panel)}
+.cs-tp{overflow:auto;flex:1;min-height:0}
+.cs-tp[hidden]{display:none}
+.cs-tp .card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.cs-tp .card>header{background:transparent!important;border-bottom:1px solid var(--cs-line)}
+.cs-tp .log{max-height:none!important}
+.cs-fg{padding:10px;display:flex;flex-direction:column;gap:10px}
+.cs-fg h3{margin:0;font-size:12px;font-weight:600}
+.cs-fg .req{grid-template-columns:minmax(0,1fr)!important;margin:0!important}
+.cs-fg .foot,.cs-fg .cs-note{margin:0!important;color:var(--cs-muted);font-size:11px;line-height:1.5}
+
+/* action bar */
+.cs-ab{display:flex;flex-direction:column;align-items:center;background:var(--cs-panel);border-top:1px solid var(--cs-line);padding:4px 8px 0;min-width:0}
+.cs-ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.cs-ab .grp{display:none;gap:2px}
+.cs-ab .grp.on{display:flex}
+.cs-ab .sep{width:1px;background:var(--cs-line);margin:4px}
+.cs-ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:76px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--cs-fg);flex:none}
+.cs-ab .ib:hover{background:var(--cs-panel2);border-color:var(--cs-line)}
+.cs-ab .ib[aria-pressed="true"]{background:var(--cs-sel);border-color:var(--cs-selline)}
+.cs-ab .ib svg{width:26px;height:26px}
+.cs-ab .ib span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cs-ab .ib small{font-family:var(--cs-mono);font-size:9px;color:var(--cs-muted);margin-top:-2px}
+.cs-ab .secs{display:flex;border-top:1px solid var(--cs-line);margin-top:1px;overflow-x:auto;max-width:100%}
+.cs-ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--cs-muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px;white-space:nowrap}
+.cs-ab .secs button[aria-selected="true"]{color:var(--cs-blue);font-weight:600;border-top-color:var(--cs-blue)}
+.cs-a{color:var(--cs-blue)} .cs-o{color:var(--cs-hl)} .cs-r{color:#c8362f} .cs-g{color:#1f8a5b}
+
+/* status / prompt bar */
+.cs-sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--cs-panel2);border-top:1px solid var(--cs-line);font-size:11.5px;min-width:0}
+.cs-sb .cs-prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-sb .cs-prompt::before{content:"▸ ";color:var(--cs-blue)}
+.cs-sb .cs-mode{font-family:var(--cs-mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--cs-line);border-radius:2px;background:var(--cs-panel);white-space:nowrap}
+.cs-sb .cs-mode.on{border-color:var(--cs-hl);color:var(--cs-hl)}
+.cs-sb .cs-st{color:var(--cs-muted);white-space:nowrap;font-family:var(--cs-mono);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+
+.cs-ab .ib:focus-visible,.cs-ab .secs button:focus-visible,.cs-tabs button:focus-visible,.cs-x:focus-visible,.cs-btn:focus-visible{outline:2px solid var(--cs-selline);outline-offset:1px}
+
+@media (max-width:1240px){.cs-main{grid-template-columns:220px minmax(0,1fr) 330px}.cs-chips .chip:not(.cs-mock){display:none}}
+@media (max-width:980px){
+  body.cs-on{overflow:auto}
+  .cs-app{height:auto;min-height:100vh}
+  .cs-main{grid-template-columns:minmax(0,1fr)}
+  .cs-vpcell{order:-1;display:flex;flex-direction:column;gap:8px;overflow:visible}
+  .cs-vpcell #vp{position:relative!important;inset:auto!important;height:62vh!important;min-height:340px!important}
+  .cs-dlg{position:static;width:auto!important;max-height:none;margin:0 12px 4px}
+  .cs-pane.l{border-right:none;border-top:1px solid var(--cs-line);max-height:340px}
+  .cs-pane.r{border-left:none;border-top:1px solid var(--cs-line);max-height:none}
+  .cs-tp{overflow:visible}
+  .cs-search{display:none}
+  .cs-sb .cs-st{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cs-app *{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+
+
+<div class="top">
+  <div>
+    <h1>선실(Accommodation) 설계 통합 데모</h1>
+    <div class="sub">HWO 선실 요구사항 20건을 v06 To-Be 프로세스(L4) 순서대로 한 모델 위에서 보여줍니다. Ship Grid에서 시작해 Steel Wall, Fire Category, 표준 배치, 내장재, Covering · Ceiling, Stairway, Color Scheme, 도면 Symbol, Wheelhouse까지 이어집니다. 각 UC를 실행하면 같은 C-DK / NAV-DK 모델에 결과가 쌓입니다.</div>
+  </div>
+  <div class="chips">
+    <span class="chip">L1 <b>AC. 선실설계</b></span>
+    <span class="chip">요구사항 <b>20건</b> · ER 등록 <b id="erCnt">8</b> · Custom <b id="cuCnt">12</b></span>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="left">
+    <section class="card" aria-label="Use Case 목록">
+      <header><h2>프로세스 × Use Case</h2>
+        <div class="btns"><button class="btn sm primary" id="runAll">전체 시나리오 실행</button><button class="btn sm" id="resetAll">초기화</button></div>
+      </header>
+      <div class="body" style="padding:8px 8px 4px;gap:6px">
+        <div class="prog"><div class="bar"><i id="progBar"></i></div><span class="mono" id="progT">0 / 20</span></div>
+      </div>
+      <div class="nav" id="nav"></div>
+    </section>
+    <section class="card" aria-label="선택한 Use Case">
+      <header><h2>Use Case 실행</h2><span class="chip" id="ucDeck">C-DK</span></header>
+      <div class="body" id="ucPanel"></div>
+    </section>
+  </div>
+
+  <div class="vpwrap">
+    <div class="vbar">
+      <div class="seg" id="viewSeg"><button data-v="3d" aria-pressed="true">3D 모델</button><button data-v="2d" aria-pressed="false">2D 도면</button></div>
+      <div class="seg" id="deckSeg"><button data-d="C" aria-pressed="true">C-DK 거주구</button><button data-d="N" aria-pressed="false">NAV-DK Wheelhouse</button></div>
+      <div class="seg" id="dwSeg" hidden><button data-m="plan" aria-pressed="true">Plan</button><button data-m="front">Window Front View</button><button data-m="side">Visibility Section</button><button data-m="mast">Mast 방진검토</button></div>
+      <div class="seg" id="optSeg"><button data-o="ceil" aria-pressed="true">천장 표시</button><button data-o="xray" aria-pressed="false">벽 투시</button></div>
+    </div>
+    <div id="vp"><div id="labels"></div><div id="draw" hidden></div>
+      <div class="hud"><span>드래그 회전 · 휠 확대 · 우클릭 이동</span><span id="hudT"></span></div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </div>
+
+  <div class="out" style="display:flex;flex-direction:column;gap:12px;min-width:0">
+    <section class="card"><header><h2 id="repTitle">결과</h2><span class="chip" id="repState">미실행</span></header>
+      <div class="body" id="report"></div>
+    </section>
+    <section class="card"><header><h2>작업 이력</h2></header>
+      <div class="body"><div class="log" id="log"></div></div>
+    </section>
+  </div>
+</div>
+<p class="foot">선실 배치, 치수, Fire Category 간 Integrity 표, Covering · Ceiling 자재, Material Maker · 제품번호, Radar Mast 진동 전달 계수, Visibility 판정용 선박 제원은 모두 데모용 가정값입니다(HWO 원문 화면 예시 기반). Fire Integrity와 Visibility 판정은 SOLAS 규정을 단순화한 예시이며 실제 적용 Rule은 HWO · 선급 확인이 필요합니다. Fit/Gap 칩은 선실 UC Fit/Gap(OUT-109 · 111 · 116 · 119 · 120 · 122 · 124 · 125) 기준이고, 나머지 12건은 아직 Fit/Gap을 작성하지 않아 "미판정"으로 표시했습니다.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const S = 0.001;
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const f1 = n => (Math.round(n*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2 = n => (Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DECK_H = 2800;
+
+/* =====================================================================
+   DATA (demo assumptions)
+   ===================================================================== */
+const G = { fr0:26, fr1:46, frSp:800, lgMax:8, lgSp:850, spOn:true, spA:1, spB:-1, spV:900,
+            gFr0:26, gFr1:46, gL0:-8, gL1:8, gH0:0, gH1:2800 };
+const frX = n => (n-26)*G.frSp;
+function lgZ(n){ let z=0; const s=Math.sign(n), lo=Math.min(G.spA,G.spB), hi=Math.max(G.spA,G.spB);
+  for(let k=1;k<=Math.abs(n);k++){ const a = s>0?k-1:-k, b = s>0?k:-(k-1); z += (G.spOn && a>=lo && b<=hi) ? G.spV : G.lgSp; } return s*z; }
+
+const CAT = {1:'Control Station',2:'Stairway',3:'Corridor',6:'Accommodation',7:'Sanitary',8:'Store (Sundry)',10:'Open Deck'};
+const CATCOL = {2:0xd9a441,3:0x8fb4d9,6:0x9fc9a0,7:0x7fc7c9,8:0xd98a7a};
+const ROOMS = [
+  {id:'COR', name:'CORRIDOR', cls:'CORRIDOR', cat:3, fr:[26,46], lg:[-1,1]},
+  {id:'R01', name:'CAPTAIN DAY & BED RM', cls:'CAPTAIN', cat:6, fr:[26,32], lg:[-8,-1], door:{to:'COR',u:.5}},
+  {id:'R02', name:'CHIEF ENG. CABIN', cls:'SENIOR', cat:6, fr:[32,37], lg:[-8,-1], door:{to:'COR',u:.5}},
+  {id:'R03', name:'3RD OFFICER CABIN', cls:'JUNIOR', cat:6, fr:[37,41], lg:[-8,-1], door:{to:'COR',u:.5}},
+  {id:'R04', name:'STAIRWAY', cls:'STAIR', cat:2, fr:[41,46], lg:[-5,-1], door:{to:'COR',u:.25}},
+  {id:'R05', name:'DECK STORE', cls:'SUNDRY', cat:8, fr:[41,46], lg:[-8,-5], door:{to:'R04',u:.5}},
+  {id:'R06', name:'CHIEF OFFICER CABIN', cls:'SENIOR', cat:6, fr:[26,32], lg:[1,8], door:{to:'COR',u:.5}},
+  {id:'R07', name:'2ND OFFICER CABIN', cls:'JUNIOR', cat:6, fr:[32,37], lg:[1,8], door:{to:'COR',u:.5}},
+  {id:'R08', name:'CREW CABIN', cls:'CREW', cat:6, fr:[37,41], lg:[1,8], door:{to:'COR',u:.5}},
+  {id:'R09', name:'PUBLIC TOILET', cls:'SANITARY', cat:7, fr:[41,46], lg:[1,8], door:{to:'COR',u:.85}}
+];
+const CLASS_L1 = {CAPTAIN:'CAPTAIN', SENIOR:'SENIOR OFFICER', JUNIOR:'JUNIOR OFFICER', CREW:'CREW', SANITARY:'SANITARY', SUNDRY:'SUNDRY', STAIR:'', CORRIDOR:''};
+const rmById = id => ROOMS.find(r=>r.id===id);
+ROOMS.forEach(r=>r.cat0=r.cat);
+function rect(r){ return {x0:frX(r.fr[0]), x1:frX(r.fr[1]), z0:lgZ(r.lg[0]), z1:lgZ(r.lg[1])}; }
+
+// Fire integrity (simplified SOLAS Method IC style — demo table)
+const INTEG = {'6-6':'C','3-6':'B-15','6-7':'C','2-6':'A-0','6-8':'A-60','2-3':'A-0','3-8':'A-0','3-7':'B-0','2-8':'A-60','7-8':'A-0','2-7':'A-0'};
+const INTCOL = {'A-60':0xc8362f,'A-0':0xe08a2c,'B-15':0x2f6fb5,'B-0':0x3aa7b8,'C':0x8a96a3};
+function integ(a,b,fwd){ if(b==null) return fwd ? 'A-60' : 'A-0'; const k = Math.min(a,b)+'-'+Math.max(a,b); return INTEG[k] || 'C'; }
+
+// furniture templates: u (along x, aft→fwd) / v (corridor side → outer) centre fractions, w (x) d (z) h
+const IT = { BED:{n:'Bed',h:450,c:0xe9e4da}, DESK:{n:'Desk',h:750,c:0xb98b5e}, CHAIR:{n:'Chair',h:900,c:0x4a6fa5}, WARD:{n:'Wardrobe',h:2000,c:0xa7825a},
+  SOFA:{n:'Sofa',h:800,c:0x7d7f86}, WET:{n:'Wet Unit',h:2200,c:0xdfe7ea}, FRIDGE:{n:'Refrigerator',h:850,c:0xd5d8dc}, WC:{n:'WC Booth',h:2000,c:0xcfd8dc}, BASIN:{n:'Wash Basin',h:850,c:0xf0f3f5}, SHELF:{n:'Shelf',h:1800,c:0x8a8f96} };
+const TPL = {
+  CAPTAIN:[['BED',.27,.84,2000,1000],['WET',.83,.16,1500,1500],['DESK',.92,.6,600,1400],['CHAIR',.8,.6,500,500],['WARD',.09,.13,600,600],['WARD',.09,.24,600,600],['SOFA',.1,.55,800,1800],['FRIDGE',.92,.36,600,600]],
+  SENIOR:[['BED',.3,.85,2000,900],['WET',.8,.17,1400,1400],['DESK',.9,.6,600,1200],['CHAIR',.77,.6,500,500],['WARD',.12,.14,600,600],['SOFA',.12,.55,700,1600]],
+  JUNIOR:[['BED',.36,.86,2000,900],['WET',.78,.2,1300,1300],['DESK',.88,.6,600,1000],['CHAIR',.72,.6,500,500],['WARD',.13,.18,600,600]],
+  CREW:[['BED',.36,.9,2000,800],['BED',.36,.74,2000,800],['WET',.78,.2,1300,1300],['DESK',.88,.52,600,1000],['CHAIR',.72,.52,500,500],['WARD',.1,.14,600,600],['WARD',.1,.26,600,600]],
+  SANITARY:[['WC',.2,.86,900,1400],['WC',.42,.86,900,1400],['WC',.64,.86,900,1400],['BASIN',.2,.32,500,450],['BASIN',.42,.32,500,450],['BASIN',.64,.32,500,450]],
+  SUNDRY:[['SHELF',.5,.22,2600,450],['SHELF',.5,.55,2600,450],['SHELF',.5,.86,2600,450]]
+};
+const SPEC_TXT = {
+  CAPTAIN:'4.3.1 Captain\'s day & bed room shall be furnished with <mark>one (1) bed 2000x1000</mark>, <mark>one (1) writing desk</mark> with <mark>chair</mark>, <mark>two (2) wardrobes</mark>, <mark>one (1) sofa</mark>, <mark>one (1) refrigerator</mark> and <mark>private sanitary unit</mark>.',
+  SENIOR:'4.3.2 Senior officer cabins: <mark>bed 2000x900</mark>, <mark>desk</mark> and <mark>chair</mark>, <mark>one (1) wardrobe</mark>, <mark>sofa</mark>, <mark>private sanitary unit</mark>.',
+  JUNIOR:'4.3.3 Junior officer cabins: <mark>bed 2000x900</mark>, <mark>desk</mark>, <mark>chair</mark>, <mark>wardrobe</mark>, <mark>sanitary unit</mark>.',
+  CREW:'4.3.4 Crew cabins (2 persons): <mark>two (2) beds 2000x800</mark>, <mark>desk</mark>, <mark>chair</mark>, <mark>two (2) wardrobes</mark>, <mark>sanitary unit</mark>.',
+  SANITARY:'4.5.1 Public toilet: <mark>three (3) WC booths</mark> and <mark>three (3) wash basins</mark>.',
+  SUNDRY:'4.7.2 Deck store: <mark>three (3) steel shelves</mark>.'
+};
+const DOOR_T = {'B-15':{t:'B-15 Door',w:750,h:1970},'B-0':{t:'B-15 Door',w:750,h:1970},'A-0':{t:'A-0 Door',w:800,h:2000},'A-60':{t:'A-60 Door',w:800,h:2000},'EXT':{t:'Weather Hollow Door',w:800,h:1800,sill:380},'C':{t:'Steel Door',w:750,h:1970}};
+const COVER = {
+  CABIN:[['Deck Composition',6,0x9a8f7a],['Vinyl Tile',2,0x9aa0a6]], CORRIDOR:[['Deck Composition',6,0x9a8f7a],['Vinyl Tile',2,0x8f9aa3]],
+  SANITARY:[['Deck Composition (Slope)',15,0x9a8f7a],['Ceramic Tile',10,0xdfe3e6]], STAIR:[['Non-slip Epoxy',3,0x6f7f6a]], SUNDRY:[['Epoxy Paint',1,0x7d8a7a]] };
+const coverKey = r => ({CAPTAIN:'CABIN',SENIOR:'CABIN',JUNIOR:'CABIN',CREW:'CABIN',CORRIDOR:'CORRIDOR',SANITARY:'SANITARY',STAIR:'STAIR',SUNDRY:'SUNDRY'})[r.cls];
+const MATS = [
+  {id:'WD-1203',grp:'Wooden',name:'Oak Light',maker:'Maker A',c:'#b98b5e',for:['Furniture']},
+  {id:'WD-1410',grp:'Wooden',name:'Walnut',maker:'Maker A',c:'#6b4a33',for:['Furniture']},
+  {id:'FB-220',grp:'Fabric',name:'Navy Blue',maker:'Maker B',c:'#3f5f8f',for:['Furniture']},
+  {id:'FB-305',grp:'Fabric',name:'Warm Beige',maker:'Maker B',c:'#cdb89a',for:['Furniture']},
+  {id:'LM-110',grp:'Laminate',name:'Off White',maker:'Maker C',c:'#e8e6df',for:['Wall Panel','Ceiling']},
+  {id:'LM-140',grp:'Laminate',name:'Sand Stone',maker:'Maker C',c:'#d6c7a8',for:['Wall Panel','Ceiling']},
+  {id:'LM-171',grp:'Laminate',name:'Light Grey',maker:'Maker C',c:'#c6cbd0',for:['Wall Panel','Ceiling']},
+  {id:'CP-510',grp:'Carpet',name:'Slate Grey',maker:'Maker D',c:'#6f737b',for:['Floor']},
+  {id:'CP-620',grp:'Carpet',name:'Burgundy',maker:'Maker D',c:'#7f3b3b',for:['Floor']},
+  {id:'VT-045',grp:'Vinyl',name:'Wood Plank',maker:'Maker E',c:'#a7825a',for:['Floor']}
+];
+const LIB = {
+  Furniture:{code:'FUR', cats:{Chair:{code:'CHR',types:[['A',500,500,900],['B',550,550,800]]}, Table:{code:'TBL',types:[['A',1200,600,750],['B',800,800,750]]}, Bed:{code:'BED',types:[['A',2000,900,450],['B',2000,1000,450]]}, Sofa:{code:'SOF',types:[['A',1800,800,800]]}}},
+  Door:{code:'DOR', cats:{'Cabin Door':{code:'CBN',types:[['B15',750,60,1970],['A0',800,60,2000]]}, 'Weather Door':{code:'WTH',types:[['A',800,80,1800]]}}},
+  Window:{code:'WIN', cats:{'Side Scuttle':{code:'SCT',types:[['400',400,40,400]]}, 'Rectangular Window':{code:'REC',types:[['800x600',800,40,600]]}}},
+  Sanitary:{code:'SAN', cats:{'Wet Unit':{code:'WET',types:[['1300',1300,1300,2200],['1500',1500,1500,2200]]}, 'Wash Basin':{code:'BAS',types:[['A',500,450,850]]}}}
+};
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const ST = {
+  done:{}, deck:'C', view:'3d', dw:'plan', ceil:true, xray:false, uc:'OUT-110',
+  steel:{type:'Un-Equal Angle', size:'125x75x7', at:'frame', side:'L', head:'F'},
+  fire:{}, insEdit:{}, insProf:false, insExt:450, insMat:'Mineral Wool 60T',
+  names:{}, nameStart:201, nameL1:true, nameNext:null, pickMode:null,
+  place:{classes:['CAPTAIN','SENIOR','JUNIOR','CREW','SANITARY','SUNDRY'], mirror:true},
+  extra:[], libSeq:0, lib:{g:'Furniture', c:'Chair', t:0},
+  panel:{depth:50, mat:'25T B-15 Panel (Rock Wool)', thk:25, h:2200, mod:600},
+  door:{dW:60, dH:40, sel:'D01', over:{}},
+  cover:{over:{}}, ceil:{h:2200, mat:'Ceiling Panel 25T (Al)', mod:600},
+  rail:{h:900, sp:1200, eo:15, clr:50, maxL:6000},
+  stair:{rise:180, tread:250, w:800, land:1000, decks:{'A-DK':2800,'B-DK':2800,'C-DK':2800,'D-DK':2900,'NAV-DK':3100}, sel:['A-DK','B-DK','C-DK','D-DK']},
+  color:{room:{}, item:{}, scope:'room', type:'Furniture', mat:'WD-1203', roomSel:'R01'},
+  sym:{mode:{}, view:'Top'}, lab:{cover:true, wall:true, hatch:true, ins:true, dim:true, insDir:'in'},
+  wh:{H:2600, walls:{FWD:{inc:15},PORT:{inc:15},STBD:{inc:15},AFT:{inc:0}}, win:{FWD:{n:7,w:1400,gap:150,sill:1000,hgt:1200},PORT:{n:6,w:1500,gap:200,sill:1000,hgt:1100},STBD:{n:6,w:1500,gap:200,sill:1000,hgt:1100},AFT:{n:3,w:900,gap:700,sill:1000,hgt:1000}}, sel:'FWD'},
+  vis:{fr:40, z:0, eyeH:1800, half:112.5, deckWL:27500, L:240, bowDist:225000, bowH:15000},
+  mast:{H:8000, sup:'800x3, 800x2, 850x2, 900x2', v0:4.0, dir:'FA', limit:9.0, stay:false}
+};
+ROOMS.forEach(r=>{ ST.sym.mode[r.cls] = 'wire'; });
+const ST0 = JSON.parse(JSON.stringify(ST)), G0 = JSON.parse(JSON.stringify(G));
+
+/* =====================================================================
+   DERIVED GEOMETRY
+   ===================================================================== */
+function computeWalls(){
+  const R = ROOMS.map(r=>({r, ...rect(r)}));
+  const xMax = Math.max(...R.map(o=>o.x1));
+  const sides = o => [{ax:'x',c:o.z0,a:o.x0,b:o.x1,k:'z0'},{ax:'x',c:o.z1,a:o.x0,b:o.x1,k:'z1'},{ax:'z',c:o.x0,a:o.z0,b:o.z1,k:'x0'},{ax:'z',c:o.x1,a:o.z0,b:o.z1,k:'x1'}];
+  const opp = {z0:'z1',z1:'z0',x0:'x1',x1:'x0'};
+  const segs = []; let n=0;
+  R.forEach((o,i)=> sides(o).forEach(s=>{
+    let rest = [[s.a,s.b]];
+    R.forEach((p,j)=>{ if(i===j) return; sides(p).forEach(t=>{
+      if(t.ax!==s.ax || t.k!==opp[s.k] || Math.abs(t.c-s.c)>1) return;
+      const a = Math.max(s.a,t.a), b = Math.min(s.b,t.b); if(b-a<1) return;
+      if(i<j) segs.push({id:'W'+String(++n).padStart(2,'0'), ax:s.ax, c:s.c, a, b, rA:o.r, kA:s.k, rB:p.r, kB:t.k});
+      rest = rest.flatMap(([u,v])=>{ if(b<=u||a>=v) return [[u,v]]; const q=[]; if(a>u) q.push([u,a]); if(b<v) q.push([b,v]); return q; });
+    }); });
+    rest.forEach(([u,v])=>{ if(v-u>1) segs.push({id:'W'+String(++n).padStart(2,'0'), ax:s.ax, c:s.c, a:u, b:v, rA:o.r, kA:s.k, rB:null, fwd: s.ax==='z' && Math.abs(s.c-xMax)<1}); });
+  }));
+  segs.forEach(s=>{ s.int = integ(s.rA.cat, s.rB?s.rB.cat:null, s.fwd); s.steel = s.int.startsWith('A') || !s.rB; s.len = s.b - s.a; });
+  return segs;
+}
+// side normal pointing INTO room for a given side key
+const inward = k => ({z0:[0,1], z1:[0,-1], x0:[1,0], x1:[-1,0]})[k];
+function computeDoors(W){
+  const out = []; let n=0;
+  ROOMS.forEach(r=>{ if(!r.door) return;
+    const s = W.find(w=> (w.rA===r && w.rB && w.rB.id===r.door.to) || (w.rB===r && w.rA.id===r.door.to)); if(!s) return;
+    const id = 'D'+String(++n).padStart(2,'0');
+    const base = DOOR_T[s.int] || DOOR_T.C, o = ST.door.over[id] || {};
+    const rr = rect(r), along = s.ax==='x' ? [rr.x0, rr.x1] : [rr.z0, rr.z1];
+    const c = Math.max(s.a+500, Math.min(s.b-500, along[0] + r.door.u*(along[1]-along[0])));
+    out.push({id, room:r, seg:s, c, type:base.t, w:o.w||base.w, h:o.h||base.h, hinge:o.hinge||'L', camber:!!o.camber, sillL:o.sillL||0, sillR:o.sillR||0});
+  });
+  // exterior weather door at corridor aft end
+  const s = W.find(w=>w.rA.id==='COR' && !w.rB && w.ax==='z' && Math.abs(w.c-frX(26))<1);
+  if(s){ const id='D'+String(++n).padStart(2,'0'), o = ST.door.over[id]||{}; out.push({id, room:rmById('COR'), seg:s, c:(s.a+s.b)/2, type:DOOR_T.EXT.t, w:o.w||DOOR_T.EXT.w, h:o.h||DOOR_T.EXT.h, hinge:o.hinge||'R', camber:o.camber!==undefined?o.camber:true, sillL:o.sillL||380, sillR:o.sillR||420, ext:true}); }
+  out.forEach(d=>{ d.ow = d.w + ST.door.dW; d.oh = d.h + ST.door.dH; });
+  return out;
+}
+function placeFurniture(){
+  const out = [];
+  ROOMS.forEach(r=>{ const tpl = TPL[r.cls]; if(!tpl || !ST.place.classes.includes(r.cls)) return;
+    const q = rect(r), inner = Math.abs(q.z0)<Math.abs(q.z1) ? q.z0 : q.z1, outer = inner===q.z0 ? q.z1 : q.z0, sgn = Math.sign(outer-inner), D = Math.abs(outer-inner), W = q.x1-q.x0;
+    tpl.forEach(([k,u,v,w,d],i)=>{
+      const vv = ST.place.mirror ? v : (sgn>0 ? v : 1-v);
+      let x = q.x0 + u*W, z = inner + sgn*vv*D;
+      x = Math.max(q.x0+w/2+60, Math.min(q.x1-w/2-60, x)); const zl = Math.min(inner,outer), zh = Math.max(inner,outer); z = Math.max(zl+d/2+60, Math.min(zh-d/2-60, z));
+      out.push({key:r.id+'-'+k+i, room:r, k, x, z, w, d, h:IT[k].h});
+    });
+  });
+  return out;
+}
+function panelRuns(W, doors){
+  const P = ST.panel, runs = [];
+  const lined = r => [6,7,3].includes(r.cat);
+  W.forEach(s=>{
+    const faces = [];
+    if(s.steel){ [[s.rA,s.kA],[s.rB,s.kB]].forEach(([r,k])=>{ if(r && lined(r)) faces.push({r,k,off:6+P.depth+P.thk/2}); }); }
+    else faces.push({r:s.rA, k:s.kA, off:0, joiner:true});
+    faces.forEach(f=>{
+      const nrm = inward(f.k), shrink = f.joiner ? 0 : (P.depth + P.thk);
+      let a = s.a + shrink, b = s.b - shrink;
+      const cuts = doors.filter(d=>d.seg===s).map(d=>[d.c - d.w/2 - 40, d.c + d.w/2 + 40]);
+      let parts = [[a,b]];
+      cuts.forEach(([c0,c1])=>{ parts = parts.flatMap(([u,v])=>{ if(c1<=u||c0>=v) return [[u,v]]; const q=[]; if(c0>u) q.push([u,c0]); if(c1<v) q.push([c1,v]); return q; }); });
+      parts.forEach(([u,v])=>{ if(v-u<50) return; const pieces=[]; let x=u; while(x<v-1){ const l=Math.min(P.mod, v-x); pieces.push({a:x,b:x+l,cut:l<P.mod-1}); x+=l; }
+        runs.push({seg:s, r:f.r, k:f.k, nrm, off:f.off, joiner:!!f.joiner, a:u, b:v, pieces, doorCut:cuts.length>0}); });
+    });
+  });
+  return runs;
+}
+function insulationList(W){
+  const out = [];
+  W.forEach(s=>{
+    const auto = s.int==='A-60';
+    const ed = ST.insEdit[s.id];
+    if(!auto && !ed) return;
+    // default side: accommodation-type side (cat 3/6/7), or inner side for exterior
+    let side = s.kA; if(s.rB && ![3,6,7].includes(s.rA.cat) && [3,6,7].includes(s.rB.cat)) side = s.kB; if(s.rB && ![3,6,7].includes(s.rA.cat) && ![3,6,7].includes(s.rB.cat)) side = s.rA.cat===2 ? s.kA : s.kB;
+    if(ed && ed.flip) side = s.rB ? (side===s.kA ? s.kB : s.kA) : side;
+    const room = side===s.kA ? s.rA : s.rB;
+    out.push({seg:s, side, room, mat: ed&&ed.mat || (auto ? ST.insMat : 'Glass Wool 25T'), ext: ed&&ed.ext!=null ? ed.ext : ST.insExt, auto});
+  });
+  out.forEach(o=>{ o.thk = parseInt(o.mat.match(/(\d+)T/)[1],10); o.area = (o.seg.len + 2*o.ext) * DECK_H / 1e6; });
+  return out;
+}
+function railPieces(W, doors){
+  const R = ST.rail, out = [];
+  const cor = rmById('COR'), q = rect(cor);
+  ['z0','z1'].forEach(k=>{
+    const zc = q[k], a0 = q.x0 + 300, b0 = q.x1 - 300;
+    const ds = doors.filter(d=> d.seg.ax==='x' && Math.abs(d.seg.c - zc)<1);
+    let parts = [[a0,b0]]; const cuts = [];
+    ds.forEach(d=>{ const c0 = d.c - d.w/2 - R.clr, c1 = d.c + d.w/2 + R.clr; cuts.push([c0,c1,d.id]); parts = parts.flatMap(([u,v])=>{ if(c1<=u||c0>=v) return [[u,v]]; const r=[]; if(c0>u) r.push([u,c0]); if(c1<v) r.push([c1,v]); return r; }); });
+    parts.forEach(([u,v])=>{ if(v-u<300) return; const L=v-u, n=Math.max(1,Math.ceil(L/R.maxL)), pl=L/n, inner=pl-2*R.eo, kk=Math.max(1,Math.round(inner/R.sp));
+      for(let i=0;i<n;i++) out.push({side:k, z:zc + (k==='z0'?1:-1)*(ST.done['OUT-119']? (ST.panel.depth+ST.panel.thk+6+80) : 80), a:u+i*pl, b:u+(i+1)*pl, len:pl, gap:inner/kk, c:kk-1}); });
+  });
+  return out;
+}
+function stairCalc(H){ const n = Math.max(2, Math.round(H/ST.stair.rise)); const n1 = Math.ceil(n/2); return {n, rise:H/n, n1, n2:n-n1, run1:n1*ST.stair.tread, run2:(n-n1)*ST.stair.tread}; }
+
+/* Wheelhouse */
+function whGeo(){
+  const H = ST.wh.H, t = w => Math.tan(ST.wh.walls[w].inc*Math.PI/180)*H;
+  const xa=frX(30), xf=frX(44), zp=lgZ(-7), zs=lgZ(7);
+  const A=[xa,zp],B=[xf,zp],C=[xf,zs],D=[xa,zs];
+  const A2=[xa-t('AFT'), zp-t('PORT')], B2=[xf+t('FWD'), zp-t('PORT')], C2=[xf+t('FWD'), zs+t('STBD')], D2=[xa-t('AFT'), zs+t('STBD')];
+  const walls = { FWD:{b:[B,C],t:[B2,C2],n:[1,0]}, PORT:{b:[A,B],t:[A2,B2],n:[0,-1]}, STBD:{b:[C,D],t:[C2,D2],n:[0,1]}, AFT:{b:[D,A],t:[D2,A2],n:[-1,0]} };
+  Object.entries(walls).forEach(([k,w])=>{ w.k=k; w.inc=ST.wh.walls[k].inc; w.Lb=Math.hypot(w.b[1][0]-w.b[0][0], w.b[1][1]-w.b[0][1]); w.Lt=Math.hypot(w.t[1][0]-w.t[0][0], w.t[1][1]-w.t[0][1]); w.Hs = H/Math.cos(w.inc*Math.PI/180); });
+  return {H, walls, xa, xf, zp, zs};
+}
+function whPoint(w, f, y, H){ // f along bottom (0..1), y height
+  const lerp=(p,q,s)=>[p[0]+(q[0]-p[0])*s, p[1]+(q[1]-p[1])*s];
+  const b = lerp(w.b[0], w.b[1], f), t = lerp(w.t[0], w.t[1], f), p = lerp(b, t, y/H);
+  return [p[0], y, p[1]];
+}
+function whWindows(g){
+  const out = []; const short = {FWD:'F',PORT:'P',STBD:'S',AFT:'A'};
+  Object.values(g.walls).forEach(w=>{ const p = ST.wh.win[w.k]; if(!p || !p.n) return;
+    const total = p.n*p.w + (p.n-1)*p.gap; const s0 = (w.Lb - total)/2; w.over = total > w.Lb - 600;
+    for(let i=0;i<p.n;i++){ const a=s0+i*(p.w+p.gap), b=a+p.w; out.push({wall:w, name:`W-${short[w.k]}${String(i+1).padStart(2,'0')}`, f0:a/w.Lb, f1:b/w.Lb, y0:p.sill, y1:p.sill+p.hgt}); }
+  });
+  return out;
+}
+function visCalc(g, wins){
+  const V = ST.vis, ex = frX(V.fr), ez = V.z, ye = V.eyeH; const obs = [];
+  Object.values(g.walls).forEach(w=>{
+    const ws = wins.filter(o=>o.wall===w && o.y0<=ye && o.y1>=ye).map(o=>[o.f0,o.f1]).sort((a,b)=>a[0]-b[0]);
+    let parts=[[0,1]]; ws.forEach(([u,v])=>{ parts = parts.flatMap(([a,b])=>{ if(v<=a||u>=b) return [[a,b]]; const r=[]; if(u>a) r.push([a,u]); if(v<b) r.push([v,b]); return r; }); });
+    parts.forEach(([a,b])=>{ const p1 = whPoint(w,a,ye,g.H), p2 = whPoint(w,b,ye,g.H); obs.push({type:'frame', cause: w.k+' Framing', p:[[p1[0],p1[2]],[p2[0],p2[2]]]}); });
+  });
+  obs.push({type:'ext', cause:'Deck Crane', p:[[g.xf+60000, 8000],[g.xf+60000, 10500]]});
+  obs.push({type:'ext', cause:'Fore Mast', p:[[g.xf+180000, -750],[g.xf+180000, 750]]});
+  const ang = ([x,z]) => Math.atan2(z-ez, x-ex)*180/Math.PI;
+  let iv = obs.map(o=>{ let a1=ang(o.p[0]), a2=ang(o.p[1]); if(Math.abs(a1-a2)>180){ if(a1<0) a1+=360; else a2+=360; } return {a:Math.min(a1,a2), b:Math.max(a1,a2), cause:o.cause, type:o.type}; })
+    .map(o=>({...o, a:Math.max(o.a,-V.half), b:Math.min(o.b,V.half)})).filter(o=>o.b-o.a>0.05).sort((p,q)=>p.a-q.a);
+  const mergeT = t => { const out=[]; iv.filter(o=>o.type===t).forEach(o=>{ const m=out[out.length-1]; if(m && o.a<=m.b+0.01){ m.b=Math.max(m.b,o.b); if(!m.cause.includes(o.cause)) m.cause+=' + '+o.cause; } else out.push({...o}); }); out.forEach(m=>m.w=m.b-m.a); return out; };
+  const merged = mergeT('ext'), frames = mergeT('frame');
+  const total = merged.reduce((s,m)=>s+m.w,0), maxW = merged.reduce((s,m)=>Math.max(s,m.w),0);
+  let minClear = Infinity; for(let i=1;i<merged.length;i++) minClear = Math.min(minClear, merged[i].a-merged[i-1].b);
+  const fTotal = frames.reduce((s,m)=>s+m.w,0), fMax = frames.reduce((s,m)=>Math.max(s,m.w),0), ahead = frames.some(m=>m.a<5 && m.b>-5);
+  // vertical (section)
+  const fw = g.walls.FWD, sill = ST.wh.win.FWD.sill, xs = whPoint(fw,.5,sill,g.H)[0], dist = xs - ex, HeWL = V.deckWL + V.eyeH;
+  const dep1 = V.eyeH > sill ? Math.atan((V.eyeH - sill)/dist) : 0;
+  const dep2 = Math.atan((HeWL - V.bowH)/V.bowDist);
+  const dep = Math.min(dep1, dep2), blind = dep>0 ? HeWL/Math.tan(dep) : Infinity, lim = Math.min(2*V.L*1000, 500000);
+  return {ex, ez, obs, sectors:merged, frames, fTotal, fMax, ahead, total, maxW, minClear, vert:{dep1, dep2, dep, blind, lim, HeWL, sill, dist, by: dep1<dep2?'Front Window Sill':'Bow (Forecastle)'}};
+}
+function mastCalc(){
+  const M = ST.mast; const lv=[]; let h=0;
+  M.sup.split(',').map(s=>s.trim()).filter(Boolean).forEach(tok=>{ const m = tok.match(/(\d+)\s*[xX×]\s*(\d+)/); if(!m) return; for(let i=0;i<+m[2];i++){ h += +m[1]; if(h<M.H) lv.push(h); } });
+  const pts = lv.concat([M.H]); const k = M.dir==='FA'?1.6:2.1;
+  return pts.map((y,i)=>{ let kk=k; if(M.stay && y>M.H*0.55) kk*=0.6; const v = M.v0*(1+kk*Math.pow(y/M.H,2)); return {no:i+1, y, v, ok:v<=M.limit, top:i===pts.length-1}; });
+}
+
+/* =====================================================================
+   THREE.JS
+   ===================================================================== */
+const vp = $('vp'), labelsEl = $('labels');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2)); vp.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 2000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); window.__cs={camera:camera,controls:controls}; controls.enableDamping = true; controls.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, .9));
+const dl = new THREE.DirectionalLight(0xffffff, .6); dl.position.set(-6,12,8); scene.add(dl);
+const root = new THREE.Group(); scene.add(root);
+const matCache = {};
+function mat(c, op){ op = op==null?1:op; const k = c+'|'+op; if(!matCache[k]) matCache[k] = new THREE.MeshStandardMaterial({color:c, roughness:.7, metalness:.08, transparent:op<1, opacity:op, depthWrite:op>=.6, side: op<1?THREE.DoubleSide:THREE.FrontSide}); return matCache[k]; }
+function box(w,h,d,c,x,y,z,op,ud){ const m = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w,1)*S, Math.max(h,1)*S, Math.max(d,1)*S), mat(c,op)); m.position.set(x*S,y*S,z*S); if(ud) m.userData=ud; root.add(m); return m; }
+function lines(pts, color, op){ const g = new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(p[0]*S,p[1]*S,p[2]*S))); const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({color, transparent:op!=null, opacity:op==null?1:op})); root.add(l); return l; }
+function quad(p, c, op, ud){ const g = new THREE.BufferGeometry(); const v = new Float32Array([...p[0],...p[1],...p[2],...p[0],...p[2],...p[3]].map(x=>x*S)); g.setAttribute('position', new THREE.BufferAttribute(v,3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat(c,op==null?1:op)); m.material.side = THREE.DoubleSide; if(ud) m.userData=ud; root.add(m); return m; }
+function clearRoot(){ while(root.children.length){ const o = root.children.pop(); o.traverse(x=>{ if(x.geometry) x.geometry.dispose(); if(x.material && x.material.isLineBasicMaterial) x.material.dispose(); }); } }
+
+let labels = [];
+function addLabel(html, p, cls){ const el = document.createElement('div'); el.className='lb '+(cls||''); el.innerHTML = html; labelsEl.appendChild(el); labels.push({el, pos:new THREE.Vector3(p[0]*S,p[1]*S,p[2]*S)}); }
+function clearLabels(){ labels.forEach(L=>L.el.remove()); labels=[]; }
+const v3 = new THREE.Vector3();
+function placeLabels(){ const w=vp.clientWidth, h=vp.clientHeight; labels.forEach(L=>{ v3.copy(L.pos).project(camera); if(v3.z>1||v3.z<-1||ST.view!=='3d'){L.el.style.display='none';return;} L.el.style.display=''; L.el.style.left=((v3.x+1)/2*w)+'px'; L.el.style.top=((1-v3.y)/2*h)+'px'; }); }
+
+let lastDeck = null;
+function frameCamera(){
+  if(ST.deck==='C'){ camera.position.set(-4.5, 13.5, 12.5); controls.target.set(8.0, 0.6, 0); }
+  else { camera.position.set(-3.5, 9.5, 13); controls.target.set(9.0, 2.0, 0); }
+}
+
+function buildC(){
+  const d = ST.done, W = computeWalls(), doors = d['OUT-123'] ? computeDoors(W) : [], H = DECK_H;
+  const xr = ST.xray ? .22 : .92;
+  const xMax = frX(46), zMax = lgZ(8);
+  box(xMax+1200, 20, 2*zMax+1200, 0x7f8a95, xMax/2, -12, 0);
+  ROOMS.forEach(r=>{ const q = rect(r); const c = d['OUT-111'] ? CATCOL[r.cat] : 0xaab4bf;
+    box(q.x1-q.x0-20, 4, q.z1-q.z0-20, c, (q.x0+q.x1)/2, 2, (q.z0+q.z1)/2, 1, {room:r.id});
+    if(d['OUT-111'] && !d['OUT-121']) addLabel(`Cat.${r.cat} ${esc(CAT[r.cat])}`, [(q.x0+q.x1)/2, 60, (q.z0+q.z1)/2], 'sm'); });
+  // rulers (110)
+  if(d['OUT-110']){
+    const zr = lgZ(G.lgMax)+700, xr0 = -900, tick=[];
+    for(let n=G.fr0;n<=G.fr1;n++){ const x=frX(n); tick.push([x,0,zr],[x,0,zr+(n%5===0?400:180)]); if(n%5===0||n===G.fr0||n===G.fr1) addLabel('#'+n, [x,0,zr+650], 'sm inf'); }
+    tick.push([frX(G.fr0),0,zr],[frX(G.fr1),0,zr]);
+    for(let n=-G.lgMax;n<=G.lgMax;n++){ const z=lgZ(n); tick.push([xr0,0,z],[xr0-(n%5===0?400:180),0,z]); if(n%5===0||Math.abs(n)===G.lgMax) addLabel('L'+n, [xr0-750,0,z], 'sm inf'); }
+    tick.push([xr0,0,lgZ(-G.lgMax)],[xr0,0,lgZ(G.lgMax)]);
+    lines(tick, 0x2f6fb5);
+    if(G.spOn) addLabel(`L${Math.max(G.spA,G.spB)}~L${Math.min(G.spA,G.spB)} 간격 ${G.spV}`, [xr0-900,0,0], 'sm ac');
+  }
+  // ship grid + steel walls (126)
+  if(d['OUT-126']){
+    const gl=[]; for(let n=G.gFr0;n<=G.gFr1;n++){ const x=frX(n); gl.push([x,6,lgZ(G.gL0)],[x,6,lgZ(G.gL1)]); } for(let n=G.gL0;n<=G.gL1;n++){ const z=lgZ(n); gl.push([frX(G.gFr0),6,z],[frX(G.gFr1),6,z]); }
+    lines(gl, 0x5d6975, .45);
+    W.filter(s=>s.steel).forEach(s=>{
+      const col = d['OUT-111'] ? INTCOL[s.int] : 0x8a96a3;
+      const ops = doors.filter(o=>o.seg===s).map(o=>[o.c-o.ow/2, o.c+o.ow/2, o]);
+      let parts=[[s.a,s.b]]; ops.forEach(([u,v])=>{ parts=parts.flatMap(([a,b])=>{ if(v<=a||u>=b) return [[a,b]]; const r=[]; if(u>a) r.push([a,u]); if(v<b) r.push([v,b]); return r; }); });
+      const put = (a,b,y0,y1) => s.ax==='x' ? box(b-a, y1-y0, 12, col, (a+b)/2, (y0+y1)/2, s.c, xr) : box(12, y1-y0, b-a, col, s.c, (y0+y1)/2, (a+b)/2, xr);
+      parts.forEach(([a,b])=>put(a,b,0,H));
+      ops.forEach(([a,b,o])=>{ put(a,b,o.oh,H); if(o.ext) put(a,b,0,Math.min(o.sillL,o.sillR)); });
+      // stiffeners (un-equal angle)
+      const sz = ST.steel.size.split('x').map(Number), web=sz[0], fl=sz[1];
+      const sideSign = ST.steel.side==='L' ? 1 : -1;
+      const pos = []; if(s.ax==='x'){ for(let n=26;n<=46;n++){ const x = frX(n) + (ST.steel.at==='half'?G.frSp/2:0); if(x>s.a+80 && x<s.b-80) pos.push(x); } }
+      else { for(let n=-8;n<=8;n++){ const z = ST.steel.at==='half' ? (lgZ(n)+lgZ(n+1))/2 : lgZ(n); if(z>s.a+80 && z<s.b-80) pos.push(z); } }
+      const kSide = (s.rB && sideSign<0) ? s.kB : s.kA, nv = inward(kSide);
+      pos.forEach(p=>{ if(ops.some(([a,b])=>p>a-60&&p<b+60)) return;
+        if(s.ax==='x'){ const zc = s.c + nv[1]*(6+web/2); box(sz[2], H-60, web, 0x6b7785, p, H/2, zc, xr); box(fl, H-60, sz[2], 0x6b7785, p + (ST.steel.head==='F'?1:-1)*fl/2, H/2, s.c + nv[1]*(6+web), xr); }
+        else { const xc = s.c + nv[0]*(6+web/2); box(web, H-60, sz[2], 0x6b7785, xc, H/2, p, xr); box(sz[2], H-60, fl, 0x6b7785, s.c + nv[0]*(6+web), H/2, p + (ST.steel.head==='F'?1:-1)*fl/2, xr); }
+      });
+    });
+    if(d['OUT-111'] && !d['OUT-119']){ const jl=[]; W.filter(s=>!s.steel).forEach(s=>{ if(s.ax==='x') jl.push([s.a,10,s.c],[s.b,10,s.c]); else jl.push([s.c,10,s.a],[s.c,10,s.b]); }); lines(jl, 0x2f6fb5); }
+  }
+  // insulation (111/122)
+  if(d['OUT-111']){
+    insulationList(W).forEach(o=>{ const s=o.seg, nv=inward(o.side), off=6+o.thk/2, c = o.auto?0xf2d36b:0xf5e9a8;
+      if(s.ax==='x') box(s.len+2*o.ext, H-40, o.thk, c, (s.a+s.b)/2, H/2, s.c+nv[1]*off, ST.xray?.4:.95);
+      else box(o.thk, H-40, s.len+2*o.ext, c, s.c+nv[0]*off, H/2, (s.a+s.b)/2, ST.xray?.4:.95);
+      if(ST.insProf && s.steel){ /* profile insulation shown as thicker band near stiffeners */ }
+    });
+  }
+  // room names (121)
+  if(d['OUT-121']) ROOMS.forEach(r=>{ const q=rect(r), nm=ST.names[r.id]; if(!nm) return; addLabel(`${nm.l1&&ST.nameL1?'<small>'+esc(nm.l1)+'</small>':''}${esc(nm.l2)}<small>${esc(nm.no)}</small>`, [(q.x0+q.x1)/2, 1300, (q.z0+q.z1)/2], 'nm'); });
+  // furniture (109) + library extra
+  const colorOf = (key, room, type, def) => { const m = ST.color.item[key] || (ST.color.room[room]&&ST.color.room[room][type]); const M = MATS.find(x=>x.id===m); return M ? parseInt(M.c.slice(1),16) : def; };
+  if(d['OUT-109']) placeFurniture().forEach(f=>{ const top = coverTop(f.room); box(f.w, f.h, f.d, colorOf(f.key, f.room.id, 'Furniture', IT[f.k].c), f.x, top+f.h/2, f.z, 1, {item:f.key, room:f.room.id}); });
+  ST.extra.forEach(e=>{ box(e.w, e.h, e.d, colorOf(e.name, e.room, 'Furniture', 0xc28f5c), e.x, coverTop(rmById(e.room))+e.h/2, e.z, 1, {item:e.name, room:e.room}); addLabel(esc(e.name), [e.x, e.h+300, e.z], 'sm ac'); });
+  // wall panels (119)
+  if(d['OUT-119']) panelRuns(W, doors).forEach(run=>{ const s=run.seg, P=ST.panel, c = colorOf(null, run.r.id, 'Wall Panel', run.joiner?0xd9dde2:0xe6e2d8);
+    run.pieces.forEach(pc=>{ const L = pc.b-pc.a-4, m=(pc.a+pc.b)/2, ccol = pc.cut ? 0xf0c890 : c;
+      if(s.ax==='x') box(L, P.h, P.thk, ccol, m, P.h/2+coverTop(run.r), s.c + run.nrm[1]*run.off, ST.xray?.35:1);
+      else box(P.thk, P.h, L, ccol, s.c + run.nrm[0]*run.off, P.h/2+coverTop(run.r), m, ST.xray?.35:1); });
+  });
+  // doors (123)
+  doors.forEach(o=>{ const s=o.seg, col = o.ext?0x5f6b77:(o.type.startsWith('A')?0x8a5a3a:0xb07a4a), sill = o.ext ? Math.max(o.sillL,o.sillR) : 0;
+    if(s.ax==='x') box(o.w, o.h-sill, 45, col, o.c, sill+(o.h-sill)/2, s.c, 1, {door:o.id}); else box(45, o.h-sill, o.w, col, s.c, sill+(o.h-sill)/2, o.c, 1, {door:o.id});
+    if(ST.uc==='OUT-123') addLabel(`${o.id} ${esc(o.type)}`, s.ax==='x'?[o.c,o.h+150,s.c]:[s.c,o.h+150,o.c], o.id===ST.door.sel?'sm ac':'sm'); });
+  // covering (124)
+  if(d['OUT-124']) ROOMS.forEach(r=>{ const q=rect(r); let y=4; coverLayers(r).forEach(([n,t,c])=>{ const cc = (n.includes('Tile')||n.includes('Vinyl')) ? colorOf(null, r.id, 'Floor', c) : c; box(q.x1-q.x0-30, t, q.z1-q.z0-30, cc, (q.x0+q.x1)/2, y+t/2, (q.z0+q.z1)/2, 1, {room:r.id}); y+=t; }); });
+  // ceiling (125)
+  if(d['OUT-125'] && ST.ceil) ROOMS.forEach(r=>{ if(['STAIR','SUNDRY'].includes(r.cls)) return; const q=rect(r), y=coverTop(r)+ST.ceil.h, M=ST.ceil.mod;
+    box(q.x1-q.x0-40, 20, q.z1-q.z0-40, colorOf(null, r.id, 'Ceiling', 0xe9ecef), (q.x0+q.x1)/2, y+10, (q.z0+q.z1)/2, .55);
+    const sl=[]; for(let x=q.x0+M;x<q.x1-1;x+=M) sl.push([x,y+22,q.z0+20],[x,y+22,q.z1-20]); for(let z=Math.min(q.z0,q.z1)+M; z<Math.max(q.z0,q.z1)-1; z+=M) sl.push([q.x0+20,y+22,z],[q.x1-20,y+22,z]); lines(sl, 0x7d8896, .7); });
+  // storm rail (120)
+  if(d['OUT-120']) railPieces(W, doors).forEach(p=>{ const m = new THREE.Mesh(new THREE.CylinderGeometry(.021,.021,(p.len-6)*S,12), mat(0xf0a040)); m.rotation.z=Math.PI/2; m.position.set((p.a+p.b)/2*S, ST.rail.h*S, p.z*S); root.add(m);
+      for(let j=0;j<=p.c+1;j++){ const bx = p.a + ST.rail.eo + j*p.gap; box(60,100,60,0xcfd5dc,bx,ST.rail.h,p.z,1); } });
+  // stairway (116)
+  if(d['OUT-116']){ const r = rmById('R04'), q = rect(r), c = stairCalc(DECK_H), T=ST.stair; const zA = q.z1 - 150 - T.w/2, zB = q.z0 + 150 + T.w/2, x0 = q.x0 + 300;
+    for(let i=0;i<c.n1;i++) box(T.tread, (i+1)*c.rise, T.w, 0x9aa3ad, x0 + i*T.tread + T.tread/2, (i+1)*c.rise/2, zA, 1);
+    const lx = x0 + c.run1 + T.land/2; box(T.land, 60, q.z1-q.z0-300, 0x9aa3ad, lx, c.n1*c.rise-30, (q.z0+q.z1)/2, 1);
+    for(let i=0;i<c.n2;i++){ const h=(c.n1+i+1)*c.rise; box(T.tread, 80, T.w, 0x9aa3ad, x0 + c.run1 - i*T.tread - T.tread/2, h-40, zB, 1); }
+    const hr=[]; [zA+T.w/2, zA-T.w/2].forEach(z=>{ for(let i=0;i<=c.n1;i+=2){ const x=x0+i*T.tread, y=i*c.rise; hr.push([x,y,z],[x,y+1000,z]); } hr.push([x0,1000,z],[x0+c.run1,c.n1*c.rise+1000,z]); });
+    lines(hr, 0x5d6975); addLabel(`Stairway Unit · ${c.n} Step · Rise ${f1(c.rise)}`, [lx, DECK_H+200, (q.z0+q.z1)/2], 'sm ac'); }
+  // deck label
+  addLabel('C-DECK · FR26~46 · L-8~L8', [frX(36), 0, lgZ(-8)-1100], 'sm');
+}
+function coverLayers(r){ const o = ST.cover.over[r.id]; const base = COVER[coverKey(r)].map(x=>[...x]); if(o && o.top) base[base.length-1][1] = o.top; return base; }
+function coverTop(r){ return ST.done['OUT-124'] ? 4 + coverLayers(r).reduce((s,x)=>s+x[1],0) : 4; }
+
+function buildN(){
+  const d = ST.done, g = whGeo(), H = g.H;
+  box(frX(46)+1200, 20, 2*lgZ(8)+1200, 0x7f8a95, frX(46)/2, -12, 0);
+  // wheelhouse footprint / steel wall layout
+  const fp = [[g.xa,0,g.zp],[g.xf,0,g.zp],[g.xf,0,g.zp],[g.xf,0,g.zs],[g.xf,0,g.zs],[g.xa,0,g.zs],[g.xa,0,g.zs],[g.xa,0,g.zp]].map(p=>[p[0],8,p[2]]);
+  lines(fp, 0x2f6fb5);
+  if(!d['OUT-118']) addLabel('Wheelhouse Layout (Steel Wall) — OUT-118 실행 전', [frX(37), 300, 0], 'sm');
+  let wins = [];
+  if(d['OUT-118']){
+    wins = whWindows(g);
+    Object.values(g.walls).forEach(w=>{ const p=[[w.b[0][0],0,w.b[0][1]],[w.b[1][0],0,w.b[1][1]],[w.t[1][0],H,w.t[1][1]],[w.t[0][0],H,w.t[0][1]]]; quad(p, w.k===ST.wh.sel && ST.uc==='OUT-118' ? 0xd99a4a : 0x8a96a3, ST.xray?.25:.78, {wall:w.k}); });
+    if(ST.ceil){ const t = g.walls; quad([[t.PORT.t[0][0],H,t.PORT.t[0][1]],[t.PORT.t[1][0],H,t.PORT.t[1][1]],[t.STBD.t[0][0],H,t.STBD.t[0][1]],[t.STBD.t[1][0],H,t.STBD.t[1][1]]], 0x9aa5b1, .35); }
+    wins.forEach(o=>{ const w=o.wall, out=8; const P = [whPoint(w,o.f0,o.y0,H),whPoint(w,o.f1,o.y0,H),whPoint(w,o.f1,o.y1,H),whPoint(w,o.f0,o.y1,H)].map(p=>[p[0]+w.n[0]*out,p[1],p[2]+w.n[1]*out]);
+      quad(P, 0x2b5d8a, .85); if(ST.uc==='OUT-118' && w.k===ST.wh.sel) addLabel(o.name, [(P[0][0]+P[2][0])/2, o.y1+150, (P[0][2]+P[2][2])/2], 'sm'); });
+    Object.values(g.walls).forEach(w=>{ if(w.inc) addLabel(`${w.k} ${w.inc}° Inclined`, whPoint(w,.5,H+250,H), 'sm inf'); });
+  }
+  // visibility (127)
+  if(d['OUT-127'] && d['OUT-118']){
+    const vc = visCalc(g, wins), V = ST.vis, ye = V.eyeH;
+    box(200,200,200,0xd97a12, vc.ex, ye, vc.ez, 1); addLabel('Conning Position', [vc.ex, ye+300, vc.ez], 'sm ac');
+    const pos=[], col=[]; const R=14000;
+    for(let a=-V.half; a<=V.half+0.001; a+=0.5){ const blind = vc.sectors.some(s=>a>=s.a&&a<=s.b), fr = vc.frames.some(s=>a>=s.a&&a<=s.b); const r = a*Math.PI/180; pos.push(vc.ex*S, ye*S, vc.ez*S, (vc.ex+Math.cos(r)*R)*S, ye*S, (vc.ez+Math.sin(r)*R)*S); const c = blind?[0.85,0.2,0.18]:(fr?[0.9,0.55,0.15]:[0.25,0.7,0.45]); col.push(...c,...c); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+    root.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity:.55})));
+  }
+  // radar mast (115)
+  if(d['OUT-115']){ const M = ST.mast, mx = frX(36), base = H, pts = mastCalc();
+    box(frX(37)-frX(35), 30, lgZ(1)-lgZ(-1), 0x6b7785, mx, base+15, 0, 1);
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(.2,.24,M.H*S,18), mat(0xb9c2cc)); tube.position.set(mx*S,(base+M.H/2)*S,0); root.add(tube);
+    pts.forEach(p=>{ if(!p.top) box(1400, 40, 1400, 0x8a96a3, mx, base+p.y, 0, .9); const s = new THREE.Mesh(new THREE.SphereGeometry(.12,12,8), mat(p.ok?0x2f9e6e:0xc8362f)); s.position.set((mx+260)*S,(base+p.y)*S,0); root.add(s);
+      addLabel(`${p.top?'Top':'P'+p.no} ${f1(p.v)} mm/s`, [mx+900, base+p.y, 0], p.ok?'sm okk':'sm err'); });
+    if(M.stay){ lines([[mx,base+M.H*0.62,0],[frX(33),base,lgZ(-3)],[mx,base+M.H*0.62,0],[frX(33),base,lgZ(3)]], 0x2f6fb5); } }
+  addLabel('NAV-DECK · Wheelhouse FR30~44 · L-7~L7', [frX(37), 0, lgZ(-8)-1100], 'sm');
+}
+
+function rebuild(){
+  clearRoot(); clearLabels();
+  if(ST.deck==='C') buildC(); else buildN();
+  if(lastDeck!==ST.deck){ frameCamera(); lastDeck = ST.deck; }
+  if(ST.view==='2d') draw2D();
+}
+
+/* =====================================================================
+   2D DRAWING (SVG, mm units)
+   ===================================================================== */
+function svgWrap(vb, inner){ return `<svg viewBox="${vb.join(' ')}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="2D 도면">
+  <defs>
+    <pattern id="hTile" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M0 0H300V300" fill="none" stroke="var(--ink-2)" stroke-width="8"/></pattern>
+    <pattern id="hIns" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V120M60 0V120" stroke="var(--warn)" stroke-width="12"/></pattern>
+    <pattern id="hStair" width="250" height="250" patternUnits="userSpaceOnUse"><path d="M0 0V250" stroke="var(--ink-2)" stroke-width="8"/></pattern>
+  </defs>${inner}</svg>`; }
+function T(x,y,s,txt,cls,anchor){ return `<text x="${x}" y="${y}" font-size="${s}" class="${cls||'dw-txt'}" text-anchor="${anchor||'middle'}">${esc(txt)}</text>`; }
+function L(x1,y1,x2,y2,cls,extra){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" ${extra||''}/>`; }
+function drawPlanC(){
+  const d = ST.done, W = computeWalls(), doors = d['OUT-123'] ? computeDoors(W) : [];
+  let o = '';
+  const zM = lgZ(8), xM = frX(46);
+  // title block
+  o += T(-1200, -zM-1500, 420, 'C-DECK ACCOMMODATION PLAN  (SCALE 1/50)', 'dw-name', 'start');
+  // grid / ruler
+  if(d['OUT-126'] || d['OUT-110']){ for(let n=26;n<=46;n++) o+=L(frX(n),-zM-300,frX(n),zM+300,'dw-grid'); for(let n=-8;n<=8;n++) o+=L(-300,lgZ(n),xM+300,lgZ(n),'dw-grid'); }
+  if(d['OUT-110']){ const zy=-zM-700; o+=L(frX(G.fr0),zy,frX(G.fr1),zy,'dw-thin'); for(let n=G.fr0;n<=G.fr1;n++){ const x=frX(n); o+=L(x,zy,x,zy-(n%5===0?300:150),'dw-thin'); if(n%5===0||n===G.fr0||n===G.fr1) o+=T(x,zy-380,240,'#'+n); }
+    const xx=-700; o+=L(xx,lgZ(-G.lgMax),xx,lgZ(G.lgMax),'dw-thin'); for(let n=-G.lgMax;n<=G.lgMax;n++){ const z=lgZ(n); o+=L(xx,z,xx-(n%5===0?300:150),z,'dw-thin'); if(n%5===0||Math.abs(n)===G.lgMax) o+=T(xx-380,z+80,220,'L'+n,'dw-txt','end'); } }
+  // hatch / insulation (114)
+  if(d['OUT-114'] && ST.lab.hatch) ROOMS.forEach(r=>{ const q=rect(r); if(r.cls==='SANITARY') o+=`<rect x="${q.x0}" y="${Math.min(q.z0,q.z1)}" width="${q.x1-q.x0}" height="${Math.abs(q.z1-q.z0)}" fill="url(#hTile)"/>`; if(r.cls==='STAIR') o+=`<rect x="${q.x0+300}" y="${Math.min(q.z0,q.z1)+150}" width="${q.x1-q.x0-600}" height="${Math.abs(q.z1-q.z0)-300}" fill="url(#hStair)"/>`; });
+  if(d['OUT-111']) insulationList(W).forEach(ins=>{ if(!(d['OUT-114'] && ST.lab.ins) && !d['OUT-111']) return; const s=ins.seg, nv=inward(ins.side), t=ins.thk*3, dir = ST.lab.insDir==='out'?-1:1;
+    const x = s.ax==='x' ? s.a-ins.ext : s.c + (nv[0]>0?6:-6-t); const y = s.ax==='x' ? s.c + (nv[1]>0?6:-6-t) : s.a-ins.ext; const w = s.ax==='x' ? s.len+2*ins.ext : t, h = s.ax==='x' ? t : s.len+2*ins.ext;
+    o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${d['OUT-114']&&ST.lab.ins?'url(#hIns)':'var(--accent)'}" opacity="${d['OUT-114']?1:.35}"/>`;
+    if(d['OUT-114'] && ST.lab.ins) o+=T(s.ax==='x'?(s.a+s.b)/2:s.c+nv[0]*dir*700, s.ax==='x'?s.c+nv[1]*dir*500:(s.a+s.b)/2, 170, `${ins.mat} (${ST.lab.insDir.toUpperCase()})`,'dw-txt'); });
+  // walls
+  if(d['OUT-126']) W.filter(s=>s.steel).forEach(s=>{ const ops = doors.filter(x=>x.seg===s).map(x=>[x.c-x.ow/2,x.c+x.ow/2]); let parts=[[s.a,s.b]]; ops.forEach(([u,v])=>{ parts=parts.flatMap(([a,b])=>{ if(v<=a||u>=b) return [[a,b]]; const r=[]; if(u>a) r.push([a,u]); if(v<b) r.push([v,b]); return r; }); });
+    parts.forEach(([a,b])=>{ o += s.ax==='x' ? L(a,s.c,b,s.c,'dw-steel') : L(s.c,a,s.c,b,'dw-steel'); }); });
+  if(d['OUT-119']) panelRuns(W, doors).forEach(run=>{ const s=run.seg, off=run.off; const p = s.ax==='x' ? [run.a, s.c+run.nrm[1]*off, run.b, s.c+run.nrm[1]*off] : [s.c+run.nrm[0]*off, run.a, s.c+run.nrm[0]*off, run.b];
+    o += L(p[0],p[1],p[2],p[3],'dw-join'); run.pieces.forEach(pc=>{ const m=pc.a; o += s.ax==='x' ? L(m,p[1]-40,m,p[1]+40,'dw-thin') : L(p[0]-40,m,p[0]+40,m,'dw-thin'); }); });
+  else if(d['OUT-111']) W.filter(s=>!s.steel).forEach(s=>{ o += s.ax==='x' ? L(s.a,s.c,s.b,s.c,'dw-thin','stroke-dasharray="100 60"') : L(s.c,s.a,s.c,s.b,'dw-thin','stroke-dasharray="100 60"'); });
+  // doors with swing
+  doors.forEach(x=>{ const s=x.seg, r=x.w, nv = x.room===s.rA ? inward(s.kA) : inward(s.kB), hs = x.hinge==='L'?-1:1;
+    if(s.ax==='x'){ const hx = x.c + hs*x.w/2, y=s.c; o+=L(hx,y,hx,y+nv[1]*r,'dw-door'); o+=`<path d="M ${hx} ${y+nv[1]*r} A ${r} ${r} 0 0 ${(hs*nv[1])>0?0:1} ${x.c - hs*x.w/2} ${y}" class="dw-thin"/>`; }
+    else { const hz = x.c + hs*x.w/2, xx=s.c; o+=L(xx,hz,xx+nv[0]*r,hz,'dw-door'); o+=`<path d="M ${xx+nv[0]*r} ${hz} A ${r} ${r} 0 0 ${(hs*nv[0])>0?1:0} ${xx} ${x.c - hs*x.w/2}" class="dw-thin"/>`; }
+    o += T(s.ax==='x'?x.c:s.c+nv[0]*600, s.ax==='x'?s.c+nv[1]*-250:x.c, 150, x.id); });
+  // furniture: wireline or symbol (113)
+  if(d['OUT-109']) placeFurniture().forEach(f=>{ const x=f.x-f.w/2, y=f.z-f.d/2, mode = d['OUT-113'] ? ST.sym.mode[f.room.cls] : 'wire';
+    if(mode==='wire'){ o+=`<rect x="${x}" y="${y}" width="${f.w}" height="${f.d}" class="dw-thin"/>`; o+=L(x,y,x+f.w,y+f.d,'dw-thin','opacity=".35"'); }
+    else o+=symbol(f.k, f.x, f.z, f.w, f.d); });
+  ST.extra.forEach(e=>{ o+=`<rect x="${e.x-e.w/2}" y="${e.z-e.d/2}" width="${e.w}" height="${e.d}" class="dw-acc" stroke-width="14"/>`; o+=T(e.x, e.z-e.d/2-80, 140, e.name); });
+  // storm rail
+  if(d['OUT-120']) railPieces(W, doors).forEach(p=>{ o+=L(p.a,p.z,p.b,p.z,'dw-acc','stroke-width="40"'); for(let j=0;j<=p.c+1;j++){ const bx=p.a+ST.rail.eo+j*p.gap; o+=L(bx,p.z-60,bx,p.z+60,'dw-acc','stroke-width="20"'); } });
+  // stair arrow
+  if(d['OUT-116']){ const q=rect(rmById('R04')); const ym=(q.z0+q.z1)/2; o+=L(q.x0+400,q.z1-550,q.x1-1200,q.z1-550,'dw-thin'); o+=L(q.x1-1200,q.z0+550,q.x0+400,q.z0+550,'dw-thin'); o+=T(q.x0+900, ym+80, 220, 'UP →', 'dw-name'); }
+  // room names (121) + covering symbol (114) + dims
+  ROOMS.forEach(r=>{ const q=rect(r), cx=(q.x0+q.x1)/2, cz=(q.z0+q.z1)/2;
+    if(d['OUT-121'] && ST.names[r.id]){ const nm=ST.names[r.id]; let y=cz-200; if(nm.l1&&ST.nameL1){ o+=T(cx,y,200,nm.l1,'dw-name'); y+=280; } o+=T(cx,y,260,nm.l2,'dw-name'); o+=T(cx,y+320,240,nm.no,'dw-txt'); }
+    else if(d['OUT-126']) o+=T(cx,cz,200,r.id,'dw-txt');
+    if(d['OUT-114'] && ST.lab.cover && d['OUT-124'] && r.cls!=='CORRIDOR'){ const top = coverLayers(r).slice(-1)[0]; const cy = cz+700; o+=`<rect x="${cx-900}" y="${cy-180}" width="1800" height="420" class="dw-thin" fill="var(--paper)"/>`; o+=L(cx-900,cy+30,cx+900,cy+30,'dw-thin'); o+=T(cx,cy-20,140,`C: ${d['OUT-125']&&!['STAIR','SUNDRY'].includes(r.cls)?'H'+ST.ceil.h+' '+ST.ceil.mat.split(' (')[0]:'-'}`); o+=T(cx,cy+190,140,`F: ${top[0]} ${top[1]}T`); }
+    if(d['OUT-114'] && ST.lab.dim && r.cls!=='CORRIDOR'){ const zz = Math.abs(q.z0)>Math.abs(q.z1)?q.z0:q.z1, sg=Math.sign(zz); o+=L(q.x0,zz-sg*250,q.x1,zz-sg*250,'dw-info','stroke-width="8"'); o+=T(cx, zz-sg*250-(sg>0?60:-200), 150, fmt(q.x1-q.x0), 'dw-txt'); }
+  });
+  if(d['OUT-114'] && ST.lab.wall && d['OUT-119']){ let k=0; panelRuns(W, doors).filter(r=>[6,7].includes(r.r.cat)).forEach(run=>{ if(run.b-run.a<1500) return; k++; const s=run.seg, m=(run.a+run.b)/2, p = s.ax==='x'?[m, s.c+run.nrm[1]*(run.off+260)]:[s.c+run.nrm[0]*(run.off+260), m]; o+=`<circle cx="${p[0]}" cy="${p[1]}" r="130" class="dw-thin" fill="var(--paper)"/>`+T(p[0],p[1]+55,140,String((k-1)%6+1)); }); }
+  if(!d['OUT-126'] && !d['OUT-110']) o += T(xM/2, 0, 420, 'OUT-110 · OUT-126 실행 후 도면이 생성됩니다', 'dw-muted');
+  return svgWrap([-2600, -zM-2100, xM+4200, 2*zM+3200], o);
+}
+function symbol(k,x,z,w,d){ w=Math.max(w,200); d=Math.max(d,200); const x0=x-w/2, y0=z-d/2; let s=`<rect x="${x0}" y="${y0}" width="${w}" height="${d}" class="dw-thin" fill="var(--paper)"/>`;
+  if(k==='BED'){ const pw = Math.min(w,d)*.35; s+=`<rect x="${x0+40}" y="${y0+40}" width="${w>d?pw:w-80}" height="${w>d?d-80:pw}" rx="40" class="dw-thin"/>`; s+=L(x0+(w>d?w*.45:0),y0+(w>d?0:d*.45),x0+(w>d?w*.45:w),y0+(w>d?d:d*.45),'dw-thin'); }
+  else if(k==='CHAIR'){ s+=`<circle cx="${x}" cy="${z}" r="${Math.min(w,d)*.35}" class="dw-thin"/>`; }
+  else if(k==='WARD'||k==='SHELF'){ s+=L(x0,y0,x0+w,y0+d,'dw-thin')+L(x0+w,y0,x0,y0+d,'dw-thin'); }
+  else if(k==='WET'||k==='WC'){ s+=`<ellipse cx="${x}" cy="${z+d*.15}" rx="${Math.min(w,d)*.18}" ry="${Math.min(w,d)*.25}" class="dw-thin"/>`; s+=`<rect x="${x-Math.min(w,d)*.2}" y="${y0+40}" width="${Math.min(w,d)*.4}" height="${d*.18}" class="dw-thin"/>`; }
+  else if(k==='BASIN'){ s+=`<ellipse cx="${x}" cy="${z}" rx="${w*.32}" ry="${d*.3}" class="dw-thin"/>`; }
+  else if(k==='SOFA'){ s+=`<rect x="${x0+60}" y="${y0+60}" width="${w-120}" height="${d-120}" rx="60" class="dw-thin"/>`; }
+  else if(k==='DESK'||k==='FRIDGE'){ s+=T(x,z+60,170,k==='DESK'?'D':'RF'); }
+  return s; }
+function drawNAV(){
+  const g = whGeo(), wins = ST.done['OUT-118'] ? whWindows(g) : [];
+  if(ST.dw==='front') return drawFront(g, wins);
+  if(ST.dw==='side') return drawSide(g, wins);
+  if(ST.dw==='mast') return drawMast();
+  let o = T(frX(30)-2500, -17000, 900, 'NAV-DECK WHEELHOUSE PLAN · VISIBILITY', 'dw-name', 'start');
+  Object.values(g.walls).forEach(w=>{ o+=L(w.b[0][0],w.b[0][1],w.b[1][0],w.b[1][1],'dw-steel'); o+=L(w.t[0][0],w.t[0][1],w.t[1][0],w.t[1][1],'dw-thin','stroke-dasharray="120 60"'); });
+  wins.forEach(x=>{ const p0=whPoint(x.wall,x.f0,0,g.H), p1=whPoint(x.wall,x.f1,0,g.H); o+=L(p0[0],p0[2],p1[0],p1[2],'dw-info','stroke-width="90"'); });
+  if(ST.done['OUT-127'] && ST.done['OUT-118']){ const vc = visCalc(g, wins), R = 16000;
+    const wedge = (a,b,cls)=>{ const r1=a*Math.PI/180, r2=b*Math.PI/180; return `<path d="M ${vc.ex} ${vc.ez} L ${vc.ex+Math.cos(r1)*R} ${vc.ez+Math.sin(r1)*R} A ${R} ${R} 0 ${b-a>180?1:0} 1 ${vc.ex+Math.cos(r2)*R} ${vc.ez+Math.sin(r2)*R} Z" class="${cls}"/>`; };
+    o += wedge(-ST.vis.half, ST.vis.half, 'dw-fillok');
+    vc.frames.forEach(s=>{ o+=wedge(s.a,s.b,'dw-fillacc'); });
+    vc.sectors.forEach((s,i)=>{ o+=wedge(s.a,s.b,'dw-fillbad'); const m=(s.a+s.b)/2*Math.PI/180; o+=T(vc.ex+Math.cos(m)*(R+1600), vc.ez+Math.sin(m)*(R+1600)+200, 600, `${f1(s.w)}° ${s.cause}`, 'dw-txt', 'start'); });
+    [-ST.vis.half, 0, ST.vis.half].forEach(a=>{ const r=a*Math.PI/180; o+=L(vc.ex,vc.ez,vc.ex+Math.cos(r)*R,vc.ez+Math.sin(r)*R,'dw-info','stroke-width="20" stroke-dasharray="200 100"'); });
+    o += `<circle cx="${vc.ex}" cy="${vc.ez}" r="260" fill="var(--accent)"/>`+T(vc.ex, vc.ez-500, 560, 'CONNING POSITION', 'dw-name');
+    o += T(frX(30)-2500, 17800, 650, `외부 Blind Sector 합계 ${f1(vc.total)}° · Window Framing ${f1(vc.fTotal)}° (주황)`, 'dw-name', 'start'); }
+  else o += T(frX(37), 0, 360, 'OUT-118 · OUT-127 실행 후 Visibility가 표시됩니다', 'dw-muted');
+  return svgWrap([frX(30)-3000, -18500, 38000, 37500], o);
+}
+function drawFront(g, wins){
+  const w = g.walls[ST.wh.sel]; let o = T(0, -w.Hs-1200, 340, `${w.k} BULKHEAD FRONT VIEW (TRUE SHAPE, ${w.inc}° INCLINED)`, 'dw-name');
+  const bl=[-w.Lb/2,0], br=[w.Lb/2,0], tl=[-w.Lt/2,-w.Hs], tr=[w.Lt/2,-w.Hs];
+  o += `<path d="M ${bl[0]} ${bl[1]} L ${br[0]} ${br[1]} L ${tr[0]} ${tr[1]} L ${tl[0]} ${tl[1]} Z" class="dw-thin" stroke-width="30"/>`;
+  const P = (f,y)=>{ const b=[bl[0]+(br[0]-bl[0])*f, 0], t=[tl[0]+(tr[0]-tl[0])*f, -w.Hs]; const s=y/g.H; return [b[0]+(t[0]-b[0])*s, b[1]+(t[1]-b[1])*s]; };
+  wins.filter(x=>x.wall===w).forEach(x=>{ const a=P(x.f0,x.y0), b=P(x.f1,x.y0), c=P(x.f1,x.y1), d=P(x.f0,x.y1); o+=`<path d="M ${a} L ${b} L ${c} L ${d} Z" class="dw-info" stroke-width="20" fill="var(--info-soft)"/>`; o+=T((a[0]+c[0])/2, (a[1]+c[1])/2+60, 170, x.name); o+=T((a[0]+b[0])/2, a[1]+250, 130, fmt(Math.hypot(b[0]-a[0],b[1]-a[1]))); });
+  o += T(0, 520, 200, `Bottom ${fmt(w.Lb)} · Top ${fmt(w.Lt)} · Slant H ${fmt(w.Hs)} (수직 H ${fmt(g.H)})`);
+  if(!ST.done['OUT-118']) o += T(0,-w.Hs/2,300,'OUT-118 실행 후 Window가 생성됩니다','dw-muted');
+  return svgWrap([-w.Lb/2-2200, -w.Hs-2000, w.Lb+4400, w.Hs+3000], o);
+}
+function drawSide(g, wins){
+  if(!(ST.done['OUT-127'] && ST.done['OUT-118'])) return svgWrap([0,0,1000,400], T(500,200,30,'OUT-118 · OUT-127 실행 후 Section View가 표시됩니다','dw-muted'));
+  const vc = visCalc(g, wins).vert, V = ST.vis; // schematic, not to scale
+  const X = d => 200 + d/600000*1400, Y = h => 420 - h/40000*360;
+  let o = T(800, 30, 26, 'VISIBILITY SECTION (SIDE VIEW) — 비례 아님', 'dw-name');
+  o += L(150, Y(0), 1650, Y(0), 'dw-info', 'stroke-width="2"') + T(1660, Y(0)+5, 13, 'WL', 'dw-txt', 'start');
+  o += `<path d="M ${X(-20000)} ${Y(V.deckWL)} L ${X(V.bowDist+20000)} ${Y(V.deckWL-9000)} L ${X(V.bowDist+20000)} ${Y(0)} L ${X(-20000)} ${Y(0)} Z" class="dw-thin" stroke-width="1.5" fill="var(--panel-2)"/>`;
+  o += `<rect x="${X(V.bowDist-6000)}" y="${Y(V.bowH)}" width="${X(V.bowDist)-X(V.bowDist-6000)}" height="${Y(0)-Y(V.bowH)}" class="dw-thin" stroke-width="1.5"/>`+T(X(V.bowDist-3000), Y(V.bowH)-8, 12, 'BOW');
+  o += `<circle cx="${X(0)}" cy="${Y(vc.HeWL)}" r="5" fill="var(--accent)"/>`+T(X(0), Y(vc.HeWL)-12, 12, `EYE ${f1(vc.HeWL/1000)} m`);
+  const end = Math.min(vc.blind, 700000);
+  o += L(X(0), Y(vc.HeWL), X(end), Y(0), vc.blind<=vc.lim?'dw-ok':'dw-bad', 'stroke-width="2"');
+  o += L(X(vc.lim), Y(0)-10, X(vc.lim), Y(0)+10, 'dw-bad', 'stroke-width="2"') + T(X(vc.lim), Y(0)+26, 12, `Limit ${fmt(vc.lim/1000)} m`);
+  o += T(X(end/2), Y(0)+48, 14, `Blind distance ${fmt(vc.blind/1000)} m (${vc.by})`, 'dw-name');
+  return svgWrap([0,0,1800,520], o);
+}
+function drawMast(){
+  if(!ST.done['OUT-115']) return svgWrap([0,0,1000,400], T(500,200,30,'OUT-115 실행 후 방진검토 도면이 표시됩니다','dw-muted'));
+  const M = ST.mast, pts = mastCalc(); let o = T(0, -M.H-900, 300, 'RADAR MAST 방진검토 도면 (ELEVATION)', 'dw-name');
+  o += `<rect x="-200" y="${-M.H}" width="400" height="${M.H}" class="dw-thin" stroke-width="20"/>` + L(-2200,0,2200,0,'dw-steel');
+  let prev=0; pts.forEach(p=>{ o+=L(-700,-p.y,700,-p.y,'dw-thin','stroke-width="16"'); o+=`<circle cx="0" cy="${-p.y}" r="70" fill="${p.ok?'var(--ok)':'var(--warn)'}"/>`; o+=T(950,-p.y+50,150,`${p.top?'TOP':'P'+p.no}  ${fmt(p.y)}H  ${f1(p.v)} mm/s`,'dw-txt','start');
+    o+=L(-1300,-prev,-1300,-p.y,'dw-info','stroke-width="10"')+T(-1350,-(prev+p.y)/2+40,120,fmt(p.y-prev),'dw-txt','end'); prev=p.y; });
+  o += T(0, 450, 160, `입력 ${f1(M.v0)} mm/s · ${M.dir==='FA'?'Fore-Aft':'Athwartship'} · 기준 ${f1(M.limit)} mm/s`);
+  return svgWrap([-3600, -M.H-1700, 8400, M.H+2600], o);
+}
+function draw2D(){ $('draw').innerHTML = ST.deck==='C' ? drawPlanC() : drawNAV(); }
+
+/* =====================================================================
+   USE CASES
+   ===================================================================== */
+const GROUPS = [
+  {l4:'AC.1.1.4', name:'선실 기자재 라이브러리 생성', ucs:['OUT-078']},
+  {l4:'AC.2.1.2', name:'기본모델 작성 (Room Layout)', ucs:['OUT-110','OUT-111','OUT-113','OUT-114','OUT-127']},
+  {l4:'AC.2.1.3', name:'자동 배치', ucs:['OUT-109']},
+  {l4:'AC.3.1.2', name:'외벽/개구부 설계', ucs:['OUT-118']},
+  {l4:'AC.3.1.3', name:'ACCOM PLAN 모델링/도면 작성', ucs:['OUT-115']},
+  {l4:'AC.3.2.2', name:'내장재 상세 모델링', ucs:['OUT-126','OUT-117','OUT-119','OUT-123','OUT-121','OUT-125','OUT-120']},
+  {l4:'AC.3.2.3', name:'Deck Covering / Insulation', ucs:['OUT-122','OUT-124']},
+  {l4:'AC.3.4.1', name:'통로 배치 설계', ucs:['OUT-116']},
+  {l4:'AC.3.8.1', name:'디자인 리뷰 준비', ucs:['OUT-112']}
+];
+const ORDER = ['OUT-078','OUT-117','OUT-110','OUT-126','OUT-111','OUT-121','OUT-109','OUT-119','OUT-123','OUT-122','OUT-124','OUT-125','OUT-120','OUT-116','OUT-112','OUT-113','OUT-114','OUT-118','OUT-127','OUT-115'];
+const DEP = {'OUT-126':['OUT-110'],'OUT-111':['OUT-126'],'OUT-121':['OUT-126'],'OUT-109':['OUT-126'],'OUT-119':['OUT-111'],'OUT-123':['OUT-119'],'OUT-122':['OUT-111'],'OUT-124':['OUT-126'],'OUT-125':['OUT-124'],'OUT-120':['OUT-123'],'OUT-116':['OUT-126'],'OUT-112':['OUT-109','OUT-119','OUT-124'],'OUT-113':['OUT-109'],'OUT-114':['OUT-122','OUT-124','OUT-125','OUT-119'],'OUT-127':['OUT-118'],'OUT-115':['OUT-118']};
+const UC = {};
+function def(id, o){ UC[id] = Object.assign({id, deck:'C', fit:'na', er:'Custom', dw:'plan'}, o); }
+
+def('OUT-078', {t:'선실 Component Library 구축', fit:'na', desc:'목의장품, Wheelhouse Window · Ceiling, Wall Panel · Insulation Library를 3DEXPERIENCE Platform Catalog로 구축합니다.',
+  panel:()=>`<div class="hint">HWO 원문 기준 구축 대상 수량입니다. 아래 OUT-117 Library 화면이 이 Catalog를 사용합니다.</div>`,
+  run:()=>['Catalog 구축 대상 3개 Group · 2,840개 항목 등록 (원문 수량)'],
+  rep:()=>`<div class="tblw"><table><thead><tr><th>Library Group</th><th>대표 항목</th><th>수량</th></tr></thead><tbody>
+    <tr><td>목의장품</td><td>Furniture, Door, 내장 부속</td><td class="n">2,584</td></tr><tr><td>Wheelhouse</td><td>Window, Ceiling 등</td><td class="n">79</td></tr><tr><td>Panel · Insulation</td><td>Wall Panel, Insulation 등</td><td class="n">177</td></tr><tr class="tot"><td>합계</td><td></td><td class="n">2,840</td></tr></tbody></table></div>`});
+def('OUT-117', {t:'선실 Equipment Library 및 배치', fit:'na', desc:'Group → Category → Type으로 Library를 고르고, 3D 썸네일과 Symbol을 확인한 뒤 Auto Naming으로 지정 위치에 배치합니다.',
+  panel:()=>{ const g=LIB[ST.lib.g], c=g.cats[ST.lib.c]||Object.values(g.cats)[0];
+    return `<div class="lib"><select id="libG" aria-label="Group">${Object.keys(LIB).map(k=>`<option ${k===ST.lib.g?'selected':''}>${k}</option>`).join('')}</select>
+      <select id="libC" aria-label="Category">${Object.keys(g.cats).map(k=>`<option ${k===ST.lib.c?'selected':''}>${k}</option>`).join('')}</select>
+      <select id="libT" aria-label="Type">${c.types.map((t,i)=>`<option value="${i}" ${i===ST.lib.t?'selected':''}>${t[0]} · ${t[1]}x${t[2]}x${t[3]}</option>`).join('')}</select></div>
+      <div class="prev"><canvas id="libCv" width="220" height="110" aria-label="3D 썸네일"></canvas><div id="libSym"></div></div>
+      <div class="row"><span class="hint">Auto Naming</span><span class="mono" id="libNm"></span></div>
+      <div class="btns"><button class="btn sm" id="libPick" aria-pressed="${ST.pickMode==='lib'}">배치 위치 클릭 (C-DK 바닥)</button></div>
+      <div class="hint">Library 관리자는 Group · Category · Type을 추가 · 삭제할 수 있다는 요구사항은 표시만 합니다.</div>`; },
+  bind:()=>{ $('libG').onchange=e=>{ ST.lib.g=e.target.value; ST.lib.c=Object.keys(LIB[ST.lib.g].cats)[0]; ST.lib.t=0; renderPanel(); }; $('libC').onchange=e=>{ ST.lib.c=e.target.value; ST.lib.t=0; renderPanel(); }; $('libT').onchange=e=>{ ST.lib.t=+e.target.value; renderPanel(); };
+    $('libPick').onclick=()=>{ ST.pickMode = ST.pickMode==='lib'?null:'lib'; setDeck('C'); setView('3d'); renderPanel(); toast(ST.pickMode?'C-DK Room 바닥을 클릭해 배치하세요':'배치 모드 해제','info'); }; libPreview(); },
+  run:()=>{ ST.lib={g:'Furniture',c:'Table',t:0}; addExtra('R01', frX(28), lgZ(-5)); return ['Library Furniture › Table › A 선택, 3D 썸네일 · Symbol 확인','R01에 배치 · '+ST.extra[ST.extra.length-1].name]; },
+  rep:()=> ST.extra.length ? `<div class="tblw"><table><thead><tr><th>Name</th><th>Room</th><th>X</th><th>Z</th><th>Size</th></tr></thead><tbody>${ST.extra.map(e=>`<tr><td class="m">${e.name}</td><td>${e.room}</td><td class="n">${fmt(e.x)}</td><td class="n">${fmt(e.z)}</td><td class="m">${e.w}x${e.d}x${e.h}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">배치된 Library 항목이 없습니다.</div>'});
+def('OUT-110', {t:'Longi 및 Frame Ruler', fit:'na', desc:'Frame 번호 범위와 간격, Longi 번호 범위와 간격을 지정해 Ruler를 배치합니다. 5배수로 번호를 표기하고 특정 구간 간격만 따로 수정할 수 있습니다.',
+  panel:()=>`<div class="sect"><div class="t">Frame Ruler (길이 방향)</div>
+    <div class="row"><label class="l">범위</label>#<input type="number" id="g_fr0" value="${G.fr0}" style="width:60px">~#<input type="number" id="g_fr1" value="${G.fr1}" style="width:60px"></div>
+    <div class="row"><label class="l">Frame 간격</label><input type="number" id="g_frSp" value="${G.frSp}" step="50"> mm</div></div>
+    <div class="sect"><div class="t">Longi. Ruler (폭 방향)</div>
+    <div class="row"><label class="l">범위</label>L<input type="number" id="g_lg" value="${G.lgMax}" style="width:56px">~L-${G.lgMax}</div>
+    <div class="row"><label class="l">Longi 간격</label><input type="number" id="g_lgSp" value="${G.lgSp}" step="50"> mm</div>
+    <div class="row"><label><input type="checkbox" id="g_spOn" ${G.spOn?'checked':''}> 특정 간격 수정</label> L<input type="number" id="g_spA" value="${G.spA}" style="width:50px">~L<input type="number" id="g_spB" value="${G.spB}" style="width:50px"> = <input type="number" id="g_spV" value="${G.spV}" step="50"></div></div>
+    <div class="hint">간격을 바꾸면 Ship Grid에 연결된 Steel Wall, Room, 배치가 모두 따라 바뀝니다.</div>`,
+  bind:()=>{ [['g_fr0','fr0'],['g_fr1','fr1'],['g_frSp','frSp'],['g_lg','lgMax'],['g_lgSp','lgSp'],['g_spA','spA'],['g_spB','spB'],['g_spV','spV']].forEach(([i,k])=> $(i).oninput=e=>{ G[k]=+e.target.value||0; if(k==='lgMax') G.lgMax=Math.max(1,Math.min(8,G.lgMax)); if(k==='frSp') G.frSp=Math.max(500,G.frSp); if(k==='lgSp') G.lgSp=Math.max(500,G.lgSp); update(); }); $('g_spOn').onchange=e=>{ G.spOn=e.target.checked; update(); }; },
+  run:()=>[`Frame Ruler #${G.fr0}~#${G.fr1} @${G.frSp}`, `Longi Ruler L${G.lgMax}~L-${G.lgMax} @${G.lgSp}` + (G.spOn?` · L${G.spA}~L${G.spB} 구간 ${G.spV}`:'')],
+  rep:()=>{ const rows=[]; for(let n=G.lgMax;n>=-G.lgMax;n--) if(n%5===0||Math.abs(n)===G.lgMax||Math.abs(n)<=1) rows.push(`<tr><td class="m">L${n}</td><td class="n">${fmt(lgZ(n))}</td></tr>`);
+    return `<div class="tblw"><table><thead><tr><th>Frame</th><th>X (mm)</th></tr></thead><tbody>${[G.fr0,30,35,40,45,G.fr1].filter((v,i,a)=>a.indexOf(v)===i && v>=G.fr0 && v<=G.fr1).map(n=>`<tr><td class="m">#${n}</td><td class="n">${fmt(frX(n))}</td></tr>`).join('')}</tbody></table></div>
+      <div class="tblw"><table><thead><tr><th>Longi</th><th>Z (mm)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`; }});
+def('OUT-126', {t:'선실 Steel Wall 모델링', fit:'na', desc:'Ship Grid(Frame · Longi · Height From/To)를 만들고, Grid 위에 Un-Equal Angle 부재가 붙은 Steel Wall을 생성합니다.',
+  panel:()=>`<div class="sect"><div class="t">1) Ship Grid</div>
+    <div class="row"><label class="l">Frame</label>#<input type="number" id="s_f0" value="${G.gFr0}" style="width:56px">~#<input type="number" id="s_f1" value="${G.gFr1}" style="width:56px"></div>
+    <div class="row"><label class="l">Longi</label>L<input type="number" id="s_l0" value="${G.gL0}" style="width:56px">~L<input type="number" id="s_l1" value="${G.gL1}" style="width:56px"></div>
+    <div class="row"><label class="l">Height (A/B)</label><input type="number" id="s_h0" value="${G.gH0}" style="width:70px">~<input type="number" id="s_h1" value="${G.gH1}" style="width:70px"></div></div>
+    <div class="sect"><div class="t">2) Steel Wall 부재</div>
+    <div class="row"><label class="l">부재 Type</label><select id="s_type"><option>Un-Equal Angle</option><option disabled>Equal Angle (선실 미사용)</option></select></div>
+    <div class="row"><label class="l">부재 Size</label><select id="s_size">${['125x75x7','150x90x9','200x90x10'].map(s=>`<option ${s===ST.steel.size?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="row"><label class="l">위치</label><select id="s_at"><option value="frame" ${ST.steel.at==='frame'?'selected':''}>At Frame</option><option value="half" ${ST.steel.at==='half'?'selected':''}>Half Space</option></select></div>
+    <div class="row"><label class="l">생성 방향</label><select id="s_side"><option value="L">Left</option><option value="R" ${ST.steel.side==='R'?'selected':''}>Right</option></select><select id="s_head"><option value="F">Head Forward</option><option value="A" ${ST.steel.head==='A'?'selected':''}>Head After</option></select></div></div>`,
+  bind:()=>{ [['s_f0','gFr0'],['s_f1','gFr1'],['s_l0','gL0'],['s_l1','gL1'],['s_h0','gH0'],['s_h1','gH1']].forEach(([i,k])=> $(i).oninput=e=>{ G[k]=+e.target.value||0; update(); });
+    ['size','at','side','head'].forEach(k=> $('s_'+k).onchange=e=>{ ST.steel[k]=e.target.value; update(); }); },
+  run:()=>{ const W=computeWalls().filter(s=>s.steel); return [`Ship Grid FR${G.gFr0}~${G.gFr1} · L${G.gL0}~L${G.gL1} · ${G.gH0}~${G.gH1} A/B`, `Steel Wall ${W.length}개 생성 · ${ST.steel.type} ${ST.steel.size} · ${ST.steel.at==='frame'?'At Frame':'Half Space'}`]; },
+  rep:()=>{ const W=computeWalls().filter(s=>s.steel); let mem=0; W.forEach(s=>{ mem += Math.max(0, Math.floor(s.len/(s.ax==='x'?G.frSp:G.lgSp))-0); });
+    return `<div class="tblw"><table><thead><tr><th>Wall</th><th>위치</th><th>Length</th><th>구분</th></tr></thead><tbody>${W.map(s=>`<tr><td class="m">${s.id}</td><td>${s.rA.id}${s.rB?' / '+s.rB.id:' / Exterior'}</td><td class="n">${fmt(s.len)}</td><td>${s.rB?'내부':'외벽'}</td></tr>`).join('')}</tbody></table></div><div class="hint">부재 약 ${mem}개 · ${ST.steel.size} Un-Equal Angle</div>`; }});
+def('OUT-111', {t:'Fire Category별 Insulation 모델 · 2D 심볼', fit:'gap', er:'ER180830', desc:'Room Area에 Fire Category를 입력하면 인접 Room 조합으로 Fire Integrity를 판정하고, A-60 경계에 Insulation을 자동 생성(450 mm 연장)합니다.',
+  panel:()=>`<div class="sect"><div class="t">Room별 Fire Category</div><div class="tblw"><table><tbody>${ROOMS.map(r=>`<tr><td class="m">${r.id}</td><td>${esc(r.name)}</td><td><select data-cat="${r.id}">${[2,3,6,7,8].map(c=>`<option value="${c}" ${c===r.cat?'selected':''}>${c} ${CAT[c]}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>
+    <div class="row"><label class="l">A-60 자재</label><select id="f_mat">${['Mineral Wool 45T','Mineral Wool 60T'].map(m=>`<option ${m===ST.insMat?'selected':''}>${m}</option>`).join('')}</select></div>
+    <div class="row"><label class="l">끝단 연장</label><input type="number" id="f_ext" value="${ST.insExt}" step="50"> mm</div>`,
+  bind:()=>{ document.querySelectorAll('[data-cat]').forEach(s=> s.onchange=e=>{ rmById(s.dataset.cat).cat=+e.target.value; update(); }); $('f_mat').onchange=e=>{ ST.insMat=e.target.value; update(); }; $('f_ext').oninput=e=>{ ST.insExt=+e.target.value||0; update(); }; },
+  run:()=>{ const W=computeWalls(), I=insulationList(W); const c={}; W.forEach(s=>c[s.int]=(c[s.int]||0)+1); return [`Fire Integrity 판정 · ${Object.entries(c).map(([k,v])=>k+' '+v).join(' · ')}`, `A-60 경계 Insulation 자동 생성 ${I.filter(i=>i.auto).length}개 · 끝단 ${ST.insExt} mm 연장`]; },
+  rep:()=>{ const W=computeWalls(); return `<div class="tblw"><table><thead><tr><th>Wall</th><th>Room A</th><th>Room B</th><th>Integrity</th></tr></thead><tbody>${W.map(s=>`<tr><td class="m">${s.id}</td><td>${s.rA.id} (${s.rA.cat})</td><td>${s.rB?s.rB.id+' ('+s.rB.cat+')':(s.fwd?'Exterior Fwd':'Exterior')}</td><td class="${s.int==='A-60'?'badc':''}">${s.int}</td></tr>`).join('')}</tbody></table></div>`+insQty(); }});
+def('OUT-122', {t:'Insulation 모델링', fit:'part', er:'ER180831', desc:'Bulkhead · Deck 면을 지정해 표준 Material(Multi-Layer)로 Insulation을 만들고, 방향 · 자재 변경, 끝단 연장/축소, 부재 Insulation 동시 생성을 합니다.',
+  panel:()=>{ const W=computeWalls().filter(s=>s.steel); const sel = ST.insSel || W[0].id; ST.insSel = sel; const ed = ST.insEdit[sel] || {};
+    return `<div class="row"><label class="l">대상 Bulkhead</label><select id="i_seg">${W.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${s.id} · ${s.rA.id}${s.rB?'/'+s.rB.id:'/EXT'} · ${s.int}</option>`).join('')}</select></div>
+      <div class="row"><label class="l">Material</label><select id="i_mat">${['Mineral Wool 45T','Mineral Wool 60T','Glass Wool 25T','Glass Wool 50T'].map(m=>`<option ${m===(ed.mat||'')?'selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="row"><label class="l">끝단 연장</label><input type="number" id="i_ext" value="${ed.ext!=null?ed.ext:ST.insExt}" step="50"> mm</div>
+      <div class="row"><label><input type="checkbox" id="i_flip" ${ed.flip?'checked':''}> 생성 방향 반대 면</label><label><input type="checkbox" id="i_prof" ${ST.insProf?'checked':''}> 부재 Insulation 동시 생성</label></div>
+      <div class="btns"><button class="btn sm primary" id="i_apply">적용</button><button class="btn sm" id="i_del">해제</button></div>`; },
+  bind:()=>{ $('i_seg').onchange=e=>{ ST.insSel=e.target.value; renderPanel(); }; $('i_prof').onchange=e=>{ ST.insProf=e.target.checked; update(); };
+    $('i_apply').onclick=()=>{ ST.insEdit[ST.insSel] = {mat:$('i_mat').value, ext:+$('i_ext').value||0, flip:$('i_flip').checked}; log('OUT-122', `${ST.insSel} Insulation ${$('i_mat').value} · 연장 ${$('i_ext').value} mm`); update(); };
+    $('i_del').onclick=()=>{ delete ST.insEdit[ST.insSel]; update(); }; },
+  run:()=>{ const W=computeWalls(); const ext = W.find(s=>!s.rB && s.int==='A-0'); if(ext) ST.insEdit[ext.id] = {mat:'Glass Wool 50T', ext:300, flip:false}; return [`${ext?ext.id:''} 외벽(A-0)에 Glass Wool 50T 단열 추가 · 연장 300 mm`, '표준 Material Layer Model 적용']; },
+  rep:()=>insQty()});
+function insQty(){ const I = insulationList(computeWalls()); if(!I.length) return '<div class="empty">Insulation이 없습니다.</div>'; const by={}; I.forEach(i=>{ by[i.mat]=(by[i.mat]||0)+i.area; });
+  return `<div class="sect"><div class="t">Material별 물량</div><div class="tblw"><table><thead><tr><th>Material</th><th>면적 (m²)</th></tr></thead><tbody>${Object.entries(by).map(([k,v])=>`<tr><td>${k}</td><td class="n">${f2(v)}</td></tr>`).join('')}</tbody></table></div></div>`; }
+def('OUT-121', {t:'Room Name 및 Number 모델링', fit:'na', desc:'Cabin Class · Space별 표준 Room Name을 1~3 Layer로 생성합니다. Room No.는 직전 번호 다음 숫자로 자동 입력되고, 도면 변환 시 같은 형태로 나옵니다.',
+  panel:()=>`<div class="row"><label class="l">시작 Room No.</label><input type="number" id="n_start" value="${ST.nameStart}"></div>
+    <div class="row"><label><input type="checkbox" id="n_l1" ${ST.nameL1?'checked':''}> 1-Layer (Cabin Class) 표기</label></div>
+    <div class="btns"><button class="btn sm" id="n_pick" aria-pressed="${ST.pickMode==='name'}">Room 클릭 순서로 번호 부여</button></div>
+    <div class="tblw"><table><thead><tr><th>Room</th><th>2-Layer Name</th><th>No.</th></tr></thead><tbody>${ROOMS.map(r=>{ const n=ST.names[r.id]||{}; return `<tr><td class="m">${r.id}</td><td><input type="text" data-nm="${r.id}" value="${esc(n.l2||r.name)}" style="width:160px"></td><td class="mono">${esc(n.no||'')}</td></tr>`; }).join('')}</tbody></table></div>`,
+  bind:()=>{ $('n_start').oninput=e=>{ ST.nameStart=+e.target.value||1; }; $('n_l1').onchange=e=>{ ST.nameL1=e.target.checked; update(); };
+    $('n_pick').onclick=()=>{ ST.pickMode = ST.pickMode==='name'?null:'name'; ST.nameNext = ST.nameStart; setDeck('C'); setView('3d'); renderPanel(); toast(ST.pickMode?`Room을 클릭하세요 · 다음 번호 ${ST.nameNext}`:'번호 부여 모드 해제','info'); };
+    document.querySelectorAll('[data-nm]').forEach(i=> i.onchange=e=>{ const id=i.dataset.nm; ST.names[id] = Object.assign(ST.names[id]||{l1:CLASS_L1[rmById(id).cls], no:''}, {l2:e.target.value}); update(); }); },
+  run:()=>{ let no = ST.nameStart; ROOMS.forEach(r=>{ const n = ['CORRIDOR','STAIR'].includes(r.cls)?'':String(no++); ST.names[r.id] = {l1:CLASS_L1[r.cls], l2:r.name, no:n}; }); return [`Room Name 3-Layer 생성 ${ROOMS.length}개 · No. ${ST.nameStart}~${no-1} 자동 입력`]; },
+  rep:()=>`<div class="tblw"><table><thead><tr><th>1-Layer</th><th>2-Layer</th><th>3-Layer</th></tr></thead><tbody>${ROOMS.map(r=>{ const n=ST.names[r.id]; return n?`<tr><td>${esc(ST.nameL1?n.l1:'')}</td><td>${esc(n.l2)}</td><td class="m">${esc(n.no)}</td></tr>`:''; }).join('')}</tbody></table></div>`});
+def('OUT-109', {t:'Spec 기반 Accom Room 표준 Equipment 배치', fit:'gap', er:'ER 미작성', desc:'Building Spec에서 Class별 Item · 수량을 읽어 Requirement로 등록하고, Class별 표준 배치(Bottom Origin, 미러 포함)로 같은 Class Room에 일괄 배치합니다.',
+  panel:()=>`<div class="sect"><div class="t">1) Building Spec 인식 (예시 문구)</div><div class="spec">${Object.values(SPEC_TXT).slice(0,3).join('<br><br>')}</div></div>
+    <div class="sect"><div class="t">2) 일괄 배치 대상 Class</div><div class="row">${Object.keys(TPL).map(c=>`<label><input type="checkbox" data-pc="${c}" ${ST.place.classes.includes(c)?'checked':''}> ${c}</label>`).join('')}</div>
+    <div class="row"><label><input type="checkbox" id="p_mir" ${ST.place.mirror?'checked':''}> 반대 현(Port/Stbd) 미러 배치</label></div></div>`,
+  bind:()=>{ document.querySelectorAll('[data-pc]').forEach(c=> c.onchange=e=>{ const k=c.dataset.pc; ST.place.classes = e.target.checked ? ST.place.classes.concat(k) : ST.place.classes.filter(x=>x!==k); update(); }); $('p_mir').onchange=e=>{ ST.place.mirror=e.target.checked; update(); }; },
+  run:()=>{ const F=placeFurniture(); const rooms = new Set(F.map(f=>f.room.id)); return ['Building Spec 인식 → Class별 Item List 생성 (AI 문서 인식 = Gap)', `표준 배치 ${F.length}개 Item · ${rooms.size}개 Room 일괄 배치 (Port/Stbd 미러)`]; },
+  rep:()=>{ const F=placeFurniture(); const by={}; F.forEach(f=>{ const k=f.room.cls; by[k]=by[k]||{}; by[k][IT[f.k].n]=(by[k][IT[f.k].n]||0)+1; });
+    return `<div class="tblw"><table><thead><tr><th>Class</th><th>Item (Room 합계)</th></tr></thead><tbody>${Object.entries(by).map(([k,v])=>`<tr><td>${k}</td><td>${Object.entries(v).map(([n,q])=>`${n} ×${q}`).join(', ')}</td></tr>`).join('')}</tbody></table></div><div class="hint">총 ${F.length}개 Item 배치</div>`; }});
+def('OUT-119', {t:'Wall Panel 모델링 및 Cutting', fit:'part', er:'ER180379 / ER165358', desc:'Steel Wall을 지정하고 Lining Depth · Material · Height를 넣으면 Line별 Panel이 생성됩니다(병합 없음). Door 위치는 Cutting합니다.',
+  panel:()=>`<div class="row"><label class="l">Lining Depth</label><input type="number" id="w_dep" value="${ST.panel.depth}" step="5"> mm</div>
+    <div class="row"><label class="l">Material</label><select id="w_mat">${[['25T B-15 Panel (Rock Wool)',25],['50T B-15 Panel (Rock Wool)',50]].map(([m,t])=>`<option data-t="${t}" ${m===ST.panel.mat?'selected':''}>${m}</option>`).join('')}</select></div>
+    <div class="row"><label class="l">Panel Height</label><input type="number" id="w_h" value="${ST.panel.h}" step="50"> mm</div>
+    <div class="row"><label class="l">Panel 폭</label><input type="number" id="w_mod" value="${ST.panel.mod}" step="50"> mm</div>`,
+  bind:()=>{ $('w_dep').oninput=e=>{ ST.panel.depth=+e.target.value||0; update(); }; $('w_h').oninput=e=>{ ST.panel.h=+e.target.value||2200; update(); }; $('w_mod').oninput=e=>{ ST.panel.mod=Math.max(200,+e.target.value||600); update(); };
+    $('w_mat').onchange=e=>{ ST.panel.mat=e.target.value; ST.panel.thk=+e.target.selectedOptions[0].dataset.t; update(); }; },
+  run:()=>{ const R=panelRuns(computeWalls(), ST.done['OUT-123']?computeDoors(computeWalls()):[]); const n=R.reduce((s,r)=>s+r.pieces.length,0); return [`Lining Panel · Joiner Bulkhead ${R.length}개 Line · Panel ${n}장 생성`]; },
+  rep:()=>{ const W=computeWalls(), R=panelRuns(W, ST.done['OUT-123']?computeDoors(W):[]); const by={}; R.forEach(r=>{ const k=r.r.id; by[k]=by[k]||{full:0,cut:0,area:0}; r.pieces.forEach(p=>{ by[k][p.cut?'cut':'full']++; by[k].area += (p.b-p.a)*ST.panel.h/1e6; }); });
+    const tot = Object.values(by).reduce((s,v)=>({full:s.full+v.full,cut:s.cut+v.cut,area:s.area+v.area}),{full:0,cut:0,area:0});
+    return `<div class="tblw"><table><thead><tr><th>Room</th><th>Full</th><th>Cut</th><th>면적 m²</th></tr></thead><tbody>${Object.entries(by).map(([k,v])=>`<tr><td class="m">${k}</td><td class="n">${v.full}</td><td class="n">${v.cut}</td><td class="n">${f2(v.area)}</td></tr>`).join('')}<tr class="tot"><td>합계</td><td class="n">${tot.full}</td><td class="n">${tot.cut}</td><td class="n">${f2(tot.area)}</td></tr></tbody></table></div><div class="hint">${esc(ST.panel.mat)} · Cut Panel은 3D에서 주황색</div>`; }});
+def('OUT-123', {t:'Door Parametric 모델링', fit:'na', desc:'Fire Class별 Door Template(A-60, A-0, B-15, Weather Hollow, Steel)으로 Opening 폭 · 높이, Hinge, Sill(Camber)을 바꾸고 Hull Opening을 구조에 Hole로 반영합니다.',
+  panel:()=>{ const D=computeDoors(computeWalls()), d=D.find(x=>x.id===ST.door.sel)||D[0]; ST.door.sel=d.id;
+    return `<div class="row"><label class="l">Door</label><select id="d_sel">${D.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${x.id} · ${x.room.id} · ${x.type}</option>`).join('')}</select></div>
+      <div class="row"><label class="l">Opening W × H</label><input type="number" id="d_w" value="${d.w}" step="50"><input type="number" id="d_h" value="${d.h}" step="10"></div>
+      <div class="row"><label class="l">Hinge</label><select id="d_hg"><option value="L" ${d.hinge==='L'?'selected':''}>L Type</option><option value="R" ${d.hinge==='R'?'selected':''}>R Type</option></select></div>
+      <div class="row"><label><input type="checkbox" id="d_cb" ${d.camber?'checked':''}> Camber 적용 (Sill 양쪽 높이)</label></div>
+      <div class="row"><label class="l">Sill L / R</label><input type="number" id="d_sl" value="${d.sillL}" ${d.camber?'':'disabled'}><input type="number" id="d_sr" value="${d.sillR}" ${d.camber?'':'disabled'}></div>
+      <div class="sect"><div class="t">관리자 · Hull Opening 여유</div><div class="row"><label class="l">W + / H +</label><input type="number" id="d_dw" value="${ST.door.dW}"><input type="number" id="d_dh" value="${ST.door.dH}"></div></div>`; },
+  bind:()=>{ $('d_sel').onchange=e=>{ ST.door.sel=e.target.value; update(); renderPanel(); };
+    const save=()=>{ ST.door.over[ST.door.sel] = {w:+$('d_w').value, h:+$('d_h').value, hinge:$('d_hg').value, camber:$('d_cb').checked, sillL:+$('d_sl').value||0, sillR:+$('d_sr').value||0}; update(); };
+    ['d_w','d_h','d_sl','d_sr'].forEach(i=>$(i).oninput=save); $('d_hg').onchange=save; $('d_cb').onchange=()=>{ save(); renderPanel(); };
+    $('d_dw').oninput=e=>{ ST.door.dW=+e.target.value||0; update(); }; $('d_dh').oninput=e=>{ ST.door.dH=+e.target.value||0; update(); }; },
+  run:()=>{ const D=computeDoors(computeWalls()); const steel = D.filter(d=>d.seg.steel).length; return [`Door ${D.length}개 · Fire Class별 Template 적용`, `Steel Wall Hull Opening Hole ${steel}개 생성 · Wall Panel Door Cutting`]; },
+  rep:()=>{ const D=computeDoors(computeWalls()); return `<div class="tblw"><table><thead><tr><th>Door</th><th>Template</th><th>Opening</th><th>Hull Opening</th><th>Hinge</th><th>Sill L/R</th></tr></thead><tbody>${D.map(d=>`<tr><td class="m">${d.id}</td><td>${d.type}</td><td class="m">${d.w}x${d.h}</td><td class="m">${d.seg.steel?d.ow+'x'+d.oh:'— (Panel Cut)'}</td><td>${d.hinge}</td><td class="m">${d.camber?d.sillL+'/'+d.sillR:'-'}</td></tr>`).join('')}</tbody></table></div>`; }});
+def('OUT-124', {t:'Deck Covering 모델링', fit:'part', er:'ER175738 / ER184157', desc:'Layer별 Material · 두께를 정하고 적용 Area(바닥면)를 지정하면 바닥부터 위로 Layer가 쌓이고, Material · 면적 · Volume 속성이 계산됩니다.',
+  panel:()=>{ const r = rmById(ST.cvSel||'R01'); ST.cvSel=r.id; const ly = coverLayers(r);
+    return `<div class="row"><label class="l">Room</label><select id="c_room">${ROOMS.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${x.id} · ${esc(x.name)}</option>`).join('')}</select></div>
+      <div class="tblw"><table><thead><tr><th>Layer (아래→위)</th><th>두께</th></tr></thead><tbody>${ly.map((l,i)=>`<tr><td>${l[0]}</td><td>${i===ly.length-1?`<input type="number" id="c_top" value="${l[1]}" step="1" style="width:60px">`:l[1]} T</td></tr>`).join('')}</tbody></table></div>`; },
+  bind:()=>{ $('c_room').onchange=e=>{ ST.cvSel=e.target.value; renderPanel(); }; $('c_top').oninput=e=>{ ST.cover.over[ST.cvSel] = {top:+e.target.value||1}; update(); }; },
+  run:()=>[`Deck Covering ${ROOMS.length}개 Area · Layer 적층 생성`, 'Material · 면적 · Volume 속성 자동 계산'],
+  rep:()=>{ const by={}; ROOMS.forEach(r=>{ const q=rect(r), A=(q.x1-q.x0)*Math.abs(q.z1-q.z0)/1e6; coverLayers(r).forEach(([n,t])=>{ by[n]=by[n]||{a:0,v:0}; by[n].a+=A; by[n].v+=A*t/1000; }); });
+    return `<div class="tblw"><table><thead><tr><th>Material</th><th>면적 m²</th><th>Volume m³</th></tr></thead><tbody>${Object.entries(by).map(([k,v])=>`<tr><td>${k}</td><td class="n">${f2(v.a)}</td><td class="n">${f2(v.v)}</td></tr>`).join('')}</tbody></table></div>`; }});
+def('OUT-125', {t:'Ceiling Panel 모델링 및 Cutting', fit:'ootb', er:'ER175737 / ER184069', desc:'Covering 상단을 기준면으로 Height · Material을 지정해 Ceiling Panel을 만들고, Panel 단위로 Cutting / Decompose 합니다.',
+  panel:()=>`<div class="row"><label class="l">Clear Height</label><input type="number" id="e_h" value="${ST.ceil.h}" step="50"> mm (Covering 상단 기준)</div>
+    <div class="row"><label class="l">Material</label><select id="e_mat">${['Ceiling Panel 25T (Al)','Ceiling Panel 50T (B-15)'].map(m=>`<option ${m===ST.ceil.mat?'selected':''}>${m}</option>`).join('')}</select></div>
+    <div class="row"><label class="l">Panel Module</label><select id="e_mod">${[600,300,1200].map(m=>`<option value="${m}" ${m===ST.ceil.mod?'selected':''}>${m} x ${m}</option>`).join('')}</select></div>`,
+  bind:()=>{ $('e_h').oninput=e=>{ ST.ceil.h=+e.target.value||2200; update(); }; $('e_mat').onchange=e=>{ ST.ceil.mat=e.target.value; update(); }; $('e_mod').onchange=e=>{ ST.ceil.mod=+e.target.value; update(); }; },
+  run:()=>[`Ceiling Panel 생성 · Clear Height ${ST.ceil.h} · ${ST.ceil.mat}`, `Panel ${ST.ceil.mod}x${ST.ceil.mod} Decompose`],
+  rep:()=>{ const M=ST.ceil.mod; let tf=0,tc=0; const rows = ROOMS.filter(r=>!['STAIR','SUNDRY'].includes(r.cls)).map(r=>{ const q=rect(r), W=q.x1-q.x0, D=Math.abs(q.z1-q.z0); const nx=Math.floor(W/M), nz=Math.floor(D/M), rx=W-nx*M>1, rz=D-nz*M>1; const full=nx*nz, cut=(rx?nz:0)+(rz?nx:0)+(rx&&rz?1:0); tf+=full; tc+=cut; return `<tr><td class="m">${r.id}</td><td class="n">${f2(W*D/1e6)}</td><td class="n">${full}</td><td class="n">${cut}</td></tr>`; }).join('');
+    return `<div class="tblw"><table><thead><tr><th>Room</th><th>면적 m²</th><th>Full</th><th>Cut</th></tr></thead><tbody>${rows}<tr class="tot"><td>합계</td><td></td><td class="n">${tf}</td><td class="n">${tc}</td></tr></tbody></table></div>`; }});
+def('OUT-120', {t:'Storm Rail 모델링', fit:'gap', er:'ER180829', desc:'통로 벽에 높이 · Bracket 간격으로 Storm Rail을 만들고, Door 간섭 구간은 Cutting, 6m 초과 Rail은 분할해 Deck별 물량을 냅니다. 상세 기능은 별도 Storm Rail 데모에 있습니다.',
+  panel:()=>`<div class="row"><label class="l">높이</label><input type="number" id="r_h" value="${ST.rail.h}" step="50"> mm</div>
+    <div class="row"><label class="l">Bracket 간격</label><input type="number" id="r_sp" value="${ST.rail.sp}" step="50"> mm</div>
+    <div class="row"><label class="l">간섭 이격</label><input type="number" id="r_c" value="${ST.rail.clr}" step="10"> mm</div>
+    <div class="row"><label class="l">1-Piece 최대</label><input type="number" id="r_m" value="${ST.rail.maxL}" step="500"> mm</div>`,
+  bind:()=>{ [['r_h','h'],['r_sp','sp'],['r_c','clr'],['r_m','maxL']].forEach(([i,k])=> $(i).oninput=e=>{ ST.rail[k]=Math.max(k==='maxL'?1000:0,+e.target.value||0); update(); }); },
+  run:()=>{ const P=railPieces(computeWalls(), computeDoors(computeWalls())); return [`Corridor 양측 Storm Rail ${P.length} Piece · Door Cutting · 6m 분할`]; },
+  rep:()=>{ const P=railPieces(computeWalls(), computeDoors(computeWalls())); const agg={}; P.forEach(p=>{ const k=Math.round(p.len)+'|'+p.c; agg[k]=agg[k]||{len:Math.round(p.len),q:0,c:p.c}; agg[k].q++; });
+    return `<div class="tblw"><table><thead><tr><th>Deck</th><th>Length</th><th>수량</th><th>L</th><th>C</th><th>R</th></tr></thead><tbody>${Object.values(agg).sort((a,b)=>b.len-a.len).map((x,i,a)=>`<tr>${i===0?`<td rowspan="${a.length}" class="m">C-DK</td>`:''}<td class="n">${fmt(x.len)}</td><td class="n">${x.q}</td><td class="n">1</td><td class="n">${x.c}</td><td class="n">1</td></tr>`).join('')}</tbody></table></div>`; }});
+def('OUT-116', {t:'선실 Stairway Unit 모델링', fit:'gap', er:'ER180267', desc:'Stairway Trunk Area를 지정하고 Deck 높이 · Platform · Step 폭/높이를 넣어 Stairway Unit(Handrail · Stanchion 포함)을 만들고, Deck별로 일괄 생성합니다.',
+  panel:()=>`<div class="row"><label class="l">목표 Rise</label><input type="number" id="t_r" value="${ST.stair.rise}" step="5"> mm</div>
+    <div class="row"><label class="l">Tread · 폭</label><input type="number" id="t_t" value="${ST.stair.tread}" step="10"><input type="number" id="t_w" value="${ST.stair.w}" step="50"></div>
+    <div class="row"><label class="l">Platform 깊이</label><input type="number" id="t_l" value="${ST.stair.land}" step="50"></div>
+    <div class="sect"><div class="t">Deck별 일괄 생성</div><div class="row">${Object.entries(ST.stair.decks).map(([k,h])=>`<label><input type="checkbox" data-sd="${k}" ${ST.stair.sel.includes(k)?'checked':''}> ${k} (${h})</label>`).join('')}</div></div>`,
+  bind:()=>{ [['t_r','rise'],['t_t','tread'],['t_w','w'],['t_l','land']].forEach(([i,k])=> $(i).oninput=e=>{ ST.stair[k]=Math.max(50,+e.target.value||0); update(); });
+    document.querySelectorAll('[data-sd]').forEach(c=> c.onchange=e=>{ const k=c.dataset.sd; ST.stair.sel = e.target.checked ? ST.stair.sel.concat(k) : ST.stair.sel.filter(x=>x!==k); update(); }); },
+  run:()=>[`R04 Stairway Trunk 지정 · Deck ${ST.stair.sel.length}개 Unit 일괄 생성`],
+  rep:()=>`<div class="tblw"><table><thead><tr><th>Deck</th><th>높이</th><th>Step</th><th>Rise</th><th>Run 1/2</th></tr></thead><tbody>${ST.stair.sel.map(k=>{ const c=stairCalc(ST.stair.decks[k]); return `<tr><td class="m">${k}</td><td class="n">${fmt(ST.stair.decks[k])}</td><td class="n">${c.n}</td><td class="n">${f1(c.rise)}</td><td class="m">${fmt(c.run1)} / ${fmt(c.run2)}</td></tr>`; }).join('')}</tbody></table></div><div class="hint">U형 2-Flight · Handrail with Stanchion</div>`});
+def('OUT-112', {t:'Color Scheme', fit:'na', er:'ER180265 / ER180266', desc:'Material 관리 Tool에서 Item별로 적용 가능한 Material(썸네일 · Maker · 제품번호)을 골라 단일 모델, 다중 선택, Hierarchy 단위로 입히고 Room별 Color Scheme 도면을 만듭니다.',
+  panel:()=>{ const list = MATS.filter(m=>m.for.includes(ST.color.type)); if(!list.find(m=>m.id===ST.color.mat)) ST.color.mat=list[0].id;
+    return `<div class="row"><label class="l">Item 종류</label><select id="k_type">${['Furniture','Wall Panel','Floor','Ceiling'].map(t=>`<option ${t===ST.color.type?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="mats">${list.map(m=>`<button class="mat" data-m="${m.id}" aria-pressed="${m.id===ST.color.mat}"><span class="s" style="background:${m.c}"></span><span>${m.grp} · ${m.name}<small>${m.maker} · ${m.id}</small></span></button>`).join('')}</div>
+      <div class="row"><label class="l">적용 범위</label><select id="k_scope"><option value="room" ${ST.color.scope==='room'?'selected':''}>Hierarchy (Room 트리)</option><option value="class" ${ST.color.scope==='class'?'selected':''}>다중 선택 (같은 Class)</option><option value="click" ${ST.color.scope==='click'?'selected':''}>단일 모델 (3D 클릭)</option></select></div>
+      <div class="row"><label class="l">Room</label><select id="k_room">${ROOMS.map(r=>`<option value="${r.id}" ${r.id===ST.color.roomSel?'selected':''}>${r.id} · ${esc(r.name)}</option>`).join('')}</select></div>
+      <div class="btns"><button class="btn sm primary" id="k_apply">Material 적용</button></div>`; },
+  bind:()=>{ $('k_type').onchange=e=>{ ST.color.type=e.target.value; renderPanel(); }; document.querySelectorAll('[data-m]').forEach(b=> b.onclick=()=>{ ST.color.mat=b.dataset.m; renderPanel(); });
+    $('k_scope').onchange=e=>{ ST.color.scope=e.target.value; ST.pickMode = ST.color.scope==='click' ? 'color' : null; if(ST.pickMode){ setDeck('C'); setView('3d'); toast('3D에서 가구를 클릭하면 Material이 적용됩니다','info'); } };
+    $('k_room').onchange=e=>{ ST.color.roomSel=e.target.value; };
+    $('k_apply').onclick=()=>{ applyColor(); }; },
+  run:()=>{ [['R01','Furniture','WD-1410'],['R01','Wall Panel','LM-140'],['R01','Floor','CP-620'],['R02','Furniture','WD-1203'],['R06','Furniture','WD-1203'],['R02','Floor','CP-510'],['R06','Floor','CP-510']].forEach(([r,t,m])=>{ ST.color.room[r]=ST.color.room[r]||{}; ST.color.room[r][t]=m; });
+    return ['Captain Class: Walnut / Sand Stone / Burgundy Carpet 적용 (Hierarchy)', 'Senior Class: Oak Light / Slate Grey Carpet 적용 (다중 선택)']; },
+  rep:()=>{ const rows=[]; const byCls={}; ROOMS.forEach(r=>{ const c=ST.color.room[r.id]; if(!c) return; byCls[r.cls]=byCls[r.cls]||{}; Object.entries(c).forEach(([t,m])=>{ byCls[r.cls][t]=m; }); });
+    Object.entries(byCls).forEach(([cls,v])=> Object.entries(v).forEach(([t,m],i,a)=>{ const M=MATS.find(x=>x.id===m); rows.push(`<tr>${i===0?`<td rowspan="${a.length}">${cls}</td>`:''}<td>${t}</td><td><span style="display:inline-block;width:10px;height:10px;background:${M.c};border:1px solid var(--line);margin-right:4px"></span>${M.grp} ${M.name}</td><td class="m">${M.maker} · ${M.id}</td></tr>`); }));
+    return rows.length?`<div class="sect"><div class="t">Room별 Color Scheme Sheet</div><div class="tblw"><table><thead><tr><th>Class</th><th>Item</th><th>Material</th><th>Maker · 제품번호</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`:'<div class="empty">적용된 Material이 없습니다.</div>'; }});
+function applyColor(){ const C=ST.color; if(C.scope==='click'){ toast('3D에서 가구를 클릭하세요','info'); return; }
+  const rooms = C.scope==='room' ? [C.roomSel] : ROOMS.filter(r=>r.cls===rmById(C.roomSel).cls).map(r=>r.id);
+  rooms.forEach(id=>{ C.room[id]=C.room[id]||{}; C.room[id][C.type]=C.mat; });
+  log('OUT-112', `${C.type} ← ${C.mat} · ${C.scope==='room'?'Hierarchy':'같은 Class'} ${rooms.join(', ')}`); ST.done['OUT-112']=true; update(); }
+def('OUT-113', {t:'Accom. Model ↔ Symbol Exchange', fit:'na', dw:'plan', desc:'모델을 도면으로 불러온 Wireline을 Library에 함께 구축된 Symbol로 바꾸고, 다시 Wireline으로 되돌립니다. 여러 객체를 동시에 변환합니다.',
+  panel:()=>`<div class="hint">2D 도면에서 Class별로 Wireline ↔ Symbol을 전환합니다.</div>
+    <div class="tblw"><table><tbody>${Object.keys(TPL).map(c=>`<tr><td>${c}</td><td><div class="seg" data-sym="${c}"><button data-v="wire" aria-pressed="${ST.sym.mode[c]==='wire'}">Wireline</button><button data-v="symbol" aria-pressed="${ST.sym.mode[c]==='symbol'}">Symbol</button></div></td></tr>`).join('')}</tbody></table></div>
+    <div class="btns"><button class="btn sm" id="y_all">전체 Symbol 변환</button><button class="btn sm" id="y_back">전체 Wireline 복귀</button></div>
+    <div class="row"><label class="l">불러올 View</label><select id="y_view"><option>Top</option><option disabled>Side (다음 단계)</option></select></div>`,
+  bind:()=>{ document.querySelectorAll('[data-sym]').forEach(sg=> sg.querySelectorAll('button').forEach(b=> b.onclick=()=>{ ST.sym.mode[sg.dataset.sym]=b.dataset.v; update(); renderPanel(); }));
+    $('y_all').onclick=()=>{ Object.keys(TPL).forEach(c=>ST.sym.mode[c]='symbol'); log('OUT-113','전체 Wireline → Symbol 일괄 변환'); update(); renderPanel(); };
+    $('y_back').onclick=()=>{ Object.keys(TPL).forEach(c=>ST.sym.mode[c]='wire'); log('OUT-113','전체 Symbol → Wireline 복귀'); update(); renderPanel(); }; },
+  run:()=>{ Object.keys(TPL).forEach(c=>ST.sym.mode[c]='symbol'); setView('2d'); return ['Top View Wireline 불러오기 → Symbol 일괄 변환 (양방향)']; },
+  rep:()=>{ const F = ST.done['OUT-109']?placeFurniture():[]; const s=F.filter(f=>ST.sym.mode[f.room.cls]==='symbol').length; return `<div class="kv mono">Symbol ${s} · Wireline ${F.length-s}</div>`; }});
+def('OUT-114', {t:'Accom. Label 및 Hatching Insert', fit:'na', dw:'plan', desc:'도면에서 Label(Width · Length), Deck Covering Symbol, Wall Mark, 선실 Hatching Pattern, Wall Insulation Hatching(In/Out)을 넣습니다.',
+  panel:()=>`<div class="opts" style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${[['dim','Label (Width/Length)'],['cover','Deck Covering Symbol'],['wall','Wall Mark Symbol'],['hatch','선실 Hatching Pattern'],['ins','Wall Insulation Hatching']].map(([k,n])=>`<label><input type="checkbox" data-lb="${k}" ${ST.lab[k]?'checked':''}> ${n}</label>`).join('')}</div>
+    <div class="row"><label class="l">Insulation 방향</label><select id="l_dir"><option value="in" ${ST.lab.insDir==='in'?'selected':''}>In</option><option value="out" ${ST.lab.insDir==='out'?'selected':''}>Out</option></select></div>`,
+  bind:()=>{ document.querySelectorAll('[data-lb]').forEach(c=> c.onchange=e=>{ ST.lab[c.dataset.lb]=e.target.checked; update(); }); $('l_dir').onchange=e=>{ ST.lab.insDir=e.target.value; update(); }; },
+  run:()=>{ setView('2d'); return ['Label · Deck Covering Symbol · Wall Mark · Hatching · Insulation Hatching 삽입']; },
+  rep:()=>`<div class="hint">2D 도면 탭에서 결과를 확인하세요. 도면 요소는 모델 정보(Covering, Ceiling, Insulation)에서 자동으로 읽어 옵니다.</div>`});
+def('OUT-118', {t:'Wheelhouse Bulkhead & Window 모델링', deck:'N', fit:'na', dw:'front', desc:'Layout의 Steel Wall을 지정해 Wall별 Inclined 각도와 Height로 Bulkhead를 만들고(Merge), 한 Plate에 들어가는 Window를 수량 · 위치 · Size · Gap으로 한 번에 생성합니다.',
+  panel:()=>{ const s=ST.wh.sel, w=ST.wh.walls[s], p=ST.wh.win[s];
+    return `<div class="row"><label class="l">Bulkhead Height</label><input type="number" id="h_H" value="${ST.wh.H}" step="50"> mm (수직)</div>
+      <div class="row"><label class="l">Steel Wall</label><div class="seg" id="h_sel">${['FWD','PORT','STBD','AFT'].map(k=>`<button data-k="${k}" aria-pressed="${k===s}">${k}</button>`).join('')}</div></div>
+      <div class="row"><label class="l">Inclined</label><input type="number" id="h_inc" value="${w.inc}" step="1" min="0" max="25"> ° (0 = 수직)</div>
+      <div class="sect"><div class="t">Window (${s})</div>
+      <div class="row"><label class="l">수량 · 폭 · Gap</label><input type="number" id="h_n" value="${p.n}" min="0" max="12" style="width:56px"><input type="number" id="h_w" value="${p.w}" step="50"><input type="number" id="h_g" value="${p.gap}" step="50"></div>
+      <div class="row"><label class="l">높이(위치) · Size</label><input type="number" id="h_s" value="${p.sill}" step="50"><input type="number" id="h_hg" value="${p.hgt}" step="50"></div></div>`; },
+  bind:()=>{ $('h_H').oninput=e=>{ ST.wh.H=Math.max(1500,+e.target.value||2600); update(); }; document.querySelectorAll('#h_sel button').forEach(b=> b.onclick=()=>{ ST.wh.sel=b.dataset.k; update(); renderPanel(); });
+    $('h_inc').oninput=e=>{ ST.wh.walls[ST.wh.sel].inc=Math.max(0,Math.min(25,+e.target.value||0)); update(); };
+    [['h_n','n'],['h_w','w'],['h_g','gap'],['h_s','sill'],['h_hg','hgt']].forEach(([i,k])=> $(i).oninput=e=>{ ST.wh.win[ST.wh.sel][k]=Math.max(0,+e.target.value||0); update(); }); },
+  run:()=>{ const g=whGeo(), W=whWindows(g); return [`Wheelhouse Bulkhead 4면 · FWD/PORT/STBD ${ST.wh.walls.FWD.inc}° Inclined, AFT 수직 · Merge`, `Window ${W.length}개 동시 생성 · Auto Naming (W-F01…)`]; },
+  rep:()=>{ const g=whGeo(), W=whWindows(g); return `<div class="tblw"><table><thead><tr><th>Wall</th><th>Inclined</th><th>Bottom</th><th>Top</th><th>Window</th></tr></thead><tbody>${Object.values(g.walls).map(w=>`<tr><td>${w.k}</td><td class="n">${w.inc}°</td><td class="n">${fmt(w.Lb)}</td><td class="n">${fmt(w.Lt)}</td><td class="${w.over?'badc':''}">${W.filter(x=>x.wall===w).length}${w.over?' · 폭 초과':''}</td></tr>`).join('')}</tbody></table></div><div class="hint">2D 도면 › Window Front View에서 기울어진 Window를 세운 정면(True Shape)을 볼 수 있습니다.</div>`; }});
+def('OUT-127', {t:'Wheelhouse Visibility Line · Blind Sector', deck:'N', fit:'na', dw:'plan', desc:'기준 위치(높이 포함)와 각도를 지정해 모델 안에서 Visibility를 검증합니다. 구조물에 가려지는 Blind Sector를 산출하고 Plan · Section 도면으로 냅니다.',
+  panel:()=>`<div class="row"><label class="l">기준 위치</label>FR<input type="number" id="v_fr" value="${ST.vis.fr}" step="0.5" style="width:64px"> Z<input type="number" id="v_z" value="${ST.vis.z}" step="100"></div>
+    <div class="row"><label class="l">Eye Height</label><input type="number" id="v_e" value="${ST.vis.eyeH}" step="50"> mm</div>
+    <div class="row"><label class="l">검증 각도</label><select id="v_half"><option value="60" ${ST.vis.half==60?'selected':''}>정면 기준 양방향 60°</option><option value="112.5" ${ST.vis.half==112.5?'selected':''}>정면 ~ 정횡 후방 22.5° (225°)</option></select></div>
+    <div class="hint">Window 배치(OUT-118)를 바꾸면 Mullion에 의한 Blind Sector가 바로 다시 계산됩니다.</div>`,
+  bind:()=>{ $('v_fr').oninput=e=>{ ST.vis.fr=Math.max(31,Math.min(43,+e.target.value||40)); update(); }; $('v_z').oninput=e=>{ ST.vis.z=+e.target.value||0; update(); }; $('v_e').oninput=e=>{ ST.vis.eyeH=+e.target.value||1800; update(); }; $('v_half').onchange=e=>{ ST.vis.half=+e.target.value; update(); }; },
+  run:()=>{ const g0=whGeo(), vc=visCalc(g0, whWindows(g0)); return [`Conning Position FR${ST.vis.fr} · Eye ${ST.vis.eyeH} · 검증 범위 ±${ST.vis.half}°`, `외부 Blind Sector ${vc.sectors.length}개 · 합계 ${f1(vc.total)}° · Window Framing ${vc.frames.length}개 ${f1(vc.fTotal)}°`]; },
+  rep:()=>{ const g0=whGeo(), vc=visCalc(g0, whWindows(g0)); const c1=vc.maxW<=10, c2=vc.total<=20, c3=vc.minClear>=5||vc.sectors.length<2, c4=vc.vert.blind<=vc.vert.lim;
+    return `<div class="tblw"><table><thead><tr><th>판정 (SOLAS V/22 단순화)</th><th>값</th><th></th></tr></thead><tbody>
+      <tr><td>개별 Blind Sector ≤ 10°</td><td class="n">${f1(vc.maxW)}°</td><td class="${c1?'okc':'badc'}">${c1?'OK':'NG'}</td></tr>
+      <tr><td>Blind Sector 합계 ≤ 20°</td><td class="n">${f1(vc.total)}°</td><td class="${c2?'okc':'badc'}">${c2?'OK':'NG'}</td></tr>
+      <tr><td>Blind Sector 간 Clear ≥ 5°</td><td class="n">${isFinite(vc.minClear)?f1(vc.minClear)+'°':'-'}</td><td class="${c3?'okc':'badc'}">${c3?'OK':'NG'}</td></tr>
+      <tr><td>해면 Blind 거리 ≤ ${fmt(vc.vert.lim/1000)} m</td><td class="n">${fmt(vc.vert.blind/1000)} m</td><td class="${c4?'okc':'badc'}">${c4?'OK':'NG'}</td></tr>
+      <tr><td>정면 ±5° 내 Window Framing 없음</td><td class="n">${vc.ahead?'있음':'없음'}</td><td class="${!vc.ahead?'okc':'badc'}">${!vc.ahead?'OK':'NG'}</td></tr></tbody></table></div>
+      <div class="sect"><div class="t">외부 장애물 Blind Sector</div><div class="tblw"><table><thead><tr><th>Sector</th><th>From</th><th>To</th><th>폭</th><th>원인</th></tr></thead><tbody>${vc.sectors.map((s,i)=>`<tr><td class="m">B${i+1}</td><td class="n">${f1(s.a)}°</td><td class="n">${f1(s.b)}°</td><td class="n ${s.w>10?'badc':''}">${f1(s.w)}°</td><td>${esc(s.cause)}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="sect"><div class="t">Window Framing (Mullion · Corner)</div><div class="kv mono">${vc.frames.length}개 · 합계 ${f1(vc.fTotal)}° · 최대 ${f1(vc.fMax)}°</div></div>
+      <div class="hint">각도는 정면(0°) 기준, +는 Stbd. 10° · 20° 판정은 Wheelhouse 밖 장애물(Deck Crane, Fore Mast 가정 위치)에만 적용하고, Window Framing은 따로 집계합니다.</div>`; }});
+def('OUT-115', {t:'Radar Mast 모델링 · 제작도면 자동화', deck:'N', fit:'na', dw:'mast', desc:'Frame/Longi 간격, Mast Body 높이, Support 위치를 입력해 Radar Mast를 만들고, 거주구 Block 진동 값 · 방향으로 Point별 전달 진동을 확인해 보강 여부를 판단합니다.',
+  panel:()=>`<div class="row"><label class="l">Mast Body 높이</label><select id="m_H">${[7000,7500,8000].map(h=>`<option ${h===ST.mast.H?'selected':''}>${h}</option>`).join('')}</select> H</div>
+    <div class="row"><label class="l">Support 간격</label><input type="text" id="m_sup" value="${esc(ST.mast.sup)}" style="width:190px"></div>
+    <div class="row"><label class="l">진동 값 · 방향</label><input type="number" id="m_v0" value="${ST.mast.v0}" step="0.5"> mm/s <select id="m_dir"><option value="FA" ${ST.mast.dir==='FA'?'selected':''}>Fore-Aft</option><option value="AT" ${ST.mast.dir==='AT'?'selected':''}>Athwartship</option></select></div>
+    <div class="row"><label class="l">허용 기준</label><input type="number" id="m_lim" value="${ST.mast.limit}" step="0.5"> mm/s</div>
+    <div class="row"><label><input type="checkbox" id="m_stay" ${ST.mast.stay?'checked':''}> 보강 Stay 추가 (상부 Support)</label></div>
+    <div class="hint">전달 진동은 높이 제곱 비례의 단순 모델입니다. 실제 판정은 FE 해석과 연계해야 합니다.</div>`,
+  bind:()=>{ $('m_H').onchange=e=>{ ST.mast.H=+e.target.value; update(); }; $('m_sup').oninput=e=>{ ST.mast.sup=e.target.value; update(); }; $('m_v0').oninput=e=>{ ST.mast.v0=+e.target.value||0; update(); }; $('m_dir').onchange=e=>{ ST.mast.dir=e.target.value; update(); }; $('m_lim').oninput=e=>{ ST.mast.limit=+e.target.value||1; update(); }; $('m_stay').onchange=e=>{ ST.mast.stay=e.target.checked; log('OUT-115', ST.mast.stay?'상부 보강 Stay 추가':'보강 Stay 제거'); update(); }; },
+  run:()=>{ const P=mastCalc(), ng=P.filter(p=>!p.ok).length; return [`Radar Mast ${ST.mast.H}H · Support ${P.length-1}개 Level 생성`, `진동 전달 검토 · 기준 초과 ${ng}개 Point` + (ng?' → 보강 필요':'')]; },
+  rep:()=>{ const P=mastCalc(); return `<div class="tblw"><table><thead><tr><th>Point</th><th>높이</th><th>전달 진동</th><th>판정</th></tr></thead><tbody>${P.map(p=>`<tr><td class="m">${p.top?'Top':'P'+p.no}</td><td class="n">${fmt(p.y)}</td><td class="n">${f1(p.v)} mm/s</td><td class="${p.ok?'okc':'badc'}">${p.ok?'OK':'보강 필요'}</td></tr>`).join('')}</tbody></table></div>`; }});
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+function log(k, m, cls){ const box=$('log'); const el=document.createElement('div'); el.className='l '+(cls||''); el.innerHTML=`<span class="k">${esc(k)}</span><span>${esc(m)}</span>`; box.appendChild(el); box.scrollTop=box.scrollHeight; }
+let toastT; function toast(m,k){ const t=$('toast'); t.textContent=m; t.className='toast '+(k||'info'); t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3000); }
+const fitChip = f => ({gap:'<span class="g gap">Gap</span>', part:'<span class="g part">Partial</span>', ootb:'<span class="g ootb">OOTB</span>', na:'<span class="g na">미판정</span>'})[f];
+function renderNav(){
+  const nav = $('nav'); nav.innerHTML='';
+  GROUPS.forEach(g=>{ const h=document.createElement('div'); h.className='grp'; h.innerHTML=`${esc(g.name)}<span>${g.l4}</span>`; nav.appendChild(h);
+    g.ucs.forEach(id=>{ const u=UC[id], b=document.createElement('button'); b.className='uc'; b.setAttribute('aria-current', id===ST.uc);
+      b.innerHTML=`<span class="ck ${ST.done[id]?'done':''}">${ST.done[id]?'✓':''}</span><span class="id">${id}</span><span class="nm" title="${esc(u.t)}">${esc(u.t)}</span>${fitChip(u.fit)}`;
+      b.onclick=()=>selectUC(id); nav.appendChild(b); }); });
+  const n = Object.keys(UC).filter(k=>ST.done[k]).length; $('progBar').style.width = (n/20*100)+'%'; $('progT').textContent = `${n} / 20`;
+}
+function renderPanel(){
+  const u = UC[ST.uc], deps = (DEP[u.id]||[]).filter(d=>!ST.done[d]);
+  $('ucPanel').innerHTML = `<div class="uchead"><h3>${u.id} · ${esc(u.t)}</h3><div class="meta">${fitChip(u.fit)}<span class="chip">${u.er==='Custom'?'Custom (ER 미등록)':'ER '+esc(u.er)}</span></div><p>${esc(u.desc)}</p></div>
+    ${deps.length?`<div class="pre info"><span class="dot"></span><span>선행 UC ${deps.join(', ')}를 먼저 자동 실행합니다.</span></div>`:''}
+    ${u.panel()}
+    <div class="btns"><button class="btn primary" id="ucRun">${ST.done[u.id]?'다시 실행':'실행'}</button></div>`;
+  if(u.bind) u.bind();
+  $('ucRun').onclick = ()=> runUC(u.id, true);
+  $('ucDeck').textContent = u.deck==='C'?'C-DK':'NAV-DK';
+  renderReport();
+}
+function renderReport(){ const u = UC[ST.uc]; $('repTitle').textContent = `${u.id} 결과`; $('repState').textContent = ST.done[u.id]?'실행 완료':'미실행'; $('repState').className = 'chip '+(ST.done[u.id]?'ok':'');
+  $('report').innerHTML = ST.done[u.id] ? u.rep() : `<div class="empty">실행을 누르면 결과가 여기에 나옵니다.</div>`; }
+function selectUC(id){ ST.uc = id; const u=UC[id]; if(ST.pickMode && !['OUT-117','OUT-121','OUT-112'].includes(id)) ST.pickMode=null; setDeck(u.deck); if(ST.view==='2d') { ST.dw = u.deck==='N' ? (u.dw==='plan'?'plan':u.dw) : 'plan'; syncDw(); } renderNav(); renderPanel(); update(); }
+function ensure(id, out){ (DEP[id]||[]).forEach(d=>{ if(!ST.done[d]){ ensure(d, out); doRun(d, out); } }); }
+function doRun(id, out){ const u = UC[id]; const msgs = u.run() || []; ST.done[id] = true; msgs.forEach(m=>log(id, m, 'pass')); out && out.push(id); }
+function runUC(id, user){ const ran=[]; ensure(id, ran); ran.forEach(r=>log(r,'선행 UC 자동 실행','info')); doRun(id); setDeck(UC[id].deck); if(['OUT-113','OUT-114'].includes(id)) setView('2d'); else if(user && ST.view==='2d' && UC[id].deck==='N'){ ST.dw = UC[id].dw; syncDw(); }
+  renderNav(); renderPanel(); update(); if(user) toast(`${id} 실행 완료`, 'ok'); }
+function update(){ rebuild(); renderReport(); $('hudT').textContent = `${ST.deck==='C'?'C-DK 거주구':'NAV-DK Wheelhouse'} · ${ST.view==='3d'?'3D':'2D 도면'}`; }
+function setDeck(d){ ST.deck = d; document.querySelectorAll('#deckSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.d===d)); $('dwSeg').hidden = !(ST.view==='2d' && d==='N'); }
+function setView(v){ ST.view = v; document.querySelectorAll('#viewSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); $('draw').hidden = v!=='2d'; renderer.domElement.style.visibility = v==='2d'?'hidden':'visible'; $('dwSeg').hidden = !(v==='2d' && ST.deck==='N'); if(v==='2d') draw2D(); }
+function syncDw(){ document.querySelectorAll('#dwSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.m===ST.dw)); }
+document.querySelectorAll('#viewSeg button').forEach(b=> b.onclick=()=>{ setView(b.dataset.v); update(); });
+document.querySelectorAll('#deckSeg button').forEach(b=> b.onclick=()=>{ setDeck(b.dataset.d); update(); });
+document.querySelectorAll('#dwSeg button').forEach(b=> b.onclick=()=>{ ST.dw=b.dataset.m; syncDw(); draw2D(); });
+document.querySelectorAll('#optSeg button').forEach(b=> b.onclick=()=>{ const k=b.dataset.o; ST[k]=!ST[k]; b.setAttribute('aria-pressed', ST[k]); update(); });
+
+let running = false;
+$('runAll').onclick = ()=>{ if(running) return; running = true; $('runAll').disabled = true; let i=0;
+  const step = ()=>{ if(i>=ORDER.length){ running=false; $('runAll').disabled=false; toast('20건 시나리오 실행 완료','ok'); selectUC('OUT-112'); return; }
+    const id = ORDER[i++]; if(!ST.done[id]) doRun(id); ST.uc = id; setDeck(UC[id].deck); renderNav(); renderPanel(); update(); RM ? step() : setTimeout(step, 420); };
+  log('RUN','전체 시나리오 시작 (20건)','info'); step(); };
+$('resetAll').onclick = ()=>{ ROOMS.forEach(r=>r.cat=r.cat0); const keep = {deck:ST.deck, view:ST.view, dw:ST.dw, ceil:ST.ceil, xray:ST.xray}; Object.keys(ST).forEach(k=>delete ST[k]); Object.assign(ST, JSON.parse(JSON.stringify(ST0)), keep); Object.assign(G, JSON.parse(JSON.stringify(G0))); ST.done={};
+  $('log').innerHTML=''; log('RESET','모델 초기화','info'); selectUC('OUT-110'); };
+
+/* Library helpers */
+let libR=null, libS=null, libC=null, libM=null;
+function libItem(){ const g=LIB[ST.lib.g], c=g.cats[ST.lib.c]||Object.values(g.cats)[0], t=c.types[ST.lib.t]||c.types[0]; return {g, c, t}; }
+function libName(){ const {g,c,t}=libItem(); return `AC-${g.code}-${c.code}-${t[0]}-${String(ST.libSeq+1).padStart(3,'0')}`; }
+function libPreview(){ const cv=$('libCv'); if(!cv) return; const {t}=libItem();
+  if(!libR){ libR = new THREE.WebGLRenderer({antialias:true, alpha:true}); libS = new THREE.Scene(); libC = new THREE.PerspectiveCamera(35, 2, .01, 50); libS.add(new THREE.HemisphereLight(0xffffff,0x667788,1)); const l=new THREE.DirectionalLight(0xffffff,.6); l.position.set(2,3,2); libS.add(l); }
+  libR.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); libR.setSize(cv.clientWidth||220, 110, false);
+  if(cv !== libR.domElement){ cv.replaceWith(libR.domElement); libR.domElement.id='libCv'; libR.domElement.style.width='100%'; libR.domElement.style.height='110px'; libR.domElement.style.border='1px solid var(--line)'; libR.domElement.style.borderRadius='3px'; }
+  if(libM) libS.remove(libM); libM = new THREE.Mesh(new THREE.BoxGeometry(t[1]/1000, t[3]/1000, t[2]/1000), new THREE.MeshStandardMaterial({color:0xb98b5e, roughness:.6})); libS.add(libM);
+  const m = Math.max(t[1],t[2],t[3])/1000; libC.position.set(m*1.6, m*1.1, m*1.8); libC.lookAt(0,0,0);
+  const w=t[1], d=t[2], sc = 90/Math.max(w,d); $('libSym').innerHTML = `<svg viewBox="-60 -60 120 120"><g transform="scale(${sc})">${symbol(ST.lib.c==='Bed'?'BED':ST.lib.c==='Chair'?'CHAIR':ST.lib.c==='Sofa'?'SOFA':ST.lib.c.includes('Wet')?'WET':ST.lib.c.includes('Basin')?'BASIN':'DESK', 0,0,w,d).replace(/stroke-width="\d+"/g,'')}</g></svg>`;
+  $('libSym').querySelectorAll('.dw-thin').forEach(e=>e.style.strokeWidth = (6/sc)+'px'); $('libNm').textContent = libName(); }
+function addExtra(room, x, z){ const {t}=libItem(); const name = libName(); ST.libSeq++; ST.extra.push({name, room, x, z, w:t[1], d:t[2], h:t[3]}); ST.done['OUT-117']=true; return name; }
+
+/* Picking */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown', e=>{ down=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if(!down || Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; down=null; if(!ST.pickMode || ST.deck!=='C') return;
+  const r = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(root.children, false);
+  if(ST.pickMode==='color'){ const h = hits.find(x=>x.object.userData.item); if(!h){ toast('가구를 클릭하세요','info'); return; } ST.color.item[h.object.userData.item] = ST.color.mat; ST.done['OUT-112']=true; log('OUT-112', `단일 모델 ${h.object.userData.item} ← ${ST.color.mat}`); update(); renderNav(); return; }
+  const h = hits.find(x=>x.object.userData.room); if(!h) return; const rid = h.object.userData.room, p = h.point;
+  if(ST.pickMode==='lib'){ const nm = addExtra(rid, p.x/S, p.z/S); log('OUT-117', `${nm} 배치 · ${rid} (${fmt(p.x/S)}, ${fmt(p.z/S)})`); renderNav(); renderPanel(); update(); }
+  if(ST.pickMode==='name'){ const rm = rmById(rid); ST.names[rid] = Object.assign(ST.names[rid]||{l1:CLASS_L1[rm.cls], l2:rm.name}, {no:String(ST.nameNext)}); log('OUT-121', `${rid} ← Room No. ${ST.nameNext}`); ST.nameNext++; ST.done['OUT-121']=true; toast(`다음 번호 ${ST.nameNext}`,'info'); renderNav(); renderPanel(); update(); }
+});
+
+/* Loop */
+function resize(){ const w=vp.clientWidth, h=vp.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vp); resize();
+let tAng = 0; (function loop(){ controls.update(); renderer.render(scene,camera); placeLabels(); if(libR && libM && document.body.contains(libR.domElement)){ tAng += RM?0:0.01; libM.rotation.y = tAng+0.6; libR.render(libS, libC); } requestAnimationFrame(loop); })();
+
+/* Init: a realistic working state — grid, steel walls, fire category, names, placement already run */
+['OUT-110','OUT-126','OUT-111','OUT-121','OUT-109'].forEach(id=>doRun(id));
+log('INIT','예시 상태: Ruler · Steel Wall · Fire Category · Room Name · 표준 배치 실행됨','info');
+selectUC('OUT-119');
+})();
+</script>
+
+<script>
+/* ===== CATIA-style workbench shell (demo mock-up) — wraps an existing demo without changing its logic ===== */
+(function(){
+'use strict';
+const P = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  app:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  prod:   P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".18"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  folder: P('<path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z" fill="currentColor" fill-opacity=".8" stroke="none"/>'),
+  create: P('<rect x="3" y="7" width="14" height="14" rx="1"/><path d="M19 2v6M16 5h6" class="cs-a"/>'),
+  modify: P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4" class="cs-a"/>'),
+  util:   P('<path d="M14.5 5.5a4 4 0 00-5.2 5.2L4 16l4 4 5.3-5.3a4 4 0 005.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+  rule:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/><path d="M12 14l2 2 4-4" class="cs-g"/>'),
+  settings:P('<circle cx="12" cy="12" r="3" class="cs-a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  iso:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="cs-a"/>'),
+  top:    P('<rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="cs-a"/>'),
+  front:  P('<rect x="3" y="4" width="14" height="14" rx="1"/><path d="M23 11h-6M20 8l-3 3 3 3" class="cs-a"/>'),
+  side:   P('<rect x="7" y="4" width="14" height="14" rx="1"/><path d="M1 11h6M4 8l3 3-3 3" class="cs-a"/>'),
+  fit:    P('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="cs-a"/>'),
+  eye:    P('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="cs-a"/>'),
+  log:    P('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1" class="cs-a"/>'),
+  info:   P('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 11v6M12 7.5v.5" class="cs-a"/>'),
+  fitgap: P('<path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="cs-g"/><path d="M17 17l4 2M21 17l-4 2" class="cs-r"/>'),
+  update: P('<path d="M20 11a8 8 0 00-14-5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0014 5l2-2"/><path d="M20 21v-5h-5" class="cs-a"/>'),
+  sort:   P('<path d="M4 6h9M4 12h7M4 18h5"/><path d="M18 5v14M15 16l3 3 3-3" class="cs-a"/>'),
+  del:    P('<path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="cs-r"/>'),
+  run:    P('<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor" class="cs-a"/>'),
+  reset:  P('<path d="M4 4v6h6"/><path d="M5 15a8 8 0 102-9l-3 4"/>'),
+  undo:   P('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="cs-a"/>'),
+  redo:   P('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3" class="cs-a"/>'),
+  copy:   P('<rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/>'),
+  move:   P('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" class="cs-a"/>'),
+  pipe:   P('<path d="M2 9h20M2 15h20"/><path d="M7 7v10M17 7v10" class="cs-a"/>'),
+  support:P('<path d="M5 21V7h14v14" stroke-width="2.2"/><circle cx="12" cy="11" r="2.6" class="cs-o"/>'),
+  grid:   P('<path d="M3 3h18v18H3z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" opacity=".55"/>'),
+  wall:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5" opacity=".7"/>'),
+  fire:   P('<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 2 1 3 3 3 5 1-1 1.5-2 1.5-3 2 1.5 3.5 4.5 3.5 8 0 3-2 6-6 6z" class="cs-r"/>'),
+  room:   P('<path d="M3 21V8l9-5 9 5v13z"/><rect x="9" y="13" width="6" height="8"/>'),
+  furn:   P('<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11h18v6H3zM5 17v3M19 17v3"/>'),
+  stair:  P('<path d="M3 21h4v-4h4v-4h4V9h4V5h2"/>'),
+  palette:P('<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3h3a4 4 0 004-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.3" class="cs-r" fill="currentColor"/><circle cx="11" cy="7" r="1.3" class="cs-o" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" class="cs-a" fill="currentColor"/>'),
+  symbol: P('<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8" class="cs-a"/>'),
+  window: P('<rect x="3" y="4" width="18" height="14" rx="1"/><path d="M12 4v14M3 11h18"/><path d="M7 21h10" class="cs-a"/>'),
+  draw2d: P('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 16l4-8 3 5 3-3" class="cs-a"/>'),
+  deck:   P('<path d="M2 17h20M4 12h16M6 7h12"/>'),
+  item:   P('<rect x="7" y="3" width="10" height="18" rx="1"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/>'),
+  plate:  P('<path d="M3 15l9-5 9 5-9 5z" fill="currentColor" fill-opacity=".18"/><path d="M3 15v2l9 5 9-5v-2"/>'),
+  sketch: P('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M3 3h6M3 3v6" class="cs-a"/>'),
+  hole:   P('<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.2" class="cs-a"/>'),
+  split:  P('<path d="M2 12h8M14 12h8" class="cs-o" stroke-width="2.4"/><path d="M12 5v14" stroke-dasharray="2 2"/>'),
+  handle: P('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3" class="cs-o"/>'),
+  scenario:P('<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14l2 2 4-4" class="cs-g"/>'),
+  account:P('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0" class="cs-a"/>'),
+  web:    P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" class="cs-a"/>'),
+  material:P('<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" class="cs-o"/><rect x="3" y="13" width="8" height="8" class="cs-a"/><rect x="13" y="13" width="8" height="8"/>'),
+  view:   P('<path d="M3 7l4-3h10l4 3v10l-4 3H7l-4-3z"/><circle cx="12" cy="12" r="3" class="cs-a"/>')
+};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = (s, r) => typeof s==='string' ? (r||document).querySelector(s) : s;
+const mk = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+
+window.CatiaIcons = ICON;
+window.CatiaShell = function(cfg){
+  const api = { ICON, cfg };
+  document.body.classList.add('cs-on');
+  const app = mk('div','cs-app');
+
+  /* ---- top bar ---- */
+  const tb = mk('header','cs-tb', `<div class="cs-badge" aria-hidden="true">${cfg.icon?ICON[cfg.icon]||cfg.icon:ICON.app}</div>
+    <div class="cs-ttl"><b></b><span></span></div>
+    ${cfg.tree?`<label class="cs-search">${P('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input type="search" placeholder="${esc(cfg.searchHint||'Tree 검색')}" aria-label="Tree 검색"></label>`:'<div style="flex:1"></div>'}
+    <div class="cs-tbx"></div><div class="cs-chips"></div>`);
+  tb.querySelector('.cs-ttl b').textContent = cfg.title;
+  tb.querySelector('.cs-ttl span').textContent = cfg.product || '';
+  const chipBox = tb.querySelector('.cs-chips');
+  (cfg.chips ? [].concat(cfg.chips) : []).forEach(sel=> document.querySelectorAll(sel).forEach(c=>chipBox.appendChild(c)));
+  chipBox.appendChild(mk('span','chip cs-mock','Demo mock-up'));
+  (cfg.topExtra||[]).forEach(sel=>{ const e=q(sel); if(e) tb.querySelector('.cs-tbx').appendChild(e); });
+  const search = tb.querySelector('.cs-search input');
+
+  /* ---- main ---- */
+  const main = mk('div','cs-main');
+  let treeEl = null;
+  if(cfg.tree){
+    const l = mk('aside','cs-pane l'); l.setAttribute('aria-label','Spec Tree');
+    l.innerHTML = `<div class="cs-ph">${esc(cfg.treeTitle||'Tree')}<span class="cs-hint"></span></div><div class="cs-tree" role="tree"></div>`;
+    treeEl = l.querySelector('.cs-tree'); main.appendChild(l);
+  } else main.style.gridTemplateColumns = 'minmax(0,1fr) 360px';
+
+  const vpcell = mk('div','cs-vpcell');
+  const vp = q(cfg.viewport||'#vp'); vpcell.appendChild(vp);
+  (cfg.viewportExtra||[]).forEach(sel=>{ const e=q(sel); if(e){ const w=mk('div','cs-vbar'); w.appendChild(e); vp.appendChild(w); } });
+
+  /* command dialog */
+  const D = cfg.dialog || {};
+  const dlg = mk('section','cs-dlg'); dlg.setAttribute('aria-label', D.title||'Command');
+  dlg.innerHTML = `<div class="cs-bar">${ICON[D.icon||'create']}<b></b><button class="cs-x" aria-label="닫기">✕</button></div><div class="cs-bd"></div><div class="cs-ft"><button class="cs-btn cs-close">Close</button></div>`;
+  if(D.width) dlg.style.width = D.width+'px';
+  const dlgBd = dlg.querySelector('.cs-bd');
+  [].concat(D.el||[]).forEach(sel=>{ const e=q(sel); if(e) dlgBd.appendChild(e); });
+  vpcell.appendChild(dlg);
+  main.appendChild(vpcell);
+
+  /* side panel */
+  const r = mk('aside','cs-pane r'); r.setAttribute('aria-label','결과 패널');
+  const tabs = mk('div','cs-tabs'); tabs.setAttribute('role','tablist'); r.appendChild(tabs);
+  const sideTabs = (cfg.side||[]).slice();
+  if(cfg.fitgap!==false) sideTabs.push({id:'fitgap', label:'Fit / Gap', fitgap:true});
+  const grab = sels => [].concat(sels||[]).flatMap(sel=> typeof sel==='string' ? [...document.querySelectorAll(sel)] : [sel]);
+  sideTabs.forEach(t=>{ t._els = t.fitgap ? grab((cfg.fitgap||{}).els||['.req','.foot']) : grab(t.el); });
+  sideTabs.forEach((t,i)=>{
+    const b = mk('button',null,esc(t.label)); b.setAttribute('role','tab'); b.dataset.t=t.id; b.setAttribute('aria-selected', i===0); tabs.appendChild(b);
+    const p = mk('div','cs-tp'); p.id='cs-tp-'+t.id; p.setAttribute('role','tabpanel'); p.hidden = i!==0;
+    if(t.fitgap){
+      p.classList.add('cs-fg'); const F = cfg.fitgap||{};
+      if(F.overview){ const o=q(F.overview); if(o){ p.appendChild(mk('h3',null,'데모 개요')); const n=mk('p','cs-note'); n.textContent=o.textContent.trim(); p.appendChild(n);} }
+      if(F.title!==false) p.appendChild(mk('h3',null,esc(F.title||'데모가 보여주는 HWO 요구 항목')));
+      t._els.forEach(e=>p.appendChild(e));
+      p.appendChild(mk('p','cs-note','화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.'));
+    } else t._els.forEach(e=>p.appendChild(e));
+    r.appendChild(p);
+  });
+  if(!sideTabs.length) r.hidden = true;
+  main.appendChild(r);
+  function sideTab(id){ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===id)); r.querySelectorAll('.cs-tp').forEach(p=>p.hidden = p.id!=='cs-tp-'+id); }
+  tabs.onclick = e=>{ const b=e.target.closest('button'); if(b) sideTab(b.dataset.t); };
+  api.sideTab = sideTab;
+
+  /* ---- action bar ---- */
+  const ab = mk('nav','cs-ab'); ab.setAttribute('aria-label','Action Bar');
+  const icons = mk('div','icons'), secs = mk('div','secs'); secs.setAttribute('role','tablist');
+  const allCmds = [];
+  (cfg.sections||[]).forEach((s,si)=>{
+    const g = mk('div','grp'+(si===(cfg.defaultSection||0)?' on':'')); g.dataset.g = si;
+    s.cmds.forEach(c=>{
+      if(c==='|'){ g.appendChild(mk('div','sep')); return; }
+      const b = mk('button','ib', `${ICON[c.icon]||c.icon||ICON.app}<span>${esc(c.label)}</span>${c.sub?`<small>${esc(c.sub)}</small>`:''}`);
+      b.title = c.title || c.label; b.setAttribute('aria-pressed','false'); c._b = b; allCmds.push(c);
+      b.onclick = ()=>runCmd(c); g.appendChild(b);
+    });
+    icons.appendChild(g);
+    const sb = mk('button',null,esc(s.name)); sb.setAttribute('role','tab'); sb.setAttribute('aria-selected', si===(cfg.defaultSection||0)); sb.dataset.s=si; secs.appendChild(sb);
+  });
+  secs.onclick = e=>{ const b=e.target.closest('button'); if(!b) return; secs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); icons.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); };
+  ab.appendChild(icons); ab.appendChild(secs);
+
+  /* ---- status / prompt bar ---- */
+  const sb = mk('footer','cs-sb', `<span class="cs-prompt"></span><span class="cs-mode">대기</span><span class="cs-st"></span><span class="cs-st">${esc(cfg.unit||'Unit mm')}</span>`);
+  const promptEl = sb.querySelector('.cs-prompt'), modeEl = sb.querySelector('.cs-mode'), stEl = sb.querySelectorAll('.cs-st')[0];
+  const DEF_PROMPT = cfg.prompt || '명령 또는 객체를 선택하세요';
+  api.prompt = t => { promptEl.textContent = t || DEF_PROMPT; promptEl.title = promptEl.textContent; };
+  api.mode = (t,on) => { modeEl.textContent = t; modeEl.classList.toggle('on', !!on); };
+  api.prompt();
+
+  app.appendChild(tb); app.appendChild(main); app.appendChild(ab); app.appendChild(sb);
+  if(cfg.keepHidden){ const hold = mk('div','cs-hold'); hold.hidden = true; grab(cfg.keepHidden).forEach(e=>hold.appendChild(e)); app.appendChild(hold); }
+  (cfg.remove||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=>e.remove()));
+  document.body.prepend(app);
+
+  /* ---- dialog behaviour ---- */
+  let activeCmd = null;
+  function openDlg(on, cmd){
+    dlg.hidden = !on;
+    if(on){ activeCmd = cmd || activeCmd; dlg.querySelector('.cs-bar b').textContent = D.titleFn ? D.titleFn(api) : (D.title||'Command') + (activeCmd&&activeCmd.dlgTitle!==''?' · '+(activeCmd.dlgTitle||activeCmd.label):''); api.mode(activeCmd?activeCmd.label:(D.title||'Command'), true); if(activeCmd&&activeCmd.prompt) api.prompt(activeCmd.prompt); }
+    else { activeCmd = null; api.mode('대기'); api.prompt(); }
+    pressed();
+  }
+  api.openDlg = openDlg;
+  dlg.querySelector('.cs-x').onclick = dlg.querySelector('.cs-close').onclick = ()=>openDlg(false);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden && !document.querySelector('.confirm:not([hidden]), #modal-root:not(:empty)')) openDlg(false); });
+  (function drag(){ const bar = dlg.querySelector('.cs-bar'); let d=null;
+    bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return; const rc=dlg.getBoundingClientRect(), pr=vpcell.getBoundingClientRect(); d={dx:e.clientX-rc.left, dy:e.clientY-rc.top, pr}; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', e=>{ if(!d) return; const x=Math.max(0,Math.min(d.pr.width-dlg.offsetWidth, e.clientX-d.pr.left-d.dx)), y=Math.max(0,Math.min(d.pr.height-40, e.clientY-d.pr.top-d.dy)); dlg.style.left=x+'px'; dlg.style.top=y+'px'; });
+    bar.addEventListener('pointerup', ()=>d=null); bar.addEventListener('pointercancel', ()=>d=null); })();
+
+  function runCmd(c){
+    if(c.tab){
+      if(!dlg.hidden && activeCmd===c && c.toggle!==false){ openDlg(false); return; }
+      const t = q(c.tab); if(t) t.click();
+      openDlg(true, c);
+    }
+    if(c.dialog===true && dlg.hidden) openDlg(true, c);
+    if(c.toggleDialog){ if(dlg.hidden) openDlg(true, c); else openDlg(false); }
+    if(c.click){ const t = q(c.click); if(t) t.click(); }
+    if(c.side) sideTab(c.side);
+    if(c.view) api.view(c.view);
+    if(c.run) c.run(api);
+    if(c.prompt && !c.tab) api.prompt(c.prompt);
+    setTimeout(refresh, 0);
+  }
+  api.run = runCmd;
+  function pressed(){ allCmds.forEach(c=>{ let p=false; if(c.pressed) p=!!c.pressed(api); else if(c.tab) p = !dlg.hidden && activeCmd===c; else if(c.toggleDialog) p = !dlg.hidden; c._b.setAttribute('aria-pressed', p); }); }
+
+  /* ---- 3D view helpers (camera exposed by the demo as window.__cs) ---- */
+  const T = window.THREE, K = window.__cs;
+  if(T && K && K.camera && K.controls){
+    const home = { p:K.camera.position.clone(), t:K.controls.target.clone() };
+    api.view = kind=>{
+      const c=K.camera, ctl=K.controls;
+      if(cfg.views && cfg.views[kind]){ cfg.views[kind](c, ctl, T); ctl.update(); return; }
+      if(kind==='fit'||kind==='home'){ c.position.copy(home.p); ctl.target.copy(home.t); ctl.update(); return; }
+      const dir = {iso:[-.6,.6,.75], top:[0,1,.001], front:[0,.12,1], back:[0,.12,-1], side:[1,.12,0]}[kind] || [-.6,.6,.75];
+      const d = Math.max(c.position.distanceTo(ctl.target), .1);
+      c.position.copy(ctl.target).add(new T.Vector3(dir[0],dir[1],dir[2]).normalize().multiplyScalar(d)); ctl.update();
+    };
+    api.homeReset = ()=>{ home.p.copy(K.camera.position); home.t.copy(K.controls.target); };
+    // axis triad: red X (longitudinal), green Y (transverse), blue Z (vertical)
+    const tw = mk('div','cs-triad'); vp.appendChild(tw);
+    try{
+      const tr = new T.WebGLRenderer({antialias:true, alpha:true}); tr.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tr.setSize(84,84); tw.appendChild(tr.domElement);
+      const ts = new T.Scene(), tc = new T.PerspectiveCamera(40,1,.1,10);
+      const AX = (cfg.axes||[['X',[1,0,0],0xd23c3c,'#d23c3c'],['Y',[0,0,1],0x2f9a4a,'#2f9a4a'],['Z',[0,1,0],0x2f6fd0,'#2f6fd0']]).map(a=>{
+        const v = new T.Vector3(a[1][0],a[1][1],a[1][2]); ts.add(new T.ArrowHelper(v, new T.Vector3(), 1, a[2], .3, .16));
+        const el = mk('span','cs-tx'); el.textContent=a[0]; el.style.color=a[3]; tw.appendChild(el); return {v, el}; });
+      const tv = new T.Vector3();
+      (function loop(){ tc.position.copy(K.camera.position).sub(K.controls.target).setLength(3.4); tc.up.copy(K.camera.up); tc.lookAt(0,0,0); tr.render(ts,tc);
+        AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(tc); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+        requestAnimationFrame(loop); })();
+    }catch(e){ tw.remove(); }
+  } else api.view = ()=>{};
+
+  /* ---- Tree ---- */
+  const open = new Map(); let flat = [], selKeyCache='';
+  function renderTree(){
+    if(!treeEl) return;
+    let nodes; try{ nodes = cfg.tree(api) || []; }catch(e){ console.error(e); return; }
+    const ql = search ? search.value.trim().toLowerCase() : '';
+    const match = n => !ql || String(n.label).toLowerCase().includes(ql) || String(n.meta||'').toLowerCase().includes(ql) || (n.kids||[]).some(match);
+    let html=''; flat=[]; let cnt=0;
+    const walk = (n, depth, path) => {
+      if(!match(n)) return;
+      const key = path+'/'+(n.key||n.label), has = !!(n.kids&&n.kids.length);
+      const isOpen = ql ? true : (open.has(key) ? open.get(key) : n.open!==false);
+      const i = flat.push({n,key,has})-1; cnt++;
+      html += `<div class="cs-tn${n.sel?' sel':''}${n.cls?' '+n.cls:''}" role="treeitem" data-i="${i}"${has?` aria-expanded="${isOpen}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(isOpen?'▾':'▸'):''}</span>${n.swatch?`<span class="sw" style="background:${esc(n.swatch)}"></span>`:`<span class="ti c-${n.color||'geo'}">${ICON[n.icon]||''}</span>`}<span class="tl">${esc(n.label)}</span>${n.meta?`<span class="tm">${esc(n.meta)}</span>`:''}</div>`;
+      if(has && isOpen) n.kids.forEach(k=>walk(k, depth+1, key));
+    };
+    nodes.forEach(n=>walk(n,0,''));
+    const st = treeEl.scrollTop;
+    treeEl.innerHTML = html || '<div class="cs-tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+    treeEl.scrollTop = st;
+    treeEl.parentElement.querySelector('.cs-hint').textContent = ql ? `${cnt}개 일치` : (cfg.treeHint ? cfg.treeHint(api) : '');
+    const sel = treeEl.querySelector('.cs-tn.sel'); const sk = sel ? sel.dataset.i+sel.textContent : '';
+    if(sel && sk!==selKeyCache && sel.scrollIntoView){ const tr=treeEl.getBoundingClientRect(), sr=sel.getBoundingClientRect(); if(sr.top<tr.top||sr.bottom>tr.bottom) sel.scrollIntoView({block:'nearest'}); }
+    selKeyCache = sk;
+  }
+  if(treeEl){
+    treeEl.addEventListener('click', e=>{
+      const el = e.target.closest('.cs-tn'); if(!el || el.dataset.i==null) return; const f = flat[+el.dataset.i]; if(!f) return;
+      if(e.target.closest('[data-cv]') && f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); return; }
+      if(f.n.click){ f.n.click(api, e); setTimeout(refresh, 0); }
+      else if(f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); }
+    });
+    treeEl.addEventListener('dblclick', e=>{ const el=e.target.closest('.cs-tn'); const f=el&&flat[+el.dataset.i]; if(f&&f.has&&f.n.click){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); } });
+    if(search) search.addEventListener('input', renderTree);
+  }
+
+  /* ---- status mirrors ---- */
+  function status(){ if(cfg.status){ const t = typeof cfg.status==='function' ? cfg.status(api) : [].concat(cfg.status).map(s=>{const e=q(s); return e?e.textContent.trim():'';}).filter(Boolean).join(' · '); stEl.textContent=t; stEl.title=t; } }
+  let pending = false;
+  function refresh(){ pending=false; renderTree(); pressed(); status(); if(D.titleFn && !dlg.hidden) dlg.querySelector('.cs-bar b').textContent = D.titleFn(api); if(cfg.onRefresh) cfg.onRefresh(api); }
+  api.refresh = refresh;
+  const schedule = ()=>{ if(!pending){ pending=true; requestAnimationFrame(refresh); } };
+  (cfg.watch||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=> new MutationObserver(schedule).observe(e, {childList:true, subtree:true, attributes:true, characterData:true})));
+  app.addEventListener('click', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('change', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('input', e=>{ if(!e.target.closest('.cs-search')) setTimeout(schedule,0); }, true);
+
+  // prompt mirrors the demo's toast / message elements
+  [].concat(cfg.toast||[]).forEach(sel=>{ const t = q(sel); if(!t) return;
+    const read = ()=>{ const last = cfg.toastText ? cfg.toastText(t) : (!t.hidden ? t.textContent.trim() : ''); if(last) api.prompt(last); };
+    new MutationObserver(read).observe(t, {childList:true, subtree:true, characterData:true, attributes:true}); });
+  if(cfg.mode){ const m = q(cfg.mode); if(m){ const rd=()=>{ if(dlg.hidden||!activeCmd) api.mode(m.textContent.trim()||'대기', false); }; new MutationObserver(rd).observe(m,{childList:true,subtree:true,characterData:true}); } }
+
+  // initial state
+  if(D.open!==false && D.initial){ const c = allCmds.find(x=>x.label===D.initial); if(c){ if(c.tab){ const t=q(c.tab); if(t) t.click(); } openDlg(true, c); } else openDlg(true); }
+  else if(D.open===false) openDlg(false); else openDlg(true);
+  window.dispatchEvent(new Event('resize'));
+  refresh();
+  if(cfg.init) cfg.init(api);
+  return api;
+};
+})();
+
+</script>
+<script>
+(function(){
+  const $q = s => document.querySelector(s);
+  // L4 process groups → Action Bar "Process" section (selects first UC of each group)
+  const GICON = [['라이브러리','furn'],['Room Layout','room'],['자동 배치','furn'],['외벽','window'],['PLAN','draw2d'],['내장재','wall'],['Covering','grid'],['통로','stair'],['디자인 리뷰','palette']];
+  const groups = [];
+  let cur = null;
+  [...document.querySelectorAll('#nav > *')].forEach(el => {
+    if (el.classList.contains('grp')) { const sp = el.querySelector('span'); cur = { name: el.childNodes[0].textContent.trim(), l4: sp ? sp.textContent : '', ucs: [] }; groups.push(cur); }
+    else if (el.classList.contains('uc') && cur) cur.ucs.push(el.querySelector('.id').textContent);
+  });
+  const ucBtn = id => [...document.querySelectorAll('#nav .uc')].find(b => b.querySelector('.id').textContent === id);
+  const procCmds = groups.map(g => ({
+    label: ({'AC.1.1.4':'라이브러리','AC.2.1.2':'Room Layout','AC.2.1.3':'자동 배치','AC.3.1.2':'외벽 · 개구부','AC.3.1.3':'ACCOM PLAN','AC.3.2.2':'내장재 상세','AC.3.2.3':'Covering','AC.3.4.1':'통로 배치','AC.3.8.1':'디자인 리뷰'})[g.l4] || g.name.slice(0, 9), sub: g.l4, title: `${g.l4} ${g.name}`,
+    icon: (GICON.find(k => g.name.includes(k[0])) || [0, 'scenario'])[1],
+    pressed: () => { const c = document.querySelector('#nav .uc[aria-current="true"] .id'); return c && g.ucs.includes(c.textContent); },
+    run: api => { const b = ucBtn(g.ucs[0]); if (b) b.click(); api.openDlg(true); }
+  }));
+  const segBtn = (seg, key, val) => () => { const b = $q(`#${seg} button[data-${key}="${val}"]`); if (b) b.click(); };
+  const segOn = (seg, key, val) => () => { const b = $q(`#${seg} button[data-${key}="${val}"]`); return b && b.getAttribute('aria-pressed') === 'true'; };
+
+  CatiaShell({
+    title: '선실(Accommodation) 설계 통합 · Accommodation Design',
+    product: 'HWO_Accom_Integrated A.1',
+    icon: 'room',
+    chips: '.top .chips .chip',
+    searchHint: 'Tree 검색 (예: OUT-120, Storm)',
+    treeTitle: 'Tree · To-Be Process',
+    viewport: '#vp',
+    viewportExtra: ['.vbar'],
+    dialog: {
+      el: 'section.card[aria-label="선택한 Use Case"]', title: 'Use Case 실행', icon: 'scenario', width: 380,
+      titleFn: () => { const c = document.querySelector('#nav .uc[aria-current="true"]'); return c ? `${c.querySelector('.id').textContent} · ${c.querySelector('.nm').textContent}` : 'Use Case 실행'; }
+    },
+    keepHidden: ['section.card[aria-label="Use Case 목록"]'],
+    side: [
+      { id: 'rep', label: '결과', el: '.out > section:nth-of-type(1)' },
+      { id: 'log', label: '작업 이력', el: '.out > section:nth-of-type(2)' }
+    ],
+    fitgap: { overview: '.top .sub', title: '판정 기준 · 가정값', els: ['.foot'] },
+    remove: ['.top', '.grid'],
+    watch: ['#nav', '#repState', '#hudT', '#progT'],
+    toast: '#toast',
+    mode: '#repState',
+    status: () => [($q('#hudT') || {}).textContent, '진행 ' + (($q('#progT') || {}).textContent || '')].filter(Boolean).join(' · '),
+    sections: [
+      { name: 'Use Case', cmds: [
+        { label: 'Use Case', icon: 'scenario', toggleDialog: true, title: '선택한 Use Case 실행 Dialog' },
+        { label: 'UC 실행', icon: 'run', run: api => { api.openDlg(true); const b = $q('#ucRun'); if (b) b.click(); }, title: '선택한 Use Case 실행' },
+        '|',
+        { label: '3D 모델', icon: 'iso', run: segBtn('viewSeg', 'v', '3d'), pressed: segOn('viewSeg', 'v', '3d'), title: 'UC 결과를 3D 모델로 보기' },
+        { label: '2D 도면', icon: 'draw2d', run: segBtn('viewSeg', 'v', '2d'), pressed: segOn('viewSeg', 'v', '2d'), title: 'UC 결과를 2D 도면으로 보기' },
+        '|',
+        { label: '전체 시나리오', icon: 'run', click: '#runAll', title: '20건 시나리오를 To-Be 순서대로 실행' },
+        { label: '초기화', icon: 'reset', click: '#resetAll', title: '모든 UC 결과 초기화' }
+      ]},
+      { name: 'Process (L4)', cmds: procCmds },
+      { name: 'View', cmds: [
+        { label: '3D 모델', icon: 'iso', run: segBtn('viewSeg', 'v', '3d'), pressed: segOn('viewSeg', 'v', '3d') },
+        { label: '2D 도면', icon: 'draw2d', run: segBtn('viewSeg', 'v', '2d'), pressed: segOn('viewSeg', 'v', '2d') },
+        '|',
+        { label: 'C-DK', icon: 'deck', run: segBtn('deckSeg', 'd', 'C'), pressed: segOn('deckSeg', 'd', 'C'), title: 'C-DK 거주구' },
+        { label: 'NAV-DK', icon: 'window', run: segBtn('deckSeg', 'd', 'N'), pressed: segOn('deckSeg', 'd', 'N'), title: 'NAV-DK Wheelhouse' },
+        '|',
+        { label: '천장 표시', icon: 'grid', run: segBtn('optSeg', 'o', 'ceil'), pressed: segOn('optSeg', 'o', 'ceil') },
+        { label: '벽 투시', icon: 'eye', run: segBtn('optSeg', 'o', 'xray'), pressed: segOn('optSeg', 'o', 'xray') },
+        '|',
+        ...[['plan','Plan','draw2d'],['front','Window Front','window'],['side','Visibility','view'],['mast','Mast 방진','support']].map(([m,l,ic]) => ({
+          label: l, icon: ic, title: 'NAV-DK 2D 도면: ' + l,
+          run: () => { segBtn('viewSeg','v','2d')(); segBtn('deckSeg','d','N')(); segBtn('dwSeg','m',m)(); },
+          pressed: () => segOn('viewSeg','v','2d')() && segOn('deckSeg','d','N')() && segOn('dwSeg','m',m)() })),
+        '|',
+        { label: 'Iso', icon: 'iso', view: 'iso' }, { label: 'Top', icon: 'top', view: 'top' }, { label: 'Fit All', icon: 'fit', view: 'fit' }
+      ]},
+      { name: 'Report', cmds: [
+        { label: '결과', icon: 'info', side: 'rep' },
+        { label: '작업 이력', icon: 'log', side: 'log' },
+        { label: 'Fit / Gap', icon: 'fitgap', side: 'fitgap' }
+      ]}
+    ],
+    tree: () => {
+      const deckBtns = [...document.querySelectorAll('#deckSeg button')];
+      const decks = deckBtns.map(b => ({ key: 'd:' + b.dataset.d, label: b.textContent.trim(), icon: 'deck', color: 'geo',
+        sel: b.getAttribute('aria-pressed') === 'true', meta: b.getAttribute('aria-pressed') === 'true' ? '현재' : '', click: () => b.click() }));
+      const gNodes = []; let g = null;
+      [...document.querySelectorAll('#nav > *')].forEach(el => {
+        if (el.classList.contains('grp')) { const sp = el.querySelector('span'); g = { key: 'g:' + (sp ? sp.textContent : el.textContent), label: el.childNodes[0].textContent.trim(), meta: sp ? sp.textContent : '', icon: 'folder', color: 'folder', kids: [] }; gNodes.push(g); }
+        else if (el.classList.contains('uc') && g) {
+          const done = !!el.querySelector('.ck.done'), chip = el.querySelector('.chip, .g, [class*="fit"]');
+          g.kids.push({ key: 'u:' + el.querySelector('.id').textContent, label: `${el.querySelector('.id').textContent} · ${el.querySelector('.nm').textContent}`,
+            icon: 'scenario', color: done ? 'ok' : 'geo', meta: chip ? chip.textContent.trim() : '', cls: done ? 'ok' : '',
+            sel: el.getAttribute('aria-current') === 'true', click: api => { el.click(); api.openDlg(true); } });
+        }
+      });
+      const done = (($q('#progT') || {}).textContent || '');
+      return [{ key: 'root', label: 'HWO_Accom_Integrated A.1', icon: 'prod', color: 'prod', kids: [
+        { key: 'decks', label: 'Decks', icon: 'folder', color: 'folder', kids: decks },
+        { key: 'proc', label: 'To-Be Process (L4)', icon: 'folder', color: 'folder', meta: done, kids: gNodes }
+      ]}];
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

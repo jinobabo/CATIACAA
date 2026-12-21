@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HWO SFD 미지원 기능 목업</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* CATIA work screen: light chrome, blue-grey viewport, one blue accent for selection/commands */
+  --chrome:#eef1f5; --panel:#ffffff; --line:#c9d1dc; --ink:#1d2733; --muted:#5b6878;
+  --accent:#0b6bcb; --accent-soft:#dcebfb; --select:#f08c1a; --ok:#1f8a4c; --warn:#b26a00; --bad:#c23b3b;
+  --vp-top:#f7f9fc; --vp-bottom:#bcc8d8;
+  --font-ui:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:light;
+  /* layout: header / [spec tree | 3D viewport | result panel] / action bar / status bar */
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--chrome);color:var(--ink);font:13px/1.45 var(--font-ui);display:grid;grid-template-rows:40px minmax(0,1fr) auto 26px;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+header{display:flex;align-items:center;gap:12px;padding:0 12px;background:#26303d;color:#e9eef5}
+header .brand{font-weight:600;letter-spacing:.2px;white-space:nowrap}
+header .app{color:#aab6c5;white-space:nowrap}
+header .spacer{flex:1}
+header select{background:#36424f;color:#fff;border:1px solid #4b5866;border-radius:4px;padding:3px 6px}
+.chip{font-size:11.5px;padding:2px 8px;border-radius:10px;background:#5a3e10;color:#ffd99a;white-space:nowrap}
+main{display:grid;grid-template-columns:240px minmax(0,1fr) 310px;min-height:0}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;min-height:0}
+.side.right{border-right:none;border-left:1px solid var(--line)}
+.side h2{font-size:12px;font-weight:600;margin:0;padding:8px 10px;border-bottom:1px solid var(--line);background:#f6f8fb;position:sticky;top:0;z-index:1}
+#tree{padding:6px 4px 12px;font-size:12.5px}
+.node{display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:3px;white-space:nowrap;cursor:default}
+.node.sel{background:var(--accent-soft);color:var(--accent)}
+.node.pick{cursor:pointer}.node.pick:hover{background:#eef3f9}
+.tw{width:12px;flex:none;text-align:center;color:var(--muted);cursor:pointer;user-select:none}
+.ico{width:14px;height:14px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.25)}
+.dim{color:var(--muted)}
+.hidden-node{opacity:.45}
+#vpwrap{position:relative;min-height:0;background:linear-gradient(var(--vp-top),var(--vp-bottom))}
+#vp{position:absolute;inset:0}
+#triad{position:absolute;left:10px;bottom:10px;width:96px;height:96px;pointer-events:none}
+#vpinfo{position:absolute;left:12px;top:10px;font-size:12px;color:#33404f;background:rgba(255,255,255,.75);padding:4px 8px;border-radius:4px;max-width:60%}
+#err{position:absolute;inset:auto 12px 120px 12px;display:none;background:#fff3f3;border:1px solid #e3a6a6;color:var(--bad);padding:10px 12px;border-radius:6px}
+.dlg{position:absolute;top:12px;right:12px;width:290px;background:var(--panel);border:1px solid #93a3b8;border-radius:4px;box-shadow:0 6px 18px rgba(20,35,60,.18);font-size:12.5px}
+.dlg .ttl{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#dfe6ef;border-bottom:1px solid #b9c5d4;font-weight:600;cursor:move;user-select:none}
+.dlg .ttl button{border:none;background:none;font-size:15px;line-height:1;padding:0 2px}
+.dlg .bd{padding:8px 10px;display:grid;gap:6px}
+.dlg label{display:flex;align-items:center;gap:6px}
+.fld{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:center}
+.fld span{color:var(--muted)}
+.fld code{font-family:var(--font-mono);font-size:11.5px;background:#f3f5f8;border:1px solid var(--line);padding:2px 5px;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:2px}
+.sum div{background:#f3f6fa;border:1px solid var(--line);border-radius:3px;padding:4px 6px;text-align:center}
+.sum b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.dlg .ft{display:flex;justify-content:flex-end;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+.btn{border:1px solid #9aa9bb;background:#f7f9fb;border-radius:3px;padding:3px 12px}
+.btn:hover{background:#eaf1f9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#actionbar{background:var(--panel);border-top:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:4px 8px 0;background:#e4e9ef;border-bottom:1px solid var(--line)}
+.tab{border:1px solid transparent;border-bottom:none;background:none;padding:4px 14px;border-radius:4px 4px 0 0;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:500;margin-bottom:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;min-height:44px;align-items:center}
+.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fafbfd;border-radius:4px;padding:4px 10px}
+.tool:hover{border-color:#90a6c0;background:#eef4fb}
+.tool[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tool svg{width:16px;height:16px;flex:none}
+footer{display:flex;align-items:center;gap:16px;padding:0 10px;background:#dfe5ec;border-top:1px solid var(--line);font-size:12px;color:#34404d;white-space:nowrap;overflow:hidden}
+footer .prompt{font-weight:500}
+footer .sep{color:#9aa7b6}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:3px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}
+th{color:var(--muted);font-weight:500;width:42%}
+td{font-variant-numeric:tabular-nums;word-break:break-word}
+.rep td{padding:3px 6px}
+.res-ok{color:var(--ok);font-weight:500}.res-bad{color:var(--bad);font-weight:500}.res-warn{color:var(--warn);font-weight:500}
+.pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;border:1px solid currentColor}
+.sect{padding:6px 2px 10px}
+.sect h3{font-size:12px;margin:6px 8px;color:var(--muted);font-weight:600}
+.note{font-size:11.5px;color:var(--muted);padding:6px 10px}
+@media (max-width:980px){
+  body{grid-template-rows:40px minmax(0,1fr) auto 26px}
+  main{grid-template-columns:200px minmax(0,1fr)}
+  .side.right{display:none}
+  header .app{display:none}
+}
+@media (max-width:640px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .side.left{display:none}
+  .dlg{width:240px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.dlg .fld code{font-size:11px;word-break:break-all}#api code{font-size:10.5px;word-break:break-all}#api td:last-child{width:38%;font-size:11px}</style></head>
+<body>
+<header>
+  <span class="brand">3DEXPERIENCE · CATIA</span>
+  <span class="app">Structure Functional Design — HWO SFD Import 확장 기능 목업</span>
+  <span class="spacer"></span>
+  <span class="chip" title="미구현 기능의 동작 시나리오. 형상은 설명용 예시 치수">Mockup · 미구현 기능 (단계 2~4)</span>
+</header>
+<main>
+  <aside class="side left"><h2>Spec Tree</h2><div id="tree" role="tree"></div></aside>
+  <section id="vpwrap" aria-label="3D viewport">
+    <div id="vp"></div>
+    <canvas id="triad" width="192" height="192" aria-hidden="true"></canvas>
+    <div id="vpinfo"></div>
+    <div id="err"></div>
+    <div class="dlg" id="dlg" role="dialog" aria-labelledby="dlgT">
+      <div class="ttl" id="dlgH"><span id="dlgT">HWO SFD Import (확장 계획)</span><button type="button" id="dlgX" aria-label="닫기">×</button></div>
+      <div class="bd">
+        <div class="fld"><span>기능</span><code id="fFeat"></code></div>
+        <div class="fld"><span>입력</span><code id="fSrc"></code></div>
+        <label><input type="checkbox" id="optAnim" checked> 생성 순서 재생</label>
+        <div class="sum"><div><span class="dim">객체</span><b id="sTot">0</b></div><div><span class="dim">생성</span><b id="sCre">0</b></div><div><span class="dim">단계</span><b id="sStage">-</b></div></div>
+      </div>
+      <div class="ft"><button type="button" class="btn primary" id="bOK">OK</button><button type="button" class="btn" id="bCancel">Cancel</button><button type="button" class="btn" id="bApply">Apply</button></div>
+    </div>
+  </section>
+  <aside class="side right">
+    <h2>구현 방안</h2>
+    <div class="sect"><h3>기능</h3><table id="props"></table></div>
+    <div class="sect"><h3>CAA API (매뉴얼 Use Case)</h3><table class="rep" id="api"></table></div>
+    <div class="sect"><h3>생성 순서</h3><table class="rep" id="rep"></table></div>
+    <p class="note">목업입니다. 치수는 설명용 예시이며, CAA 이름은 CAA Encyclopedia(R2026x)의 CAASfdFuncDesign · CAASddDetDesign Use Case 원문에서 확인했습니다(시그니처 상세는 refman 확인 필요). 입력 데이터 항목은 OCX 스키마로 확인해야 합니다.</p>
+  </aside>
+</main>
+<div id="actionbar">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="feat" aria-selected="true">기능</button>
+    <button class="tab" role="tab" data-tab="view" aria-selected="false">View</button>
+  </div>
+  <div class="tools" id="tools"></div>
+</div>
+<footer><span class="prompt" id="prompt">기능을 선택하세요</span><span class="sep">|</span><span id="selinfo"></span><span class="sep">|</span><span>단위 mm · 선박 좌표 (X 선수미, Y 폭, Z 높이) · 치수는 예시</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const C = { PLATE: 0x8fcf86, PLATE2: 0x6fb6d9, PLATE3: 0xc9a2e0, STIFF: 0xe9c43f, BRKT: 0xf09a6a, MEMBER: 0x9aa7b8, SDD: 0xe35d6a, SEL: 0xf08c1a, REF: 0x0b6bcb };
+const $ = id => document.getElementById(id);
+
+/* ---------------------------------------------------------------- features */
+const FEATURES = [
+ { key: 'sketch', stage: 2, name: '사각형이 아닌 판', sub: '계단형·절단 윤곽 패널',
+   obj: 'SFD Sketch Based Panel (또는 Multi Limit Panel)', src: 'OCX Plate 외곽 윤곽 · STEP: 판 윤곽 다각형',
+   how: '윤곽을 기준면 위 Sketch로 만들거나, 윤곽 변마다 Limit 평면을 지정. Stiffener는 패널 경계에서 자동으로 잘림',
+   rule: 'STEP: 판 끝면 다각형의 꼭짓점 수 > 4 → 사각형 아님. 직선 변은 Limit 평면, 곡선 변은 Sketch',
+   diff: '중', api: [['CATISfdUseFunctionFactory::CreateSketchBasedPanel(part, panel, 5)', 'UC CAASfdCreateSketchBasedPanel (5 = Sketch Based Panel)'], ['CATIStrUseSketchBasedPanelMngt::SetContour(…)', 'UC CAASfdCreateSketchBasedPanel'], ['CATIStrUsePanelLimitMngt::SetLimitingObject / SetOrientation', 'UC CAASfdCreatePanel (Limit 방식 대안)']] },
+ { key: 'slope', stage: 2, name: '기울어진 평면', sub: 'Hopper · Bilge 경사판',
+   obj: 'SFD Panel on 경사 평면 + SurfSurf Stiffener', src: 'OCX Plate의 Moulded 평면(법선) · STEP: 법선이 축과 평행하지 않은 평면',
+   how: '경사 기준면을 SRS 평면 두 개로 정의하거나 Hull 기준 평면을 만들어 Support로 지정. Stiffener는 경사판 DMS × SRS LONG 평면',
+   rule: 'STEP: 판 두께 방향이 X/Y/Z 축과 평행하지 않음 → 경사 평면. 법선과 Offset을 기준면 정의로 사용',
+   diff: '중', api: [['CATIGSMUseFactory::CreatePlane(…)', 'REF CATGSMUseItf (경사 기준면)'], ['CATIStrUsePanelSurf::SetSupport(plane, NULL_var, NULL_var)', 'UC CAASfdSeamPanel (3인자)'], ['CATIStrUseProfileSurfSurf (First = 경사판 DMS)', 'UC CAASfdCreateStiffener']] },
+ { key: 'curved', stage: 3, name: '곡 외판 + Longitudinal', sub: 'Bilge 곡면 · Hull form',
+   obj: 'SFD Panel on Hull 곡면 + Stiffener (곡면 DMS × LONG / DECK 평면)', src: 'OCX Hull 곡면 + Shell Plate · SRS Reference Surface',
+   how: 'Support = SRS의 Hull Reference Surface. Longitudinal은 곡면 DMS와 SRS 평면의 교선이고, 단면 방향은 판에 수직(NormalToPlate)',
+   rule: 'STEP 곡면(B-Spline)은 정의 정보가 부족함 → OCX Hull 곡면 사용 권장',
+   diff: '상', api: [['CATISrsUsePart::GetReferenceSurface', 'REF CATSrsUseItf'], ['CATIStrUseProfileSurfSurf (First = 곡면 DMS)', 'UC CAASfdCreateStiffener'], ['CATIStrUseSectionMngt::SetAngleMode(catStrNormalToPlate)', 'REF SectionMngt']] },
+ { key: 'opening', stage: 2, name: 'Opening', sub: 'Manhole · Lightening hole',
+   obj: 'SFD Opening on Panel (Standard / Sketch)', src: 'OCX 구멍(Hole) 정의 · STEP: 판 면의 내부 Loop',
+   how: '판 끝면의 내부 Loop을 표준 Opening 카탈로그(Manhole 600×400 등)와 매칭. 매칭 실패 시 Sketch Opening',
+   rule: 'STEP: ADVANCED_FACE의 FACE_BOUND(내부 Loop) → 구멍. 크기·모서리 반경으로 표준형 판별',
+   diff: '중', api: [['CATIStrUseOpeningMngt::GetAvailableStandardContours / GetOpenings', 'UC CAASfdCreateOpeningOnPanel'], ['CATIStrUseOpeningStandard::SetContourAndPosStrategy(…)', 'UC CAASfdCreateOpeningOnPanel'], ['CATIStrUseRefOffset::SetSpecification(root, SRS 평면)', 'UC CAASfdCreateOpeningOnPanel (위치 기준)']] },
+ { key: 'seam', stage: 2, name: 'Seam · Butt', sub: '판 분할 · 두께 변경',
+   obj: 'SFD Panel → Plates (Cutting Elements)', src: 'OCX Seam / 판 경계 · STEP: 같은 평면 위 인접 판 경계',
+   how: '같은 기준면 위 판들을 하나의 패널로 묶고, 판 경계를 Seam 평면으로 지정해 Plate 분할. 판별 두께는 분할 후 지정',
+   rule: 'STEP: 같은 Moulded 평면 + 변 공유 → 한 패널. 공유 변 = Seam',
+   diff: '중', api: [['CATIStrUsePanelLimitMngt::SetLimitType / SetLimitingObject', 'UC CAASfdSeamPanel'], ['CATISfdUsePlatesMngt::Run()', 'UC CAASfdSeamPanel'], ['CATIStrUsePlateExtrusionMngt (판별 두께)', 'UC CAASfdSeamPanel']] },
+ { key: 'bracket', stage: 3, name: 'Bracket', sub: '삼각형 · Flange 달린 Bracket',
+   obj: 'SFD Sketch Based Panel(Bracket 모드) / SDD Bracket', src: 'OCX Bracket · STEP: 두 부재에 접한 삼각형 판',
+   how: '두 연결 부재와 다리 길이·두께로 표준 Bracket을 매칭. Flange나 Edge 보강은 Flange 기능',
+   rule: 'STEP: 꼭짓점 3~5개 평판 + 서로 다른 두 부재에 접촉 → Bracket 후보',
+   diff: '상', api: [['CATISfdUseFunctionFactory::CreateSketchBasedPanel(part, brk, 4)', 'UC CAASfdCreateSketchBasedPanel (4 = Bracket on Plate-Stiffener)'], ['CATISddUseBracket::SetContour / SetLimitingObject', 'UC CAASddCreateBracket (SDD)'], ['CATIStrUseFlangeMngt::AddFlange · CATIStrUseFlange::SetEdges', 'UC CAASfdCreateFlange']] },
+ { key: 'member', stage: 3, name: 'Member (Pillar)', sub: '갑판 사이 기둥',
+   obj: 'SFD Member (Trace + Section)', src: 'OCX Pillar · STEP: 두 갑판 사이 원통/H형 Solid',
+   how: 'Trace(두 갑판 사이 직선)와 단면(Pipe/H)을 지정한 Member 생성. 끝단은 두 갑판 패널로 Limit',
+   rule: 'STEP: 길이 방향이 갑판에 수직이고 양 끝이 판에 접촉 → Member',
+   diff: '중', api: [['CATISfdUseFunctionFactory::CreateMember(geomSet, member)', 'UC CAASfdCreateMember'], ['CATIStrUseProfilePtPt::SetStartPoint / SetEndPoint', 'UC CAASfdCreateMember'], ['CATISfdUseMember (SetSectionName · SetAnchorPoint)', 'UC CAASfdCreateMember']] },
+ { key: 'detail', stage: 4, name: 'Endcut · Slot · Collar', sub: '관통부 · 끝단 상세 (SDD)',
+   obj: 'SDD Endcut / Slot / Collar', src: 'HWO 상세 표준 + OCX 관통 관계',
+   how: 'Longitudinal이 Web을 관통하는 위치에 표준 Slot과 Collar, 끝단에 Snipe Endcut. HWO 표준 카탈로그 매핑 필요',
+   rule: 'STEP 형상만으로는 표준 판별이 어려움 → 규칙 기반 자동 배치(SFD Action Rule) 권장',
+   diff: '상', api: [['CATIStrUseSlotMngt::AddSlot · GetSlots', 'UC CAASfdCreateSlot / CAASddCreateSlot'], ['CATIStrUseCollarMngt::AddCollar', 'UC CAASfdCreateSlot · CAAScdSddUcTestCollar'], ['CATIStrUseEndcutMngt::AddEndcut(catStrProfileStart/End, …)', 'UC CAASfdCreateEndcut (InitByName "WT_snipe_straight")'], ['CATIStrUseActionRules', 'UC CAASfdTestActionRuleExecutionfromProduct']] }
+];
+
+/* ---------------------------------------------------------------- three */
+let renderer, scene, camera, controls, root, items = [], radius = 3000, state = { feat: 'sketch', sel: null, tab: 'feat', built: new Set(), timer: null };
+function initGL() {
+  if (!window.THREE || !THREE.OrbitControls) throw new Error('3D 라이브러리(three.js)를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침하세요.');
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  $('vp').appendChild(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(30, 1, 1, 1e7); camera.up.set(0, 0, 1);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a94a3, 0.75));
+  const key = new THREE.DirectionalLight(0xffffff, 0.6); camera.add(key); key.position.set(0.4, 0.6, 1); scene.add(camera);
+  root = new THREE.Group(); scene.add(root);
+  new ResizeObserver(resize).observe($('vpwrap')); resize();
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+    const r = renderer.domElement.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: -(e.clientY - r.top) / r.height * 2 + 1 }, camera);
+    const hit = ray.intersectObjects(items.filter(i => i.mesh && i.mesh.visible).map(i => i.mesh))[0];
+    select(hit ? hit.object.userData.id : null);
+  });
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); drawTriad(); })();
+}
+function resize() { const w = $('vpwrap').clientWidth, h = $('vpwrap').clientHeight; if (!renderer || !w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function drawTriad() {
+  const g = $('triad').getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 96, 96);
+  const q = camera.quaternion.clone().invert(), c = [48, 52], L = 30;
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(c[0], c[1], 40, 0, 7); g.fill();
+  [[1, 0, 0, '#c23b3b', 'X'], [0, 1, 0, '#2f8a2f', 'Y'], [0, 0, 1, '#1f5fbf', 'Z']].map(([x, y, z, col, lab]) => ({ v: new THREE.Vector3(x, y, z).applyQuaternion(q), col, lab })).sort((a, b) => a.v.z - b.v.z)
+    .forEach(({ v, col, lab }) => { g.strokeStyle = col; g.lineWidth = 2.2; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] + v.x * L, c[1] - v.y * L); g.stroke(); g.fillStyle = col; g.font = '600 11px sans-serif'; g.fillText(lab, c[0] + v.x * (L + 7) - 4, c[1] - v.y * (L + 7) + 4); });
+}
+
+/* geometry helpers (mm) */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// extrude a 2D shape (u,v) along w by t ; frame: origin o, axes eu, ev, ew
+function slab(pts, t, o, eu, ev, ew, holes) {
+  const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+  (holes || []).forEach(h => sh.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p[0], p[1])))));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 16 });
+  const m = new THREE.Matrix4().makeBasis(eu, ev, ew); m.setPosition(o); g.applyMatrix4(m); return g;
+}
+const rect = (w, h, x0 = 0, y0 = 0) => [[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]];
+const oval = (cx, cy, a, b, n = 28) => Array.from({ length: n }, (_, i) => [cx + a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
+const slot = (cx, cy, w, h, r) => { const p = []; for (let i = 0; i <= 8; i++) { const a = Math.PI + Math.PI * i / 8; p.push([cx + r * Math.cos(a) * w / (2 * r), cy + h - r + r * Math.sin(-a) * -1]); } return [[cx - w / 2, cy], [cx + w / 2, cy], ...p.reverse().map(q => q)]; };
+// flat bar / T along X starting at x0, web hanging from z (down), at y
+function flatBar(x0, x1, y, z, h, t, dirZ = -1) { return slab(rect(x1 - x0, h * 1), t, V(x0, y - t / 2, z), V(1, 0, 0), V(0, 0, dirZ), V(0, 1, 0)); }
+function box(x0, y0, z0, x1, y1, z1) { const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0); g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return g; }
+
+function add(id, label, geo, color, kind, extra) {
+  const mat = new THREE.MeshPhongMaterial({ color, side: THREE.DoubleSide, shininess: 25, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, transparent: true, opacity: (extra && extra.opacity) || 1, depthWrite: !(extra && extra.opacity) });
+  const mesh = new THREE.Mesh(geo, mat); mesh.userData.id = id;
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: 0x27313d, transparent: true, opacity: 0.8 }));
+  const g = new THREE.Group(); g.add(mesh, edges); root.add(g);
+  items.push({ id, label, kind, color, mesh, group: g, note: extra && extra.note });
+}
+function refLine(pts, color = C.REF) {
+  const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color, dashSize: 120, gapSize: 80 }));
+  ln.computeLineDistances(); root.add(ln); items.push({ id: '__ref' + items.length, ref: true, group: ln });
+}
+function curvedShell(R, L, cx, cy, cz, a0, a1, t) {   // bilge: cylinder segment axis X
+  const nu = 24, g = new THREE.BufferGeometry(), pos = [], idx = [];
+  for (let s = 0; s < 2; s++) for (let i = 0; i <= nu; i++) for (let j = 0; j <= 1; j++) {
+    const a = a0 + (a1 - a0) * i / nu, r = R + s * t; pos.push(j * L, cy + r * Math.cos(a), cz + r * Math.sin(a));
+  }
+  const id = (s, i, j) => s * (nu + 1) * 2 + i * 2 + j;
+  for (let s = 0; s < 2; s++) for (let i = 0; i < nu; i++) idx.push(id(s, i, 0), id(s, i + 1, 0), id(s, i + 1, 1), id(s, i, 0), id(s, i + 1, 1), id(s, i, 1));
+  for (let i = 0; i < nu; i++) for (const j of [0, 1]) idx.push(id(0, i, j), id(1, i, j), id(1, i + 1, j), id(0, i, j), id(1, i + 1, j), id(0, i + 1, j));
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); g.translate(cx, 0, 0); return g;
+}
+
+/* ---------------------------------------------------------------- scenes */
+const SCENES = {
+  sketch() {
+    // stepped deck contour with a corner cut, 3 longitudinals clipped at the contour
+    const P = [[0, 0], [6000, 0], [6000, 1800], [4200, 1800], [4200, 3000], [1200, 3000], [0, 2000]];
+    add('pnl', 'Deck_Stepped (Sketch Based Panel)', slab(P, 15, V(0, 0, 0), V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)), C.PLATE, 'SFD Panel', { note: '윤곽 7변 · Limit 7개 또는 Sketch 1개' });
+    [[600, 0, 6000], [1200, 0, 6000], [2400, 600, 4200]].forEach(([y, x0, x1], i) => {
+      const xa = y > 1800 ? Math.max(x0, (y - 2000) * 1200 / 1000 > 0 ? (y - 2000) / 1000 * 1200 : 0) : x0;
+      add('st' + i, `DkLStf-${i + 1} FB150x12 (윤곽에서 Limit)`, flatBar(xa, y > 1800 ? 4200 : x1, y, 0, 150, 12), C.STIFF, 'SFD Stiffener', { note: '끝단 = 패널 윤곽 Limit' });
+    });
+    refLine([V(0, 2000, 20), V(1200, 3000, 20)], C.SDD);
+    return '윤곽이 계단형·사선인 갑판. 붉은 점선은 사선 Limit';
+  },
+  slope() {
+    const a = Math.PI / 4, L = 6000, W = 2400;
+    const eu = V(1, 0, 0), ev = V(0, Math.cos(a), Math.sin(a)), ew = V(0, -Math.sin(a), Math.cos(a));
+    add('ib', 'Inner Bottom (수평 · 기존 v03)', box(0, -1500, -15, L, 0, 0), C.PLATE2, 'SFD Panel', { note: '축 정렬 → v03 지원' });
+    add('hp', 'Hopper Plate 45° (경사 패널)', slab(rect(L, W), 14, V(0, 0, 0), eu, ev, ew), C.PLATE, 'SFD Panel', { note: '기준면 법선 (0, -0.707, 0.707)' });
+    [600, 1200, 1800].forEach((s, i) => {
+      const o = ev.clone().multiplyScalar(s);
+      add('hs' + i, `HopperLong-${i + 1} HP180x10`, slab(rect(L, 180), 10, o.clone().add(V(0, 0, 0)), eu, ew.clone().multiplyScalar(-1), ev), C.STIFF, 'SFD Stiffener', { note: '경사판 DMS × LONG 평면' });
+    });
+    refLine([V(-300, 0, 0), V(L + 300, 0, 0)]);
+    return '45° Hopper 경사판과 그 위 Longitudinal. 파란 점선은 경사판과 내저판의 교선';
+  },
+  curved() {
+    const R = 2000, L = 6000, t = 16;
+    add('sh', 'Bilge Shell (Hull 곡면 Support)', curvedShell(R, L, 0, 0, 0, -Math.PI / 2, 0, t), C.PLATE, 'SFD Panel', { note: 'Support = SRS Reference Surface' });
+    [-75, -55, -35, -15].forEach((deg, i) => {
+      const a = deg * Math.PI / 180, n = V(0, Math.cos(a), Math.sin(a)), tg = V(0, -Math.sin(a), Math.cos(a));
+      const o = n.clone().multiplyScalar(R).add(tg.clone().multiplyScalar(-5));
+      add('bl' + i, `BilgeLong-${i + 1} HP200x11 (곡면 수직)`, slab(rect(L, 200), 10, o, V(1, 0, 0), n.clone().multiplyScalar(-1), tg), C.STIFF, 'SFD Stiffener', { note: '곡면 DMS × LONG/DECK 평면 · NormalToPlate' });
+    });
+    return 'Bilge 곡면 외판과 곡면에 수직으로 붙는 Longitudinal';
+  },
+  opening() {
+    const L = 6000, H = 1800, holes = [oval(1200, 900, 300, 200), oval(3000, 900, 400, 300), oval(4800, 900, 300, 200)];
+    add('gw', 'Girder Web (Opening 3개)', slab(rect(L, H), 14, V(0, 0, 0), V(1, 0, 0), V(0, 0, 1), V(0, -1, 0), holes), C.PLATE, 'SFD Panel', { note: '내부 Loop 3개 → Opening' });
+    add('gf', 'Girder Face FB250x20', box(0, -125, H, L, 125, H + 20), C.STIFF, 'SFD Stiffener', { note: '' });
+    [['op0', 'Lightening Hole 600x400', 1200], ['op1', 'Manhole 800x600', 3000], ['op2', 'Lightening Hole 600x400', 4800]].forEach(([id, n, x]) => items.push({ id, label: n, kind: 'SFD Opening', virtual: true, note: '표준 Opening 카탈로그 매칭' }));
+    return 'Girder Web의 Manhole·Lightening hole';
+  },
+  seam() {
+    const parts = [[0, 2000, 18, C.PLATE], [2000, 4400, 14, C.PLATE2], [4400, 6000, 14, C.PLATE3]];
+    parts.forEach(([x0, x1, t, col], i) => add('pl' + i, `Plate_${i + 1} t${t}`, box(x0, 0, 0, x1, 3600, t), col, 'SFD Plate', { note: i ? `Seam 평면 X=${x0}` : '패널 시작' }));
+    [2000, 4400].forEach(x => refLine([V(x, -300, 30), V(x, 3900, 30)], C.SDD));
+    refLine([V(-300, 1800, 30), V(6300, 1800, 30)], C.SDD);
+    return '한 패널을 Seam(X=2000, 4400)과 Butt(Y=1800)로 분할. 판마다 두께가 다름';
+  },
+  bracket() {
+    add('dk', 'Deck (기존)', box(0, 0, 0, 2400, 2400, 14), C.PLATE2, 'SFD Panel', { note: '' });
+    add('wb', 'Transverse Web (기존)', box(1200, 0, -1200, 1214, 2400, 0), C.PLATE2, 'SFD Panel', { note: '' });
+    add('st', 'Deck Longi T250x90', flatBar(0, 1200, 1200, 0, 250, 12), C.STIFF, 'SFD Stiffener', { note: '' });
+    const tri = [[0, 0], [-400, 0], [0, -400]];
+    add('br', 'Bracket 400x400x12', slab(tri, 12, V(1200, 1194, -250), V(1, 0, 0), V(0, 0, 1), V(0, 1, 0)), C.BRKT, 'SFD Bracket (SBP)', { note: 'Stiffener ↔ Web 연결' });
+    return 'Longitudinal 끝단과 Transverse Web을 연결하는 삼각 Bracket';
+  },
+  member() {
+    add('d1', 'Lower Deck (기존)', box(0, 0, 0, 3000, 3000, 14), C.PLATE2, 'SFD Panel', { note: '' });
+    add('d2', 'Upper Deck (기존)', box(0, 0, 2600, 3000, 3000, 2614), C.PLATE2, 'SFD Panel', { note: '', opacity: 0.45 });
+    const cyl = new THREE.CylinderGeometry(110, 110, 2586, 32, 1, true); cyl.rotateX(Math.PI / 2); cyl.translate(1500, 1500, 14 + 1293);
+    add('pi', 'Pillar Pipe 219.1x10 (Member)', cyl, C.MEMBER, 'SFD Member', { note: 'Trace = 두 갑판 사이 수직선 · Limit = 두 갑판' });
+    refLine([V(1500, 1500, -200), V(1500, 1500, 2800)], C.REF);
+    return '두 갑판 사이 Pillar(Member). 파란 점선은 Trace';
+  },
+  detail() {
+    const H = 900, slotW = 40, slotH = 280;
+    const web = [[0, -H], [2400, -H], [2400, 0], [1220, 0], [1220, -slotH + 20], [1180, -slotH + 20], [1180, 0], [0, 0]];
+    add('tw', 'Transverse Web + Slot (SDD)', slab(web, 12, V(1500, 0, 0), V(0, 1, 0), V(0, 0, 1), V(1, 0, 0)), C.PLATE2, 'SDD Plate', { note: 'Slot = Stiffener 관통부' });
+    add('lg', 'Longitudinal T250x90 (관통)', flatBar(0, 3000, 1200, 0, 250, 12), C.STIFF, 'SDD Stiffener', { note: '' });
+    add('cl', 'Collar Plate', box(1500 + 12, 1206, -250, 1500 + 22, 1300, -40), C.SDD, 'SDD Collar', { note: 'Slot 보강' });
+    const snipe = [[0, 0], [250, 0], [250, -60], [0, -250]];
+    add('ec', 'Endcut Snipe (끝단)', slab(snipe, 12, V(3000, 1194, 0), V(1, 0, 0), V(0, 0, 1), V(0, 1, 0)), C.SDD, 'SDD Endcut', { note: '표준 Endcut 카탈로그' });
+    add('dk', 'Deck (기존)', box(0, 0, 0, 3600, 2400, 12), C.PLATE, 'SFD Panel', { note: '', opacity: 0.35 });
+    return 'Longitudinal이 Web을 관통하는 Slot·Collar와 끝단 Snipe Endcut';
+  }
+};
+
+/* ---------------------------------------------------------------- UI */
+function feat() { return FEATURES.find(f => f.key === state.feat); }
+function buildScene() {
+  if (!root) return '';
+  while (root.children.length) { const c = root.children.pop(); c.traverse(o => o.geometry && o.geometry.dispose()); }
+  items = [];
+  root.position.set(0, 0, 0);
+  const caption = SCENES[state.feat]();
+  root.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(root), c = b.getCenter(new THREE.Vector3());
+  root.position.sub(c); radius = b.getSize(new THREE.Vector3()).length() / 2;
+  view('iso'); return caption;
+}
+function view(k) {
+  if (!camera) return;
+  const dirs = { iso: [1, -1.3, 0.9], under: [1.1, -1.3, -0.8], front: [-1, 0, 0.0001], top: [0.0001, -0.0001, 1], side: [0.0001, -1, 0.0001] };
+  const d = V(...dirs[k]).normalize(), dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.1;
+  controls.target.set(0, 0, 0); camera.position.copy(d.multiplyScalar(dist)); camera.near = dist / 500; camera.far = dist * 20; camera.updateProjectionMatrix(); controls.update();
+}
+function applyVis() {
+  for (const it of items) {
+    if (it.ref || it.virtual) { if (it.group) it.group.visible = true; continue; }
+    it.group.visible = state.built.has(it.id);
+    it.mesh.material.color.setHex(it.id === state.sel ? C.SEL : it.color);
+  }
+}
+function select(id) { state.sel = id; applyVis(); renderTree(); renderSel(); }
+function renderTree() {
+  const t = $('tree'); t.innerHTML = '';
+  const row = (txt, depth, opts = {}) => { const d = document.createElement('div'); d.className = 'node' + (opts.pick ? ' pick' : '') + (opts.sel ? ' sel' : '') + (opts.dim ? ' hidden-node' : ''); d.style.paddingLeft = (6 + depth * 14) + 'px';
+    if (opts.icon !== undefined) { const i = document.createElement('span'); i.className = 'ico'; i.style.background = '#' + opts.icon.toString(16).padStart(6, '0'); d.appendChild(i); }
+    const s = document.createElement('span'); s.textContent = txt; if (opts.muted) s.className = 'dim'; d.appendChild(s); if (opts.on) d.onclick = opts.on; t.appendChild(d); };
+  row('▾ 미구현 기능 (목업)', 0);
+  [2, 3, 4].forEach(st => { row(`▾ 단계 ${st}`, 1, { muted: true });
+    FEATURES.filter(f => f.stage === st).forEach(f => row(f.name, 2, { pick: true, sel: f.key === state.feat, on: () => setFeat(f.key) })); });
+  row('▾ SFD_Mockup (3D Part)', 0);
+  row('▾ Structure System', 1);
+  for (const it of items) if (!it.ref) row(`${it.label}`, 2, { pick: !it.virtual, sel: it.id === state.sel, icon: it.virtual ? 0xdddddd : it.color, dim: !it.virtual && !state.built.has(it.id), on: it.virtual ? null : () => select(it.id) });
+}
+function renderSel() {
+  const f = feat(), it = items.find(i => i.id === state.sel);
+  let h = `<tr><th>기능</th><td><b>${f.name}</b> · ${f.sub}</td></tr><tr><th>단계</th><td><span class="pill res-warn">단계 ${f.stage}</span> · 난이도 ${f.diff}</td></tr>`
+    + `<tr><th>SFD 객체</th><td>${f.obj}</td></tr><tr><th>입력 데이터</th><td>${f.src}</td></tr><tr><th>생성 방식</th><td>${f.how}</td></tr><tr><th>인식 규칙</th><td>${f.rule}</td></tr>`;
+  if (it) h += `<tr><th>선택 객체</th><td><b>${it.label}</b><br>${it.kind}${it.note ? ' · ' + it.note : ''}</td></tr>`;
+  $('props').innerHTML = h;
+  $('api').innerHTML = '<tr><th style="width:auto">API</th><th style="width:auto">근거</th></tr>' + f.api.map(a => `<tr><td><code>${a[0]}</code></td><td>${a[1]}</td></tr>`).join('');
+  $('selinfo').textContent = it ? `선택: ${it.label}` : '선택 없음';
+}
+function renderRep(n) {
+  const list = items.filter(i => !i.ref);
+  $('rep').innerHTML = '<tr><th style="width:auto">순서</th><th style="width:auto">객체</th><th style="width:auto">유형</th></tr>' + list.slice(0, n === undefined ? list.length : n).map((i, k) => `<tr><td>${k + 1}</td><td>${i.label}</td><td>${i.kind}</td></tr>`).join('');
+  $('sTot').textContent = list.length; $('sCre').textContent = list.filter(i => i.virtual || state.built.has(i.id)).length;
+}
+function build(anim) {
+  clearInterval(state.timer); state.built.clear();
+  const order = items.filter(i => !i.ref && !i.virtual).map(i => i.id), all = items.filter(i => !i.ref);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!anim || reduce || !renderer) { order.forEach(id => state.built.add(id)); applyVis(); renderTree(); renderRep(); $('prompt').textContent = `${feat().name}: 생성 계획 ${all.length}개 객체 (목업)`; return; }
+  applyVis(); renderTree(); renderRep(0); let k = 0; $('prompt').textContent = '생성 순서 재생 중…';
+  state.timer = setInterval(() => { const it = all[k]; if (!it.virtual) state.built.add(it.id); k++; applyVis(); renderTree(); renderRep(k);
+    if (k >= all.length) { clearInterval(state.timer); $('prompt').textContent = `${feat().name}: 생성 계획 ${all.length}개 객체 (목업)`; } }, 450);
+}
+function setFeat(key) {
+  state.feat = key; state.sel = null; const f = feat();
+  const cap = buildScene();
+  $('vpinfo').textContent = `${f.name} — ${cap || f.sub}`;
+  $('fFeat').textContent = `${f.name} (${f.obj.split(' (')[0]})`; $('fSrc').textContent = f.src.split(' · ')[0]; $('sStage').textContent = f.stage;
+  build(false); renderSel(); renderTools();
+}
+const TOOLS = {
+  feat: () => FEATURES.map(f => [`${f.stage}·${f.name}`, () => setFeat(f.key), () => f.key === state.feat]),
+  view: () => [['Iso', () => view('iso')], ['하부 Iso', () => view('under')], ['정면 (X)', () => view('front')], ['측면 (Y)', () => view('side')], ['평면', () => view('top')], ['생성 재생 (Apply)', () => build(true)]]
+};
+function renderTools() {
+  const box = $('tools'); box.innerHTML = '';
+  for (const [label, fn, pressed] of TOOLS[state.tab]()) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tool'; b.textContent = label;
+    if (pressed) b.setAttribute('aria-pressed', String(pressed()));
+    b.onclick = () => { fn(); renderTools(); }; box.appendChild(b);
+  }
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === state.tab)));
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { state.tab = t.dataset.tab; renderTools(); });
+$('dlgX').onclick = $('bCancel').onclick = $('bOK').onclick = () => { $('dlg').style.display = 'none'; };
+$('bApply').onclick = () => build($('optAnim').checked);
+(function dragDlg() { const d = $('dlg'), h = $('dlgH'); let s = null;
+  h.addEventListener('pointerdown', e => { if (e.target.tagName === 'BUTTON') return; s = [e.clientX, e.clientY, d.offsetLeft, d.offsetTop]; h.setPointerCapture(e.pointerId); });
+  h.addEventListener('pointermove', e => { if (!s) return; d.style.left = (s[2] + e.clientX - s[0]) + 'px'; d.style.top = (s[3] + e.clientY - s[1]) + 'px'; d.style.right = 'auto'; });
+  h.addEventListener('pointerup', () => { s = null; }); })();
+try { initGL(); setFeat('sketch'); }
+catch (e) { const el = $('err'); el.style.display = 'block'; el.textContent = e.message; setFeat('sketch'); }
+</script>
+</body>
+</html>

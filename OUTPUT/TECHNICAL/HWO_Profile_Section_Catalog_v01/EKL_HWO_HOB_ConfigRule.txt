@@ -1,0 +1,10 @@
+/* HWO HOB — Half Oval Bar */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_HOB\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_HOB\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_HOB\Configuration = Relations\DT_HWO_HOB\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

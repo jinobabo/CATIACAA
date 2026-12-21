@@ -1,0 +1,530 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="DejaVu Sans Condensed, Arial Narrow, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><rect x="0" y="0" width="420" height="297" fill="#fff"/>
+<rect x="10" y="10" width="400" height="277" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<rect x="12" y="12" width="396" height="273" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="60.00" y="15.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">1</text>
+<text x="110.00" y="15.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">2</text>
+<text x="160.00" y="15.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">3</text>
+<text x="210.00" y="15.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">4</text>
+<text x="260.00" y="15.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">5</text>
+<text x="310.00" y="15.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">6</text>
+<text x="360.00" y="15.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">7</text>
+<text x="14.00" y="40.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">A</text>
+<text x="14.00" y="92.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">B</text>
+<text x="14.00" y="144.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">C</text>
+<text x="14.00" y="196.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">D</text>
+<text x="14.00" y="248.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">E</text>
+<text x="170.00" y="24.00" font-size="5.0" text-anchor="middle" font-weight="normal" fill="#000" text-decoration="underline" transform="rotate(bold 170.00 24.00)">FR.41 SEC.</text>
+<text x="170.00" y="29.50" font-size="2.3" text-anchor="middle" font-weight="normal" fill="#000">(LOOKING FWD)   SCALE 1/50   BLOCK B21P</text>
+<line x1="52.00" y1="25.00" x2="52.00" y2="179.00" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:7 1.2 1 1.2"/>
+<text x="52.00" y="22.00" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(bold 52.00 22.00)">C L</text>
+<line x1="44.00" y1="165.00" x2="384.00" y2="165.00" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:7 1.2 1 1.2"/>
+<text x="42.00" y="165.80" font-size="2.2" text-anchor="end" font-weight="normal" fill="#000">B.L</text>
+<path d="M52.00,165.00 L332.00,165.00 A40.00,40.00 0 0 0 372.00,125.00 L372.00,34.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round" />
+<path d="M369.00,34.00 L371.00,34.00 L371.60,32.70 L372.40,35.30 L373.00,34.00 L375.00,34.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M52.00,117.00 L272.00,117.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M272.00,117.00 L372.00,41.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M126.00,165.00 L126.00,117.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M200.00,165.00 L200.00,117.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M272.00,165.00 L272.00,117.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M52.00,165.00 L52.00,117.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="70.50" y1="165.00" x2="70.50" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="70.50" y1="159.00" x2="72.30" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M69.90,165.00 L69.90,159.70 A1.50,1.50 0 0 1 72.90,159.70 L72.90,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="89.00" y1="165.00" x2="89.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="89.00" y1="159.00" x2="90.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M88.40,165.00 L88.40,159.70 A1.50,1.50 0 0 1 91.40,159.70 L91.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="107.50" y1="165.00" x2="107.50" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="107.50" y1="159.00" x2="109.30" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M106.90,165.00 L106.90,159.70 A1.50,1.50 0 0 1 109.90,159.70 L109.90,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="144.50" y1="165.00" x2="144.50" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="144.50" y1="159.00" x2="146.30" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M143.90,165.00 L143.90,159.70 A1.50,1.50 0 0 1 146.90,159.70 L146.90,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="163.00" y1="165.00" x2="163.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="163.00" y1="159.00" x2="164.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M162.40,165.00 L162.40,159.70 A1.50,1.50 0 0 1 165.40,159.70 L165.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="181.50" y1="165.00" x2="181.50" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="181.50" y1="159.00" x2="183.30" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M180.90,165.00 L180.90,159.70 A1.50,1.50 0 0 1 183.90,159.70 L183.90,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="218.00" y1="165.00" x2="218.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="218.00" y1="159.00" x2="219.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M217.40,165.00 L217.40,159.70 A1.50,1.50 0 0 1 220.40,159.70 L220.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="236.00" y1="165.00" x2="236.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="236.00" y1="159.00" x2="237.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M235.40,165.00 L235.40,159.70 A1.50,1.50 0 0 1 238.40,159.70 L238.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="254.00" y1="165.00" x2="254.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="254.00" y1="159.00" x2="255.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M253.40,165.00 L253.40,159.70 A1.50,1.50 0 0 1 256.40,159.70 L256.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="290.00" y1="165.00" x2="290.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="290.00" y1="159.00" x2="291.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M289.40,165.00 L289.40,159.70 A1.50,1.50 0 0 1 292.40,159.70 L292.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="308.00" y1="165.00" x2="308.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="308.00" y1="159.00" x2="309.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M307.40,165.00 L307.40,159.70 A1.50,1.50 0 0 1 310.40,159.70 L310.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="326.00" y1="165.00" x2="326.00" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="326.00" y1="159.00" x2="327.80" y2="159.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M325.40,165.00 L325.40,159.70 A1.50,1.50 0 0 1 328.40,159.70 L328.40,165.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="70.50" y1="117.00" x2="70.50" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="70.50" y1="122.00" x2="72.30" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M69.90,117.00 L69.90,121.30 A1.50,1.50 0 0 0 72.90,121.30 L72.90,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="89.00" y1="117.00" x2="89.00" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="89.00" y1="122.00" x2="90.80" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M88.40,117.00 L88.40,121.30 A1.50,1.50 0 0 0 91.40,121.30 L91.40,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="107.50" y1="117.00" x2="107.50" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="107.50" y1="122.00" x2="109.30" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M106.90,117.00 L106.90,121.30 A1.50,1.50 0 0 0 109.90,121.30 L109.90,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="144.50" y1="117.00" x2="144.50" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="144.50" y1="122.00" x2="146.30" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M143.90,117.00 L143.90,121.30 A1.50,1.50 0 0 0 146.90,121.30 L146.90,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="163.00" y1="117.00" x2="163.00" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="163.00" y1="122.00" x2="164.80" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M162.40,117.00 L162.40,121.30 A1.50,1.50 0 0 0 165.40,121.30 L165.40,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="181.50" y1="117.00" x2="181.50" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="181.50" y1="122.00" x2="183.30" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M180.90,117.00 L180.90,121.30 A1.50,1.50 0 0 0 183.90,121.30 L183.90,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="218.00" y1="117.00" x2="218.00" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="218.00" y1="122.00" x2="219.80" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M217.40,117.00 L217.40,121.30 A1.50,1.50 0 0 0 220.40,121.30 L220.40,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="236.00" y1="117.00" x2="236.00" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="236.00" y1="122.00" x2="237.80" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M235.40,117.00 L235.40,121.30 A1.50,1.50 0 0 0 238.40,121.30 L238.40,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<line x1="254.00" y1="117.00" x2="254.00" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="254.00" y1="122.00" x2="255.80" y2="122.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M253.40,117.00 L253.40,121.30 A1.50,1.50 0 0 0 256.40,121.30 L256.40,117.00" style="stroke:#000;stroke-width:0.25;fill:none" />
+<rect x="81.00" y="135.00" width="16.00" height="12.00" rx="6.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="89.00" y="140.80" font-size="1.6" text-anchor="middle" font-weight="normal" fill="#000">800</text>
+<text x="89.00" y="142.90" font-size="1.6" text-anchor="middle" font-weight="normal" fill="#000">600</text>
+<text x="89.00" y="141.90" font-size="1.2" text-anchor="middle" font-weight="normal" fill="#000">*</text>
+<rect x="155.00" y="135.00" width="16.00" height="12.00" rx="6.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="163.00" y="140.80" font-size="1.6" text-anchor="middle" font-weight="normal" fill="#000">800</text>
+<text x="163.00" y="142.90" font-size="1.6" text-anchor="middle" font-weight="normal" fill="#000">600</text>
+<text x="163.00" y="141.90" font-size="1.2" text-anchor="middle" font-weight="normal" fill="#000">*</text>
+<rect x="228.00" y="135.00" width="16.00" height="12.00" rx="6.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="236.00" y="140.80" font-size="1.6" text-anchor="middle" font-weight="normal" fill="#000">800</text>
+<text x="236.00" y="142.90" font-size="1.6" text-anchor="middle" font-weight="normal" fill="#000">600</text>
+<text x="236.00" y="141.90" font-size="1.2" text-anchor="middle" font-weight="normal" fill="#000">*</text>
+<circle cx="309.00" cy="141.00" r="4.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="309.00" y="141.70" font-size="1.4" text-anchor="middle" font-weight="normal" fill="#000">D400</text>
+<rect x="335.00" y="75.00" width="12.00" height="16.00" rx="6.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="341.00" y="81.90" font-size="1.5" text-anchor="middle" font-weight="normal" fill="#000">600</text>
+<text x="341.00" y="83.10" font-size="1.2" text-anchor="middle" font-weight="normal" fill="#000">*</text>
+<text x="341.00" y="84.40" font-size="1.5" text-anchor="middle" font-weight="normal" fill="#000">800</text>
+<circle cx="318.00" cy="105.00" r="3.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="318.00" y="105.60" font-size="1.2" text-anchor="middle" font-weight="normal" fill="#000">D300</text>
+<line x1="372.00" y1="111.00" x2="367.00" y2="111.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="367.00" y1="111.00" x2="367.00" y2="109.20" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="372.00" y1="95.00" x2="367.00" y2="95.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="367.00" y1="95.00" x2="367.00" y2="93.20" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="372.00" y1="79.00" x2="367.00" y2="79.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="367.00" y1="79.00" x2="367.00" y2="77.20" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="372.00" y1="63.00" x2="367.00" y2="63.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="367.00" y1="63.00" x2="367.00" y2="61.20" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="372.00" y1="47.00" x2="367.00" y2="47.00" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="367.00" y1="47.00" x2="367.00" y2="45.20" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="297.00" y1="98.00" x2="300.03" y2="101.98" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="300.03" y1="101.98" x2="301.46" y2="100.89" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="322.00" y1="79.00" x2="325.03" y2="82.98" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="325.03" y1="82.98" x2="326.46" y2="81.89" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="347.00" y1="60.00" x2="350.03" y2="63.98" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="350.03" y1="63.98" x2="351.46" y2="62.89" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="352.00" y1="159.64" x2="349.50" y2="155.31" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="366.64" y1="145.00" x2="362.31" y2="142.50" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="108.70" y1="158.20" x2="108.70" y2="122.80" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="182.70" y1="158.20" x2="182.70" y2="122.80" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="255.20" y1="158.20" x2="255.20" y2="122.80" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="108.40" y="137.00" font-size="1.5" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(-90 108.40 137.00)">FB150X12</text>
+<path d="M372.00,58.00 L355.00,53.92" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:3 1.6"/>
+<path d="M200.00,122.00 L200.00,135.00 L212.00,122.00 Z" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M200.00,137.00 L214.00,122.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="202.40" y="127.00" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 202.40 127.00)">B</text>
+<path d="M56.00,160.00 L56.00,121.00" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:6 1 0.8 1 0.8 1"/>
+<text x="163.00" y="132.00" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">NO.3 W.B.TK (P)</text>
+<text x="337.00" y="115.00" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-37 337.00 115.00)">NO.3 HOPPER W.B.TK (P)</text>
+<line x1="245.00" y1="114.80" x2="245.00" y2="119.20" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M245.80,114.50 L243.80,114.50 L244.80,117.10 Z" style="fill:#000;stroke:#000;stroke-width:0.2"/>
+<path d="M245.40,111.50 L247.60,111.50 L246.50,113.70 Z" style="fill:#fff;stroke:#000;stroke-width:0.25"/>
+<text x="248.50" y="112.70" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">4E</text>
+<path d="M272.80,140.00 L272.80,142.00 L275.40,141.00 Z" style="fill:#fff;stroke:#000;stroke-width:0.25"/>
+<line x1="170.10" y1="168.80" x2="171.90" y2="165.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="171.10" y1="168.80" x2="172.90" y2="165.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="172.10" y1="168.80" x2="173.90" y2="165.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="310.10" y1="168.80" x2="311.90" y2="165.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="311.10" y1="168.80" x2="312.90" y2="165.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="312.10" y1="168.80" x2="313.90" y2="165.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="78.00" y1="117.00" x2="83.00" y2="108.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M78.00,117.00 L78.16,116.01 L78.76,116.34 Z" style="fill:#000;stroke:none"/>
+<line x1="83.00" y1="108.00" x2="100.40" y2="108.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="83.50" y="107.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">IB PL 18.0 AH32</text>
+<line x1="132.00" y1="165.00" x2="135.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M132.00,165.00 L132.60,165.80 L131.94,166.00 Z" style="fill:#000;stroke:none"/>
+<line x1="135.00" y1="175.00" x2="153.56" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="135.50" y="177.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">BTM PL 20.5 AH32</text>
+<line x1="298.00" y1="163.80" x2="296.00" y2="156.50" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M298.00,163.80 L297.42,162.98 L298.08,162.80 Z" style="fill:#000;stroke:none"/>
+<line x1="296.00" y1="156.50" x2="315.84" y2="156.50" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="296.50" y="155.90" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000">BILGE PL 20.5 AH32</text>
+<line x1="372.00" y1="71.00" x2="377.00" y2="67.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M372.00,71.00 L372.52,70.15 L372.95,70.68 Z" style="fill:#000;stroke:none"/>
+<line x1="377.00" y1="67.00" x2="390.92" y2="67.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="377.50" y="66.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">SIDE PL 17.5</text>
+<line x1="332.00" y1="71.40" x2="318.00" y2="57.40" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M332.00,71.40 L331.09,70.98 L331.58,70.49 Z" style="fill:#000;stroke:none"/>
+<line x1="318.00" y1="57.40" x2="301.76" y2="57.40" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="317.50" y="56.80" font-size="2.0" text-anchor="end" font-weight="normal" fill="#000">HOPPER PL 15.0</text>
+<line x1="107.50" y1="159.00" x2="102.50" y2="152.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M107.50,159.00 L106.68,158.43 L107.23,158.04 Z" style="fill:#000;stroke:none"/>
+<line x1="102.50" y1="152.00" x2="79.36" y2="152.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="102.00" y="151.40" font-size="1.9" text-anchor="end" font-weight="normal" fill="#000">-L 300 X 90 X 11/16 A</text>
+<line x1="181.50" y1="122.00" x2="178.50" y2="126.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M181.50,122.00 L181.21,122.96 L180.66,122.55 Z" style="fill:#000;stroke:none"/>
+<line x1="178.50" y1="126.00" x2="155.36" y2="126.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="178.00" y="125.40" font-size="1.9" text-anchor="end" font-weight="normal" fill="#000">-L 250 X 90 X 10/15 A</text>
+<line x1="367.00" y1="47.00" x2="363.00" y2="35.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M367.00,47.00 L366.38,46.22 L367.03,46.00 Z" style="fill:#000;stroke:none"/>
+<line x1="363.00" y1="35.00" x2="339.86" y2="35.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="362.50" y="34.40" font-size="1.9" text-anchor="end" font-weight="normal" fill="#000">-L 250 X 90 X 10/15 A</text>
+<text x="163.00" y="155.40" font-size="1.9" text-anchor="middle" font-weight="normal" fill="#000">FLOOR PL 13.0</text>
+<line x1="126.00" y1="131.00" x2="131.00" y2="125.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M126.00,131.00 L126.34,130.06 L126.86,130.50 Z" style="fill:#000;stroke:none"/>
+<line x1="131.00" y1="125.00" x2="143.12" y2="125.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="131.50" y="124.40" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000">SG1 PL 15.0</text>
+<line x1="272.00" y1="151.00" x2="268.00" y2="154.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M272.00,151.00 L271.45,151.84 L271.04,151.29 Z" style="fill:#000;stroke:none"/>
+<line x1="268.00" y1="154.00" x2="248.16" y2="154.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="267.50" y="153.40" font-size="1.9" text-anchor="end" font-weight="normal" fill="#000">HOPPER GDR PL 15.0</text>
+<line x1="363.00" y1="53.00" x2="350.00" y2="48.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M363.00,53.00 L362.00,52.98 L362.25,52.34 Z" style="fill:#000;stroke:none"/>
+<line x1="350.00" y1="48.00" x2="313.46" y2="48.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="349.50" y="47.40" font-size="1.8" text-anchor="end" font-weight="normal" fill="#000">BKT 850 X 850 X 13.0 X 100FL (BACK)</text>
+<line x1="205.00" y1="127.00" x2="206.00" y2="109.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M205.00,127.00 L204.71,126.04 L205.39,126.08 Z" style="fill:#000;stroke:none"/>
+<line x1="206.00" y1="109.00" x2="240.45" y2="109.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="206.50" y="108.40" font-size="1.8" text-anchor="start" font-weight="normal" fill="#000">BKT 600 X 650 X 12.0 (100 X 12FB)</text>
+<line x1="67.44" y1="159.76" x2="70.56" y2="156.64" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M70.56,156.64 L70.18,157.46 L69.74,157.02 Z" style="fill:#000;stroke:none"/>
+<path d="M67.44,159.76 L67.82,158.94 L68.26,159.38 Z" style="fill:#000;stroke:none"/>
+<line x1="141.44" y1="159.76" x2="144.56" y2="156.64" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M144.56,156.64 L144.18,157.46 L143.74,157.02 Z" style="fill:#000;stroke:none"/>
+<path d="M141.44,159.76 L141.82,158.94 L142.26,159.38 Z" style="fill:#000;stroke:none"/>
+<line x1="214.94" y1="159.76" x2="218.06" y2="156.64" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M218.06,156.64 L217.68,157.46 L217.24,157.02 Z" style="fill:#000;stroke:none"/>
+<path d="M214.94,159.76 L215.32,158.94 L215.76,159.38 Z" style="fill:#000;stroke:none"/>
+<line x1="287.70" y1="156.10" x2="290.30" y2="158.70" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="287.70" y1="158.70" x2="290.30" y2="156.10" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="289.00" y1="155.58" x2="289.00" y2="159.22" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="96.00" y1="117.30" x2="100.00" y2="126.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M96.00,117.30 L96.77,118.08 L96.09,118.40 Z" style="fill:#000;stroke:none"/>
+<line x1="100.00" y1="126.00" x2="113.00" y2="126.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="104.00" y="125.20" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">5.5</text>
+<text x="104.00" y="128.60" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">5.5</text>
+<text x="110.00" y="125.20" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#000">-S1</text>
+<line x1="244.00" y1="164.70" x2="239.00" y2="157.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M244.00,164.70 L243.12,164.04 L243.75,163.63 Z" style="fill:#000;stroke:none"/>
+<line x1="239.00" y1="157.00" x2="226.00" y2="157.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="235.00" y="156.20" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">6.0</text>
+<text x="235.00" y="159.60" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">6.0</text>
+<text x="229.00" y="156.20" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#000">VS</text>
+<line x1="126.20" y1="141.00" x2="133.00" y2="147.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M126.20,141.00 L127.22,141.40 L126.73,141.97 Z" style="fill:#000;stroke:none"/>
+<line x1="133.00" y1="147.00" x2="146.00" y2="147.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="137.00" y="146.20" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">5.5</text>
+<text x="137.00" y="149.60" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">5.5</text>
+<text x="143.00" y="146.20" font-size="1.8" text-anchor="middle" font-weight="normal" fill="#000">-S2</text>
+<line x1="146.00" y1="147.00" x2="148.20" y2="145.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="146.00" y1="147.00" x2="148.20" y2="149.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="149.00" y="147.80" font-size="1.8" text-anchor="start" font-weight="normal" fill="#000">[DB]</text>
+<line x1="245.40" y1="117.40" x2="252.00" y2="125.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M245.40,117.40 L246.36,117.93 L245.79,118.43 Z" style="fill:#000;stroke:none"/>
+<line x1="252.00" y1="125.00" x2="260.20" y2="125.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="256.10" y="124.20" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">AYS</text>
+<line x1="52.00" y1="174.00" x2="126.00" y2="174.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M52.00,174.00 L52.94,173.66 L52.94,174.34 Z" style="fill:#000;stroke:none"/>
+<path d="M126.00,174.00 L125.06,174.34 L125.06,173.66 Z" style="fill:#000;stroke:none"/>
+<line x1="52.00" y1="166.00" x2="52.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="126.00" y1="166.00" x2="126.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="89.00" y="173.40" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">3700</text>
+<line x1="126.00" y1="174.00" x2="200.00" y2="174.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M126.00,174.00 L126.94,173.66 L126.94,174.34 Z" style="fill:#000;stroke:none"/>
+<path d="M200.00,174.00 L199.06,174.34 L199.06,173.66 Z" style="fill:#000;stroke:none"/>
+<line x1="126.00" y1="166.00" x2="126.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="200.00" y1="166.00" x2="200.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="163.00" y="173.40" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">3700</text>
+<line x1="200.00" y1="174.00" x2="272.00" y2="174.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M200.00,174.00 L200.94,173.66 L200.94,174.34 Z" style="fill:#000;stroke:none"/>
+<path d="M272.00,174.00 L271.06,174.34 L271.06,173.66 Z" style="fill:#000;stroke:none"/>
+<line x1="200.00" y1="166.00" x2="200.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="272.00" y1="166.00" x2="272.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="236.00" y="173.40" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">3600</text>
+<line x1="272.00" y1="174.00" x2="372.00" y2="174.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M272.00,174.00 L272.94,173.66 L272.94,174.34 Z" style="fill:#000;stroke:none"/>
+<path d="M372.00,174.00 L371.06,174.34 L371.06,173.66 Z" style="fill:#000;stroke:none"/>
+<line x1="272.00" y1="166.00" x2="272.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="372.00" y1="166.00" x2="372.00" y2="175.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="322.00" y="173.40" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">5000</text>
+<line x1="52.00" y1="180.00" x2="372.00" y2="180.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M52.00,180.00 L52.94,179.66 L52.94,180.34 Z" style="fill:#000;stroke:none"/>
+<path d="M372.00,180.00 L371.06,180.34 L371.06,179.66 Z" style="fill:#000;stroke:none"/>
+<line x1="52.00" y1="175.00" x2="52.00" y2="181.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="372.00" y1="175.00" x2="372.00" y2="181.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="212.00" y="179.40" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">16000 (B/2)</text>
+<line x1="44.00" y1="117.00" x2="44.00" y2="165.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M44.00,117.00 L44.34,117.94 L43.66,117.94 Z" style="fill:#000;stroke:none"/>
+<path d="M44.00,165.00 L43.66,164.06 L44.34,164.06 Z" style="fill:#000;stroke:none"/>
+<line x1="51.00" y1="117.00" x2="43.00" y2="117.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="51.00" y1="165.00" x2="43.00" y2="165.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="43.20" y="141.00" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 43.20 141.00)">2400</text>
+<line x1="44.00" y1="41.00" x2="44.00" y2="117.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M44.00,41.00 L44.34,41.94 L43.66,41.94 Z" style="fill:#000;stroke:none"/>
+<path d="M44.00,117.00 L43.66,116.06 L44.34,116.06 Z" style="fill:#000;stroke:none"/>
+<line x1="51.00" y1="41.00" x2="43.00" y2="41.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<line x1="51.00" y1="117.00" x2="43.00" y2="117.00" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="43.20" y="79.00" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 43.20 79.00)">3800</text>
+<line x1="51.00" y1="41.00" x2="366.00" y2="41.00" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:6 1 0.8 1 0.8 1"/>
+<text x="38.00" y="40.00" font-size="1.8" text-anchor="end" font-weight="normal" fill="#000">6200 A/B</text>
+<text x="38.00" y="116.00" font-size="1.8" text-anchor="end" font-weight="normal" fill="#000">I.B 2400 A/B</text>
+<line x1="332.00" y1="125.00" x2="360.28" y2="153.28" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M360.28,153.28 L359.38,152.86 L359.86,152.38 Z" style="fill:#000;stroke:none"/>
+<text x="335.00" y="127.50" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000">R2000</text>
+<text x="53.20" y="115.80" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000">-CLG</text>
+<text x="127.20" y="115.80" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000">-SG1</text>
+<text x="201.20" y="115.80" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000">-SG2</text>
+<text x="273.20" y="115.80" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000">-HG</text>
+<text x="162.00" y="186.50" font-size="3.4" text-anchor="middle" font-weight="normal" fill="#000" text-decoration="underline" transform="rotate(bold 162.00 186.50)">INNER BOTTOM PLAN (FR39 ~ FR43)</text>
+<text x="162.00" y="190.30" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">LOOKING DOWN   SCALE 1/50   FR.SP. 850</text>
+<line x1="52.00" y1="188.50" x2="52.00" y2="276.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:7 1.2 1 1.2"/>
+<line x1="272.00" y1="190.50" x2="272.00" y2="274.50" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="271.00" y="194.90" font-size="1.7" text-anchor="end" font-weight="normal" fill="#000">KNUCKLE (I.B / HOPPER)</text>
+<text x="51.00" y="199.20" font-size="2.0" text-anchor="end" font-weight="normal" fill="#000">FR39</text>
+<line x1="52.00" y1="198.50" x2="272.00" y2="198.50" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:5 1.2 1 1.2"/>
+<path d="M272.00,198.50 L270.78,198.94 L270.78,198.06 Z" style="fill:#000;stroke:none"/>
+<path d="M52.00,198.50 L53.22,198.06 L53.22,198.94 Z" style="fill:#000;stroke:none"/>
+<text x="51.00" y="216.20" font-size="2.0" text-anchor="end" font-weight="normal" fill="#000">FR40</text>
+<rect x="52.00" y="215.05" width="220.00" height="0.9" style="fill:#fff;stroke:#000;stroke-width:0.2"/>
+<rect x="52.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="60.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="68.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="76.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="84.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="92.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="100.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="108.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="116.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="124.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="132.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="140.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="148.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="156.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="164.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="172.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="180.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="188.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="196.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="204.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="212.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="220.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="228.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="236.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="244.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="252.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="260.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<rect x="268.00" y="215.05" width="4" height="0.9" fill="#000"/>
+<text x="271.00" y="214.30" font-size="1.7" text-anchor="end" font-weight="normal" fill="#000">W.T. FLOOR</text>
+<text x="51.00" y="233.20" font-size="2.0" text-anchor="end" font-weight="normal" fill="#000">FR41</text>
+<line x1="52.00" y1="232.50" x2="272.00" y2="232.50" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:5 1.2 1 1.2"/>
+<path d="M272.00,232.50 L270.78,232.94 L270.78,232.06 Z" style="fill:#000;stroke:none"/>
+<path d="M52.00,232.50 L53.22,232.06 L53.22,232.94 Z" style="fill:#000;stroke:none"/>
+<text x="51.00" y="250.20" font-size="2.0" text-anchor="end" font-weight="normal" fill="#000">FR42</text>
+<line x1="52.00" y1="249.50" x2="272.00" y2="249.50" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:5 1.2 1 1.2"/>
+<path d="M272.00,249.50 L270.78,249.94 L270.78,249.06 Z" style="fill:#000;stroke:none"/>
+<path d="M52.00,249.50 L53.22,249.06 L53.22,249.94 Z" style="fill:#000;stroke:none"/>
+<text x="51.00" y="267.20" font-size="2.0" text-anchor="end" font-weight="normal" fill="#000">FR43</text>
+<line x1="52.00" y1="266.50" x2="272.00" y2="266.50" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:5 1.2 1 1.2"/>
+<path d="M272.00,266.50 L270.78,266.94 L270.78,266.06 Z" style="fill:#000;stroke:none"/>
+<path d="M52.00,266.50 L53.22,266.06 L53.22,266.94 Z" style="fill:#000;stroke:none"/>
+<line x1="126.00" y1="192.50" x2="126.00" y2="272.50" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:3 1.6"/>
+<line x1="200.00" y1="192.50" x2="200.00" y2="272.50" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:3 1.6"/>
+<line x1="272.00" y1="192.50" x2="272.00" y2="272.50" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:3 1.6"/>
+<text x="125.20" y="271.50" font-size="1.7" text-anchor="end" font-weight="normal" fill="#000">SG1</text>
+<text x="199.20" y="271.50" font-size="1.7" text-anchor="end" font-weight="normal" fill="#000">SG2</text>
+<text x="271.20" y="271.50" font-size="1.7" text-anchor="end" font-weight="normal" fill="#000">HG</text>
+<line x1="70.50" y1="193.50" x2="70.50" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M70.50,271.50 L70.06,270.28 L70.94,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M70.50,193.50 L70.94,194.72 L70.06,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="89.00" y1="193.50" x2="89.00" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M89.00,271.50 L88.56,270.28 L89.44,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M89.00,193.50 L89.44,194.72 L88.56,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="107.50" y1="193.50" x2="107.50" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M107.50,271.50 L107.06,270.28 L107.94,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M107.50,193.50 L107.94,194.72 L107.06,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="144.50" y1="193.50" x2="144.50" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M144.50,271.50 L144.06,270.28 L144.94,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M144.50,193.50 L144.94,194.72 L144.06,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="163.00" y1="193.50" x2="163.00" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M163.00,271.50 L162.56,270.28 L163.44,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M163.00,193.50 L163.44,194.72 L162.56,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="181.50" y1="193.50" x2="181.50" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M181.50,271.50 L181.06,270.28 L181.94,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M181.50,193.50 L181.94,194.72 L181.06,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="218.00" y1="193.50" x2="218.00" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M218.00,271.50 L217.56,270.28 L218.44,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M218.00,193.50 L218.44,194.72 L217.56,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="236.00" y1="193.50" x2="236.00" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M236.00,271.50 L235.56,270.28 L236.44,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M236.00,193.50 L236.44,194.72 L235.56,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="254.00" y1="193.50" x2="254.00" y2="271.50" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<path d="M254.00,271.50 L253.56,270.28 L254.44,270.28 Z" style="fill:#000;stroke:none"/>
+<path d="M254.00,193.50 L254.44,194.72 L253.56,194.72 Z" style="fill:#000;stroke:none"/>
+<line x1="69.60" y1="214.60" x2="71.40" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="69.60" y1="216.40" x2="71.40" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="70.50" y1="214.24" x2="70.50" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="88.10" y1="214.60" x2="89.90" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="88.10" y1="216.40" x2="89.90" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="89.00" y1="214.24" x2="89.00" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="106.60" y1="214.60" x2="108.40" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="106.60" y1="216.40" x2="108.40" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="107.50" y1="214.24" x2="107.50" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="143.60" y1="214.60" x2="145.40" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="143.60" y1="216.40" x2="145.40" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="144.50" y1="214.24" x2="144.50" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="162.10" y1="214.60" x2="163.90" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="162.10" y1="216.40" x2="163.90" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="163.00" y1="214.24" x2="163.00" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="180.60" y1="214.60" x2="182.40" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="180.60" y1="216.40" x2="182.40" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="181.50" y1="214.24" x2="181.50" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="217.10" y1="214.60" x2="218.90" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="217.10" y1="216.40" x2="218.90" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="218.00" y1="214.24" x2="218.00" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="235.10" y1="214.60" x2="236.90" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="235.10" y1="216.40" x2="236.90" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="236.00" y1="214.24" x2="236.00" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="253.10" y1="214.60" x2="254.90" y2="216.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="253.10" y1="216.40" x2="254.90" y2="214.60" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="254.00" y1="214.24" x2="254.00" y2="216.76" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="70.97" y1="235.03" x2="73.23" y2="232.77" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M73.23,232.77 L72.85,233.58 L72.42,233.15 Z" style="fill:#000;stroke:none"/>
+<path d="M70.97,235.03 L71.35,234.22 L71.78,234.65 Z" style="fill:#000;stroke:none"/>
+<line x1="144.97" y1="235.03" x2="147.23" y2="232.77" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M147.23,232.77 L146.85,233.58 L146.42,233.15 Z" style="fill:#000;stroke:none"/>
+<path d="M144.97,235.03 L145.35,234.22 L145.78,234.65 Z" style="fill:#000;stroke:none"/>
+<line x1="218.47" y1="235.03" x2="220.73" y2="232.77" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M220.73,232.77 L220.35,233.58 L219.92,233.15 Z" style="fill:#000;stroke:none"/>
+<path d="M218.47,235.03 L218.85,234.22 L219.28,234.65 Z" style="fill:#000;stroke:none"/>
+<line x1="172.24" y1="188.50" x2="172.24" y2="276.50" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M172.24,257.10 L172.24,259.10 L174.84,258.10 Z" style="fill:#fff;stroke:#000;stroke-width:0.25"/>
+<line x1="48.00" y1="238.50" x2="276.00" y2="238.50" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M40.50,237.50 L40.50,239.50 L43.10,238.50 Z" style="fill:#000;stroke:#000;stroke-width:0.2"/>
+<text x="158.00" y="241.10" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000">BLOCK BUTT  FR41+300</text>
+<path d="M256.90,235.30 L259.10,235.30 L258.00,237.50 Z" style="fill:#fff;stroke:#000;stroke-width:0.25"/>
+<text x="260.00" y="236.50" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">4E</text>
+<line x1="136.00" y1="238.50" x2="140.00" y2="243.50" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M136.00,238.50 L136.94,239.07 L136.35,239.54 Z" style="fill:#000;stroke:none"/>
+<line x1="140.00" y1="243.50" x2="148.20" y2="243.50" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<text x="144.10" y="242.70" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000">AYS</text>
+<rect x="83.00" y="237.00" width="12.00" height="8.00" rx="4.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="89.00" y="240.80" font-size="1.3" text-anchor="middle" font-weight="normal" fill="#000">600</text>
+<text x="89.00" y="242.30" font-size="1.3" text-anchor="middle" font-weight="normal" fill="#000">400</text>
+<rect x="230.00" y="237.00" width="12.00" height="8.00" rx="4.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="236.00" y="240.80" font-size="1.3" text-anchor="middle" font-weight="normal" fill="#000">600</text>
+<text x="236.00" y="242.30" font-size="1.3" text-anchor="middle" font-weight="normal" fill="#000">400</text>
+<text x="132.00" y="207.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">18.0</text>
+<text x="132.00" y="209.60" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#000">AH32</text>
+<text x="244.00" y="258.00" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000">18.0</text>
+<line x1="38.00" y1="232.50" x2="41.00" y2="232.50" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M37.80,230.30 L38.21,231.43 L37.39,231.43 Z" style="fill:#000;stroke:none"/>
+<line x1="37.80" y1="232.50" x2="37.80" y2="230.50" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="36.50" y="229.90" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(bold 36.50 229.90)">A</text>
+<line x1="22.00" y1="198.50" x2="22.00" y2="215.50" style="stroke:#000;stroke-width:0.18;fill:none"/>
+<path d="M22.00,198.50 L22.34,199.44 L21.66,199.44 Z" style="fill:#000;stroke:none"/>
+<path d="M22.00,215.50 L21.66,214.56 L22.34,214.56 Z" style="fill:#000;stroke:none"/>
+<text x="21.20" y="207.00" font-size="2.0" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 21.20 207.00)">850</text>
+<rect x="275" y="184" width="133" height="50" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="277.00" y="188.00" font-size="2.1" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 277.00 188.00)">SYMBOL LEGEND (DRAWING SYMBOL STANDARD)</text>
+<line x1="275.00" y1="189.50" x2="408.00" y2="189.50" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="278.00" y1="192.80" x2="294.00" y2="192.80" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<text x="297.00" y="193.50" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 193.50)">THICK SOLID</text>
+<text x="331.00" y="193.50" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">HULL OUTSIDE / SECTIONAL AREA OF PL, PROFILE</text>
+<line x1="278.00" y1="196.40" x2="294.00" y2="196.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="297.00" y="197.10" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 197.10)">THIN SOLID</text>
+<text x="331.00" y="197.10" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">SEAM, FLANGE / BKT OUTLINE, DIM. LEADER</text>
+<line x1="278.00" y1="200.00" x2="294.00" y2="200.00" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:3 1.6"/>
+<text x="297.00" y="200.70" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 200.70)">THICK DASH</text>
+<text x="331.00" y="200.70" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">BHD, BKT, FLOOR, GIRDER ON BACK SIDE</text>
+<line x1="278.00" y1="203.60" x2="294.00" y2="203.60" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:1.8 1.2"/>
+<text x="297.00" y="204.30" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 204.30)">THIN DASH</text>
+<text x="331.00" y="204.30" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">LONGI., FRAME, BEAM ON BACK SIDE</text>
+<line x1="278.00" y1="207.20" x2="294.00" y2="207.20" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:7 1.2 1 1.2"/>
+<text x="297.00" y="207.90" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 207.90)">THIN DOTTED DASH</text>
+<text x="331.00" y="207.90" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">CENTER LINE / SYMMETRY LINE</text>
+<line x1="278.00" y1="210.80" x2="294.00" y2="210.80" style="stroke:#000;stroke-width:0.60;fill:none;stroke-dasharray:5 1.2 1 1.2"/>
+<text x="297.00" y="211.50" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 211.50)">THICK DOTTED DASH</text>
+<text x="331.00" y="211.50" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">WEB FR., TRANS., GIRDER ON BACK SIDE</text>
+<line x1="278.00" y1="214.40" x2="294.00" y2="214.40" style="stroke:#000;stroke-width:0.25;fill:none;stroke-dasharray:6 1 0.8 1 0.8 1"/>
+<text x="297.00" y="215.10" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 215.10)">THIN DBL DOTTED DASH</text>
+<text x="331.00" y="215.10" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">VIRTUAL OUTLINE / COMPT. ON FRONT SIDE</text>
+<rect x="278" y="217.55" width="16" height="0.9" style="fill:#fff;stroke:#000;stroke-width:0.2"/>
+<rect x="278" y="217.55" width="4" height="0.9" fill="#000"/>
+<rect x="286" y="217.55" width="4" height="0.9" fill="#000"/>
+<text x="297.00" y="218.70" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 297.00 218.70)">RAIL LINE</text>
+<text x="331.00" y="218.70" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">W.T. / O.T. BHD ON BACK SIDE</text>
+<line x1="275.00" y1="220.40" x2="408.00" y2="220.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M280.00,222.00 L280.00,224.00 L282.60,223.00 Z" style="fill:#fff;stroke:#000;stroke-width:0.25"/>
+<text x="284.00" y="223.70" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">ASSY SEAM</text>
+<path d="M303.00,222.00 L303.00,224.00 L305.60,223.00 Z" style="fill:#000;stroke:#000;stroke-width:0.2"/>
+<text x="307.00" y="223.70" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">BLOCK SEAM</text>
+<line x1="326.10" y1="224.60" x2="327.90" y2="221.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="327.10" y1="224.60" x2="328.90" y2="221.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="328.10" y1="224.60" x2="329.90" y2="221.40" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="331.00" y="223.70" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">GEN. SEAM (SHELL)</text>
+<line x1="359.94" y1="224.06" x2="362.06" y2="221.94" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<path d="M362.06,221.94 L361.68,222.76 L361.24,222.32 Z" style="fill:#000;stroke:none"/>
+<path d="M359.94,224.06 L360.32,223.24 L360.76,223.68 Z" style="fill:#000;stroke:none"/>
+<text x="364.00" y="223.70" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">PENETRATED</text>
+<line x1="386.10" y1="222.10" x2="387.90" y2="223.90" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="386.10" y1="223.90" x2="387.90" y2="222.10" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="387.00" y1="221.74" x2="387.00" y2="224.26" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="390.00" y="223.70" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">CUTTED</text>
+<rect x="278.00" y="226.50" width="6.00" height="4.00" rx="2.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="286.00" y="229.10" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">MANHOLE  H * V</text>
+<path d="M315.90,227.30 L318.10,227.30 L317.00,229.50 Z" style="fill:#fff;stroke:#000;stroke-width:0.25"/>
+<text x="319.00" y="228.50" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">4E</text>
+<text x="325.00" y="229.10" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">END COMPENSATION</text>
+<text x="357.00" y="229.10" font-size="1.6" text-anchor="start" font-weight="normal" fill="#000">-L A X B X t1/t2 A : ANGLE</text>
+<text x="278.00" y="232.90" font-size="1.5" text-anchor="start" font-weight="normal" fill="#000">WELD: T/T THROAT (ARROW / OTHER SIDE), S/N WELD SIDE, AYS = AUTO BOTH SIDE Y, VIEW S</text>
+<text x="275.00" y="238.00" font-size="2.2" text-anchor="start" font-weight="normal" fill="#000" text-decoration="underline" transform="rotate(bold 275.00 238.00)">NOTES</text>
+<text x="275.00" y="241.60" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000">1. ALL DIMENSIONS IN MM. PLATE THICKNESS IN MM.</text>
+<text x="275.00" y="244.60" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000">2. MATERIAL AH32 UNLESS OTHERWISE NOTED.</text>
+<text x="275.00" y="247.60" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000">3. SYMBOLS & LINE TYPES PER DRAWING SYMBOL STANDARD.</text>
+<text x="275.00" y="250.60" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000">4. PIECE SIZE: -L WEB X FL X tW/tF A, BKT A X B X t X FL.</text>
+<text x="275.00" y="253.60" font-size="1.7" text-anchor="start" font-weight="normal" fill="#000">5. STUDY SAMPLE - NOT FOR PRODUCTION.</text>
+<rect x="275" y="256" width="133" height="29" style="stroke:#000;stroke-width:0.70;fill:none;stroke-linecap:round;stroke-linejoin:round"/>
+<line x1="275.00" y1="263.00" x2="408.00" y2="263.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="275.00" y1="273.00" x2="408.00" y2="273.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="275.00" y1="279.00" x2="408.00" y2="279.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="305.00" y1="256.00" x2="305.00" y2="263.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="305.00" y1="273.00" x2="305.00" y2="285.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="341.00" y1="273.00" x2="341.00" y2="285.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="375.00" y1="273.00" x2="375.00" y2="285.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<line x1="370.00" y1="256.00" x2="370.00" y2="263.00" style="stroke:#000;stroke-width:0.25;fill:none"/>
+<text x="277.00" y="260.60" font-size="2.4" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 277.00 260.60)">HWO PILOT</text>
+<text x="307.00" y="259.00" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">PROJECT</text>
+<text x="307.00" y="262.00" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 307.00 262.00)">NEXT-GEN CAD SAMPLE</text>
+<text x="372.00" y="259.00" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">SHIP NO.</text>
+<text x="372.00" y="262.00" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 372.00 262.00)">S-PILOT</text>
+<text x="341.50" y="267.50" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(bold 341.50 267.50)">ASSEMBLY DRAWING</text>
+<text x="341.50" y="271.50" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000">FR.41 SECTION & INNER BOTTOM PLAN  (BLOCK B21P)</text>
+<text x="277.00" y="275.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">DWG NO.</text>
+<text x="277.00" y="278.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 277.00 278.40)">HWO-B21P-ASM-041</text>
+<text x="307.00" y="275.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">SCALE</text>
+<text x="307.00" y="278.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 307.00 278.40)">1/50</text>
+<text x="343.00" y="275.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">SHEET</text>
+<text x="343.00" y="278.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 343.00 278.40)">1 / 1</text>
+<text x="377.00" y="275.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">REV.</text>
+<text x="377.00" y="278.40" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 377.00 278.40)">A</text>
+<text x="277.00" y="281.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">DRAWN</text>
+<text x="277.00" y="284.20" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 277.00 284.20)">CLAUDE (DEMO)</text>
+<text x="307.00" y="281.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">DATE</text>
+<text x="307.00" y="284.20" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 307.00 284.20)">2026-11-12</text>
+<text x="343.00" y="281.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">SIZE</text>
+<text x="343.00" y="284.20" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 343.00 284.20)">A3</text>
+<text x="377.00" y="281.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">UNIT</text>
+<text x="377.00" y="284.20" font-size="1.9" text-anchor="start" font-weight="normal" fill="#000" transform="rotate(bold 377.00 284.20)">MM</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowM2RjMzYyYS1mNWQyLTQ4YTktOTA5Ny0wYjRjZjkxY2Y5MzcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPfOhql1Lwk4SaiLFb7RbAYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZDAwZTczOS1mY2Q1LTRmMjUtYjQ2YS03Y2FlMTc5MGQ2OTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCzuLqTAmzUaFNNRGTA4yawAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg/sj3yrHTR651yLyANckUty93WqvJQma2f8CSH6ua/vmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEBpcgDI4xI6fesEOgQP9A4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB6/y+dZ/FABCOb3VLlq89ioRqvA8D8GPxe494ORc/4mZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0Gev8Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjAzZGMzNjJhLWY1ZDItNDhhOS05MDk3LTBiNGNmOTFjZjkzNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRiZmNjNjAyLWUwNWYtNGQ3OS1hYzI0LTk1ZGE0OThlMjg5NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD+yPfKsdNHrnXIvIA1yRS3L3daq8lCZrZ/wJIfq5r++aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggnEoQd22eZ8nvcq4Cen1R4wR6N8ooWKHMMoIcUJ8vFbCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggIHRYnFgrLmnmhTFNX7ZeU3MxO4u4UBguFV/QfYK5KjN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPsmveXskkzwR1NqwQNwiw7rlgQKI5Jg4mTzBn52V5xkzlPSPkEyrwv2Wgskoznz4u0Vfy+z9vLKz3yh2Ufewuc=</c2pa:manifest></metadata></svg>

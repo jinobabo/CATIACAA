@@ -1,0 +1,17 @@
+# HWO Midship SFD - options (copy to %HWO_MID_CONFIG% or %HWO_MID_WORKDIR%). Dialog check boxes override tag / switches.
+tag=MS
+stiffeners=1
+transverse=1
+openings=1
+sideFrames=1
+# v02.3 : lightening holes in the lower hopper / topside tank part of the webs (1 = on, 0 = demo behaviour)
+tankHoles=1
+# plate thickness relative to the stiffener side : away (moulded line on the stiffener side) | toward | unknown
+plateThrow=away
+# stiffener anchor point (CAA legal value)
+anchor=catStrWebCenter
+# HP bulb side : cl (horizontal plates toward CL, others down) | down | none
+hpFlange=cl
+# SFD categories (empty = SFD default SldPanel / stiffener default). Keys : bot bilge side deck ib hop is top lb gir str co web stiff sf
+#category.bot=Shell
+#category.stiff=Longitudinal Stiffener

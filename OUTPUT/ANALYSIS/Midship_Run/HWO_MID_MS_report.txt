@@ -1,0 +1,80 @@
+Midship MS (tanker) -> UI-active SFD part
+Plan MS: ref planes 127, cylinders 2, contours 105 | panels 45 (long. 25, webs/floors 15, face plates 5) | longitudinals 227, side frames 0 | openings 90
+
+Deleted (previous, same tag): 0
+Reference planes: 127 OK / 0 failed
+Cylinder + contours: 107 OK / 0 failed
+Panels: 45 OK / 0 failed
+Stiffeners (longitudinals + side frames): 0 OK / 227 failed
+Openings: 90 OK / 0 failed
+Skipped (dependency): 0
+
+Section : A 5.571 m2, NA 9.578 m, I 378.23 m4, Z_deck 33.11 m3 (Wmin 28.44), Z_bottom 39.49 m3 (Wmin 28.44)
+Config : options OK, section map 14, material map 5 (C:\Claude\OUTPUT\TECHNICAL\HWOMidshipGen_params)
+Switches : bilge arc, limit sign 1, throw sign 1, contours sketch (sketch 105 / polyline 0), web concave 0, opening mode OutputProfile, keep failed 0, rollback 0
+Failure steps :
+  stiffener at SetSectionName(HP430x17) - section not in the Structure catalog? x145
+  stiffener at SetSectionName(T450x12+150x20) - section not in the Structure catalog? x82
+Warnings (object created) :
+  panel: thickness direction not applied (SFD default) x16
+FAIL stiffener MS_L-BOT-01 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-02 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-03 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-04 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-05 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-06 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-07 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-08 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-09 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-10 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-11 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-12 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-13 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-14 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-15 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+... (60 lines in the report file)
+FAIL stiffener MS_L-BOT-16 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-17 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-18 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-19 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-20 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-21 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-22 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-23 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-24 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-25 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-26 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-27 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-28 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-29 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-30 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-31 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-32 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-33 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-34 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-35 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-BOT-36 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-01 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-02 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-03 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-04 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-05 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-06 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-07 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-08 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-09 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-10 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-11 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-12 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-13 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-14 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-15 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-16 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-17 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-18 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-19 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-20 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-21 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-22 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-23 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)
+FAIL stiffener MS_L-IB-24 at SetSectionName(T450x12+150x20) - section not in the Structure catalog? (hr 0x80004005)

@@ -1,0 +1,10 @@
+/* HWO ZB — Z-bar */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_ZB\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_ZB\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_ZB\Configuration = Relations\DT_HWO_ZB\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

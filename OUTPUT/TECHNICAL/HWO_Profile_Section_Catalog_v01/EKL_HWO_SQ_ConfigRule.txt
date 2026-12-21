@@ -1,0 +1,10 @@
+/* HWO SQ — Square Bar */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_SQ\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_SQ\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_SQ\Configuration = Relations\DT_HWO_SQ\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

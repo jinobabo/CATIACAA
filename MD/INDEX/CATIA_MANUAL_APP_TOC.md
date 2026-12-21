@@ -1,0 +1,13403 @@
+---
+Source File: D:\Program\Korean\<App>Map\structure.xml (CATIA apps)
+Scan Status: KEY_INDEXED (TOC level 1–2, 본문 미스캔)
+Scan Date: 2026-09-24
+---
+
+# CATIA Manual — App별 목차 (Level 1–2)
+
+각 항목: `제목` — `파일(htm)`. 본문 필요 시 `D:\Program\Korean\<폴더>\<파일>`을 Deep Index.
+
+
+## 3D Modeling (top)
+
+
+### 3DSketch (`CATX3dsketUserMap`)
+
+- What's New: R2025x FD01, R2024x FD02, R2024x FD01
+
+## 3DPlay
+
+
+### 3DPlay for Windows Store (`X3dplayWin10Map`)
+
+- What's New: 
+- **3DPlay Basics** — `X3dplayWin10-m-ba-sb.htm`
+  - Related Guides and Resources — `X3DPlay-r-rg.htm`
+  - 3DPlay for Desktop Access to Content — `X3DPlay-c-AccessToContent.htm`
+  - User Interface: Action Bar — `X3dplayWin10-m-ui-ActBar-sb.htm`
+- **Supported PLM Objects and 2D and 3D File Formats** — `X3dplaw-r-2Dand3DFormats.htm`
+- **Starting 3DPlay for Desktop and Opening Content** — `X3dplayWin10-t-Start.htm`
+- **Viewing Content** — `X3dplaw-t-View.htm`
+- **Displaying Simulation Content** — `X3DPlay-t-WidgetSimulation.htm`
+- **Displaying 3D Tolerancing & Annotation Content** — `X3dplay-t-displayingViewsAndCaptures.htm`
+- **Displaying Interferences** — `x3dplaw-t-analyzeInterferences.htm`
+- **Sharing Content** — `X3dplayWin10-t-Share.htm`
+
+## 3D Modeling Core
+
+
+### Collaborative Design (`Cd1UserMap`)
+
+- What's New: 
+- **Collaborative Design Basics** — `cd1-m-ba-sb.htm`
+  - Related Guides and Resources — `cd1-r-rg.htm`
+  - Collaborative Design Access to Content — `cd1-c-AccessToContent.htm`
+  - Predefined Queries — `cd1-c-PredefinedQueries.htm`
+- **Accessing Collaborative Design** — `cd1-m-AccessCollabDesign-sb.htm`
+  - About Apps Accessing Collaborative Design — `cd1-c-AccessCollabDesign-AboutWorkbenches.htm`
+  - Accessing Collaborative Design — `cd1-t-AccessCollabDesign-AccessCollabDesign.htm`
+- **Sharing Data** — `cd1-m-DataShare-sb.htm`
+  - About Working in a Product Context — `cd1-c-AccessCollab-WorkInProductContext.htm`
+  - About the Merge Assistant — `cd1-c-ShareData-MergeAssistant.htm`
+  - Receiving and Merging Data — `cd1-t-ShareData-ReceiveMerge.htm`
+  - Sending Data — `cd1-t-ShareData-SendData.htm`
+  - Modifying a Shared Feature — `cd1-t-ShareData-Synchronize.htm`
+  - Using the Merge Assistant — `cd1-t-ShareData-UseMergeAssistant.htm`
+- **Working with Asynchronous Mode** — `cd1-m-WorkwithAsyncMode-sb.htm`
+  - About Projects in the Asynchronous Mode — `cd1-c-AsynchronousMode-AboutProjectsInAsyncMode.htm`
+  - About the Actions on a Task — `cd1-c-AsynchronousMode-ActionsOnTask.htm`
+  - About the Asynchronous Mode — `cd1-c-WorkwithAsyncMode-AboutShare.htm`
+  - Creating a Project in the Asynchronous Mode — `cd1-t-AsynchronousMode-ProjectManagement.htm`
+  - Making Actions on a Project — `cd1-t-AsynchronousMode-ActionsOnProject.htm`
+  - Creating a Task in the Asynchronous Mode — `cd1-t-AsynchronousMode-TaskManagement.htm`
+  - Making Actions on a Task — `cd1-t-AsynchronousMode-ActionsOnTask.htm`
+  - Sharing Data in Asynchronous Mode — `cd1-t-WorkwithAsyncMode-Share.htm`
+  - Attaching Representations and Parts — `cd1-t-AsynchronousMode-RepPartManagement.htm`
+  - Creating a Task Workflow in Asynchronous Mode — `cd1-t-AsynchronousMode-TaskWorkflow.htm`
+- **Synchronizing Mode** — `cd1-t-ModeSynchronize.htm`
+- **3DSwym with Co-Review** — `com-m-Collaborate-CoReview-sb.htm`
+  - About Co-Review — `com-c-Collaborate-CoReview.htm`
+  - Starting a Co-Review in a 3DSwym Conversation — `com-t-Collaborate-Connect.htm`
+  - Working in a Co-Review — `com-t-Collaborate-CoReview.htm`
+  - Copying Features — `com-t-Collaborate-CopyFeatures.htm`
+  - Sharing a Design — `com-t-Collaborate-SnapshotSharing.htm`
+  - Capturing a 3D Snapshot — `com-t-Collaborate-Screenshot.htm`
+  - Collaboration Invitations — `com-c-CollaborationInvitations.htm`
+- **Use Case: Creating an Engine Head and its Mold** — `cd1-t-UseCases-CreateEngineHeadAndMold.htm`
+
+### Functional Plastic Parts (`Fm1UserMap`)
+
+- What's New: R2026x GA, R2024x GA
+- **Functional Plastic Parts Basics** — `fm1-m-ba-sb.htm`
+  - Related Guides and Resources — `fm1-r-rg.htm`
+  - Functional Plastic Parts Access to Content — `fm1-c-AccessToContent.htm`
+  - User Interface — `fm1-m-ui-sb.htm`
+  - Predefined Queries — `fm1-c-PredefinedQueries.htm`
+  - Offline Mode — `fm1-r-ui-OfflineMode.htm`
+- **Workflow** — `fm1-t-Workflow.htm`
+- **Organizing Functional Specifications** — `fm1-m-FunctionalSpecificationOrganize-sb.htm`
+  - Organizing Functional Specifications: Basic Concepts — `fm1-m-FunctionalSpecificationOrganizeConcepts-sb.htm`
+  - Inserting Functional Specifications — `fm1-m-FunctionalSpecificationInsert-sb.htm`
+  - Setting Shell Properties — `fm1-t-FunctionalSpecificationOrganize-ShellProperties.htm`
+  - Setting Draft Properties — `fm1-t-FunctionalSpecificationOrganize-DraftProperties.htm`
+  - Moving Features from a Solid Functional Set to Another One — `fm1-t-FunctionalSpecificationOrganize-FeatureSolidFunctionalSetMove.htm`
+  - Removing a Functional Set — `fm1-t-FunctionalSpecificationOrganize-FuctionalSetRemove.htm`
+  - Reordering Features within a Solid Functional Set or a Functional Set — `fm1-t-FunctionalSpecificationOrganize-FeatureReorder.htm`
+  - Displaying Bodies under Functional Features — `fm1-t-FunctionalSpecificationOrganize-BodyDisplay.htm`
+  - Scanning a 3D Shape and Defining Current Objects — `fm1-t-FunctionalSpecificationOrganize-3DShapeScanDefine.htm`
+  - Scanning a 3D Shape in Functional Plastic Parts — `fm1-t-FunctionalSpecificationOrganize-3DShapeScan.htm`
+- **Creating Basic Features** — `fm1-m-BasicFeatures-sb.htm`
+  - Creating Basic Features: Basic Concepts — `fm1-m-BasicFeaturesConcepts-sb.htm`
+  - Creating an Added Feature — `pdg-t-BasicFeatures-AddedFeature.htm`
+  - Creating a Protected Feature — `pdg-t-BasicFeatures-ProtectedFeature.htm`
+  - Creating a Shellable Feature — `fm1-t-ShellableFeature-ShellableFeature.htm`
+  - Creating an Internal Feature — `fm1-t-BasicFeatures-InternalFeature.htm`
+  - Creating an External Feature — `fm1-t-BasicFeatures-ExternalFeature.htm`
+  - Creating a Core Feature — `fm1-t-BasicFeatures-CoreFeature.htm`
+  - Working with Cutout and Push Features — `fm1-m-CutoutPushFeature-sb.htm`
+  - Working with Boss and Pull Features — `fm1-m-BossPullFeature-sb.htm`
+  - Creating an Input Body using Natural Shape — `fm1-t-BasicFeatures-LiveShapeSketcher.htm`
+  - Fitting a 3D Shape into Another 3D Shape — `fm1-t-BasicFeatures-3DShapeFit.htm`
+  - Working with Shape Definitions — `fm1-m-ShellableFeature-sb.htm`
+- **Creating Functional Features** — `fm1-m-FunctionalFeatures-sb.htm`
+  - Creating Functional Features: Basic Concepts — `fm1-m-FunctionalFeaturesConcepts-sb.htm`
+  - Creating a Pocket — `fm1-t-FunctionalFeatures-Pocket.htm`
+  - Working with Ribs and Posts — `fm1-m-RibPost-sb.htm`
+  - Creating a Rest — `fm1-t-FunctionalFeatures-Rest.htm`
+  - Creating a Grill — `fm1-t-FunctionalFeatures-Grill.htm`
+  - Creating a Reinforcement — `fm1-t-FunctionalFeatures-Reinforcement.htm`
+  - Creating a Hole — `fm1-t-FunctionalFeatures-Hole.htm`
+  - Locating Holes — `pdg-t-Hole-HoleLocate.htm`
+  - Creating Threaded Holes — `pdg-t-Hole-ThreadedHole.htm`
+  - Creating Holes on Nonplanar Faces — `pdg-t-Hole-NonPlanarFace.htm`
+- **Creating Dress-up and Modifier Features** — `fm1-m-DressUpModifier-sb.htm`
+  - Creating Dress-Up and Modifier features: Basic Concepts — `fm1-m-DressUpModifierConcepts-sb.htm`
+  - Using Feature Modifiers — `fm1-t-DressupModifier-FeatureModifier.htm`
+  - Inserting a Local Modifier in a Chain of Local Modifiers — `fm1-t-DressUpmodifier-LocalModifier.htm`
+  - Creating a Cut — `pdg-t-DressUpModifierFeatures-Cut.htm`
+  - Removing a Shape — `fm1-t-DressUpModifier-ShapeRemove.htm`
+  - Creating an Intersection — `fm1-t-DressUpModifier-Intersection.htm`
+  - Creating Patterns — `fm1-m-Pattern-sb.htm`
+  - Working with Transform Features — `fm1-m-Transform-sb.htm`
+  - Mirroring — `fm1-t-DressUpModifier-Mirror.htm`
+  - Creating an Offset — `fm1-t-DressUpModifier-Offset.htm`
+  - Working with Fillets — `fm1-m-DressUpModifier-Fillet-sb.htm`
+  - Working with Chamfers — `fm1-m-DressUpModifier-Chamfer-sb.htm`
+  - Creating Drafts — `fm1-m-Draft-sb.htm`
+  - Creating Threads and Taps — `pdg-t-DressUpModifierFeatures-ThreadTap.htm`
+  - Creating Thicknesses — `pdg-t-DressUpModifierFeatures-Thickness.htm`
+- **Creating Part Design Dress-Up Features** — `fm1-m-PartDesignFeatures-sb.htm`
+  - Creating Part Design Dress-up Features: Basic Concepts — `fm1-m-PartDesignFeaturesConcepts-sb.htm`
+  - Filleting Intersection Edges — `fm1-t-PartDesignFeatures-IntersectionEdgeFillet.htm`
+  - Creating Edge Fillets — `pdg-t-Fillet-EdgeFillet.htm`
+  - Reshaping Corners — `pdg-t-Fillet-CornerReshape.htm`
+  - Creating Variable Radius Fillets — `pdg-t-Fillet-VariableRadiusFillet.htm`
+  - Creating Face-Face Fillets — `pdg-t-Fillet-FaceFaceFillet.htm`
+  - Creating Tritangent Fillets — `pdg-t-Fillet-TritangentFillet.htm`
+  - Creating Automatic Fillets — `fm1-t-AutoFilleting.htm`
+  - Creating Basic Draft Features — `pdg-t-DraftFeatures-BasicDraft.htm`
+  - Creating Drafts from Reflect Lines — `pdg-t-DraftFeatures-LineReflect.htm`
+  - Creating Variable Angle Drafts — `pdg-t-DraftFeatures-VariableAngleDraft.htm`
+  - Creating Both Side Drafts — `fm1-t-BothSidesDraft.htm`
+  - Creating an Automatic Draft — `fm1-t-CastingAutoDraft.htm`
+  - Creating Chamfers — `pdg-t-DressUpFeatures-Chamfer.htm`
+- **Creating Multi-Body Features** — `fm1-m-MultiBodyFeatures-sb.htm`
+  - Creating Multi-Body Features: Basic Concepts — `fm1-m-MultiBodyFeaturesConcepts-sb.htm`
+  - Dividing Bodies — `fm1-t-MultiBodyFeatures-BodyDivide.htm`
+  - Creating a Lip — `fm1-t-MultiBodyFeatures-Lip.htm`
+  - Creating a Flange — `fm1-t-MultiBodyFeatures-Flange.htm`
+  - Joining Bodies — `fm1-t-MultiBodyFeatures-BodyJoin.htm`
+  - Creating a Snap-fit Attachment — `fm1-t-MultiBodyFeatures-SnapFitAttachment.htm`
+- **Creating Injection Points** — `fm1-t-InjectionPoint.htm`
+- **Modifying Features Using Local Work** — `fm1-t-LocalWorkFeatureModify.htm`
+- **Navigating and Editing Parameters** — `fm1-t-contextToolbars.htm`
+- **Modifying Features in Natural Shape** — `fm1-m-LiveShape-Edit-sb.htm`
+  - About Modifying Functional Plastic Parts Features in Natural Shape — `fm1-c-LiveShape-Edit.htm`
+  - Modifying Functional Plastic Parts Features in Natural Shape — `fm1-t-LiveShape-Edit.htm`
+- **Working with the Functional Import Wizard** — `fm1-t-FunctionalImportWizard.htm`
+- **Creating Functional Extraction Features** — `fm1-m-FunctionalExtraction-sb.htm`
+  - Defining Extraction Properties — `fm1-t-FunctionalExtraction-ExtractionPropertyDefine.htm`
+  - Creating a Core Extraction — `fm1-t-FunctionalExtraction-CoreExtraction.htm`
+  - Creating a Cavity Extraction — `fm1-t-FunctionalExtraction-CavityExtraction.htm`
+  - Extracting Geometry (Protected) — `fm1-t-FunctionalExtraction-GeometryExtract.htm`
+  - Extracting a Volume (Grill) — `fm1-t-FunctionalExtraction-VolumeExtract.htm`
+  - Extracting a Behavior — `fm1-t-FunctionalExtraction-BehaviourExtract.htm`
+- **Creating and Working with User Features** — `d3Temp-m-UserFeatureUse-sb.htm`
+  - About User Features & Functional User Features — `d3Temp-c-UserFeatureUse-OnUserFeature.htm`
+  - About 3D Tag Visualization — `d3Temp-c-UserFeature-3DTags.htm`
+  - Creating a User Feature — `d3Temp-m-UserFeatureUse-UserFeatureCreate-sb.htm`
+  - Saving a User Feature in a Catalog — `d3Temp-t-SaveUserFeatureInCatalog.htm`
+  - Saving a User Feature in a Library — `d3Temp-t-SaveUserFeatureInLibrary.htm`
+  - Instantiating a User Feature — `d3Temp-m-UserFeatureUse-UserFeatureInstantiate-sb.htm`
+  - Synchronizing User Features — `d3Temp-m-SynchronizeUDF-sb.htm`
+  - Linking a User Feature Instance to its Reference — `d3Temp-t-UserFeatureUse-UserFeatureLinkInstance.htm`
+  - User Feature Protection Mode — `d3Temp-m-DebugUDF-sb.htm`
+  - Associating an Image to a Template — `d3Temp-t-template-bitmap.htm`
+  - Associating a Knowledge Dialog Box with a Typed User Feature — `d3Temp-t-UserFeatureUse-UserFeatureWithDialogNew.htm`
+  - Working with Meta Inputs — `d3Temp-m-MetaInputs-sb.htm`
+- **Managing Power Copies** — `fm1-m-PowerCopy-sb.htm`
+  - About Power Copies — `fm1-c-PowerCopy-PowerCopy.htm`
+  - Creating Power Copies — `fm1-t-PowerCopy-PowerCopy.htm`
+  - Instantiating Power Copies — `fm1-t-PowerCopy-PowerCopyInstantiate.htm`
+- **Using the Display Only Parents Option to Retrieve a Creation Context** — `fm1-t-DisplayOnlyParent.htm`
+- **Using Reference Elements** — `fm1-m-ReferenceElementUse-sb.htm`
+  - About Lines — `gsd-c-Wireframe-Line.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+- **Using Surfaces and Curves** — `fm1-m-SurfaceCurveUse-sb.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Extrapolating Surfaces — `gsd-t-Operations-ExtrapolateSurface.htm`
+  - About Surface Extrapolation — `gsd-c-Operations-ExtrapolateSurface.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - About Intersections — `gsd-c-Wireframe-Intersection.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+- **Handling Solid Functional Sets in a Multi-Document Context** — `fm1-m-SolidFunctionalSetHandle-sb.htm`
+  - About Importing Specifications — `fm1-c-SingleSpecImport-SpecImport.htm`
+  - Copying Bodies Including Functional Solids and Detailed Features — `fm1-t-SolidFunctionalSetHandle-BodyCopy.htm`
+  - Copying Solid Functional Sets — `fm1-t-SolidFunctionalSetHandle-SolidFunctionalSetCopy.htm`
+  - Importing a Single Specification — `fm1-t-SolidFunctionalSetHandle-SingleSpecImport.htm`
+- **Changing Functional Behaviors** — `fm1-t-FunctionalBehaviorChange.htm`
+- **Settings Constraints** — `fm1-m-ConstraintSet-sb.htm`
+  - About Constraints — `pdg-c-ConstraintSet-Constraint.htm`
+  - Setting 3D Constraints — `pdg-t-ConstraintSet-3DConstraintSet.htm`
+  - Setting Constraints Defined in Dialog Box — `pdg-t-ConstraintSet-DBConstraintSet.htm`
+  - Modifying Constraints — `pdg-c-ConstraintSet-ConstraintModify.htm`
+- **Creating Technological Results** — `fm1-m-TechnologicalResults-sb.htm`
+  - About Technological Results — `fm1-c-TechnologicalResult-TechnologicalResult.htm`
+  - Creating Technological Results — `fm1-t-TechnologicalResult.htm`
+- **Associating Bodies** — `fm1-m-BodyAssociate-sb.htm`
+  - About Boolean Operations — `pdg-c-CodiesAssociate-BooleanOperation.htm`
+  - About Bodies — `pdg-c-BodiesAssociate-Body.htm`
+  - Assembling Bodies — `pdg-t-BodiesAssociate-BodyAssemble.htm`
+  - Adding Bodies — `pdg-t-BodiesAssociate-Body.htm`
+  - Intersecting Bodies — `pdg-t-BodiesAssociate-BodiesIntersect.htm`
+  - Removing Bodies — `pdg-t-BodiesAssociate-BodyRemove.htm`
+- **Using Analysis Tools** — `fm1-m-AnalysisToolsUse-sb.htm`
+  - Analyzing the Draft Angle — `gsd-t-ShapeAnalysis-DraftAngle.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Analyzing Taps and Threads — `pdg-t-AnalysisToolsUse-TapThreadAnalyze.htm`
+  - Analyzing Wall Thicknesses — `fm1-t-WallThicknessAnalyze.htm`
+  - More about Wall Thicknesses — `fm1-c-WallThicknessAnalyze.htm`
+- **Creating Dynamic Section View** — `pdg-t-DynamicSectionView.htm`
+  - About Dynamic Sectioning Using Section Plane — `pdg-c-DynamicSectionView-DynamicSectioning.htm`
+- **Recommendations** — `fm1-m-Recommendations-sb.htm`
+  - Wireframe Geometry and Functional Features — `fm1-c-Recommendations-WireframeGeometry.htm`
+  - About Updating Your Design — `pdg-c-3DShapeModify-DesignUpdate.htm`
+  - About Upgrading Your Design — `fm1-c-Recommendations-Upgrade.htm`
+  - About Editing Dimension of a Feature — `fm1-c-Recommendations-EditFeature.htm`
+- **Administration** — `pdg-m-ad-sb.htm`
+  - Creating Hole Standards — `pdg-t-Administration-HoleStandard.htm`
+  - About User Defined Hole Standards — `pdg-c-Administration-UserDefinedHoleStandard.htm`
+  - Creating Thread Standards — `pdg-t-Administration-ThreadStandard.htm`
+  - About User Defined Thread Standards — `pdg-c-Administration-UserDefinedThreadStandard.htm`
+  - About Thread Standards Management — `pdg-c-Administration-ThreadStandardManage.htm`
+  - Migrating Thread Standards Files to XML — `pdg-t-Administration-ThreadStandardMigrate.htm`
+- **Reference Information** — `fm1-m-rf-sb.htm`
+  - Tree:Pre-V5R16 Versus V5R16 Levels — `fm1-r-ui-SpecTreeLevel.htm`
+  - Help Pictures — `fm1-r-ui-HelpPicture.htm`
+  - Knowledge Packages — `fm1-m-KnowledgeTemplate-sb.htm`
+  - Functional Plastic Parts File-based Design Import — `fbdi-r-mechanical-fm1.htm`
+  - Using the Design Range Management with Functional Plastic Parts — `fm1-r-rf-DesignRangeManagement.htm`
+
+### Generative Shape Design Essentials (`Gs1UserMap`)
+
+- What's New: R2026x GA
+- **Generative Shape Design Essentials Basics** — `gsd-m-ba-sb.htm`
+  - Related Guides and Resources — `gsd-r-rg.htm`
+  - Generative Shape Design Essentials Access to Content — `gsd-c-AccessToContent.htm`
+  - Predefined Queries — `gsd-c-PredefinedQueries.htm`
+  - User Interface — `gsd-m-ui-sb.htm`
+  - Customizing Preferences — `gsd-t-cu-Preferences.htm`
+  - Offline Mode — `gsd-r-ui-Offline.htm`
+- **Working with Shortcut Toolbars** — `gsd-m-ContextToolbar-sb.htm`
+  - Shortcut Toolbars: Basic Concepts — `gsd-m-ContextToolbarConcepts-sb.htm`
+  - Creating and Manipulating Geometry — `gsd-t-ContextToolbar-Create.htm`
+  - Using Global and Local Modes — `gsd-t-ContextToolbar-GlobalLocal.htm`
+  - Using Interaction Techniques — `gsd-t-ContextToolbar-Interaction.htm`
+  - Creating a Join and an Extruded Surface — `gsd-t-ContextToolbar-JoinExtrude.htm`
+  - Creating Points, Axes, and Planes — `gsd-t-ContextToolbar-PointsAxesPlanes.htm`
+  - Creating Edge and Corner Fillets — `gsd-t-ContextToolbar-Fillet.htm`
+  - Creating Patterns — `gsd-t-ContextToolbar-Pattern.htm`
+  - Creating a Blend Between Curves — `gsd-t-ContextToolbar-Blend.htm`
+  - Extrapolating Geometry — `gsd-t-ContextToolbar-Extrapolate.htm`
+  - Transforming Solid or Volume Faces — `gsd-t-ContextToolbar-TransformSolidFaces.htm`
+- **Creating Wireframe Geometry** — `gsd-m-Wireframe-sb.htm`
+  - Wireframe Geometry: Basic Concepts — `gsd-m-WireframeConcepts-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Multiple Points, Planes, and Axis Systems — `gsd-t-Wireframe-MultiplePointsandPlanes.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Polylines — `gsd-t-Wireframe-Polyline.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Selecting a Reference Plane — `gsd-t-Wireframe-ReferencePlane.htm`
+  - Creating Planes Between Other Planes — `gsd-t-Wireframe-PlaneBetween.htm`
+  - Creating an Axis — `gsd-t-Wireframe-Axis.htm`
+  - Mechanical Interface Assistant — `pdg-m-MIAssistant-sb.htm`
+  - Working with Functional Surfaces — `mit-m-WorkingWithFS-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Corners — `gsd-t-Wireframe-Corner.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Creating Conic Curves — `gsd-t-Wireframe-ConicCurve.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating a Helix — `gsd-t-Wireframe-Helix.htm`
+  - Creating Spirals — `gsd-t-Wireframe-Spiral.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Combined Curves — `gsd-t-Wireframe-Combine.htm`
+  - Creating Reflect Lines — `gsd-t-Wireframe-ReflectLine.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating a 3D Curve Offset — `gsd-t-Wireframe-3DCurveOffset.htm`
+  - Creating Mid Curves — `gsd-t-Wireframe-MiddleCurve.htm`
+  - Creating Neutral Fiber — `gsd-t-CreateNeutralFiber.htm`
+- **Creating Surfaces** — `gsd-m-Surfaces-sb.htm`
+  - Surface Creation: Basic Concepts — `gsd-m-SurfacesConcepts-sb.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Revolved Surfaces — `gsd-t-Surfaces-Revolve.htm`
+  - Creating Spherical Surfaces — `gsd-t-Surfaces-Sphere.htm`
+  - Creating Cylindrical Surfaces — `gsd-t-Surfaces-Cylinder.htm`
+  - Creating Offset Surfaces — `gsd-t-Surface-Offset.htm`
+  - Creating Variable Offset Surfaces — `gsd-t-Surfaces-VariableOffset.htm`
+  - Creating Rough Offset Surfaces — `gsd-t-Surfaces-RoughOffset.htm`
+  - Creating Swept Surfaces — `gsd-m-SweptSurface-sb.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+- **Creating Fillets** — `gsd-m-Fillets-sb.htm`
+  - Creating Fillets: Basic Concepts — `gsd-m-FilletsConcepts-sb.htm`
+  - Creating Shape Fillets — `gsd-m-ShapeFillets-sb.htm`
+  - Creating Edge Fillets — `gsd-m-EdgeFillets-sb.htm`
+  - Creating Chamfers — `gsd-t-Operations-Chamfer.htm`
+  - Creating Chordal Fillets — `pdg-t-DressUpModifierFeatures-ChordalFillet.htm`
+  - Creating a Styling Fillet — `gsd-t-SurfaceCreation-StylingFillet.htm`
+  - Creating Face-Face Fillets — `gsd-t-Operations-FaceFaceFillet.htm`
+  - Reshaping Corners — `gsd-t-Operations-ReshapeCorner.htm`
+- **Performing Operations on Shape Geometry** — `gsd-m-Operations-sb.htm`
+  - Performing Operations: Basic Concepts — `gsd-m-OperationsConcepts-sb.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Healing Geometry — `gsd-t-Operations-Healing.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Splitting and Trimming Geometry (common options) — `gsd-t-Operations-SplitTrim.htm`
+  - Disconnecting Surfaces — `gsd-t-Operations-Disconnect.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Extracting Geometry — `gsd-m-Extract-sb.htm`
+  - Transforming Geometry — `gsd-m-Transformations-sb.htm`
+  - Extrapolating Geometry — `gsd-m-Extrapolate-sb.htm`
+  - Creating Laws — `gsd-t-Operations-Law.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+  - Creating the Nearest or the Farthest Entity of a Multiple Element — `gsd-t-Transformations-Near.htm`
+- **Editing Surfaces and Wireframe Geometry** — `gsd-m-Edit-sb.htm`
+  - Surface and Wireframe Geometry Edition: Basic Concepts — `gsd-m-EditConcepts-sb.htm`
+  - Editing Surface and Wireframe Definitions — `gsd-t-Edit-Definition.htm`
+  - Navigating Through the Feature Structure and Editing Parameters — `gsd-t-Edit-ImmersiveNavigation.htm`
+  - Replacing Elements — `gsd-t-Edit-Replace.htm`
+  - Deactivating Elements — `gsd-t-Edit-Deactivate.htm`
+  - Creating Elements from an External File — `gsd-t-Edit-ExternalFile.htm`
+  - Selecting Implicit Elements — `gsd-t-Edit-Implicit.htm`
+  - Managing the Orientation of Geometry — `gsd-t-Edit-Orientation.htm`
+  - Displaying and Modifying Dimensions of a Feature directly — `gsd-t-Edit-Dimensions.htm`
+  - Isolating Geometric Elements — `gsd-t-Edit-Isolate.htm`
+  - Upgrading Features — `gsd-t-Edit-Upgrade.htm`
+- **Using Tools** — `gsd-m-Tools-sb.htm`
+  - Tools: Basic Concepts — `gsd-m-ToolsConcepts-sb.htm`
+  - Quickly Selecting Geometry — `gsd-t-Tools-QuickSelect.htm`
+  - Displaying Parents and Children — `pdg-t-MiscellaneousToolsUse-ParentChildrenDisplay.htm`
+  - Analyzing Using Parameterization — `gsd-t-Tools-Parameterization.htm`
+  - Deleting Useless or Unreferenced Elements — `pdg-t-GeometryDelete-UselessElementDelete.htm`
+  - Deleting All Features Except Selected Ones — `gsd-t-GeometryDelete-AllExceptDelete.htm`
+  - Scanning a 3D Shape and Defining In Work Objects — `gsd-t-Tools-Scan.htm`
+  - Manually Updating a 3D Shape — `gsd-t-Tools-ManualUpdate.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Using the Historical Graph — `gsd-t-Tools-HistoricalGraph.htm`
+  - Working with a Support — `gsd-t-Tools-WorkOnSupport.htm`
+  - Working with a 3D Support — `gsd-t-Tools-WorkOnSupport3D.htm`
+  - Creating Plane Systems — `gsd-t-Tools-PlaneSystem.htm`
+  - Managing the Background Visualization — `gsd-t-Tools-2DMode.htm`
+  - Creating Masks — `gsd-t-Tools-Mask.htm`
+  - Resizing Infinite Elements — `gsd-t-Tools-ResizeInfElements.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+  - Performing a Temporary Analysis — `gsd-t-Tools-TemporaryAnalysis.htm`
+  - Inserting Elements — `gsd-t-Tools-InsertMode.htm`
+  - Keeping the Initial Element — `gsd-t-Tools-KeepNoKeep.htm`
+  - Creating Constraints — `gsd-t-Tools-Constraint.htm`
+  - Applying a Thickness — `gsd-t-Tools-Thickness.htm`
+  - Managing Groups — `gsd-t-Tools-Groups.htm`
+  - Repeating Objects — `gsd-t-Tools-Repeat.htm`
+  - Selecting Using the Multi-Selection — `gsd-t-Tools-MultiSelection.htm`
+  - Managing Multi-Result Operations — `gsd-t-Tools-MultiResultOperation.htm`
+  - Managing Warnings — `gsd-t-Tools-Warning.htm`
+  - Modifying Object Name — `pdg-t-NamesEdition.htm`
+- **Creating 2D-View Sections** — `gsd-m-2DViewSection-sb.htm`
+  - About 2D-View Sections — `gsd-c-2DViewSections-CreateSections.htm`
+  - Insert 2D-View Section — `gsd-t-2DViewSections-insert.htm`
+  - Compute Corners and Thicknesses — `gsd-t-2DViewSections-corners.htm`
+  - Edit 2D-View Sections — `gsd-t-2DViewSections-edit.htm`
+  - Edit 2D-View Section Parameters — `gsd-t-2DViewSections-EditParam.htm`
+  - Transfer Elements from the View Plane to the Section Plane — `gsd-t-2DViewSections-transfer.htm`
+  - Move 2D-View Section — `gsd-t-2DViewSections-move.htm`
+  - Define the Section as the In Work Object — `gsd-t-2DViewSections-DefineInWork.htm`
+- **Measuring Elements** — `gsd-m-Measure-sb.htm`
+  - Measuring in the Generative Shape Design Essentials App — `measure-t-Measure-MeasurePartDesign.htm`
+  - Measuring Thickness — `review-t-ThicknessMeasure.htm`
+  - Measuring Inertia — `inertia-m-sb.htm`
+- **Managing Geometrical Feature Sets** — `gsd-m-GeometricalFeatureSets-sb.htm`
+  - Geometrical Feature Sets: Basic Concepts — `gsd-m-GeometricalFeatureSetsConcepts-sb.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Managing Ordered geometric Sets — `gsd-t-GeometricalFeatureSets-OrderedGeometricalSet.htm`
+  - Inserting a Body into an Ordered Geometrical Set — `gsd-t-GeometricalFeatureSets-InsertBody.htm`
+  - Duplicating Geometrical Feature Sets — `gsd-t-GeometricalFeatureSets-Duplicate.htm`
+  - Hiding and Showing geometric Feature Sets — `gsd-t-GeometricalFeatureSets-HideShow.htm`
+- **Creating a Curve from a Law** — `gsd-t-CurveFromEquation.htm`
+- **Creating a Parameterized Curve** — `gsd-t-ParameterizedCurve.htm`
+- **Analyzing Curves and Surfaces** — `gsd-m-Analyze-sb.htm`
+  - Analysis: Basic Concepts — `gsd-m-AnalyzeConcepts-sb.htm`
+  - Checking Connections — `gsd-m-ConnectChecker-sb.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+- **Creating Dynamic Section View** — `pdg-t-DynamicSectionView.htm`
+  - About Dynamic Sectioning Using Section Plane — `pdg-c-DynamicSectionView-DynamicSectioning.htm`
+- **Creating Annotations** — `gsd-m-Annotation-sb.htm`
+  - Texts — `fta-m-Texts-sb.htm`
+  - Flag Notes — `fta-m-FlagNotes-sb.htm`
+  - Working with View and Annotation Planes — `fta-m-ViewAnnotationPlanes-sb.htm`
+  - Querying 3D Annotations — `fta-t-Associativity-3DAnnotationsQuery.htm`
+  - Adding Hyperlinks — `fta-t-Annotations-Hyperlinks.htm`
+- **Creating 3D Tags** — `gsd-t-3DTag.htm`
+  - About 3D Tags — `gsd-c-3DTag.htm`
+- **Patterning** — `gsd-m-Patterning-sb.htm`
+  - Creating Rectangular Patterns Using Single Elements — `gsd-t-Patterning-RectangularPattern.htm`
+  - Creating Rectangular Patterns using Multiple Elements — `gsd-t-Patterning-RectangularPatternMultiple.htm`
+  - Creating Circular Patterns Using Single Elements — `gsd-t-Patterning-CircularPattern.htm`
+  - Creating Circular Patterns using Multiple Elements — `gsd-t-Patterning-CircularPatternMultiple.htm`
+  - Creating User Patterns Using Single Elements — `gsd-t-Patterning-UserPattern.htm`
+  - Creating User Patterns using Multiple Elements — `gsd-t-Patterning-UserPatternMultiple.htm`
+  - Patterning Volumes — `gsd-t-Patterning-Volumes.htm`
+- **Managing Power Copies** — `gsd-m-PowerCopies-sb.htm`
+  - Creating Power Copies — `powercopy-t-PowerCopies-Create.htm`
+  - About the Instantiation of Power Copies — `powercopy-c-PowerCopies-Instantiation.htm`
+  - Instantiating Power Copies Using One Step Instantiation — `powercopy-t-PowerCopies-InstantiateUsingOneStep.htm`
+  - Instantiating Power Copies Using Step by Step Instantiation — `powercopy-t-PowerCopies-InstantiateUsingStepByStep.htm`
+  - Instantiating Power Copies Using Part Comparison Instantiation — `powercopy-t-PowerCopies-InstantiateUsingPartComparison.htm`
+  - Instantiating Power Copies Using a Catalog — `powercopy-t-PowerCopies-InstantiateUsingCatalog.htm`
+  - About the Synchronization of Commands and Views — `powercopy-c-PowerCopies-Synchronization.htm`
+- **Creating Imports** — `gsd-t-ImportCreation.htm`
+  - About the Import Creation Command — `gsd-c-ImportCreation.htm`
+- **Creating Hybrid 3D Shapes** — `gsd-t-HybridShape.htm`
+- **Creating Volumes** — `gsd-m-Volume-sb.htm`
+  - About Volumes — `gsd-c-Volume.htm`
+  - Creating Extruded Volumes — `gsd-t-Volume-Extrude.htm`
+  - Creating Revolved Volumes — `gsd-t-Volume-Revolve.htm`
+  - Creating Multi-Sections Volumes — `gsd-t-Volume-MultiSections.htm`
+  - Creating Swept Volumes — `gsd-t-Volume-Sweep.htm`
+  - Creating the Tool Sweep — `pdg-t-SketchBasedFeatures-SolidSweepTool.htm`
+  - Creating a Thick Surface — `gsd-t-Volume-Thick.htm`
+  - Creating a Close Surface — `gsd-t-Volume-Close.htm`
+  - Creating a Draft — `gsd-t-Volume-Draft.htm`
+  - Creating a Variable Draft Angle — `gsd-t-Volume-VariableDraft.htm`
+  - Creating a Draft from Reflect Lines — `gsd-t-Volume-DraftReflectLine.htm`
+  - Creating a Shell — `gsd-t-Volume-Shell.htm`
+  - Creating a Sew Surface — `gsd-t-Volume-Sew.htm`
+  - Creating Thicknesses — `gsd-t-Volume-Thickness.htm`
+  - Adding Volumes — `gsd-t-Volume-Add.htm`
+  - Removing Volumes — `gsd-t-Volume-Remove.htm`
+  - Intersecting Volumes — `gsd-t-Volume-Intersect.htm`
+  - Trimming Volumes — `gsd-t-Volume-Trim.htm`
+  - Inserting a Body in an Added Volume — `gsd-t-Volume-Insert.htm`
+  - Defeaturing with Filters — `fr1-t-Defeaturing.htm`
+- **Generative Shape Design Essentials and Drafting** — `gsd-m-Drafting-sb.htm`
+  - Generative Shape Design Parameters — `generativeviewstyles-r-ad-GenerativeShapeDesignParams.htm`
+  - Extracting a 3D Work on Support in a Drafting View — `gsd-t-Drafting-Extract.htm`
+- **Reference Information** — `gsd-m-rf-sb.htm`
+  - Generative Shape Design File-based Design Import — `fbdi-r-shape-gsd.htm`
+  - Design Range Management — `gsd-r-DesignRange.htm`
+  - Knowledge Packages — `gsd-m-KnowledgeTemplate-sb.htm`
+  - Generative Shape Design Essentials Tree — `gsd-r-ui-SpecificationTree.htm`
+  - Interface Concepts — `gsd-c-InterfaceConcepts.htm`
+  - Quality Rules Management — `gsd-r-QualityRulesCollection.htm`
+  - Polyhedral Geometry in Generative Shape Design Essentials — `gsd-r-Polyhedral.htm`
+- **Administration: Saving Default Values** — `gsd-t-Administration-DefaultValues.htm`
+
+### Generative Shape Design (`GsdUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Generative Shape Design Basics** — `gsd-m-ba-sb.htm`
+  - Related Guides and Resources — `gsd-r-rg.htm`
+  - Generative Shape Design Access to Content — `gsd-c-AccessToContent.htm`
+  - Predefined Queries — `gsd-c-PredefinedQueries.htm`
+  - User Interface — `gsd-m-ui-sb.htm`
+  - Customizing Preferences — `gsd-t-cu-Preferences.htm`
+  - Offline Mode — `gsd-r-ui-Offline.htm`
+- **Working with Shortcut Toolbars** — `gsd-m-ContextToolbar-sb.htm`
+  - Shortcut Toolbars: Basic Concepts — `gsd-m-ContextToolbarConcepts-sb.htm`
+  - Creating and Manipulating Geometry — `gsd-t-ContextToolbar-Create.htm`
+  - Using Global and Local Modes — `gsd-t-ContextToolbar-GlobalLocal.htm`
+  - Using Interaction Techniques — `gsd-t-ContextToolbar-Interaction.htm`
+  - Creating a Join and an Extruded Surface — `gsd-t-ContextToolbar-JoinExtrude.htm`
+  - Creating Points, Axes, and Planes — `gsd-t-ContextToolbar-PointsAxesPlanes.htm`
+  - Creating Edge and Corner Fillets — `gsd-t-ContextToolbar-Fillet.htm`
+  - Creating Patterns — `gsd-t-ContextToolbar-Pattern.htm`
+  - Creating a Blend Between Curves — `gsd-t-ContextToolbar-Blend.htm`
+  - Extrapolating Geometry — `gsd-t-ContextToolbar-Extrapolate.htm`
+  - Transforming Solid or Volume Faces — `gsd-t-ContextToolbar-TransformSolidFaces.htm`
+- **Creating Wireframe Geometry** — `gsd-m-Wireframe-sb.htm`
+  - Wireframe Geometry: Basic Concepts — `gsd-m-WireframeConcepts-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Multiple Points, Planes, and Axis Systems — `gsd-t-Wireframe-MultiplePointsandPlanes.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Polar Extremum Elements — `gsd-t-Wireframe-ExtremumPolar.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Polylines — `gsd-t-Wireframe-Polyline.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Selecting a Reference Plane — `gsd-t-Wireframe-ReferencePlane.htm`
+  - Creating Planes Between Other Planes — `gsd-t-Wireframe-PlaneBetween.htm`
+  - Creating an Axis — `gsd-t-Wireframe-Axis.htm`
+  - Mechanical Interface Assistant — `pdg-m-MIAssistant-sb.htm`
+  - Working with Functional Surfaces — `mit-m-WorkingWithFS-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Corners — `gsd-t-Wireframe-Corner.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Creating Conic Curves — `gsd-t-Wireframe-ConicCurve.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating a Helix — `gsd-t-Wireframe-Helix.htm`
+  - Creating Spirals — `gsd-t-Wireframe-Spiral.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Creating Contours — `gsd-t-Wireframe-Contour.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating a Curve from Equations — `gsd-t-Wireframe-CurveEquation.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Combined Curves — `gsd-t-Wireframe-Combine.htm`
+  - Creating Reflect Lines — `gsd-t-Wireframe-ReflectLine.htm`
+  - Creating Silhouettes — `gsd-t-Wireframe-Silhouette.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating a Rolling Offset — `gsd-t-Wireframe-RollingOffset.htm`
+  - Creating a 3D Curve Offset — `gsd-t-Wireframe-3DCurveOffset.htm`
+  - Creating Mid Curves — `gsd-t-Wireframe-MiddleCurve.htm`
+  - Creating Neutral Fiber — `gsd-t-CreateNeutralFiber.htm`
+- **Creating Surfaces** — `gsd-m-Surfaces-sb.htm`
+  - Surface Creation: Basic Concepts — `gsd-m-SurfacesConcepts-sb.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Revolved Surfaces — `gsd-t-Surfaces-Revolve.htm`
+  - Creating Spherical Surfaces — `gsd-t-Surfaces-Sphere.htm`
+  - Creating Cylindrical Surfaces — `gsd-t-Surfaces-Cylinder.htm`
+  - Creating Offset Surfaces — `gsd-t-Surface-Offset.htm`
+  - Creating Variable Offset Surfaces — `gsd-t-Surfaces-VariableOffset.htm`
+  - Creating Rough Offset Surfaces — `gsd-t-Surfaces-RoughOffset.htm`
+  - Creating Midsurfaces — `gsd-t-Surfaces-Midsurface.htm`
+  - Creating Swept Surfaces — `gsd-m-SweptSurface-sb.htm`
+  - Creating Adaptive Swept Surfaces — `gsd-t-Surfaces-AdaptiveSweep.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+- **Creating Fillets** — `gsd-m-Fillets-sb.htm`
+  - Creating Fillets: Basic Concepts — `gsd-m-FilletsConcepts-sb.htm`
+  - Creating Shape Fillets — `gsd-m-ShapeFillets-sb.htm`
+  - Creating Edge Fillets — `gsd-m-EdgeFillets-sb.htm`
+  - Creating Chamfers — `gsd-t-Operations-Chamfer.htm`
+  - Creating an Automatic Fillet — `gsd-t-Operations-AutomaticFillet.htm`
+  - Creating Chordal Fillets — `pdg-t-DressUpModifierFeatures-ChordalFillet.htm`
+  - Creating a Styling Fillet — `gsd-t-SurfaceCreation-StylingFillet.htm`
+  - Creating Face-Face Fillets — `gsd-t-Operations-FaceFaceFillet.htm`
+  - Creating Tritangent Fillets — `gsd-t-Operations-TritangentFillet.htm`
+  - Reshaping Corners — `gsd-t-Operations-ReshapeCorner.htm`
+- **Performing Operations on Shape Geometry** — `gsd-m-Operations-sb.htm`
+  - Performing Operations: Basic Concepts — `gsd-m-OperationsConcepts-sb.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Healing Geometry — `gsd-t-Operations-Healing.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Splitting and Trimming Geometry (common options) — `gsd-t-Operations-SplitTrim.htm`
+  - Disconnecting Surfaces — `gsd-t-Operations-Disconnect.htm`
+  - Creating Sew Surfaces — `gsd-t-Operations-SewSurface.htm`
+  - Creating Remove Face Features — `pdg-t-DressUpFeatures-RemoveFaceFeatures.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Extracting Geometry — `gsd-m-Extract-sb.htm`
+  - Transforming Geometry — `gsd-m-Transformations-sb.htm`
+  - Extrapolating Geometry — `gsd-m-Extrapolate-sb.htm`
+  - Creating Laws — `gsd-t-Operations-Law.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+  - Creating the Nearest or the Farthest Entity of a Multiple Element — `gsd-t-Transformations-Near.htm`
+- **Editing Surfaces and Wireframe Geometry** — `gsd-m-Edit-sb.htm`
+  - Surface and Wireframe Geometry Edition: Basic Concepts — `gsd-m-EditConcepts-sb.htm`
+  - Editing Surface and Wireframe Definitions — `gsd-t-Edit-Definition.htm`
+  - Navigating Through the Feature Structure and Editing Parameters — `gsd-t-Edit-ImmersiveNavigation.htm`
+  - Replacing Elements — `gsd-t-Edit-Replace.htm`
+  - Deactivating Elements — `gsd-t-Edit-Deactivate.htm`
+  - Creating Elements from an External File — `gsd-t-Edit-ExternalFile.htm`
+  - Selecting Implicit Elements — `gsd-t-Edit-Implicit.htm`
+  - Managing the Orientation of Geometry — `gsd-t-Edit-Orientation.htm`
+  - Displaying and Modifying Dimensions of a Feature directly — `gsd-t-Edit-Dimensions.htm`
+  - Isolating Geometric Elements — `gsd-t-Edit-Isolate.htm`
+  - Upgrading Features — `gsd-t-Edit-Upgrade.htm`
+- **Using Tools** — `gsd-m-Tools-sb.htm`
+  - Tools: Basic Concepts — `gsd-m-ToolsConcepts-sb.htm`
+  - Quickly Selecting Geometry — `gsd-t-Tools-QuickSelect.htm`
+  - Displaying Parents and Children — `pdg-t-MiscellaneousToolsUse-ParentChildrenDisplay.htm`
+  - Analyzing Using Parameterization — `gsd-t-Tools-Parameterization.htm`
+  - Deleting Useless or Unreferenced Elements — `pdg-t-GeometryDelete-UselessElementDelete.htm`
+  - Deleting All Features Except Selected Ones — `gsd-t-GeometryDelete-AllExceptDelete.htm`
+  - Scanning a 3D Shape and Defining In Work Objects — `gsd-t-Tools-Scan.htm`
+  - Manually Updating a 3D Shape — `gsd-t-Tools-ManualUpdate.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Using the Historical Graph — `gsd-t-Tools-HistoricalGraph.htm`
+  - Working with a Support — `gsd-t-Tools-WorkOnSupport.htm`
+  - Working with a 3D Support — `gsd-t-Tools-WorkOnSupport3D.htm`
+  - Creating Plane Systems — `gsd-t-Tools-PlaneSystem.htm`
+  - Managing the Background Visualization — `gsd-t-Tools-2DMode.htm`
+  - Creating Masks — `gsd-t-Tools-Mask.htm`
+  - Resizing Infinite Elements — `gsd-t-Tools-ResizeInfElements.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+  - Performing a Temporary Analysis — `gsd-t-Tools-TemporaryAnalysis.htm`
+  - Inserting Elements — `gsd-t-Tools-InsertMode.htm`
+  - Keeping the Initial Element — `gsd-t-Tools-KeepNoKeep.htm`
+  - Creating Constraints — `gsd-t-Tools-Constraint.htm`
+  - Applying a Thickness — `gsd-t-Tools-Thickness.htm`
+  - Managing Groups — `gsd-t-Tools-Groups.htm`
+  - Repeating Objects — `gsd-t-Tools-Repeat.htm`
+  - Selecting Using the Multi-Selection — `gsd-t-Tools-MultiSelection.htm`
+  - Managing Multi-Result Operations — `gsd-t-Tools-MultiResultOperation.htm`
+  - Managing Warnings — `gsd-t-Tools-Warning.htm`
+  - Modifying Object Name — `pdg-t-NamesEdition.htm`
+- **Creating 2D-View Sections** — `gsd-m-2DViewSection-sb.htm`
+  - About 2D-View Sections — `gsd-c-2DViewSections-CreateSections.htm`
+  - Insert 2D-View Section — `gsd-t-2DViewSections-insert.htm`
+  - Compute Corners and Thicknesses — `gsd-t-2DViewSections-corners.htm`
+  - Edit 2D-View Sections — `gsd-t-2DViewSections-edit.htm`
+  - Edit 2D-View Section Parameters — `gsd-t-2DViewSections-EditParam.htm`
+  - Transfer Elements from the View Plane to the Section Plane — `gsd-t-2DViewSections-transfer.htm`
+  - Move 2D-View Section — `gsd-t-2DViewSections-move.htm`
+  - Define the Section as the In Work Object — `gsd-t-2DViewSections-DefineInWork.htm`
+- **Measuring Elements** — `gsd-m-Measure-sb.htm`
+  - About Measures in Modules — `measure-c-Measure-Module.htm`
+  - Measuring in the Generative Shape Design App — `measure-t-Measure-MeasurePartDesign.htm`
+  - Measuring Thickness — `review-t-ThicknessMeasure.htm`
+  - Measuring Inertia — `inertia-m-sb.htm`
+- **Managing Geometrical Feature Sets** — `gsd-m-GeometricalFeatureSets-sb.htm`
+  - Geometrical Feature Sets: Basic Concepts — `gsd-m-GeometricalFeatureSetsConcepts-sb.htm`
+  - Using the External View — `gsd-t-GeometricalFeatureSets-ExternalView.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Managing Ordered geometric Sets — `gsd-t-GeometricalFeatureSets-OrderedGeometricalSet.htm`
+  - Inserting a Body into an Ordered Geometrical Set — `gsd-t-GeometricalFeatureSets-InsertBody.htm`
+  - Duplicating Geometrical Feature Sets — `gsd-t-GeometricalFeatureSets-Duplicate.htm`
+  - Hiding and Showing geometric Feature Sets — `gsd-t-GeometricalFeatureSets-HideShow.htm`
+- **Creating a Curve from a Law** — `gsd-t-CurveFromEquation.htm`
+- **Creating a Parameterized Curve** — `gsd-t-ParameterizedCurve.htm`
+- **Analyzing Curves and Surfaces** — `gsd-m-Analyze-sb.htm`
+  - Analysis: Basic Concepts — `gsd-m-AnalyzeConcepts-sb.htm`
+  - Checking Connections — `gsd-m-ConnectChecker-sb.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Analyzing the Draft Angle — `gsd-t-ShapeAnalysis-DraftAngle.htm`
+  - Analyzing Distances between Two Sets of Elements — `gsd-t-Analyze-Distance.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+  - Using Dress-Up Options — `gsd-t-VisualizationOptions-DressUpOptionsSet.htm`
+  - Displaying Geometric Information On Elements — `gsd-t-VisualizationOptions-GeometricInformationOnElementsDisplay.htm`
+  - Working with the WYSIWYG Mode — `gsd-t-Analyze-WYSIWYGMode.htm`
+  - Working with the Sharpness Mode — `gsd-t-Analyze-SharpnessMode.htm`
+- **Creating Dynamic Section View** — `pdg-t-DynamicSectionView.htm`
+  - About Dynamic Sectioning Using Section Plane — `pdg-c-DynamicSectionView-DynamicSectioning.htm`
+- **Creating Annotations** — `gsd-m-Annotation-sb.htm`
+  - Texts — `fta-m-Texts-sb.htm`
+  - Flag Notes — `fta-m-FlagNotes-sb.htm`
+  - Working with View and Annotation Planes — `fta-m-ViewAnnotationPlanes-sb.htm`
+  - Querying 3D Annotations — `fta-t-Associativity-3DAnnotationsQuery.htm`
+  - Adding Hyperlinks — `fta-t-Annotations-Hyperlinks.htm`
+- **Creating 3D Tags** — `gsd-t-3DTag.htm`
+  - About 3D Tags — `gsd-c-3DTag.htm`
+- **Patterning** — `gsd-m-Patterning-sb.htm`
+  - Creating Rectangular Patterns Using Single Elements — `gsd-t-Patterning-RectangularPattern.htm`
+  - Creating Rectangular Patterns using Multiple Elements — `gsd-t-Patterning-RectangularPatternMultiple.htm`
+  - Creating Circular Patterns Using Single Elements — `gsd-t-Patterning-CircularPattern.htm`
+  - Creating Circular Patterns using Multiple Elements — `gsd-t-Patterning-CircularPatternMultiple.htm`
+  - Creating User Patterns Using Single Elements — `gsd-t-Patterning-UserPattern.htm`
+  - Creating User Patterns using Multiple Elements — `gsd-t-Patterning-UserPatternMultiple.htm`
+  - Patterning Volumes — `gsd-t-Patterning-Volumes.htm`
+- **Managing Power Copies** — `gsd-m-PowerCopies-sb.htm`
+  - Creating Power Copies — `powercopy-t-PowerCopies-Create.htm`
+  - About the Instantiation of Power Copies — `powercopy-c-PowerCopies-Instantiation.htm`
+  - Instantiating Power Copies Using One Step Instantiation — `powercopy-t-PowerCopies-InstantiateUsingOneStep.htm`
+  - Instantiating Power Copies Using Step by Step Instantiation — `powercopy-t-PowerCopies-InstantiateUsingStepByStep.htm`
+  - Instantiating Power Copies Using Part Comparison Instantiation — `powercopy-t-PowerCopies-InstantiateUsingPartComparison.htm`
+  - Instantiating Power Copies Using a Catalog — `powercopy-t-PowerCopies-InstantiateUsingCatalog.htm`
+  - About the Synchronization of Commands and Views — `powercopy-c-PowerCopies-Synchronization.htm`
+- **Creating Imports** — `gsd-t-ImportCreation.htm`
+  - About the Import Creation Command — `gsd-c-ImportCreation.htm`
+- **Creating Hybrid 3D Shapes** — `gsd-t-HybridShape.htm`
+- **Displaying Global Strategies** — `gsd-t-FlexibleUpdate-Display.htm`
+- **Displaying Local Strategies** — `gsd-t-LocalStrategies-Display.htm`
+- **Get Along Directions** — `gsd-t-GetAlong.htm`
+- **Design Helper** — `gsd-r-DesignHelper.htm`
+- **Defining the Orientation of Features** — `gsd-t-DefineOrientation.htm`
+- **Displaying the Orientation of Features** — `gsd-t-DisplayOrientation.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Working with the Generative Shape Morphing App** — `gsd-m-GenerativeShapeOptimizer-sb.htm`
+  - Generative Shape Morphing App: Basic Concepts — `gsd-m-GenerativeShapeOptimizerConcepts-sb.htm`
+  - Creating Bumped Elements — `gsd-t-GenerativeShapeOptimizer-Bump.htm`
+  - Deforming Elements According to Curve Wrapping — `gsd-t-GenerativeShapeOptimizer-WrapCurve.htm`
+  - Deforming Elements According to Surface Wrapping — `gsd-t-GenerativeShapeOptimizer-SurfaceWrap.htm`
+  - Deforming Elements According to Shape Morphing — `gsd-t-GenerativeShapeOptimizer-ShapeMorphing.htm`
+- **Working with the Generative Shape Develop App** — `gsd-m-DevelopedShapes-sb.htm`
+  - Developing Wires and Points — `gsd-t-DevelopedShapes-Develop.htm`
+  - About the Develop Command — `gsd-c-DevelopedShapes-Develop.htm`
+  - Transferring Elements — `gsd-t-DevelopedShapes-Transfer.htm`
+  - Unfolding a Surface — `gsd-t-DevelopedShapes-Unfold.htm`
+  - Creating a Surface with UV Parametrization — `gsd-t-DevelopedShapes-UnfoldUV.htm`
+  - Exporting 2D Contours — `gsd-t-export.htm`
+- **Working with the Automotive Body in White Templates App** — `gsd-m-AutomotiveBiWTemplates-sb.htm`
+  - Creating Advanced Bead Surfaces: Basic Concepts — `gsd-m-AutomotiveBiWTemplatesConcepts-sb.htm`
+  - Creating Junctions — `gsd-t-AutomotiveBiWTemplates-Junction.htm`
+  - Creating a Diabolo — `gsd-t-AutomotiveBiWTemplates-Diabolo.htm`
+  - Creating a Hole — `gsd-t-AutomotiveBiWTemplates-Hole.htm`
+  - Creating a Hole Curve — `gsd-t-AutomotiveBiWTemplates-HoleCurve.htm`
+  - Creating a Hole for a Volume — `gsd-t-AutomotiveBiWTemplates-HoleVolume.htm`
+  - Creating a Mating Flange — `gsd-t-AutomotiveBiWTemplates-MatingFlange.htm`
+  - Creating a Bead — `gsd-t-AutomotiveBiWTemplates-Bead.htm`
+  - Creating Blend Corners — `gsd-t-AutomotiveBiWTemplates-BlendCorner.htm`
+  - Creating an Advanced Stamp — `gsd-t-AutomotiveBiWTemplates-AdvancedStamp.htm`
+  - Creating Advanced Bead Surfaces — `gsd-m-AutomotiveBiWTemplates-AdvancedBead-sb.htm`
+- **Creating Volumes** — `gsd-m-Volume-sb.htm`
+  - About Volumes — `gsd-c-Volume.htm`
+  - Creating Extruded Volumes — `gsd-t-Volume-Extrude.htm`
+  - Creating Revolved Volumes — `gsd-t-Volume-Revolve.htm`
+  - Creating Multi-Sections Volumes — `gsd-t-Volume-MultiSections.htm`
+  - Creating Swept Volumes — `gsd-t-Volume-Sweep.htm`
+  - Creating the Tool Sweep — `pdg-t-SketchBasedFeatures-SolidSweepTool.htm`
+  - Creating a Thick Surface — `gsd-t-Volume-Thick.htm`
+  - Creating a Close Surface — `gsd-t-Volume-Close.htm`
+  - Creating a Draft — `gsd-t-Volume-Draft.htm`
+  - Creating a Variable Draft Angle — `gsd-t-Volume-VariableDraft.htm`
+  - Creating a Draft from Reflect Lines — `gsd-t-Volume-DraftReflectLine.htm`
+  - Creating a Shell — `gsd-t-Volume-Shell.htm`
+  - Creating a Sew Surface — `gsd-t-Volume-Sew.htm`
+  - Creating Thicknesses — `gsd-t-Volume-Thickness.htm`
+  - Adding Volumes — `gsd-t-Volume-Add.htm`
+  - Removing Volumes — `gsd-t-Volume-Remove.htm`
+  - Intersecting Volumes — `gsd-t-Volume-Intersect.htm`
+  - Trimming Volumes — `gsd-t-Volume-Trim.htm`
+  - Inserting a Body in an Added Volume — `gsd-t-Volume-Insert.htm`
+  - Defeaturing with Filters — `fr1-t-Defeaturing.htm`
+- **Generative Shape Design and Drafting** — `gsd-m-Drafting-sb.htm`
+  - Generative Shape Design Parameters — `generativeviewstyles-r-ad-GenerativeShapeDesignParams.htm`
+  - Extracting a 3D Work on Support in a Drafting View — `gsd-t-Drafting-Extract.htm`
+- **Reference Information** — `gsd-m-rf-sb.htm`
+  - Generative Shape Design File-based Design Import — `fbdi-r-shape-gsd.htm`
+  - Design Range Management — `gsd-r-DesignRange.htm`
+  - Knowledge Packages — `gsd-m-KnowledgeTemplate-sb.htm`
+  - Generative Shape Design Tree — `gsd-r-ui-SpecificationTree.htm`
+  - Interface Concepts — `gsd-c-InterfaceConcepts.htm`
+  - Quality Rules Management — `gsd-r-QualityRulesCollection.htm`
+  - Polyhedral Geometry in Generative Shape Design — `gsd-r-Polyhedral.htm`
+- **Administration: Saving Default Values** — `gsd-t-Administration-DefaultValues.htm`
+
+### Generative Shape Design Plus (`Gs3UserMap`)
+
+- What's New: R2026x GA
+- **Generative Shape Design Plus Basics** — `gsd-m-ba-sb.htm`
+  - Related Guides and Resources — `gsd-r-rg.htm`
+  - Generative Shape Design Plus Access to Content — `gsd-c-AccessToContent.htm`
+  - Predefined Queries — `gsd-c-PredefinedQueries.htm`
+  - User Interface — `gsd-m-ui-sb.htm`
+  - Customizing Preferences — `gsd-t-cu-Preferences.htm`
+  - Offline Mode — `gsd-r-ui-Offline.htm`
+- **Working with Shortcut Toolbars** — `gsd-m-ContextToolbar-sb.htm`
+  - Shortcut Toolbars: Basic Concepts — `gsd-m-ContextToolbarConcepts-sb.htm`
+  - Creating and Manipulating Geometry — `gsd-t-ContextToolbar-Create.htm`
+  - Using Global and Local Modes — `gsd-t-ContextToolbar-GlobalLocal.htm`
+  - Using Interaction Techniques — `gsd-t-ContextToolbar-Interaction.htm`
+  - Creating a Join and an Extruded Surface — `gsd-t-ContextToolbar-JoinExtrude.htm`
+  - Creating Points, Axes, and Planes — `gsd-t-ContextToolbar-PointsAxesPlanes.htm`
+  - Creating Edge and Corner Fillets — `gsd-t-ContextToolbar-Fillet.htm`
+  - Creating Patterns — `gsd-t-ContextToolbar-Pattern.htm`
+  - Creating a Blend Between Curves — `gsd-t-ContextToolbar-Blend.htm`
+  - Extrapolating Geometry — `gsd-t-ContextToolbar-Extrapolate.htm`
+  - Transforming Solid or Volume Faces — `gsd-t-ContextToolbar-TransformSolidFaces.htm`
+- **Creating Wireframe Geometry** — `gsd-m-Wireframe-sb.htm`
+  - Wireframe Geometry: Basic Concepts — `gsd-m-WireframeConcepts-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Multiple Points, Planes, and Axis Systems — `gsd-t-Wireframe-MultiplePointsandPlanes.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Polar Extremum Elements — `gsd-t-Wireframe-ExtremumPolar.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Polylines — `gsd-t-Wireframe-Polyline.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Selecting a Reference Plane — `gsd-t-Wireframe-ReferencePlane.htm`
+  - Creating Planes Between Other Planes — `gsd-t-Wireframe-PlaneBetween.htm`
+  - Creating an Axis — `gsd-t-Wireframe-Axis.htm`
+  - Mechanical Interface Assistant — `pdg-m-MIAssistant-sb.htm`
+  - Working with Functional Surfaces — `mit-m-WorkingWithFS-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Corners — `gsd-t-Wireframe-Corner.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Creating Conic Curves — `gsd-t-Wireframe-ConicCurve.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating a Helix — `gsd-t-Wireframe-Helix.htm`
+  - Creating Spirals — `gsd-t-Wireframe-Spiral.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Creating Contours — `gsd-t-Wireframe-Contour.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating a Curve from Equations — `gsd-t-Wireframe-CurveEquation.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Combined Curves — `gsd-t-Wireframe-Combine.htm`
+  - Creating Reflect Lines — `gsd-t-Wireframe-ReflectLine.htm`
+  - Creating Silhouettes — `gsd-t-Wireframe-Silhouette.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating a Rolling Offset — `gsd-t-Wireframe-RollingOffset.htm`
+  - Creating a 3D Curve Offset — `gsd-t-Wireframe-3DCurveOffset.htm`
+  - Creating Mid Curves — `gsd-t-Wireframe-MiddleCurve.htm`
+  - Creating Neutral Fiber — `gsd-t-CreateNeutralFiber.htm`
+- **Creating Surfaces** — `gsd-m-Surfaces-sb.htm`
+  - Surface Creation: Basic Concepts — `gsd-m-SurfacesConcepts-sb.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Revolved Surfaces — `gsd-t-Surfaces-Revolve.htm`
+  - Creating Spherical Surfaces — `gsd-t-Surfaces-Sphere.htm`
+  - Creating Cylindrical Surfaces — `gsd-t-Surfaces-Cylinder.htm`
+  - Creating Offset Surfaces — `gsd-t-Surface-Offset.htm`
+  - Creating Variable Offset Surfaces — `gsd-t-Surfaces-VariableOffset.htm`
+  - Creating Rough Offset Surfaces — `gsd-t-Surfaces-RoughOffset.htm`
+  - Creating Midsurfaces — `gsd-t-Surfaces-Midsurface.htm`
+  - Creating Swept Surfaces — `gsd-m-SweptSurface-sb.htm`
+  - Creating Adaptive Swept Surfaces — `gsd-t-Surfaces-AdaptiveSweep.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+- **Creating Fillets** — `gsd-m-Fillets-sb.htm`
+  - Creating Fillets: Basic Concepts — `gsd-m-FilletsConcepts-sb.htm`
+  - Creating Shape Fillets — `gsd-m-ShapeFillets-sb.htm`
+  - Creating Edge Fillets — `gsd-m-EdgeFillets-sb.htm`
+  - Creating Chamfers — `gsd-t-Operations-Chamfer.htm`
+  - Creating an Automatic Fillet — `gsd-t-Operations-AutomaticFillet.htm`
+  - Creating Chordal Fillets — `pdg-t-DressUpModifierFeatures-ChordalFillet.htm`
+  - Creating a Styling Fillet — `gsd-t-SurfaceCreation-StylingFillet.htm`
+  - Creating Face-Face Fillets — `gsd-t-Operations-FaceFaceFillet.htm`
+  - Creating Tritangent Fillets — `gsd-t-Operations-TritangentFillet.htm`
+  - Reshaping Corners — `gsd-t-Operations-ReshapeCorner.htm`
+- **Performing Operations on Shape Geometry** — `gsd-m-Operations-sb.htm`
+  - Performing Operations: Basic Concepts — `gsd-m-OperationsConcepts-sb.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Healing Geometry — `gsd-t-Operations-Healing.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Splitting and Trimming Geometry (common options) — `gsd-t-Operations-SplitTrim.htm`
+  - Disconnecting Surfaces — `gsd-t-Operations-Disconnect.htm`
+  - Creating Sew Surfaces — `gsd-t-Operations-SewSurface.htm`
+  - Creating Remove Face Features — `pdg-t-DressUpFeatures-RemoveFaceFeatures.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Extracting Geometry — `gsd-m-Extract-sb.htm`
+  - Transforming Geometry — `gsd-m-Transformations-sb.htm`
+  - Extrapolating Geometry — `gsd-m-Extrapolate-sb.htm`
+  - Creating Laws — `gsd-t-Operations-Law.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+  - Creating the Nearest or the Farthest Entity of a Multiple Element — `gsd-t-Transformations-Near.htm`
+- **Editing Surfaces and Wireframe Geometry** — `gsd-m-Edit-sb.htm`
+  - Surface and Wireframe Geometry Edition: Basic Concepts — `gsd-m-EditConcepts-sb.htm`
+  - Editing Surface and Wireframe Definitions — `gsd-t-Edit-Definition.htm`
+  - Navigating Through the Feature Structure and Editing Parameters — `gsd-t-Edit-ImmersiveNavigation.htm`
+  - Replacing Elements — `gsd-t-Edit-Replace.htm`
+  - Deactivating Elements — `gsd-t-Edit-Deactivate.htm`
+  - Creating Elements from an External File — `gsd-t-Edit-ExternalFile.htm`
+  - Selecting Implicit Elements — `gsd-t-Edit-Implicit.htm`
+  - Managing the Orientation of Geometry — `gsd-t-Edit-Orientation.htm`
+  - Displaying and Modifying Dimensions of a Feature directly — `gsd-t-Edit-Dimensions.htm`
+  - Isolating Geometric Elements — `gsd-t-Edit-Isolate.htm`
+  - Upgrading Features — `gsd-t-Edit-Upgrade.htm`
+- **Using Tools** — `gsd-m-Tools-sb.htm`
+  - Tools: Basic Concepts — `gsd-m-ToolsConcepts-sb.htm`
+  - Quickly Selecting Geometry — `gsd-t-Tools-QuickSelect.htm`
+  - Displaying Parents and Children — `pdg-t-MiscellaneousToolsUse-ParentChildrenDisplay.htm`
+  - Analyzing Using Parameterization — `gsd-t-Tools-Parameterization.htm`
+  - Deleting Useless or Unreferenced Elements — `pdg-t-GeometryDelete-UselessElementDelete.htm`
+  - Deleting All Features Except Selected Ones — `gsd-t-GeometryDelete-AllExceptDelete.htm`
+  - Scanning a 3D Shape and Defining In Work Objects — `gsd-t-Tools-Scan.htm`
+  - Manually Updating a 3D Shape — `gsd-t-Tools-ManualUpdate.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Using the Historical Graph — `gsd-t-Tools-HistoricalGraph.htm`
+  - Working with a Support — `gsd-t-Tools-WorkOnSupport.htm`
+  - Working with a 3D Support — `gsd-t-Tools-WorkOnSupport3D.htm`
+  - Creating Plane Systems — `gsd-t-Tools-PlaneSystem.htm`
+  - Managing the Background Visualization — `gsd-t-Tools-2DMode.htm`
+  - Creating Masks — `gsd-t-Tools-Mask.htm`
+  - Resizing Infinite Elements — `gsd-t-Tools-ResizeInfElements.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+  - Performing a Temporary Analysis — `gsd-t-Tools-TemporaryAnalysis.htm`
+  - Inserting Elements — `gsd-t-Tools-InsertMode.htm`
+  - Keeping the Initial Element — `gsd-t-Tools-KeepNoKeep.htm`
+  - Creating Constraints — `gsd-t-Tools-Constraint.htm`
+  - Applying a Thickness — `gsd-t-Tools-Thickness.htm`
+  - Managing Groups — `gsd-t-Tools-Groups.htm`
+  - Repeating Objects — `gsd-t-Tools-Repeat.htm`
+  - Selecting Using the Multi-Selection — `gsd-t-Tools-MultiSelection.htm`
+  - Managing Multi-Result Operations — `gsd-t-Tools-MultiResultOperation.htm`
+  - Managing Warnings — `gsd-t-Tools-Warning.htm`
+  - Modifying Object Name — `pdg-t-NamesEdition.htm`
+- **Creating 2D-View Sections** — `gsd-m-2DViewSection-sb.htm`
+  - About 2D-View Sections — `gsd-c-2DViewSections-CreateSections.htm`
+  - Insert 2D-View Section — `gsd-t-2DViewSections-insert.htm`
+  - Compute Corners and Thicknesses — `gsd-t-2DViewSections-corners.htm`
+  - Edit 2D-View Sections — `gsd-t-2DViewSections-edit.htm`
+  - Edit 2D-View Section Parameters — `gsd-t-2DViewSections-EditParam.htm`
+  - Transfer Elements from the View Plane to the Section Plane — `gsd-t-2DViewSections-transfer.htm`
+  - Move 2D-View Section — `gsd-t-2DViewSections-move.htm`
+  - Define the Section as the In Work Object — `gsd-t-2DViewSections-DefineInWork.htm`
+- **Measuring Elements** — `gsd-m-Measure-sb.htm`
+  - About Measures in Modules — `measure-c-Measure-Module.htm`
+  - Measuring in the Generative Shape Design Plus App — `measure-t-Measure-MeasurePartDesign.htm`
+  - Measuring Thickness — `review-t-ThicknessMeasure.htm`
+  - Measuring Inertia — `inertia-m-sb.htm`
+- **Managing Geometrical Feature Sets** — `gsd-m-GeometricalFeatureSets-sb.htm`
+  - Geometrical Feature Sets: Basic Concepts — `gsd-m-GeometricalFeatureSetsConcepts-sb.htm`
+  - Using the External View — `gsd-t-GeometricalFeatureSets-ExternalView.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Managing Ordered geometric Sets — `gsd-t-GeometricalFeatureSets-OrderedGeometricalSet.htm`
+  - Inserting a Body into an Ordered Geometrical Set — `gsd-t-GeometricalFeatureSets-InsertBody.htm`
+  - Duplicating Geometrical Feature Sets — `gsd-t-GeometricalFeatureSets-Duplicate.htm`
+  - Hiding and Showing geometric Feature Sets — `gsd-t-GeometricalFeatureSets-HideShow.htm`
+- **Creating a Curve from a Law** — `gsd-t-CurveFromEquation.htm`
+- **Creating a Parameterized Curve** — `gsd-t-ParameterizedCurve.htm`
+- **Analyzing Curves and Surfaces** — `gsd-m-Analyze-sb.htm`
+  - Analysis: Basic Concepts — `gsd-m-AnalyzeConcepts-sb.htm`
+  - Checking Connections — `gsd-m-ConnectChecker-sb.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Analyzing the Draft Angle — `gsd-t-ShapeAnalysis-DraftAngle.htm`
+  - Analyzing Distances between Two Sets of Elements — `gsd-t-Analyze-Distance.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+  - Using Dress-Up Options — `gsd-t-VisualizationOptions-DressUpOptionsSet.htm`
+  - Displaying Geometric Information On Elements — `gsd-t-VisualizationOptions-GeometricInformationOnElementsDisplay.htm`
+  - Working with the WYSIWYG Mode — `gsd-t-Analyze-WYSIWYGMode.htm`
+  - Working with the Sharpness Mode — `gsd-t-Analyze-SharpnessMode.htm`
+- **Creating Dynamic Section View** — `pdg-t-DynamicSectionView.htm`
+  - About Dynamic Sectioning Using Section Plane — `pdg-c-DynamicSectionView-DynamicSectioning.htm`
+- **Creating Annotations** — `gsd-m-Annotation-sb.htm`
+  - Texts — `fta-m-Texts-sb.htm`
+  - Flag Notes — `fta-m-FlagNotes-sb.htm`
+  - Working with View and Annotation Planes — `fta-m-ViewAnnotationPlanes-sb.htm`
+  - Querying 3D Annotations — `fta-t-Associativity-3DAnnotationsQuery.htm`
+  - Adding Hyperlinks — `fta-t-Annotations-Hyperlinks.htm`
+- **Creating 3D Tags** — `gsd-t-3DTag.htm`
+  - About 3D Tags — `gsd-c-3DTag.htm`
+- **Patterning** — `gsd-m-Patterning-sb.htm`
+  - Creating Rectangular Patterns Using Single Elements — `gsd-t-Patterning-RectangularPattern.htm`
+  - Creating Rectangular Patterns using Multiple Elements — `gsd-t-Patterning-RectangularPatternMultiple.htm`
+  - Creating Circular Patterns Using Single Elements — `gsd-t-Patterning-CircularPattern.htm`
+  - Creating Circular Patterns using Multiple Elements — `gsd-t-Patterning-CircularPatternMultiple.htm`
+  - Creating User Patterns Using Single Elements — `gsd-t-Patterning-UserPattern.htm`
+  - Creating User Patterns using Multiple Elements — `gsd-t-Patterning-UserPatternMultiple.htm`
+  - Patterning Volumes — `gsd-t-Patterning-Volumes.htm`
+- **Managing Power Copies** — `gsd-m-PowerCopies-sb.htm`
+  - Creating Power Copies — `powercopy-t-PowerCopies-Create.htm`
+  - About the Instantiation of Power Copies — `powercopy-c-PowerCopies-Instantiation.htm`
+  - Instantiating Power Copies Using One Step Instantiation — `powercopy-t-PowerCopies-InstantiateUsingOneStep.htm`
+  - Instantiating Power Copies Using Step by Step Instantiation — `powercopy-t-PowerCopies-InstantiateUsingStepByStep.htm`
+  - Instantiating Power Copies Using Part Comparison Instantiation — `powercopy-t-PowerCopies-InstantiateUsingPartComparison.htm`
+  - Instantiating Power Copies Using a Catalog — `powercopy-t-PowerCopies-InstantiateUsingCatalog.htm`
+  - About the Synchronization of Commands and Views — `powercopy-c-PowerCopies-Synchronization.htm`
+- **Creating Imports** — `gsd-t-ImportCreation.htm`
+  - About the Import Creation Command — `gsd-c-ImportCreation.htm`
+- **Creating Hybrid 3D Shapes** — `gsd-t-HybridShape.htm`
+- **Displaying Global Strategies** — `gsd-t-FlexibleUpdate-Display.htm`
+- **Displaying Local Strategies** — `gsd-t-LocalStrategies-Display.htm`
+- **Get Along Directions** — `gsd-t-GetAlong.htm`
+- **Design Helper** — `gsd-r-DesignHelper.htm`
+- **Defining the Orientation of Features** — `gsd-t-DefineOrientation.htm`
+- **Displaying the Orientation of Features** — `gsd-t-DisplayOrientation.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Working with the Generative Shape Morphing App** — `gsd-m-GenerativeShapeOptimizer-sb.htm`
+  - Generative Shape Morphing App: Basic Concepts — `gsd-m-GenerativeShapeOptimizerConcepts-sb.htm`
+  - Creating Bumped Elements — `gsd-t-GenerativeShapeOptimizer-Bump.htm`
+  - Deforming Elements According to Curve Wrapping — `gsd-t-GenerativeShapeOptimizer-WrapCurve.htm`
+  - Deforming Elements According to Surface Wrapping — `gsd-t-GenerativeShapeOptimizer-SurfaceWrap.htm`
+  - Deforming Elements According to Shape Morphing — `gsd-t-GenerativeShapeOptimizer-ShapeMorphing.htm`
+- **Working with the Generative Shape Develop App** — `gsd-m-DevelopedShapes-sb.htm`
+  - Developing Wires and Points — `gsd-t-DevelopedShapes-Develop.htm`
+  - About the Develop Command — `gsd-c-DevelopedShapes-Develop.htm`
+  - Transferring Elements — `gsd-t-DevelopedShapes-Transfer.htm`
+  - Unfolding a Surface — `gsd-t-DevelopedShapes-Unfold.htm`
+  - Creating a Surface with UV Parametrization — `gsd-t-DevelopedShapes-UnfoldUV.htm`
+  - Exporting 2D Contours — `gsd-t-export.htm`
+- **Working with the Automotive Body in White Templates App** — `gsd-m-AutomotiveBiWTemplates-sb.htm`
+  - Creating Advanced Bead Surfaces: Basic Concepts — `gsd-m-AutomotiveBiWTemplatesConcepts-sb.htm`
+  - Creating Junctions — `gsd-t-AutomotiveBiWTemplates-Junction.htm`
+  - Creating a Diabolo — `gsd-t-AutomotiveBiWTemplates-Diabolo.htm`
+  - Creating a Hole — `gsd-t-AutomotiveBiWTemplates-Hole.htm`
+  - Creating a Hole Curve — `gsd-t-AutomotiveBiWTemplates-HoleCurve.htm`
+  - Creating a Hole for a Volume — `gsd-t-AutomotiveBiWTemplates-HoleVolume.htm`
+  - Creating a Mating Flange — `gsd-t-AutomotiveBiWTemplates-MatingFlange.htm`
+  - Creating a Bead — `gsd-t-AutomotiveBiWTemplates-Bead.htm`
+  - Creating Blend Corners — `gsd-t-AutomotiveBiWTemplates-BlendCorner.htm`
+  - Creating an Advanced Stamp — `gsd-t-AutomotiveBiWTemplates-AdvancedStamp.htm`
+  - Creating Advanced Bead Surfaces — `gsd-m-AutomotiveBiWTemplates-AdvancedBead-sb.htm`
+- **Creating Volumes** — `gsd-m-Volume-sb.htm`
+  - About Volumes — `gsd-c-Volume.htm`
+  - Creating Extruded Volumes — `gsd-t-Volume-Extrude.htm`
+  - Creating Revolved Volumes — `gsd-t-Volume-Revolve.htm`
+  - Creating Multi-Sections Volumes — `gsd-t-Volume-MultiSections.htm`
+  - Creating Swept Volumes — `gsd-t-Volume-Sweep.htm`
+  - Creating the Tool Sweep — `pdg-t-SketchBasedFeatures-SolidSweepTool.htm`
+  - Creating a Thick Surface — `gsd-t-Volume-Thick.htm`
+  - Creating a Close Surface — `gsd-t-Volume-Close.htm`
+  - Creating a Draft — `gsd-t-Volume-Draft.htm`
+  - Creating a Variable Draft Angle — `gsd-t-Volume-VariableDraft.htm`
+  - Creating a Draft from Reflect Lines — `gsd-t-Volume-DraftReflectLine.htm`
+  - Creating a Shell — `gsd-t-Volume-Shell.htm`
+  - Creating a Sew Surface — `gsd-t-Volume-Sew.htm`
+  - Creating Thicknesses — `gsd-t-Volume-Thickness.htm`
+  - Adding Volumes — `gsd-t-Volume-Add.htm`
+  - Removing Volumes — `gsd-t-Volume-Remove.htm`
+  - Intersecting Volumes — `gsd-t-Volume-Intersect.htm`
+  - Trimming Volumes — `gsd-t-Volume-Trim.htm`
+  - Inserting a Body in an Added Volume — `gsd-t-Volume-Insert.htm`
+  - Defeaturing with Filters — `fr1-t-Defeaturing.htm`
+- **Generative Shape Design Plus and Drafting** — `gsd-m-Drafting-sb.htm`
+  - Generative Shape Design Parameters — `generativeviewstyles-r-ad-GenerativeShapeDesignParams.htm`
+  - Extracting a 3D Work on Support in a Drafting View — `gsd-t-Drafting-Extract.htm`
+- **Reference Information** — `gsd-m-rf-sb.htm`
+  - Generative Shape Design File-based Design Import — `fbdi-r-shape-gsd.htm`
+  - Design Range Management — `gsd-r-DesignRange.htm`
+  - Knowledge Packages — `gsd-m-KnowledgeTemplate-sb.htm`
+  - Generative Shape Design Plus Tree — `gsd-r-ui-SpecificationTree.htm`
+  - Interface Concepts — `gsd-c-InterfaceConcepts.htm`
+  - Quality Rules Management — `gsd-r-QualityRulesCollection.htm`
+  - Polyhedral Geometry in Generative Shape Design Plus — `gsd-r-Polyhedral.htm`
+- **Administration: Saving Default Values** — `gsd-t-Administration-DefaultValues.htm`
+
+### Geometry Idealization (`CatMuesUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD01
+- **Geometry Idealization Basics** — `mues-m-ui-Basics-sb.htm`
+  - Related Guides and Resources — `mue-r-rg.htm`
+  - Geometry Idealization Access to Content — `mues-c-AccessToContent.htm`
+  - Predefined Queries — `mue-c-PredefinedQueries.htm`
+  - Action Bar — `mues-m-UI-sb.htm`
+- **Tutorials Index** — `mues-c-TutExaIndex.htm`
+- **Standard** — `mue-m-Standard-sb.htm`
+  - Using the Build Model Command to Update Enclosures and Extracted Volumes — `mue-t-BuildModel.htm`
+  - Creating Positioned Sketches — `mue-t-PositionedSketch.htm`
+- **Check and Repair** — `mue-m-Repair-sb.htm`
+  - Finding Regions to Repair — `mue-t-Prepare-Visualize.htm`
+  - Checking the Geometry — `mue-m-Check-sb.htm`
+  - Healing and Joining Geometry — `mue-m-Heal-sb.htm`
+  - Analyzing Patterns — `pdg-t-Pattern-Analyze.htm`
+- **Defeature** — `mue-m-Defeature-sb.htm`
+  - About Remove Face Features — `pdg-c-RemoveFaceFeature-RemoveFaceFeature.htm`
+  - Creating Remove Face Features — `pdg-t-DressUpFeatures-RemoveFaceFeatures.htm`
+  - Creating Replace Face Features — `pdg-t-DressUpFeatures-ReplaceFaceFeatures.htm`
+  - Defeaturing with Filters — `fr1-t-Defeaturing.htm`
+- **Idealize** — `mues-m-Idealize-sb.htm`
+  - Conformal Volumes — `mue-m-ConformalVolume-sb.htm`
+  - Extracting the Midsurface — `mue-m-Midsurface-sb.htm`
+  - Lids — `mue-m-Lid-sb.htm`
+  - Enclosures — `mue-m-enclosure-sb.htm`
+  - Extracting the Wrapped Volume — `mue-m-ExteriorExtract-sb.htm`
+  - Extracting the Exterior Volume — `mue-m-ExteriorVol-sb.htm`
+  - Extracting the Interior Volume — `mue-m-Extract-sb.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - About Split Features — `pdg-c-Split-Split.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Disconnecting Surfaces — `gsd-t-Operations-Disconnect.htm`
+  - Disconnecting Features — `mue-t-DisconnectDesignSpace.htm`
+  - Partitioning the Design Envelope — `mue-t-DesignSpace-Partition.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Creating Sew Surfaces — `gsd-t-Operations-SewSurface.htm`
+  - Creating Sew Surface Features — `pdg-t-SurfaceBasedFeatures-SewSurface.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+  - Applying a Thickness — `gsd-t-Tools-Thickness.htm`
+  - Combining Parametric Shapes — `sgd-t-CombineFastGradient.htm`
+- **Wireframe** — `mues-m-Wireframe-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - About Lines — `gsd-c-Wireframe-Line.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating a Helix — `gsd-t-Wireframe-Helix.htm`
+  - Creating Spirals — `gsd-t-Wireframe-Spiral.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - About Intersections — `gsd-c-Wireframe-Intersection.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - About Parallel Curves — `gsd-c-Wireframe-ParallelCurve.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Planes Between Other Planes — `gsd-t-Wireframe-PlaneBetween.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Bodies and Geometrical Sets — `mue-c-BodiesSets.htm`
+  - Inserting a New Body — `pdg-t-BodiesAssociate-NewBody.htm`
+  - Inserting a Geometrical Set — `mue-t-InsertSet.htm`
+  - Inserting an Ordered Geometrical Set — `mue-t-InsertOrderedSet.htm`
+- **Surface** — `mues-m-Surface-sb.htm`
+  - About the Fill Command — `gsd-c-Surfaces-Fill.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+  - About Surface Extrapolation — `gsd-c-Operations-ExtrapolateSurface.htm`
+  - Extrapolating Surfaces — `gsd-t-Operations-ExtrapolateSurface.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Revolved Surfaces — `gsd-t-Surfaces-Revolve.htm`
+  - Creating Spherical Surfaces — `gsd-t-Surfaces-Sphere.htm`
+  - Creating Cylindrical Surfaces — `gsd-t-Surfaces-Cylinder.htm`
+  - Creating Swept Surfaces — `gsd-m-SweptSurface-sb.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Shape Fillets — `gsd-m-ShapeFillets-sb.htm`
+  - Creating Edge Fillets — `gsd-m-EdgeFillets-sb.htm`
+  - Creating Face-Face Fillets — `gsd-t-Operations-FaceFaceFillet.htm`
+  - Chamfers — `pdg-m-Chamfer-sb.htm`
+- **Solid** — `mues-m-Solid-sb.htm`
+  - About Close Surface Features — `pdg-c-CloseSurface-CloseSurface.htm`
+  - Creating Close Surface Features — `pdg-t-SurfaceBasedFeatures-CloseSurface.htm`
+  - About Pads and Pockets — `pdg-c-Pad-Pad.htm`
+  - Creating Pads — `pdg-t-Pad-Pad.htm`
+  - Creating Shafts — `pdg-t-SketchBasedFeatures-Shaft.htm`
+  - Creating Ribs — `pdg-t-SketchBasedFeatures-Rib.htm`
+  - About Multi-sections Solids — `pdg-c-MultiSectionsSolid-MultiSectionsSolid.htm`
+  - Creating Multi-sections Solids — `pdg-t-SketchBasedFeatures-MultiSectionsSolid.htm`
+  - About Bodies — `pdg-c-BodiesAssociate-Body.htm`
+  - About Boolean Operations — `pdg-c-CodiesAssociate-BooleanOperation.htm`
+  - Adding Bodies — `pdg-t-BodiesAssociate-Body.htm`
+  - Removing Bodies — `pdg-t-BodiesAssociate-BodyRemove.htm`
+  - Intersecting Bodies — `pdg-t-BodiesAssociate-BodiesIntersect.htm`
+  - Assembling Bodies — `pdg-t-BodiesAssociate-BodyAssemble.htm`
+  - Creating Thick Surfaces — `pdg-t-SurfaceBasedFeatures-ThickSurface.htm`
+  - About Thicknesses — `pdg-c-Thickness.htm`
+  - Creating Thicknesses — `pdg-t-DressUpModifierFeatures-Thickness.htm`
+  - About Holes — `pdg-c-Hole-Hole.htm`
+  - Creating Holes — `pdg-t-Hole-Hole.htm`
+  - Creating Pockets — `pdg-t-SketchBasedFeatures-Pocket.htm`
+  - Creating Splits — `pdg-t-SurfaceBasedFeatures-Split.htm`
+- **Transform** — `mues-m-Transform-sb.htm`
+  - About the Transformations Commands — `gsd-c-Transformations.htm`
+  - Translating Geometry — `gsd-t-Transformations-Translate.htm`
+  - Rotating Geometry — `gsd-t-Transformations-Rotate.htm`
+  - Performing a Symmetry on Geometry — `gsd-t-Transformations-Symmetry.htm`
+  - About Mirror Features — `pdg-c-Mirror-Mirror.htm`
+  - Creating Mirror Features — `pdg-t-TransformationFeatures-Mirror.htm`
+  - Transforming Geometry by Scaling — `gsd-t-Transformations-Scaling.htm`
+  - Patterns — `mues-m-Patterns-sb.htm`
+  - Transforming Elements from One Axis to Another — `gsd-t-Transformations-AxisToAxis.htm`
+  - Transforming Geometry by Affinity — `gsd-t-Transformations-Affinity.htm`
+  - Repeating Objects — `gsd-t-Tools-Repeat.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+- **Composite** — `mues-m-Composite-sb.htm`
+  - Managing Materials — `catsscp-t-MaterialParameters-MaterialAdd.htm`
+  - Managing Orientations — `catsscp-t-MaterialParameters-OrientationAdd.htm`
+  - Managing Rosettes — `catsscp-t-MaterialParameters-RosettesAdd.htm`
+  - Managing Laminates — `catsscp-t-MaterialParameters-LaminatesAdd.htm`
+  - Defining Composite Cells — `cpe-t-CellsDefinition.htm`
+  - Creating a Grid Symmetry — `cpe-t-GridSymmetry.htm`
+- **Display** — `mue-m-Display-sb.htm`
+  - Visualizing Simulation Entities — `dsc-m-VisualizeSimEnt-sb.htm`
+  - Using the Clipping Box — `dsc-t-View-ClippingBox.htm`
+  - Editing the Display of Mesh Volumes — `mpm-t-PHM-Meshability.htm`
+- **Target Shapes** — `mpe-m-TargetShape-sb.htm`
+  - About Target Shapes — `mpe-c-TargetShape.htm`
+  - Selecting a Target Shape — `mpe-t-TargetShape.htm`
+- **Reference Information: Design Range Management** — `mue-r-DesignRange.htm`
+
+### Geometry Idealization Essentials (`CatMueeUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD01
+- **Geometry Idealization Essentials Basics** — `muee-m-ui-Basics-sb.htm`
+  - Related Guides and Resources — `mue-r-rg.htm`
+  - Geometry Idealization Essentials Access to Content — `muee-c-AccessToContent.htm`
+  - Predefined Queries — `mue-c-PredefinedQueries.htm`
+  - Action Bar — `muee-m-UI-sb.htm`
+- **Tutorials Index** — `muee-c-TutExaIndex.htm`
+- **Standard** — `mue-m-Standard-sb.htm`
+  - Using the Build Model Command to Update Enclosures and Extracted Volumes — `mue-t-BuildModel.htm`
+  - Creating Positioned Sketches — `mue-t-PositionedSketch.htm`
+- **Check and Repair** — `mue-m-Repair-sb.htm`
+  - Finding Regions to Repair — `mue-t-Prepare-Visualize.htm`
+  - Checking the Geometry — `mue-m-Check-sb.htm`
+  - Healing and Joining Geometry — `mue-m-Heal-sb.htm`
+  - Analyzing Patterns — `pdg-t-Pattern-Analyze.htm`
+- **Defeature** — `mue-m-Defeature-sb.htm`
+  - About Remove Face Features — `pdg-c-RemoveFaceFeature-RemoveFaceFeature.htm`
+  - Creating Remove Face Features — `pdg-t-DressUpFeatures-RemoveFaceFeatures.htm`
+  - Creating Replace Face Features — `pdg-t-DressUpFeatures-ReplaceFaceFeatures.htm`
+  - Defeaturing with Filters — `fr1-t-Defeaturing.htm`
+- **Idealize** — `muee-m-Idealize-sb.htm`
+  - Extracting the Midsurface — `mue-m-Midsurface-sb.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Disconnecting Surfaces — `gsd-t-Operations-Disconnect.htm`
+  - Partitioning the Design Envelope — `mue-t-DesignSpace-Partition.htm`
+  - Disconnecting Features — `mue-t-DisconnectDesignSpace.htm`
+  - Combining Parametric Shapes — `sgd-t-CombineFastGradient.htm`
+  - Creating Sew Surfaces — `gsd-t-Operations-SewSurface.htm`
+  - Creating Sew Surface Features — `pdg-t-SurfaceBasedFeatures-SewSurface.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+  - Applying a Thickness — `gsd-t-Tools-Thickness.htm`
+  - Lids — `mue-m-Lid-sb.htm`
+  - Enclosures — `mue-m-enclosure-sb.htm`
+  - Extracting the Wrapped Volume — `mue-m-ExteriorExtract-sb.htm`
+  - Extracting the Exterior Volume — `mue-m-ExteriorVol-sb.htm`
+  - Extracting the Interior Volume — `mue-m-Extract-sb.htm`
+  - Conformal Volumes — `mue-m-ConformalVolume-sb.htm`
+  - Cooling Channels — `mue-m-CoolingChannels-sb.htm`
+  - Runner Design — `mue-m-RunnerDesign-sb.htm`
+- **Wireframe** — `muee-m-Wireframe-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - About Lines — `gsd-c-Wireframe-Line.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - About Intersections — `gsd-c-Wireframe-Intersection.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Bodies and Geometrical Sets — `mue-c-BodiesSets.htm`
+  - Inserting a New Body — `pdg-t-BodiesAssociate-NewBody.htm`
+  - Inserting a Geometrical Set — `mue-t-InsertSet.htm`
+  - Inserting an Ordered Geometrical Set — `mue-t-InsertOrderedSet.htm`
+- **Surface** — `muee-m-Surface-sb.htm`
+  - About the Fill Command — `gsd-c-Surfaces-Fill.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+  - About Surface Extrapolation — `gsd-c-Operations-ExtrapolateSurface.htm`
+  - Extrapolating Surfaces — `gsd-t-Operations-ExtrapolateSurface.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Revolved Surfaces — `gsd-t-Surfaces-Revolve.htm`
+  - Creating Spherical Surfaces — `gsd-t-Surfaces-Sphere.htm`
+  - Creating Cylindrical Surfaces — `gsd-t-Surfaces-Cylinder.htm`
+- **Solid** — `muee-m-Solid-sb.htm`
+  - About Close Surface Features — `pdg-c-CloseSurface-CloseSurface.htm`
+  - Creating Close Surface Features — `pdg-t-SurfaceBasedFeatures-CloseSurface.htm`
+  - About Pads — `pdg-c-Pad-Pad.htm`
+  - Creating Pads — `pdg-t-Pad-Pad.htm`
+  - Creating Shafts — `pdg-t-SketchBasedFeatures-Shaft.htm`
+  - Creating Ribs — `pdg-t-SketchBasedFeatures-Rib.htm`
+  - About Multi-sections Solids — `pdg-c-MultiSectionsSolid-MultiSectionsSolid.htm`
+  - Creating Multi-sections Solids — `pdg-t-SketchBasedFeatures-MultiSectionsSolid.htm`
+  - About Bodies — `pdg-c-BodiesAssociate-Body.htm`
+  - About Boolean Operations — `pdg-c-CodiesAssociate-BooleanOperation.htm`
+  - Adding Bodies — `pdg-t-BodiesAssociate-Body.htm`
+  - Removing Bodies — `pdg-t-BodiesAssociate-BodyRemove.htm`
+- **Transform** — `muee-m-Transform-sb.htm`
+  - About the Transformations Commands — `gsd-c-Transformations.htm`
+  - Translating Geometry — `gsd-t-Transformations-Translate.htm`
+  - Rotating Geometry — `gsd-t-Transformations-Rotate.htm`
+  - Performing a Symmetry on Geometry — `gsd-t-Transformations-Symmetry.htm`
+  - About Mirror Features — `pdg-c-Mirror-Mirror.htm`
+  - Creating Mirror Features — `pdg-t-TransformationFeatures-Mirror.htm`
+  - Transforming Geometry by Scaling — `gsd-t-Transformations-Scaling.htm`
+- **Composite** — `muee-m-Composite-sb.htm`
+  - Managing Materials — `catsscp-t-MaterialParameters-MaterialAdd.htm`
+  - Managing Orientations — `catsscp-t-MaterialParameters-OrientationAdd.htm`
+  - Managing Rosettes — `catsscp-t-MaterialParameters-RosettesAdd.htm`
+  - Managing Laminates — `catsscp-t-MaterialParameters-LaminatesAdd.htm`
+  - Defining Composite Cells — `cpe-t-CellsDefinition.htm`
+  - Creating a Grid Symmetry — `cpe-t-GridSymmetry.htm`
+- **Display** — `mue-m-Display-sb.htm`
+  - Visualizing Simulation Entities — `dsc-m-VisualizeSimEnt-sb.htm`
+  - Using the Clipping Box — `dsc-t-View-ClippingBox.htm`
+  - Editing the Display of Mesh Volumes — `mpm-t-PHM-Meshability.htm`
+- **Target Shapes** — `mpe-m-TargetShape-sb.htm`
+  - About Target Shapes — `mpe-c-TargetShape.htm`
+  - Selecting a Target Shape — `mpe-t-TargetShape.htm`
+- **Reference Information: Design Range Management** — `mue-r-DesignRange.htm`
+
+### Human Design (`IhuUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x GA, R2024x FD01, R2024x GA
+- **Human Design Basics** — `ihu-m-ba-sb.htm`
+  - Related Guides and Resources — `ihu-r-rg.htm`
+  - Human Design Access to Content — `ihu-c-AccessToContent.htm`
+  - User Interface — `ihu-m-ui-sb.htm`
+  - About Human Models — `ihu-c-HumanModel.htm`
+  - About Body Movements — `ihu-c-BodyMovements.htm`
+  - Predefined Queries — `ihu-c-PredefinedQueries.htm`
+  - Offline Mode — `ihu-r-ui-Offline.htm`
+  - Customizing Preferences — `ihu-t-cu-Preferences.htm`
+- **Creating Humans** — `ihu-t-Human.htm`
+- **Importing a Human** — `ihu-t-Library-Import.htm`
+- **Searching for a Human** — `ihu-t-Search.htm`
+- **Applying Predefined Visualization Settings** — `ihu-t-DefaultVisuApply.htm`
+- **Changing Human Appearance** — `ihu-m-Appearance-Change-sb.htm`
+  - About the Edit Human Panel — `ihu-c-AboutEditPanel.htm`
+  - Changing the Age and Gender (Generative Human) — `ihu-t-AgeGender-Change.htm`
+  - Changing the Body — `ihu-t-Body-Change.htm`
+  - Changing the Size of the Skeleton (Generative Human) — `ihu-t-SkeletonSizeChange.htm`
+  - Changing the Face — `ihu-m-FaceChange-sb.htm`
+  - Changing the Skin Tone — `ihu-t-SkinColor-Change.htm`
+  - Applying Visual Effects — `ihu-t-Effects-Apply.htm`
+  - Changing Postures — `ihu-m-Postures-Change-sb.htm`
+  - Adding Clothes and Accessories — `ihu-t-ClothingAccessories-Add.htm`
+  - Changing Clothes Colors (Generative Humans) — `ihu-t-ClothingColorChange.htm`
+- **Displaying Identity Information** — `ihu-t-Identity-Display.htm`
+- **Creating and Managing Profiles (Generative Human)** — `ihu-t-Profiles-Manage.htm`
+- **Exporting and Importing Textures** — `ihu-t-ImportExport.htm`
+- **Defining the Visual Quality (Generative Human)** — `ihu-t-VisualQuality-Define.htm`
+- **Applying Materials to a Human** — `ihu-t-Materials-Apply.htm`
+- **Converting Meshes** — `ihu-t-Surface-Convert.htm`
+- **Activating First-Person View** — `ihu-t-Camera-Attach.htm`
+- **Immersive Virtuality** — `ihu-m-VR-sb.htm`
+  - VR Concepts — `ihu-m-VRConcepts-sb.htm`
+  - Assigning Roles to Trackers — `ihu-t-VR-TrackerRoleAssign.htm`
+  - Viewing Immersive Virtuality Content — `ihu-t-VR.htm`
+  - Calibrating Human Proportions — `ihu-t-VR-HumanCalibration.htm`
+  - Creating a VR Avatar — `ihu-t-VR-Avatar.htm`
+  - Creating Seat Buck Alignment Viewpoints with Trackers — `ihu-t-VR-SeatBuckAlignmentTracker.htm`
+- **Connecting a Product to a Bone** — `ihu-t-Product-Attach.htm`
+
+### Lattice Design (`CATLtdUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Lattice Design Basics** — `catltd-m-ba-sb.htm`
+  - Related Guides and Resources — `catltd-r-rg.htm`
+  - Lattice Design Access to Content — `catltd-c-AccessToContent.htm`
+  - Action Bar: Lattice Design Exploration Section — `catltd-r-ui-ActBar-ManufactureLattice.htm`
+- **Designing Lattice Area** — `catltd-m-WorkingWithLatticeArea-sb.htm`
+  - About Creating a Shell — `pdg-c-Shell-Shell.htm`
+  - About Pockets — `pdg-c-Pocket-Pocket.htm`
+  - About Holes — `catltd-m-AboutHoles-sb.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - About Remove Face Features — `pdg-c-RemoveFaceFeature-RemoveFaceFeature.htm`
+  - Creating Positioned Sketches — `dys-t-PositionedSketch.htm`
+  - Creating a Shell — `pdg-t-DressUpFeatures-Shell.htm`
+  - Creating Extruded Volumes — `gsd-t-Volume-Extrude.htm`
+  - Creating Pockets — `pdg-t-SketchBasedFeatures-Pocket.htm`
+  - Creating Holes — `catltd-m-CreateHoles-sb.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Creating a Close Surface — `gsd-t-Volume-Close.htm`
+  - Creating Remove Face Features — `pdg-t-DressUpFeatures-RemoveFaceFeatures.htm`
+  - Creating a Partition — `catltd-t-Partition.htm`
+- **Working with Lattice Design Assistant** — `catld-m-NewAssistant-sb.htm`
+  - About the Lattice Design Assistant and Shortcut Toolbar — `catltd-c-Assistant.htm`
+  - Using Design to Lattice — `catltd-t-Bodttolattice.htm`
+  - Using Cavity Volumes — `catltd-t-UseCavity.htm`
+  - Using Lattice Conceptual Design — `catltd-t-Concept.htm`
+  - Using Lattice Detail Design — `catltd-t-DetailDesign.htm`
+- **Generating Lattices** — `catltd-m-CreateLattices-sb.htm`
+  - About Lattices — `catltd-c-AboutLattices.htm`
+  - Generating Rectangular Lattices — `catltd-t-RectangularLattices.htm`
+  - Generating Circular Lattices — `catltd-t-CylindricalLattices.htm`
+  - Generating Conformal Lattices — `catltd-t-Conformol.htm`
+  - Generating Custom Lattices — `catltd-t-CreateFromExisting.htm`
+  - Generating and Editing Stochastic Lattices — `catltd-t-CreateStochastic.htm`
+- **Administration** — `catltd-m-Administration-sb.htm`
+  - Modifying Lattice Cell Standards — `catltd-t-Administration-ModifyLatticeCellStandards.htm`
+  - Creating a New Cell Standard from an Existing Cell Standard — `catltd-t-Administration-CustomizeLatticeCellStandards.htm`
+
+### Mechanical Part Reconstruction (`CatAirUserMap`)
+
+- What's New: R2026x GA
+- **Mechanical Part Reconstruction Basics** — `catair-m-ba-sb.htm`
+  - Related Guides and Resources — `catair-r-rg.htm`
+  - Action Bar: Part to Specification: Primary Area — `catair-r-ui-ActBar-PartToSpecification-Primary.htm`
+- **Working with the Reconstruction Assistant** — `catair-m-ReconstructionAssistant-sb.htm`
+  - About the Reconstruction Assistant — `catair-c-ReconstructionAssistantAbout.htm`
+  - Workflow — `catair-t-ReconstructionAssistant-Workflow.htm`
+  - Selecting a Solid to Reconstruct — `catair-t-ReconstructionAssistant-SolidSelection.htm`
+  - Generating Specifications — `catair-t-ReconstructionAssistant-GenerateSpecifications.htm`
+  - Analyzing the Reconstruction — `catair-t-ReconstructionAssistant-ReconstructionAnalysis.htm`
+  - Creating Parameters — `catair-t-ReconstructionAssistant-Parameters.htm`
+  - Applying Material to the Generated Part — `catair-t-ReconstructionAssistant-Material.htm`
+- **Disabling Features of a Part** — `catair-t-ReconstructionAssistant-Defeaturing.htm`
+
+### Natural Shape (`LseUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Natural Shape Basics** — `lse-m-ui-Basics-sb.htm`
+  - Related Guides and Resources — `lse-r-RelatedGuides.htm`
+  - Natural Shape Access to Content — `lse-c-AccessToContent.htm`
+  - Offline Mode — `lse-r-rf-Offline.htm`
+  - User Interface — `lse-m-ui-sb.htm`
+  - Natural Shape Keyboard Shortcuts — `lse-r-ui-Shortcuts.htm`
+  - About Color Coding — `lse-c-ColorCoding.htm`
+  - Basic Concepts: Industrial Context — `lse-c-ui.htm`
+  - Selecting an Industrial Context — `lse-t-SelectingIndustrialContext.htm`
+  - Predefined Queries — `lse-c-AccessToContent2.htm`
+- **Drawing Geometry** — `lse-m-Draw-sb.htm`
+  - Draw Concepts — `lse-m-Draw-Concepts-sb.htm`
+  - Drawing Lines, Arcs and Points — `lse-t-Drawing-Draw.htm`
+  - Drawing Circles, Rectangles, Ellipses and Polygons — `lse-t-Drawing-Draw-Closed.htm`
+  - Drawing Spheres and Cylinders — `lse-t-Shapes-Simple.htm`
+  - Drawing Planes — `lse-t-Drawing-Draw-Plane.htm`
+- **Modifying Shapes** — `lse-m-Refine-sb.htm`
+  - Chamfering Edges — `lse-t-RobotShapes-ChamferFillet.htm`
+  - Creating a Revolve — `lse-t-Revolve.htm`
+  - Creating a Sweep Shape — `lse-t-Drawing-SweepShape.htm`
+  - Creating an Offset — `lse-t-Offset.htm`
+  - Drafting Shapes — `lse-t-RobotShapes-FaceDraft.htm`
+  - Drafting While Extruding — `lse-t-Shapes-ExtrudeDraft.htm`
+  - Erasing a Selection — `lse-t-Erase.htm`
+  - Extrapolating Geometry — `lse-t-Extrapolate.htm`
+  - Extruding Geometry — `lse-t-RobotShapes-ElementExtrude.htm`
+  - Filleting Edges — `lse-m-Fillets-sb.htm`
+  - Moving, Resizing and Rotating — `lse-t-RobotShapes-Move.htm`
+  - Moving Lengths and Angles by Increments — `lse-t-IncrementMove.htm`
+  - Offsetting Boundary Curves — `lse-t-OffsetBoundaryCurve.htm`
+  - Publishing the Angle of a Draft — `lse-t-PublishingDrafts.htm`
+  - Patterning and Mirroring Geometry — `lse-m-PatternMirror-sb.htm`
+  - Projecting Curves — `lse-t-Robot-ProjectCurve.htm`
+  - Replacing Faces — `lse-t-ReplacingFaces.htm`
+  - Shelling a Shape — `lse-t-Shape-PrepareCast-Shell.htm`
+  - Transforming an Edge into a Circle — `lse-t-LineToCircle.htm`
+  - Transforming a Surface into a Solid — `lse-t-SurfaceToSolid.htm`
+  - Using Selection Propagation — `lse-m-UsingSelectionPropagation-sb.htm`
+- **Connecting Shapes** — `lse-m-Connect-sb.htm`
+  - Creating a Blend Between Curves — `lse-t-Blend.htm`
+  - Creating a Lofted Shape — `lse-t-Drawing-Lofting.htm`
+  - Filling in Closed Profiles — `lse-t-Drawing-FillingClosedProfile.htm`
+  - Drawing Spline Curves — `lse-t-Drawing-SplineCurve.htm`
+  - Defining Constraints — `lse-m-Constraints-sb.htm`
+  - Combining Shapes — `lse-t-RobotShapeCombine.htm`
+  - Performing a Symmetry on Geometry — `lse-t-Transform-Symmetry.htm`
+- **Transforming Geometry** — `lse-m-Deform-sb.htm`
+  - Deforming Edges — `lse-t-RobotShapes-DeformLinePoint.htm`
+  - Deforming Faces Locally About a Point — `lse-t-RobotShapes-FaceCurveDeform.htm`
+  - Deforming Curves — `lse-t-RobotShapes-DeformCurve.htm`
+  - Deforming Faces Using Control Points — `lse-t-Deform-Faces-ControlPoints.htm`
+  - Splitting Shapes — `lse-t-Modify-Split.htm`
+  - Creating Dome-like Shapes — `lse-t-RobotShapeDome.htm`
+  - Creating a Middle Wire — `lse-t-Midwire.htm`
+  - Creating Corners — `lse-t-corner.htm`
+  - Duplicating Geometry — `lse-t-Transform-Duplicate.htm`
+  - Transforming a Shape by Scaling — `lse-t-Transform-Scale.htm`
+- **Experiencing 3D Motion Study of Mechanisms** — `lse-t-KinematicManager.htm`
+- **Applying Industrial Context** — `lse-t-Import.htm`
+- **Creating a New Natural Shape or a New 3D Part** — `lse-t-Compose-Component.htm`
+- **Touch and Multi-Touch** — `lcp-r-Touch-Gestures.htm`
+- **About Power Copies** — `powercopy-c-PowerCopyAbout.htm`
+- **Customizing Preferences** — `lse-t-PrefCustomize.htm`
+- **Reference Information** — `lse-m-rf-sb.htm`
+  - 3D Shape and Product Worlds — `lse-r-rf-TwoWorlds.htm`
+  - Design Range Management — `catlse-r-designrange.htm`
+
+### Part Design (`PdgUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Part Design Basics** — `pdg-m-ba-sb.htm`
+  - Related Guides and Resources — `pdg-r-rg.htm`
+  - Part Design Access to Content — `pdg-c-AccessToContent.htm`
+  - User Interface — `pdg-m-ui-sb.htm`
+  - Predefined Queries — `pdg-c-PredefinedQueries.htm`
+  - Offline Mode — `pdg-r-ui-OfflineMode.htm`
+  - Customizing Preferences — `pdg-t-cu-Preferences.htm`
+- **Tutorial: Creating a Parametric Casting Mounting Part** — `pdg-m-CastingMountingPartCreate-sb.htm`
+  - Setting Up Your Environment — `pdg-t-tu-SetUpEnvironment.htm`
+  - Creating the Casting Body — `pdg-t-tu-CreateCastingBody.htm`
+  - Creating Ribs — `pdg-t-tu-CreateRibs.htm`
+  - Creating Mountings — `pdg-t-tu-CreateMountings.htm`
+  - Assembling the Part Body — `pdg-t-tu-AssemblePartBody.htm`
+- **Workflow** — `pdg-t-Workflow.htm`
+- **Working with Shortcut Toolbars** — `gsd-m-ContextToolbar-sb.htm`
+  - Shortcut Toolbars: Basic Concepts — `gsd-m-ContextToolbarConcepts-sb.htm`
+  - Creating and Manipulating Geometry — `gsd-t-ContextToolbar-Create.htm`
+  - Using Global and Local Modes — `gsd-t-ContextToolbar-GlobalLocal.htm`
+  - Using Interaction Techniques — `gsd-t-ContextToolbar-Interaction.htm`
+  - Creating Planes — `gsd-t-ContextToolbar-PointsAxesPlanes.htm`
+  - Creating Edge and Corner Fillets — `gsd-t-ContextToolbar-Fillet.htm`
+  - Using the Semantic Painter — `pdg-t-SemanticPainter.htm`
+  - Creating Patterns — `gsd-t-ContextToolbar-Pattern.htm`
+  - Transforming Solid or Volume Faces — `gsd-t-ContextToolbar-TransformSolidFaces.htm`
+  - Disconnecting Solid Faces — `gsd-t-Operations-Disconnect.htm`
+- **Creating Positioned Sketches** — `dys-t-PositionedSketch.htm`
+- **Sketch-Based Features** — `pdg-m-SketchBasedFeatures-sb.htm`
+  - Location of Sketches in the Tree (Hybrid Design) — `pdg-c-SketchBasedFeatures-LocationSketchSpecTree.htm`
+  - Pads and Pockets — `pdg-m-Pad-sb.htm`
+  - Shafts and Grooves — `pdg-m-ThinSoldsShaftsGrooves-sb.htm`
+  - Ribs and Slots — `pdg-m-RibsSlotsStiffeners-sb.htm`
+  - Stiffeners — `pdg-m-Stiffeners-sb.htm`
+  - Holes — `pdg-m-Hole-sb.htm`
+  - Multi-sections Solids — `pdg-m-MultisectionsSolids-sb.htm`
+  - Solid Combines — `pdg-m-SolidCombines-sb.htm`
+  - Creating the Solid Tool Sweep — `pdg-t-SketchBasedFeatures-SolidSweepTool.htm`
+  - Creating a MultiHole — `pdg-t-MultiHole.htm`
+  - Using the Sub-Elements of a Sketch — `pdg-t-Pad-SubElementSketch.htm`
+- **Dress-Up Features** — `pdg-m-DressUpFeatures-sb.htm`
+  - Fillets — `pdg-m-Fillet-sb.htm`
+  - Chamfers — `pdg-m-Chamfer-sb.htm`
+  - Draft Features — `pdg-m-DraftFeatures-sb.htm`
+  - Shells and Thicknesses — `pdg-m-ShellsThicknesses-sb.htm`
+  - Face Features — `pdg-m-FaceFeatures-sb.htm`
+  - Threads and Taps — `pdg-m-ThreadsAndTaps-sb.htm`
+  - Creating Solid Blend Corners — `gsd-t-AutomotiveBiWTemplates-BlendCorner.htm`
+- **Surface-Based Features** — `pdg-m-SurfaceBasedFeatures-sb.htm`
+  - Surface-Based Features: Basic Concepts — `pdg-m-SurfaceBasedFeaturesConcepts-sb.htm`
+  - Creating Splits — `pdg-t-SurfaceBasedFeatures-Split.htm`
+  - Creating Thick Surfaces — `pdg-t-SurfaceBasedFeatures-ThickSurface.htm`
+  - Creating Close Surface Features — `pdg-t-SurfaceBasedFeatures-CloseSurface.htm`
+  - Creating Sew Surface Features — `pdg-t-SurfaceBasedFeatures-SewSurface.htm`
+- **Transformation Features** — `pdg-m-TransformationFeatures-sb.htm`
+  - About Translation — `pdg-c-Translation-Translation.htm`
+  - About Rotation — `pdg-c-Rotation-Rotation.htm`
+  - About Mirror Features — `pdg-c-Mirror-Mirror.htm`
+  - Creating Translations — `pdg-t-TransformationFeatures-Translation.htm`
+  - Creating Rotations — `pdg-t-TransformationFeatures-Rotation.htm`
+  - Creating Symmetries — `pdg-t-TransformationFeatures-Symmetry.htm`
+  - Creating Mirror Features — `pdg-t-TransformationFeatures-Mirror.htm`
+  - Working with Patterns — `pdg-m-Pattern-sb.htm`
+  - Creating Scalings — `pdg-t-TransformationFeatures-Scaling.htm`
+  - Transforming Elements from an Axis to Another — `pdg-t-TransformationFeatures-AxisToAxisElement.htm`
+  - Transforming Geometry by Affinity — `pdg-t-TransformationFeatures-GeometryAffinity.htm`
+- **Direct Edition** — `pdg-m-DirectEdition-sb.htm`
+  - About Direct Edition — `pdg-c-DirectEdition.htm`
+  - Working with Direct Edition — `pdg-t-DirectEdition.htm`
+- **Reference Elements** — `pdg-m-ReferenceElements-sb.htm`
+  - About Lines — `gsd-c-Wireframe-Line.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+- **Using Surfaces and Curves** — `pdg-m-SurfacesCurvesUse-sb.htm`
+  - About Surface Extrapolation — `gsd-c-Operations-ExtrapolateSurface.htm`
+  - About the Fill Command — `gsd-c-Surfaces-Fill.htm`
+  - About Intersections — `gsd-c-Wireframe-Intersection.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Extrapolating Surfaces — `gsd-t-Operations-ExtrapolateSurface.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+- **Displaying and Editing Properties** — `pdg-m-PropertiesDisplayEdit-sb.htm`
+  - Displaying and Editing Representation Properties — `pdg-t-PropertiesDisplayEdit-RepresentationProperties.htm`
+  - Displaying and Editing Bodies Properties — `pdg-t-PropertiesDisplayEdit-BodyProperties.htm`
+  - Displaying and Editing Features Properties — `pdg-t-PropertiesDisplayEdit-FeatureProperties.htm`
+- **Setting Constraints** — `pdg-m-ConstraintSet-sb.htm`
+  - About Constraints — `pdg-c-ConstraintSet-Constraint.htm`
+  - Modifying Constraints — `pdg-c-ConstraintSet-ConstraintModify.htm`
+  - Setting 3D Constraints — `pdg-t-ConstraintSet-3DConstraintSet.htm`
+  - Setting Constraints Defined in Dialog Box — `pdg-t-ConstraintSet-DBConstraintSet.htm`
+  - Computing Mean Dimensions — `pdg-t-ConstraintSet-MeanDimensionCompute.htm`
+- **Handling 3D Shapes** — `pdg-m-3DShapeHandle-sb.htm`
+  - About Colors Assigned to Imported Geometry — `pdg-c-3DShapeHandle-ColorsAssignedImportedGeometry.htm`
+  - About Version Management — `pdg-c-3DShapeHandle-VersionManagement.htm`
+  - Handling 3D Shapes in a Multi-Representation Environment — `pdg-t-3DShapeHandle-MultiRepresentationEnvironment.htm`
+  - Editing Copy/Paste Body Link — `pdg-t-3DShapeHandle-CopyPasteBodyLinkEdit.htm`
+- **Generating Technological Results** — `pdg-m-TechnologicalResultGenerate-sb.htm`
+  - About Technological Results — `pdg-c-TechnologicalResultGenerate-TechnologicalResult.htm`
+  - Creating Technological Results — `pdg-t-TechnologicalResultGenerate-TechnologicalResult.htm`
+- **Hybrid Design** — `pdg-m-HybridDesign-sb.htm`
+  - Hybrid Design: Basic Concepts — `pdg-m-HybridDesignConcepts-sb.htm`
+  - Creating Features in a Hybrid Design Environment — `pdg-t-HybridDesign-Features.htm`
+  - How to Integrate the Surface World into Solid Modeling — `pdg-t-HybridDesign-SurfaceWorldSolidModeling.htm`
+  - Deactivating Your Hybrid Design Environment — `pdg-t-HybridDesign-HybridDesignDeactivate.htm`
+- **Associating Bodies** — `pdg-m-BodiesAssociate-sb.htm`
+  - Associating Bodies: Basic Concepts — `pdg-m-BodiesAssociateConcepts-sb.htm`
+  - Inserting a New Body — `pdg-t-BodiesAssociate-NewBody.htm`
+  - Inserting a Body into an Ordered Geometrical Set — `gsd-t-GeometricalFeatureSets-InsertBody.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Managing Ordered geometric Sets — `gsd-t-GeometricalFeatureSets-OrderedGeometricalSet.htm`
+  - Inserting Features into a New Body — `pdg-t-BodiesAssociate-Features.htm`
+  - Assembling Bodies — `pdg-t-BodiesAssociate-BodyAssemble.htm`
+  - Adding Bodies — `pdg-t-BodiesAssociate-Body.htm`
+  - Intersecting Bodies — `pdg-t-BodiesAssociate-BodiesIntersect.htm`
+  - Removing Bodies — `pdg-t-BodiesAssociate-BodyRemove.htm`
+  - Trimming Bodies — `pdg-t-BodiesAssociate-BodyTrim.htm`
+  - Keeping and Removing Faces — `pdg-t-BodiesAssociate-FaceKeepRemove.htm`
+  - Changing a Boolean Operation into Another One — `pdg-t-BodiesAssociate-BooleanOperationChange.htm`
+- **Modifying 3D Shapes** — `pdg-m-3DShapeModify-sb.htm`
+  - Modifying 3D Shapes: Basic Concepts — `pdg-m-3DShapeModifyConcepts-sb.htm`
+  - Editing 3D Shapes, Bodies and Features — `pdg-t-3DShapeModify-3DShapesBodiesFeaturesEdit.htm`
+  - Displaying and Modifying Dimensions of a Feature directly — `gsd-t-Edit-Dimensions.htm`
+  - About editing Parameters — `gsd-c-Edit-Parameters.htm`
+  - Modifying Object Name — `pdg-t-NamesEdition.htm`
+  - Deactivating Elements — `gsd-t-Edit-Deactivate.htm`
+  - Reordering Features — `pdg-t-3DShapeModify-FeaturesReorder.htm`
+  - Replacing Elements — `pdg-m-ReplacingElements-sb.htm`
+  - Changing a Sketch Support — `dys-t-3DShapeModify-SketchSupportChange.htm`
+  - Updating Your Design — `pdg-t-3DShapeModify-DesignUpdate.htm`
+  - Freezing Links — `pdg-t-3DShapeModify-LinkFreeze.htm`
+  - Converting Part Design Features to Natural Shape Features — `pdg-t-ConvertToLiveShape.htm`
+- **Working with Mechanical Interfaces** — `mit-m-WorkingWithMI-sb.htm`
+  - Creating a Mechanical Interface — `mit-t-Create-BasicMI.htm`
+  - Instantiating Mechanical Interface Template — `mit-t-MIInstantiate.htm`
+  - Instantiating Mechanical Interface Template Automatically — `mit-t-MIReveal.htm`
+  - Querying a Mechanical Interface — `mit-t-Associativity-3DMasterQuery-Published.htm`
+  - Mechanical Interface Assistant — `pdg-m-MIAssistant-sb.htm`
+  - Working with Mechanical Interfaces Prediction — `mit-m-MIPredictions-sb.htm`
+- **Working with Functional Surfaces** — `mit-m-WorkingWithFS-sb.htm`
+  - Creating a Basic Functional Surface — `mit-t-Create-BasicFS.htm`
+  - Instantiating a Functional Surface Template — `mit-t-FSInstantiate.htm`
+  - Instantiating a Functional Surface Template Automatically — `mit-t-FSReveal.htm`
+- **Creating and Working with User Features** — `d3Temp-m-UserFeatureUse-sb.htm`
+  - About User Features — `d3Temp-c-UserFeatureUse-OnUserFeature.htm`
+  - About 3D Tag Visualization — `d3Temp-c-UserFeature-3DTags.htm`
+  - Creating a User Feature — `d3Temp-m-UserFeatureUse-UserFeatureCreate-sb.htm`
+  - Saving a User Feature in a Catalog — `d3Temp-t-SaveUserFeatureInCatalog.htm`
+  - Saving a User Feature in a Library — `d3Temp-t-SaveUserFeatureInLibrary.htm`
+  - Instantiating a User Feature — `d3Temp-m-UserFeatureUse-UserFeatureInstantiate-sb.htm`
+  - Synchronizing User Features — `d3Temp-m-SynchronizeUDF-sb.htm`
+  - Linking a User Feature Instance to its Reference — `d3Temp-t-UserFeatureUse-UserFeatureLinkInstance.htm`
+  - User Feature Protection Mode — `d3Temp-m-DebugUDF-sb.htm`
+  - Associating an Image to a Template — `d3Temp-t-template-bitmap.htm`
+  - Associating a Knowledge Dialog Box with a Typed User Feature — `d3Temp-t-UserFeatureUse-UserFeatureWithDialogNew.htm`
+  - Working with Meta Inputs — `d3Temp-m-MetaInputs-sb.htm`
+- **Displaying Global Strategies** — `gsd-t-FlexibleUpdate-Display.htm`
+- **Displaying Local Strategies** — `gsd-t-LocalStrategies-Display.htm`
+- **Analyzing Using Parameterization** — `gsd-t-Tools-Parameterization.htm`
+- **Design Helper** — `gsd-r-DesignHelper.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+  - Part Design Features in a Module — `gsd-c-PdgFeaturesInModule.htm`
+- **Using Power Copies** — `pdg-m-PowerCopiesUse-sb.htm`
+  - About the Creation of PowerCopies — `pdg-c-PowerCopiesUse-PowerCopies.htm`
+  - About the Instantiation of Power Copies — `powercopy-c-PowerCopies-Instantiation.htm`
+  - Instantiating Power Copies Using One Step Instantiation — `pdg-t-PowerCopiesUse-OneStepInstantiationUse.htm`
+  - Creating Power Copies — `pdg-t-PowerCopiesUse-PowerCopies.htm`
+  - Instantiating Power Copies Using Step by Step Instantiation — `powercopy-t-PowerCopies-InstantiateUsingStepByStep.htm`
+  - Instantiating Power Copies Using Part Comparison Instantiation — `powercopy-t-PowerCopies-InstantiateUsingPartComparison.htm`
+- **Creating Imports** — `pdg-m-ImportCreation-sb.htm`
+  - About the Import Creation Command — `gsd-c-ImportCreation.htm`
+  - Creating Imports — `gsd-t-ImportCreation.htm`
+  - Opening a Pointed Representation — `pdg-t-Import-OpenPointedRepresentation.htm`
+- **Creating Dynamic Section View** — `pdg-m-DynamicSectionView-sb.htm`
+  - About Dynamic Sectioning Using Section Plane — `pdg-c-DynamicSectionView-DynamicSectioning.htm`
+  - Creating Dynamic Section View — `pdg-t-DynamicSectionView.htm`
+- **Using Miscellaneous Tools** — `pdg-m-MiscellaneousToolsUse-sb.htm`
+  - About Defining Current Objects — `pdg-c-MiscellaneousToolsUse-CurrentObjectDefine.htm`
+  - About Displaying Parents and Children — `pdg-c-ParentChildrenDisplay.htm`
+  - About Interrupting Computations — `pdg-c-MiscellaneousToolsUse-ComputationInterrupt.htm`
+  - About Downward Compatibility Checker Tool — `pdg-c-DownwardCompatibilityChecker.htm`
+  - Editing a List of Elements — `pdg-t-MiscellaneousToolsUse-MeanDimensionCompute.htm`
+  - Scanning a 3D Shape and Defining In Work Objects — `gsd-t-Tools-Scan.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+  - Isolating Geometric Elements — `gsd-t-Edit-Isolate.htm`
+  - Displaying Parents and Children — `pdg-t-MiscellaneousToolsUse-ParentChildrenDisplay.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Working with a Support — `gsd-t-Tools-WorkOnSupport.htm`
+  - Managing the Background Visualization — `gsd-t-Tools-2DMode.htm`
+- **Annotations** — `pdg-m-Annotation-sb.htm`
+  - Flag Notes — `fta-m-FlagNotes-sb.htm`
+  - Texts — `fta-m-Texts-sb.htm`
+  - Adding Hyperlinks — `fta-t-Annotations-Hyperlinks.htm`
+  - Querying 3D Annotations — `fta-t-Associativity-3DAnnotationsQuery.htm`
+  - About 3D Tags — `gsd-c-3DTag.htm`
+  - Creating 3D Tags — `gsd-t-3DTag.htm`
+- **Using Analysis Tools** — `pdg-m-AnalysisToolsUse-sb.htm`
+  - Analyzing the Draft Angle — `gsd-t-ShapeAnalysis-DraftAngle.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Analyzing Taps and Threads — `pdg-t-AnalysisToolsUse-TapThreadAnalyze.htm`
+  - Analyzing Wall Thicknesses — `pdg-t-WallThicknessAnalyze01.htm`
+  - About Wall Thicknesses — `pdg-c-WallThicknessAnalyze01.htm`
+  - Analyzing Patterns — `pdg-t-Pattern-Analyze.htm`
+  - Analyzing Hole — `pdg-t-Hole-Analyze.htm`
+- **Measuring Inertia** — `inertia-m-sb.htm`
+  - About the Computation of Inertia — `inertia-c.htm`
+  - Measure Inertia Part Dialog Box — `inertia-r-MeasureInertiadb.htm`
+  - Measuring Inertia in the Context of a Representation — `inertia-t-PartContext.htm`
+  - Inertia References: Notations — `inertia-r-Notations.htm`
+- **Measuring Items** — `pdg-m-MeasuringInPart-sb.htm`
+  - Persistent vs. Non-persistent Measures — `measure-c-Measure-PersistentVsNonPersistentMeasure.htm`
+  - About Refining Criteria — `measure-c-Measure-CriteriaRefine.htm`
+  - About Measure Pointers — `measuretools-c-Measure-Cursor.htm`
+  - About Measures in Modules — `measure-c-Measure-Module.htm`
+  - Measuring in the Part Design App — `measure-t-Measure-MeasurePartDesign.htm`
+  - Measuring Thickness — `review-t-ThicknessMeasure.htm`
+  - Exporting Measures Created Under 3D Shapes — `measure-t-Export-PartDesign.htm`
+  - Selection Filter — `measure-r-SelectionFilter.htm`
+  - Customizing Measures — `measure-t-Measure-Customize.htm`
+- **Deleting Geometry** — `pdg-m-GeometryDelete-sb.htm`
+  - About Deleting Geometry — `pdg-c-GeometryDelete-GeometryDelete.htm`
+  - About Deleting PartBody Features — `pdg-c-GeometryDelete-PartBodyFeaturesDelete.htm`
+  - Deleting Boolean Operations Performed within OGSs — `pdg-c-GeometryDelete-BooleanDelete.htm`
+  - Deleting Features — `pdg-t-GeometryDelete-FeaturesDelete.htm`
+  - Deleting All Features Except Selected Ones — `gsd-t-GeometryDelete-AllExceptDelete.htm`
+  - Deleting Useless or Unreferenced Elements — `pdg-t-GeometryDelete-UselessElementDelete.htm`
+- **Optimizing Part Design** — `pdg-m-PartDesignOptimize-sb.htm`
+  - About Optimizing Part Design Performance — `pdg-c-PartDesignOptimize-PerformanceOptimize.htm`
+  - About Reusing Your Design — `pdg-c-PartDesignOptimize-DesignReuse.htm`
+  - Cutting, Copying and Pasting — `pdg-t-PartDesignOptimize-CutCopyPaste.htm`
+  - Distributing a Part — `pdg-t-DistributePart.htm`
+- **Reference Information** — `pdg-m-rf-sb.htm`
+  - About Knowledgeware Integration — `pdg-c-KnowledgwareIntegration.htm`
+  - Knowledge Packages — `pdg-m-KnowledgeTemplate-sb.htm`
+  - Using the Design Range Management with Part Design — `pdg-r-rf-DesignRangeManagement.htm`
+  - Quality Rules Management — `pdg-r-QualityRulesCollection.htm`
+  - Polyhedral Geometry in Part Design — `pdg-r-Polyhedral.htm`
+- **Administration** — `pdg-m-ad-sb.htm`
+  - About Data Setup for Part Design — `pdg-c-DataSetup.htm`
+  - Creating Hole Standards — `pdg-t-Administration-HoleStandard.htm`
+  - About User Defined Hole Standards — `pdg-c-Administration-UserDefinedHoleStandard.htm`
+  - Creating Thread Standards — `pdg-t-Administration-ThreadStandard.htm`
+  - About User Defined Thread Standards — `pdg-c-Administration-UserDefinedThreadStandard.htm`
+  - About Thread Standards Management — `pdg-c-Administration-ThreadStandardManage.htm`
+  - Migrating Thread Standards Files to XML — `pdg-t-Administration-ThreadStandardMigrate.htm`
+
+### Part Feature Recognition (`Fr1UserMap`)
+
+- What's New: R2026x GA, R2024x FD02, R2024x FD01
+- **Part Feature Recognition Basics** — `fr1-m-ba-sb.htm`
+  - Related Guides and Resources — `fr1-r-rg.htm`
+  - Part Feature Recognition Access to Content — `fr1-c-AccessToContent.htm`
+  - User Interface: Action Bar — `fr1-m-ui-ActBar-sb.htm`
+  - Predefined Queries — `fr1-c-PredefinedQueries.htm`
+  - Offline Mode — `fr1-r-ui-OfflineMode.htm`
+- **Workflow** — `fr1-t-Workflow.htm`
+- **Making the Most of the App** — `fr1-c-MostApplicationMake.htm`
+- **Recognizing Features Manually** — `fr1-m-FeatureManuallyRecognize-sb.htm`
+  - About Recognizing a Hole — `fr1-c-FeatureManuallyRecognize-HoleRecognize.htm`
+  - About Recognizing a Shaft — `fr1-c-FeatureManuallyRecognize-ShaftRecognize.htm`
+  - Recognizing a Fillet — `fr1-t-FeatureManuallyRecognize-FilletRecognize.htm`
+  - Recognizing a Hole — `fr1-t-FeatureManuallyRecognize-HoleRecognize.htm`
+  - Recognizing a Chamfer — `fr1-t-FeatureManuallyRecognize-ChamferRecognize.htm`
+  - Recognizing a Groove — `fr1-t-FeatureManuallyRecognize-GrooveRecognize.htm`
+  - Recognizing a Shaft — `fr1-t-FeatureManuallyRecognize-ShaftRecognize.htm`
+  - Recognizing a Pocket or a Pad — `fr1-t-FeatureManuallyRecognize-PocketPadRecognize.htm`
+  - Recognizing a Boolean Feature: a Negative Volume — `fr1-t-FeatureManuallyRecognize-BooleanNegativeRecognize.htm`
+  - Recognizing a Boolean Feature: a Positive Volume — `fr1-t-FeatureManuallyRecognize-BooleanPositiveRecognize.htm`
+  - Recognizing a Draft — `fr1-t-FeatureManuallyRecognize-DraftRecognize.htm`
+- **Recognizing Features Automatically** — `fr1-m-FeatureAutomaticallyRecognize-sb.htm`
+  - About Recognizing Fillets, Chamfers and Holes Automatically — `fr1-c-FeatureAutomaticallyRecognize-FilletChamferHoleRecognize.htm`
+  - About Recognizing Features Automatically Using the Local Mode — `fr1-c-FeatureAutomaticallyRecognize-UsingLocalModeRecognize.htm`
+  - About Working on Complex 3D Shapes — `fr1-c-FeatureAutomaticallyRecognize-Complex3DShapeWork.htm`
+  - Recognizing Fillets, Chamfers and Holes Automatically — `fr1-t-FeatureAutomaticallyRecognize-FilletChamferHoleRecognize.htm`
+  - Recognizing Features Automatically Using the Local Mode — `fr1-t-FeatureAutomaticallyRecognize-UsingLocalModeRecognize.htm`
+- **Working with Fillets and Rounds of a 3D Shape** — `fr1-m-FilletRound-sb.htm`
+  - About Identifying Fillets and Rounds of a 3D Shape — `fr1-c-ConstantFilletRoundIdentify.htm`
+  - About Analyzing Fillets and Rounds of a 3D Shape — `fr1-c-ConstantFilletRoundAnalyze.htm`
+  - Identifying Fillets and Rounds of a 3D Shape — `fr1-t-ConstantFilletRoundIdentify.htm`
+  - Analyzing Rounds and Fillets of a 3D Shape — `fr1-t-ConstantFilletRoundAnalyze.htm`
+- **Defeaturing with Filters** — `fr1-t-Defeaturing.htm`
+- **Trimming Bodies** — `pdg-t-BodiesAssociate-BodyTrim.htm`
+- **Simplifying a 3D Shape** — `fr1-t-3DShapeSimplify.htm`
+- **Reworking a 3D Shape** — `fr1-t-3DShapeRework.htm`
+- **Using the Design Range Management with Part Feature Recognition** — `pdg-r-rf-DesignRangeManagement.htm`
+
+### Shape Healing (`Ha1UserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Shape Healing Basics** — `ha1-m-ba-sb.htm`
+  - Related Guides and Resources — `ha1-r-rg.htm`
+  - Shape Healing Access to Content — `ha1-c-AccessToContent.htm`
+  - User Interface — `ha1-m-ui-sb.htm`
+  - Predefined Queries — `ha1-c-PredefinedQueries.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Analyzing Models** — `ha1-m-Analysis-sb.htm`
+  - Comparing Two Models — `ha1-m-Compare-sb.htm`
+  - Checking the Topology of Faces — `ha1-t-CheckFaceTopology.htm`
+  - Checking the Orientation of Faces — `ha1-t-CheckFaceOrientation.htm`
+  - Checking Connections Between Surfaces — `ha1-t-CheckSurfaceConnections.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+  - Displaying Geometric Information On Elements — `gsd-t-VisualizationOptions-GeometricInformationOnElementsDisplay.htm`
+  - Checking Connections between Curves — `gsd-t-ConnectCheckerAnalysis-Curves.htm`
+  - Checking and Repairing a Model — `ha1-t-CheckRepair.htm`
+- **Preparing Models** — `ha1-m-Prepare-sb.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Creating the Nearest or the Farthest Entity of a Multiple Element — `gsd-t-Transformations-Near.htm`
+  - Searching Face Neighbors — `ha1-t-FaceNeighbors.htm`
+- **Creating Geometry** — `ha1-m-Geometry-sb.htm`
+  - Geometry Concepts — `ha1-m-c-Geometry-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Multiple Points, Planes, and Axis Systems — `gsd-t-Wireframe-MultiplePointsandPlanes.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Approximating and Segmenting Procedural Curves — `fss-t-ConverterWizard-Curves.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Splitting and Trimming Geometry (common options) — `gsd-t-Operations-SplitTrim.htm`
+  - Extrapolating Surfaces — `gsd-t-Operations-ExtrapolateSurface.htm`
+  - Smoothing Face Boundaries — `ha1-t-SmoothFaceBoundaries.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+- **Assembling Surfaces** — `ha1-m-Assemble-sb.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Performing a Local Join — `ha1-t-LocalJoin.htm`
+  - Healing Geometry — `gsd-t-Operations-Healing.htm`
+  - Performing a Local Healing — `ha1-t-LocalHealing.htm`
+- **Using Generic Tools** — `ha1-m-GenericTools-sb.htm`
+  - Using Dress-Up Options — `gsd-t-VisualizationOptions-DressUpOptionsSet.htm`
+  - Displaying or Hiding Surface Boundaries — `ha1-t-SurfaceBoundaries.htm`
+  - Applying the Geometrical Display — `ha1-t-GeometricDisplay.htm`
+- **Reference Information** — `ha1-m-rf-sb.htm`
+  - Polyhedral Geometry in Shape Healing — `ha1-r-Polyhedral.htm`
+  - Face Checker — `ha1-c-ui-FaceCheckerParam.htm`
+  - Face Orientation — `ha1-c-ui-FaceOrientParam.htm`
+  - Smooth Face Boundary — `ha1-c-ui-FaceSmoothParam.htm`
+  - Local Healing — `ha1-c-ui-LocalHealingParam.htm`
+  - Local Join — `ha1-c-ui-LocalJoinParam.htm`
+  - Surface Connection Checker — `ha1-c-ui-SurfaceConnectCheckParam.htm`
+  - Shape Healing File-based Design Import — `fbdi-r-mechanical-ha1.htm`
+  - Shape Healing Database Design Import — `dbdi-r-mechanical-ha1.htm`
+  - Design Range Management — `ha1-r-DesignRange.htm`
+
+### Sketcher (`DysUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Sketcher Basics** — `dys-m-ba-sb.htm`
+  - Related Guides and Resources — `dys-r-rg.htm`
+  - Sketcher Access to Content — `dys-c-AccessToContent.htm`
+  - User Interface — `dys-m-ui-sb.htm`
+  - Predefined Queries — `dys-c-PredefinedQueries.htm`
+  - Customizing Preferences — `dys-t-cu-Preferences.htm`
+  - Offline Mode — `dys-r-ui-OfflineMode.htm`
+- **Workflow** — `dys-t-Workflow.htm`
+- **Using Sketcher Tools** — `dys-m-BeforeYouBegin-sb.htm`
+  - Basic Concepts — `dys-m-BasicConcepts-sb.htm`
+  - Performing Auto-Search on Profiles — `dys-t-BeforeYouBegin-AutoSearchProfilePerform.htm`
+  - Cutting the 3D Shape by the Sketch Plane — `dys-t-BeforeYouBegin-3DShapeSketchPlaneCut.htm`
+  - Defining a Visualization Mode for Sketcher Elements — `dys-t-BeforeYoubegin-VisualizationModeSketcherElement.htm`
+  - Defining a Visualization Mode for Wireframe Elements — `dys-t-BeforeYoubegin-VisualizationModeWireframeElement.htm`
+  - Converting Standard into Construction Elements — `dys-t-BeforeYoubegin-StandardConstructionElementConvert.htm`
+  - Hiding or Showing the Absolute Axis of Sketches — `dys-t-BeforeYoubegin-SketchAbsoluteAxisHideShow.htm`
+  - Creating Positioned Sketches — `dys-t-PositionedSketch.htm`
+  - Changing a Sketch Support — `dys-t-3DShapeModify-SketchSupportChange.htm`
+  - Deactivating a Sketch — `dys-t-SketchDeactivate.htm`
+- **Sketching Simple Profiles** — `dys-m-SimpleProfileSketch-sb.htm`
+  - Simple Profiles Concepts — `dys-m-SimpleProfileSketchConcepts-sb.htm`
+  - Creating Profiles — `dys-t-SimpleProfileSketch-Profile.htm`
+  - Creating Rectangles — `dys-t-SimpleProfileSketch-Rectangle.htm`
+  - Creating Circles — `dys-t-SimpleProfileSketch-Circle.htm`
+  - Creating Three Point Circles — `dys-t-SimpleProfileSketch-ThreePointCircle.htm`
+  - Creating Circles Using Coordinates — `dys-t-SimpleProfileSketch-CircleCoordinateUse.htm`
+  - Creating Tri-Tangent Circles — `dys-t-SimpleProfileSketch-TriTangentCircle.htm`
+  - Creating Arcs — `dys-t-SimpleProfileSketch-Arc.htm`
+  - Creating Three Point Arcs — `dys-t-SimpleProfileSketch-ThreePointArc.htm`
+  - Creating Three Point Arcs Starting with Limits — `dys-t-SimpleProfileSketch-ThreePointArcLimit.htm`
+  - Creating Splines — `dys-t-SimpleProfileSketch-Spline.htm`
+  - Connecting Curves — `dys-t-SimpleProfileSketch-CurveConnect.htm`
+  - Creating Ellipses — `dys-t-SimpleProfileSketch-Ellipse.htm`
+  - Creating Parabolas by Focus — `dys-t-SimpleProfileSketch-ParabolaFocus.htm`
+  - Creating Hyperbolas by Focus — `dys-t-SimpleProfileSketch-HyperbolaFocus.htm`
+  - Creating Conic Curves — `dys-t-SimpleProfileSketch-ConicCurve.htm`
+  - Creating Lines — `dys-t-SimpleProfileSketch-Line.htm`
+  - Creating Infinite Lines — `dys-t-SimpleProfileSketch-InfiniteLine.htm`
+  - Creating Bisecting Lines — `dys-t-SimpleProfileSketch-BisectingLine.htm`
+  - Creating Lines Normal to a Curve — `dys-t-SimpleProfileSketch-LineNormalCurve.htm`
+  - Creating Symmetrical Extensions — `dys-t-SimpleProfileSketch-SymmetricalExtension.htm`
+  - Creating Axes — `dys-t-SimpleProfileSketch-Axis.htm`
+  - Creating a Point — `dys-t-SimpleProfileSketch-Point.htm`
+  - Creating Points Using Coordinates — `dys-t-SimpleProfileSketch-PointUsingCoordinate.htm`
+  - Creating Equidistant Points — `dys-t-SimpleProfileSketch-EquidistantPoint.htm`
+  - Creating Points Using Intersection — `dys-t-SimpleProfileSketch-PointUsingIntersection.htm`
+  - Creating Points Using Projection — `dys-t-SimpleProfileSketch-PointUsingProjection.htm`
+  - Creating Bi-Tangent Lines — `dys-t-SimpleProfileSketch-BiTangentLine.htm`
+- **Sketching Pre-Defined Profiles** — `dys-m-PreDefinedProfileSketch-sb.htm`
+  - About Sketching Pre-Defined Profiles — `dys-c-PreDefinedProfileSketch.htm`
+  - Creating Oriented Rectangles — `dys-t-PreDefinedProfileSketch-OrientedRectangle.htm`
+  - Creating Parallelograms — `dys-t-PreDefinedProfileSketch-Parallelogram.htm`
+  - Creating Elongated Holes — `dys-t-PreDefinedProfileSketch-ElongatedHole.htm`
+  - Creating Cylindrical Elongated Holes — `dys-t-PreDefinedProfileSketch-CylindricalElongatedHole.htm`
+  - Creating Keyhole Profiles — `dys-t-PreDefinedProfileSketch-KeyholeProfile.htm`
+  - Creating Polygons — `dys-t-PreDefinedProfileSketch-Polygon.htm`
+  - Creating Centered Rectangles — `dys-t-PreDefinedProfileSketch-CenteredRectangle.htm`
+  - Creating Centered Parallelograms — `dys-t-PreDefinedProfileSketch-CenteredParallelogram.htm`
+  - Creating Text — `dys-t-PreDefinedProfileSketch-Text.htm`
+- **Performing Operations on Profiles** — `dys-m-OperationProfilePerform-sb.htm`
+  - Operation Profile Concepts — `dys-m-OperationProfilePerformConcepts-sb.htm`
+  - Aligning Points — `dys-t-OperationProfilePerform-AlignPoints.htm`
+  - Creating Corners — `dys-t-OperationProfilePerform-Corner.htm`
+  - Creating Chamfers — `dys-t-OperationProfilePerform-Chamfer.htm`
+  - Trimming Elements — `dys-t-OperationProfilePerform-ElementTrim.htm`
+  - Breaking and Trimming Elements — `dys-t-OperationProfilePerform-ElementBreakTrim.htm`
+  - Closing Elements — `dys-t-OperationProfilePerform-ElementClose.htm`
+  - Complementing an Arc (Circle or Ellipse) — `dys-t-OperationProfilePerform-ArcComplement.htm`
+  - Breaking Elements — `dys-t-OperationProfilePerform-ElementBreak.htm`
+  - Breaking/Trimming Use-Edges — `dys-t-OperationProfilePerform-UseEdgeBreakTrim.htm`
+  - Trimming Splines and Connecting Curves — `dys-t-OperationProfilePerform-SplineConnectTrim.htm`
+  - Trimming Elements using Boolean Trim Operations — `dys-t-OperationProfilePerform-BooleanTrim.htm`
+  - Setting Constraint on an Arc of a Use-edge — `dys-t-OperationProfilePerform-CurvilinearConstraint.htm`
+  - Trimming Multiple Elements — `dys-t-OperationProfilePerform-MultipleElementTrim.htm`
+  - Creating Mirrored Elements — `dys-t-OperationProfilePerform-MirroredElement.htm`
+  - Moving Elements by Symmetry — `dys-t-OperationProfilePerform-ElementSymmetryMove.htm`
+  - Transforming Geometry — `dys-m-GeometryTransform-sb.htm`
+  - Duplicating 2D Elements Using Offset — `dys-t-OperationProfilePerform-2DElementOffsetDuplicate.htm`
+  - Duplicating Multiple 2D Elements Using Offset — `dys-t-OperationProfilePerform-Multiple2DElementOffsetDuplicate.htm`
+  - Creating Spline Offsets — `dys-t-OperationProfilePerform-SplineOffset.htm`
+  - Creating Profile Offsets — `dys-t-OperationProfilePerform-ProfileOffset.htm`
+  - Copying and Pasting Elements — `dys-t-OperationProfilePerform-ElementCopyPaste.htm`
+  - Creating a Tangent Arc — `dys-t-OperationProfilePerform-TangentArc.htm`
+  - Creating Tangency Constraints on Profiles — `dys-t-OperationProfilePerform-CreatingProfileTangency.htm`
+  - Projecting 3D Elements — `dys-m-Project3DElements-sb.htm`
+  - Working with Output Features — `dys-m-OutputFeatures-sb.htm`
+- **Editing Sketches** — `dys-m-Sketch-sb.htm`
+  - Sketch Editing Concepts — `dys-m-SketchEditConcepts-sb.htm`
+  - Modifying Element Coordinates — `dys-t-SketchEdit-ElementCoordinatesModify.htm`
+  - Transforming Profiles — `dys-t-SketchEdit-ProfileTransform.htm`
+  - Editing Conic Curves — `dys-t-SketchEdit-ConicCurveEdit.htm`
+  - Editing Connecting Curves — `dys-t-SketchEdit-ConnectingCurveEdit.htm`
+  - Editing a Spline — `dys-t-SketchEdit-SplineEdit.htm`
+  - Editing Spline Offsets — `dys-t-SketchEdit-SplineOffsetEdit.htm`
+  - Editing Parents/Children and Constraints — `dys-t-SketchEdit-ParentChildrenConstraintEdit.htm`
+  - Editing Projection/Intersection Marks — `dys-t-SketchEdit-ProjectionIntersectionMarkEdit.htm`
+  - Modifying Offsets — `dys-t-SketchEdit-OffsetModify.htm`
+  - Replacing Geometry — `dys-t-SketchEdit-GeometryReplace.htm`
+  - Deleting Sketcher Elements — `dys-t-SketchEdit-SketcherElementDelete.htm`
+  - Upgrading Part and Sketch Features — `dys-c-SketchEdit-SketchUpgrade.htm`
+  - Selecting a Ship Reference Plane as a Support — `dys-t-SketchEdit-SelectShipReferncePlane.htm`
+- **Setting Constraints** — `dys-m-ConstraintSet-sb.htm`
+  - About Constraints — `dys-m-ConstraintsConcepts-sb.htm`
+  - Generative Constraints — `dys-m-GenerativeConstraints-sb.htm`
+  - Auto-Constraining a Group of Elements — `dys-m-LegacyAutoConstraint-sb.htm`
+  - Creating Contact Constraints — `dys-t-ConstraitSet-ContactConstraint.htm`
+  - What about Constraint Visualization? — `dys-c-ConstraintSet-WhatConstraintVisualization.htm`
+  - Working with Dimensional and Geometrical Constraints — `dys-t-ConstraintSet-DimensionalGeometricalConstraint.htm`
+  - Defining Measure Directions — `dys-t-ConstraintSet-MeasureDirectionDefine.htm`
+  - Modifying Constraints — `dys-t-ConstraintSet-ConstraintModify.htm`
+  - Creating Constraints via a Dialog Box — `dys-t-ConstraintSet-ConstraintViaDB.htm`
+  - Applying Same Constraints to a Set of Elements — `dys-t-ConstraintSet-ApplySameConstraint.htm`
+  - Creating a Curvilinear Distance Constraint — `dys-t-ConstraintSet-CurvilinearDistanceConstraint.htm`
+  - Creating Constraints with the Background Elements — `dys-t-ConstraintSet-CreateConstraintBackgroundElemnt.htm`
+  - Modifying Constraints On/Between Elements — `dys-t-ConstraintSet-ConstraintElementModify.htm`
+  - Editing Multi-Constraint — `dys-t-ConstraintSet-MultiConstraintEdit.htm`
+  - Animating Constraints — `dys-t-ConstraintSet-constraintAnimate.htm`
+  - Working with Groups and Using a Catalog — `dys-m-ElementsTogetherFixCatalog-sb.htm`
+- **Analyzing and Resolving Over-Constrained or Inconsistent Sketches** — `dys-m-OverConstrainedSketchAnalyze-sb.htm`
+  - About Analyzing and Resolving Over-Constrained Sketches — `dys-c-OverConstrainedSketchAnalyze-OverConstrainedSketchAnalyze.htm`
+  - About Analyzing and Resolving Inconsistent Sketches — `dys-c-OverConstrainedSketchAnalyze-InconsistentSketchAnalyze.htm`
+  - Parametric Curves — `dys-c-OverConstrainedSketchAnalyze-ParametricCurve.htm`
+- **Analyzing the Sketch** — `dys-m-SketchAnalyze-sb.htm`
+  - About Analyzing Sketched Geometries — `dys-c-SketchAnalyze-SketchedGeometryAnalyze.htm`
+  - About Analyzing Use-edges — `dys-c-SketchAnalyze-GeometryUsingSmartPick.htm`
+  - Performing a Quick Geometry Diagnosis — `dys-t-SketchAnalyze-GeometryDiagnosisPerform.htm`
+  - Analyzing Sketched Geometries — `dys-t-SketchAnalyze-SketchedGeometryAnalyze.htm`
+  - Analyzing Use-edges — `dys-t-SketchAnalyze-GeometryUsingSmartPick.htm`
+  - Analyzing a Curve by Porcupine Analysis — `dys-t-SketchAnalyze-PorcupineAnalysis.htm`
+- **Using SmartPick** — `dys-m-SmartPick-sb.htm`
+  - What is SmartPick ? — `dys-c-SmartPick-WhatSmartPick.htm`
+  - SmartPicking — `dys-c-SmartPick-SmartPick.htm`
+  - About Geometry Using SmartPick — `dys-c-SmartPick-GeometryUsingSmartPick.htm`
+  - About SmartPicking Background Elements — `dys-c-SmartPick-SmartPickBackgroundElements.htm`
+  - About Dragging Using SmartPick — `dys-c-SmartPick-DraggingUsingSmartPick.htm`
+- **Working on Support** — `dys-t-WorkOnSupport.htm`
+- **Experiencing Motion Study of Mechanisms** — `dys-t-KinematicManager.htm`
+- **About Motor** — `dys-c-Motor.htm`
+- **Quality Rules Management** — `dys-r-QualityRulesCollection.htm`
+- **Reference Information: Knowledge Packages** — `dys-m-KnowledgeTemplate-sb.htm`
+  - SketcherPackage (no NLS) Type: Sketch — `ekldys-r-SketcherPackageTypes.htm`
+  - SkmDrwPackage (no NLS) Types — `ekldys-r-SkmDrwPackageTypes.htm`
+  - SkmPackage (no NLS) Types — `ekldys-r-SkmPackageTypes.htm`
+  - SkmUseEdgePackage (no NLS) Types — `ekldys-r-SkmUseEdgePackageTypes.htm`
+  - SkmDrwPackage (no NLS) Methods — `ekldys-r-SkmDrwPackageMethods.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+
+### Virtual to Real Shape Morphing (`RsoUserMap`)
+
+- What's New: R2026x GA, R2024x FD01, R2024x GA
+- **Virtual to Real Shape Morphing Basics** — `rso-m-ba-sb.htm`
+  - Related Guides and Resources — `rso-r-rg.htm`
+  - Virtual to Real Shape Morphing Access to Content — `rso-c-AccessToContent.htm`
+  - Offline Mode — `rso-r-offline.htm`
+  - User Interface — `rso-r-ui-ActBar-Analysis-Primary.htm`
+  - Predefined Queries — `rso-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `rso-c-Limitations.htm`
+- **Using Digitized Morphing** — `rso-m-DigitizedMorphing-sb.htm`
+  - Using the Morphing Wizard — `rso-t-MorphingAssistant.htm`
+  - Specifying Shape Constraints — `rso-t-ShapeConstraints.htm`
+  - Creating Fields of Vectors — `rso-t-CreateVectorsFields.htm`
+  - Transforming a Field of Vectors — `rso-t-VectorsFieldTransform.htm`
+  - Inverting the Source and Target Points of a Field of Vectors — `rso-t-ReverseVectorsField.htm`
+  - Offsetting a Field of Vectors — `rso-t-OffsetVectorField.htm`
+  - Concatenating Several Fields of Vectors — `rso-t-ConcatenateVectorsFields.htm`
+  - Filtering Vectors — `rso-t-FilterVectorsField.htm`
+  - Defining a Morphing Law — `rso-t-MorphingLaw.htm`
+  - Applying a Morphing — `rso-t-Morphing.htm`
+  - Managing Links of the Vector Field — `rso-t-Update.htm`
+- **Managing Wireframe** — `rso-m-Wireframe-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+- **Reference Information** — `rso-m-rf-sb.htm`
+  - Virtual to Real Shape Morphing File-based Design Import — `fbdi-r-shape-rso.htm`
+  - Virtual to Real Shape Morphing Database Design Import — `dbdi-r-shape-rso.htm`
+
+### x3D Design (`CATCxdUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **x3D Design Basics** — `catcxd-m-ba-sb.htm`
+  - Related Guides and Resources — `catcxd-r-rg.htm`
+  - x3D Design Access to Content — `catcxd-c-AccessToContent.htm`
+  - About Search — `wxd-c-PredefinedQueries.htm`
+  - User Interface — `SwxCom-m-UI-sb.htm`
+  - Design Manager Tree — `SwxCom-m-DesignTree-sb.htm`
+  - Action Bar — `catcxd-m-ActionBar-sb.htm`
+  - Keyboard Shortcuts — `SwxCom-r-kb-shortcuts.htm`
+  - Using Mouse, Trackpad, and Touch Devices — `SwxCom-m-Mouse-Trackpad-Touch-sb.htm`
+  - App Management — `SwxCom-r-App-Mgmt.htm`
+  - Customizing Preferences — `catcxd-t-cu-Settings.htm`
+- **Working with 3DSpace and Other Apps** — `SwxCom-m-WorkflowComponent-sb.htm`
+  - Working with 3DSpace — `SwxCom-t-Workflow-3DSpace.htm`
+  - Working with Content from 3DSpace and 3DDrive — `SwxCom-t-Workflow-Workingwith3DSpace_3DDrive.htm`
+  - Design in the Context of Your HomeByMe Project — `SwxCom-c-Tools-Insert-HBMProj-About.htm`
+  - Opening Content Using Drag and Drop — `SwxCom-t-Workflow_DragDrop.htm`
+  - Collaboration with SOLIDWORKS Design — `SwxCom-t-Workflow-3DX-SWdesktop-3DSpace.htm`
+  - Converting SOLIDWORKS Files — `SwxCom-m-DerivedOutput-Converter-sb.htm`
+- **Standard Area** — `SwxCom-m-Assembly-Components-sb.htm`
+  - Searching for Commands — `SwxCom-t-Standard-CommandSearch.htm`
+  - Creating a Component — `SwxCom-t-Essentials-Component-New.htm`
+  - Opening and Closing Components — `SwxCom-t-Essentials-Component-Open-Close.htm`
+  - Opening Your Recent Components — `SwxCom-t-Essentials-Component-Open-From.htm`
+  - Importing Geometry — `SwxCom-t-Essentials-ImportFile.htm`
+  - Saving Components — `SwxCom-t-Essentials-Component-Save.htm`
+  - Bookmarking Components — `SwxCom-m-Standard-Bookmark-sb.htm`
+  - Exporting Geometry — `SwxCom-t-Essentials-ExportFile.htm`
+  - Reloading Components — `SwxCom-t-Essentials-Reloading.htm`
+  - Refreshing Components — `SwxCom-t-Essentials-Update.htm`
+  - Solving Components — `SwxCom-t-Essentials-Solve.htm`
+  - Switching Apps — `SwxCom-t-Essentials-SwitchApp.htm`
+  - Specifying Preferences — `SwxCom-t-Prefererences-Widget.htm`
+  - Checking the System Status — `SwxCom-t-Essentials-SysHealthStatus.htm`
+  - Changing the System GPU — `SwxCom-t-Essentials-SysStatusGPU.htm`
+  - User Assistance Panel — `SwxCom-c-Essentials-Help-UA-Panel.htm`
+  - Learning Assistant Panel — `SwxCom-c-Essentials-LearnAssist-Panel.htm`
+- **Sketch Section** — `SwxCom-m-Sketch-sb.htm`
+  - Working in Sketches — `SwxCom-t-Sketch-WorkBasics.htm`
+  - Creating Features from Sketch Mode — `SwxCom-t-Workflow-SketchExtrude.htm`
+  - Sketching with Freehand Gestures — `SwxCom-t-Sketch-Freehand.htm`
+  - Using Copy and Paste on Sketches — `SwxCom-t-using-copy-paste-sketch.htm`
+  - Sketching Lines — `SwxCom-t-Sketch-Line.htm`
+  - Sketching Rectangles — `SwxCom-m-Sketch-Rectangle-sb.htm`
+  - Sketching Arcs — `SwxCom-t-Sketch-Arc.htm`
+  - Sketching Circles — `SwxCom-t-Sketch-Circle.htm`
+  - Sketching Ellipse — `SwxCom-m-Sketch-Ellipse-sb.htm`
+  - Sketching a Polygon — `SwxCom-t-Sketch-Polygon.htm`
+  - Sketching Spline — `SwxCom-m-Sketch-Spline-sb.htm`
+  - Sketching Slots — `SwxCom-m-Sketch-Slot-sb.htm`
+  - Creating Text — `SwxCom-t-Sketch-Text.htm`
+  - Sketching Points — `SwxCom-t-Sketch-Point.htm`
+  - Dimensioning Sketches — `SwxCom-t-Sketch-Dimensions.htm`
+  - Filleting Sketch Entities — `SwxCom-t-Sketch-FilletEntities.htm`
+  - Splitting Sketch Entities — `SwxCom-t-Sketch-SplitEntities-new.htm`
+  - Trimming and Extending Sketch Entities — `SwxCom-t-Sketch-TrimEntities1.htm`
+  - Creating Sketch Offsets — `SwxCom-t-Sketch-Offset.htm`
+  - Sketch Patterns — `SwxCom-m-Sketch-Pattern-sb.htm`
+  - Transform Sketch Entities — `SwxCom-t-Sketch-TransformEntities.htm`
+  - Mirroring Sketch Entities — `SwxCom-t-Sketch-MirrorEntities.htm`
+  - Converting External Geometries and Sketches — `SwxCom-t-Sketch-ConvertExternalEntities.htm`
+  - Inserting a Sketch — `SwxCom-t-Sketch-Insert-Sketch.htm`
+  - Selecting Midpoints — `SwxCom-t-Sketch-Midpoints.htm`
+  - Snapping — `SwxCom-c-Sketch-Snapping.htm`
+  - Inferencing — `SwxCom-c-Sketch-Inferencing.htm`
+  - Interchangeable Curves — `SwxCom-t-Sketch-Interchangeable-Curves.htm`
+  - Design Assistance for Sketch — `SwxCom-m-SketchHelper-sb.htm`
+  - Sketch Constraints — `SwxCom-m-Sketch-Constraints-sb.htm`
+  - Sketch Objects — `SwxCom-m-Sketch-Object-sb.htm`
+  - Boolean Sketch Objects — `SwxCom-m-Sketch-ObjBool-sb.htm`
+  - Sketch Analysis — `SwxCom-m-Sketch-Diagnostics-sb.htm`
+- **Wireframe Section** — `catcxd-m-Wireframe-sb.htm`
+  - Axis System — `SwxCom-m-Feature-CoordinateSystem-sb.htm`
+  - Creating Points — `SwxCom-t-Feature-Reference-point-basics.htm`
+  - Creating Multiple Points and Planes — `catcxd-t-Wireframe-PointPlanesRepetition.htm`
+  - Creating Lines — `catcxd-m-Wireframe-Lines-sb.htm`
+  - Creating Polylines — `catcxd-t-Wireframe-Polyline.htm`
+  - Creating Axis Lines — `catcxd-t-Wireframe-Axis.htm`
+  - Creating Planes — `catcxd-t-Wireframe-Plane.htm`
+  - Creating Planes between Other Planes — `catcxd-t-Wireframe-PlanesBetween.htm`
+  - Creating Circles — `catcxd-m-Wireframe-Circles-sb.htm`
+  - Creating Corners — `catcxd-t-Wireframe-Corners.htm`
+  - Creating Through Point Curves — `SwxCom-t-Surface-Through-Points-Curve.htm`
+  - Creating Spirals — `catcxd-t-Wireframe-Spirals.htm`
+  - Creating Helical Curves — `SwxCom-t-Surface-Helical-Curve.htm`
+  - Creating Projection Curves — `SwxCom-t-Surface-Projection-Curve.htm`
+  - Creating Intersection Curves — `SwxCom-t-Surface-Intersection-Curves.htm`
+  - Creating Combined Curves — `catcxd-t-Wireframe-Combine.htm`
+  - Creating Parallel Curves — `catcxd-t-Wireframe-ParallelCurve.htm`
+- **Features Section** — `catcxd-m-Features-sb.htm`
+  - Working on Features — `SwxCom-t-Feature-working-on.htm`
+  - 3D Primitives — `SwxCom-m-Feature-Primitives-sb.htm`
+  - Extrude and Extrude Cut — `SwxCom-t-Feature-Extrude-cut-basics.htm`
+  - Revolve and Revolve Cut — `SwxCom-t-Feature-Revolve-Cut-basics.htm`
+  - Sweep and Sweep Cut — `SwxCom-t-Feature-Sweep-Basics.htm`
+  - Loft and Loft Cut — `SwxCom-t-Feature-Loft.htm`
+  - Fillets — `SwxCom-t-Feature-Fillets.htm`
+  - Chamfer — `SwxCom-t-Feature-Chamfer-basics.htm`
+  - Design Assistance for Selection — `SwxCom-t-Feature-SmartEdge-Fillets-Chamfer.htm`
+  - Holes — `SwxCom-m-Features-Holes-sb.htm`
+  - Threads — `SwxCom-t-Feature-Threads.htm`
+  - Draft — `SwxCom-t-Feature-Draft-basics.htm`
+  - Creating Shells — `SwxCom-t-Feature-Shell.htm`
+  - Thicken — `SwxCom-t-Feature-Thicken-face-body.htm`
+  - Creating a Closed Surface — `catcxd-t-Features-CloseSurface.htm`
+  - Mirror — `SwxCom-t-Feature-Mirroring.htm`
+  - Rib — `SwxCom-t-Feature-Rib.htm`
+  - Splitting Bodies or Faces — `SwxCom-t-Feature-Split-body-face.htm`
+  - Combining Bodies — `SwxCom-t-Feature-Combine-basics.htm`
+  - Translating, Rotating, or Offsetting Faces — `SwxCom-t-Feature-Move-Faces.htm`
+  - Creating Bodies from Features — `SwxCom-t-DesignTree-MakeBody.htm`
+  - Delete Faces — `SwxCom-t-Feature-Delete-Face-basics.htm`
+  - Delete Bodies — `SwxCom-t-Feature-Delete-Bodies.htm`
+  - Inserting an Existing Geometry — `SwxCom-t-Feature-Insert-Geometry.htm`
+- **Surfaces Section** — `catcxd-m-Surfaces-sb.htm`
+  - Extruding a Surface — `SwxCom-t-Surface-Extrude.htm`
+  - Creating a Revolved Surface — `SwxCom-t-Surface-Revolve.htm`
+  - Creating a Sweep Surface — `SwxCom-t-Surface-Sweep.htm`
+  - Creating a Loft Surface — `SwxCom-t-Surface-Loft.htm`
+  - Creating a Filled Surface — `SwxCom-t-Surface-Fill.htm`
+  - Knitting and Unknitting Faces or Bodies — `SwxCom-t-Surface-Knitting-Faces-Bodies.htm`
+  - Trimming a Surface — `SwxCom-t-Surface-Trim.htm`
+  - Extending a Surface — `SwxCom-t-Surface-Extend.htm`
+  - Creating a Ruled Surface — `SwxCom-t-Surface-Ruled-Surface.htm`
+  - Creating a Blended Surface — `catcxd-t-Surfaces-Blend.htm`
+- **Transform Section** — `catcxd-m-Transform-sb.htm`
+  - Translating a Geometry — `catcxd-t-Transform-Translate.htm`
+  - Rotating a Geometry — `catcxd-t-Transform-Rotate.htm`
+  - Performing a Symmetry on a Geometry — `catcxd-t-Transform-Symmetry.htm`
+  - Transforming a Geometry by Affinity — `catcxd-t-Transform-Affinity.htm`
+  - Scaling a Geometry — `catcxd-t-Transform-Scale.htm`
+  - Positioning a Geometry from One Axis to Another Axis — `catcxd-t-Transform-AxisToAxis.htm`
+  - Repeating Objects — `catcxd-t-Transform-RepeatObjects.htm`
+  - Creating a Circular Pattern — `SwxCom-t-Feature-Circular-Pattern.htm`
+  - Creating a Linear Pattern — `SwxCom-t-Feature-Linear-Pattern.htm`
+  - Inverting the Orientation of a Geometry — `catcxd-t-Transform-InvertOrientation.htm`
+  - Offsetting a Face or Body — `SwxCom-t-Surface-Offset-Face-Body.htm`
+  - Joining Geometries — `catcxd-t-Transform-Join.htm`
+  - Extracting an Element — `catcxd-t-Transform-Extract.htm`
+  - Extracting Several Elements — `catcxd-t-Transform-MultipleExtract.htm`
+- **Assembly Section** — `SwxCom-m-Assemblies-sb.htm`
+  - Working with External References — `SwxCom-m-Assembly-external-reference-sb.htm`
+  - Inserting New Components — `SwxCom-t-Assembly-Component-InsertNew.htm`
+  - Inserting Existing Components — `SwxCom-t-Assembly-Component-Existing.htm`
+  - Component Patterns — `SwxCom-m-Assembly-Patterns-sb.htm`
+  - About Make Component — `SwxCom-c-Assembly-Component-Make.htm`
+  - Making Components from Bodies — `SwxCom-t-Assembly-Component-Make.htm`
+  - Replacing Components — `SwxCom-m-Assembly-Replace-Components-sb.htm`
+  - Symmetry — `SwxCom-t-Assembly-Mates-Symmetry.htm`
+  - Mates — `SwxCom-m-Assemblies-Mates-sb.htm`
+  - Copy with Mates — `SwxCom-t-Assembly-Mates-Copy-Component.htm`
+  - Creating Mirror Instances of a Component — `SwxCom-t-Assembly-Component-Mirror.htm`
+  - Interference Detection — `SwxCom-t-Assembly-InterferenceCheck.htm`
+  - Clearance Check — `SwxCom-t-Assembly-ClearanceCheck.htm`
+  - Session Information — `SwxCom-m-Assembly-SessionInfo-sb.htm`
+  - Hole Alignment — `SwxCom-t-Assembly-HoleAlignment.htm`
+  - Converting Sketch Objects to Components — `SwxCom-t-Assembly-Sketch-to-Components.htm`
+  - Defining and Playing Mechanisms — `motion-m-Mechanism-sb.htm`
+  - Flexible Subassemblies — `SwxCom-m-Assembly-Flexible-Sub-assemblies-sb.htm`
+- **Design Guidance** — `wxd-m-DesignGuide-sb.htm`
+  - Load and Restraint Overview — `wxd-r-design-guide-pressure-types.htm`
+  - Designing Models with Design Guidance — `wxd-t-design-guide-creating.htm`
+  - Applying Restraints to Your Design — `wxd-t-design-guide-clamp.htm`
+  - Applying Loads and Pressure to Your Design — `wxd-t-Applying-Force-Pressure-Torque.htm`
+  - Compare Results Using the Load Case Manager — `wxd-t-design-guide-case-manager.htm`
+  - Advanced Design Guidance Options — `wxd-t-design-guide-symmetry.htm`
+  - Viewing the Design Guidance Result — `wxd-t-design-guide-results.htm`
+  - Creating Profiles From Design Guidance Shapes — `wxd-t-design-guide-create-profile.htm`
+- **Tools Section** — `catcxd-m-Tools-sb.htm`
+  - Inserting Pictures Into a Plane — `SwxCom-t-Tools-Picture-Insert.htm`
+  - About Converting Pictures to Sketches — `SwxCom-c-Tools-About-Convert-Picture.htm`
+  - Converting a Picture to a Sketch — `SwxCom-t-Tools-Convert-Picture.htm`
+  - Working with Materials — `SwxCom-t-Tools-Materials.htm`
+  - Using Colors — `SwxCom-t-Tools-Colors.htm`
+  - Measure — `SwxCom-t-Tools-MeasureEntities.htm`
+  - Weight Properties — `SwxCom-t-Tools-MassProps.htm`
+  - Design For Manufacturing — `SwxCom-m-Tools-DFM-sb.htm`
+  - About Draft Analysis — `SwxCom-c-Tools-DraftAnalysis.htm`
+  - Performing Draft Analysis — `SwxCom-t-Tools-DraftAnalysis.htm`
+  - Thickness Analysis — `SwxCom-t-Tools-ThicknessAnalysis.htm`
+  - Adding Zebra Stripes to Components — `SwxCom-t-Tools-ZebraStripes.htm`
+  - Working with Parameters — `SwxCom-t-Tools-UserParameters.htm`
+  - Updating the Content Library — `SwxCom-t-Tools-UpdateLib.htm`
+  - Environments — `SwxCom-m-Tools-Environments-sb.htm`
+  - Inserting an Ordered Geometrical Set — `catcxd-t-Tools-OrderedGeometricalSets.htm`
+  - Inserting a HomeByMe Project — `SwxCom-t-Tools-Insert-HBMProj-Importing.htm`
+  - Sharing — `SwxCom-m-Tools-Share-sb.htm`
+  - Printing 3D Models — `SwxCom-t-Tools-3D-Printing.htm`
+  - Fab Connect — `SwxCom-t-Tools-FabLabConnect.htm`
+  - Saving to DXF — `SwxCom-t-Tools-SaveAsDXF.htm`
+  - Inserting a Hybrid Body — `catcxd-t-Tools-InsertBody.htm`
+- **Lifecycle Section** — `SwxCom-m-Lifecycle-sb.htm`
+  - Component Information — `SwxCom-t-Lifecycle-Properties-Component.htm`
+  - Revisions — `SwxCom-r-Lifecycle-History.htm`
+  - Creating New Revisions and Branches — `SwxCom-t-Lifecycle-ExploreVersions.htm`
+  - Changing Maturity — `SwxCom-t-Lifecycle-Maturity.htm`
+  - Locking and Unlocking Components — `SwxCom-m-LifeCycle-LockUnlock-sb.htm`
+- **Marketplace Section** — `SwxCom-m-3dexperiencemarketplace-sb.htm`
+  - Sending Your Models to 3DEXPERIENCE Marketplace Make — `SwxCom-t-Market-Make-SendContent.htm`
+  - Accessing 3D Components from PartSupply — `SwxCom-t-Market-Part-Supply.htm`
+- **View Section** — `SwxCom-m-Views-sb.htm`
+  - Immersive Virtuality — `SwxCom-m-View-ImmersiveVirtuality-sb.htm`
+  - Zoom, Pan, Rotate, Reframe — `SwxCom-t-View-ZoomPanRot.htm`
+  - Changing Views — `SwxCom-t-View-Isometric.htm`
+  - View Filters — `SwxCom-t-View-Filter-View.htm`
+  - Customizing the View Modes — `SwxCom-t-View-ViewSettings.htm`
+  - Managing the Visualization Quality — `SwxCom-t-View-VisualQualityManager.htm`
+  - Creating a Section View — `SwxCom-t-Tools-Section-View.htm`
+  - Creating a Volumetric Section View — `SwxCom-t-Tools-Section-VolumetricView.htm`
+  - Tablet or Mobile Device Option — `SwxCom-t-View-Touch-Mode.htm`
+  - Enabling and Disabling Breadcrumbs — `SwxCom-t-View-Breadcrumbs.htm`
+  - Viewing a Model Normal To — `SwxCom-t-View-Normal-To.htm`
+  - Ambience Options — `SwxCom-r-View-Ambience-Options.htm`
+  - Shading and Edges Options — `SwxCom-r-View-shading-Edges-Options.htm`
+  - Default Appearance Options — `SwxCom-r-View-default-appearance-Options.htm`
+- **Reference Information: Design Range Management** — `catcxd-r-DesignRange.htm`
+
+### xDirect Design (`CATXnsUserMap`)
+
+- What's New: R2024x FD01
+- **xDirect Design Basics** — `catxns-m-ba-sb.htm`
+  - Related Guides and Resources — `catxns-r-rg.htm`
+  - xDirect Design Access to Content — `catxns-c-AccessToContent.htm`
+  - Predefined Queries — `catxns-c-AboutSearch.htm`
+  - User Interface — `catxns-m-ui-sb.htm`
+  - Design Manager Tree — `catxns-m-DesignTree-sb.htm`
+  - Action Bar — `catxns-m-ActionBar-sb.htm`
+  - Keyboard Shortcuts — `catxns-r-ui-KeyboardShortcut.htm`
+  - Customizing Preferences — `catxns-t-cu-Settings.htm`
+- **Standard** — `catxns-m-Standard-sb.htm`
+  - Opening and Closing Components — `SwxCom-t-Essentials-Component-Open-Close.htm`
+  - Importing Geometry — `SwxCom-t-Essentials-ImportFile.htm`
+  - Saving Components — `catxns-t-Standard-Save.htm`
+  - Solving Components — `SwxCom-t-Essentials-Solve.htm`
+  - Reloading Components — `SwxCom-t-Essentials-Reloading.htm`
+  - Refreshing Components — `SwxCom-t-Essentials-Update.htm`
+  - Switching Apps — `SwxCom-t-Essentials-SwitchApp.htm`
+  - Exporting Geometry — `SwxCom-t-Essentials-ExportFile.htm`
+  - Specifying Common Preferences — `catxns-t-Standard-Preferences.htm`
+- **Direct Edit** — `catxns-m-DirectEdit-sb.htm`
+  - Activating a Geometry for Editing — `catxns-t-DirectEdit-Activate.htm`
+  - Converting Geometry in a Direct Design Feature — `catxns-t-DirectEdit-Convert.htm`
+  - Editing Geometry — `catxns-t-DirectEdit-Edit.htm`
+  - Erasing Items — `catxns-t-DirectEdit-Erase.htm`
+  - Translating an Object — `catxns-t-DirectEdit-Translate.htm`
+  - Using Selection Propagation — `catxns-t-DirectEdit-PropagateSelection.htm`
+  - Showing and Hiding Geometry — `catxns-t-DirectEdit-Hide.htm`
+- **Tools** — `catxns-m-Tools-sb.htm`
+  - Sharing — `SwxCom-m-Tools-Share-sb.htm`
+  - Fab Connect — `SwxCom-t-Tools-FabLabConnect.htm`
+- **Lifecycle** — `catxns-m-Lifecycle-sb.htm`
+  - Component Information — `SwxCom-t-Lifecycle-Properties-Component.htm`
+  - Revisions — `SwxCom-r-Lifecycle-History.htm`
+  - Creating New Revisions and Branches — `SwxCom-t-Lifecycle-ExploreVersions.htm`
+  - Changing Maturity — `SwxCom-t-Lifecycle-Maturity.htm`
+  - Locking Components — `catxns-t-Lifecycle-LockComponents.htm`
+  - Unlocking Components — `catxns-t-Lifecycle-UnlockComponents.htm`
+- **View** — `catxns-m-View-sb.htm`
+  - Zoom, Pan, Rotate, Reframe — `SwxCom-t-View-ZoomPanRot.htm`
+  - Customizing the View Modes — `SwxCom-t-View-ViewSettings.htm`
+  - View Filters — `SwxCom-t-View-Filter-View.htm`
+  - Ambience Options — `SwxCom-r-View-Ambience-Options.htm`
+  - Default Appearance Options — `SwxCom-r-View-default-appearance-Options.htm`
+  - Shading and Edges Options — `SwxCom-r-View-shading-Edges-Options.htm`
+  - Managing the Visualization Quality — `SwxCom-t-View-VisualQualityManager.htm`
+  - Creating a Section View — `SwxCom-t-Tools-Section-View.htm`
+  - Tablet or Mobile Device Option — `SwxCom-t-View-Touch-Mode.htm`
+- **Marketplace Section** — `SwxCom-m-3dexperiencemarketplace-sb.htm`
+  - Sending Your Models to 3DEXPERIENCE Marketplace Make — `SwxCom-t-Market-Make-SendContent.htm`
+  - Accessing 3D Components from PartSupply — `SwxCom-t-Market-Part-Supply.htm`
+- **Working with 3DSpace** — `SwxCom-t-Workflow-3DSpace.htm`
+- **Reference Information: Design Range Management** — `catxns-r-DesignRange.htm`
+
+## Digitized Shape
+
+
+### 3D Printing Preparation (`StlUserMap`)
+
+- What's New: R2024x FD02, R2024x FD01, R2024x GA
+- **3D Printing Basics** — `stl-m-ba-sb.htm`
+  - Related Guides and Resources — `stl-r-rg.htm`
+  - 3D Printing Preparation and 3D Printing Access to Content — `stl-c-AccessToContent.htm`
+  - Customizing Preferences — `stl-t-cu-Settings.htm`
+  - Offline Mode — `stl-r-Offline.htm`
+  - User Interface — `stl-m-ui-sb.htm`
+  - 3D Printing and 3D Printing Preparation Shortcuts — `stl-r-ui-Shortcuts.htm`
+  - Basic Concepts — `stl-m-c-sb.htm`
+  - Predefined Queries — `stl-c-PredefinedQueries.htm`
+- **Displaying Clouds of Points or Meshes** — `dse-t-GraphicProps.htm`
+- **Displaying Information** — `dse-t-Information.htm`
+- **Activating a Portion of a Cloud of Points** — `dse-t-Activate.htm`
+- **Importing and Exporting** — `stl-m-Import-sb.htm`
+  - Importing Digit Files — `dse-t-Import.htm`
+  - Exporting Meshes — `dse-t-Export.htm`
+  - Exporting Content — `dse-t-ExportGeneral.htm`
+  - Verifying Access for Import and Export — `stl-t-ControlAccess.htm`
+- **Performing 3D Printing Operations** — `stl-m-EditMeshes-sb.htm`
+  - Tessellating an Object — `stl-t-Tessellate.htm`
+  - Creating or Regenerating Meshes — `dse-m-Mesh-sb.htm`
+  - Flipping Edges — `dse-t-FlipEdge.htm`
+  - Preparing Meshes — `dse-t-MeshPreparation.htm`
+  - Removing Elements from a Cloud of Points — `dse-t-Remove.htm`
+  - Decimating Meshes — `dse-t-Decimate.htm`
+  - Smoothing Meshes — `dse-t-MeshSmooth.htm`
+  - Trimming or Splitting a Mesh — `dse-m-TrimSplit-sb.htm`
+  - Splitting Meshes or Clouds — `dse-t-Split.htm`
+  - Merging Meshes — `dse-t-MeshMerge.htm`
+  - Offsetting the Mesh — `dse-t-OffsetMesh.htm`
+- **Techniques** — `stl-m-tc-sb.htm`
+  - About Keyboard Shortcuts — `dse-c-Shorcuts.htm`
+  - Using Points in Generative Shape Design — `dse-t-GSDPoint.htm`
+  - Working with Drafting — `dse-t-Drafting.htm`
+- **Polyhedral Geometry in 3D Printing and 3D Printing Preparation** — `stl-r-Polyhedral.htm`
+
+### Digitized Shape Preparation (`DseUserMap`)
+
+- What's New: R2026x GA, R2024x FD01, R2024x GA
+- **Digitized Shape Preparation Basics** — `dse-m-ba-sb.htm`
+  - Related Guides and Resources — `dse-r-rg.htm`
+  - Digitized Shape Preparation Access to Content — `dse-c-AccessToContent.htm`
+  - Customizing Preferences — `dse-t-cu-Settings.htm`
+  - Offline Mode — `dse-r-Offline.htm`
+  - User Interface — `dse-m-ui-sb.htm`
+  - Digitized Shape Preparation Shortcuts — `dse-r-ui-Shortcuts.htm`
+  - Predefined Queries — `dse-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `dse-m-c-sb.htm`
+  - About Import Files — `dse-c-Import.htm`
+  - About Aligning — `dse-c-Align.htm`
+  - About the Transformations Commands — `gsd-c-Transformations.htm`
+  - About the Limit Element in Mesh Morphing — `dss-c-LimitElement.htm`
+  - About Flipping Edges — `dse-c-FlipEdge.htm`
+  - About Planar Sections — `dse-c-PlanarSection.htm`
+  - About Constraints for Curve from Scan — `dse-c-CurveFromScanConstraint.htm`
+  - About Creating 3D Curves — `fss-c-3DCurve-Associative.htm`
+  - About Curve on Mesh — `dse-c-CurveOnMesh.htm`
+  - About Lines — `gsd-c-Wireframe-Line.htm`
+- **Displaying Clouds of Points or Meshes** — `dse-t-GraphicProps.htm`
+- **Activating a Portion of a Cloud of Points** — `dse-t-Activate.htm`
+- **Extracting Data from a Cloud of Points** — `dse-t-ExtractData.htm`
+- **Importing and Exporting** — `dse-m-ImportExport-sb.htm`
+  - Importing Digit Files — `dse-t-Import.htm`
+  - Exporting Content — `dse-t-ExportGeneral.htm`
+  - Exporting Clouds of Points or Meshes — `dse-t-Export.htm`
+- **Managing Large Clouds** — `dse-m-LargeClouds-sb.htm`
+  - About 3DXML Import/Export of Large Clouds of Points — `civil-c-3DXMLImportExport.htm`
+  - Importing Large Digitization Files — `civil-t-LargeTerrainFiles-Import.htm`
+  - Opening and Editing Large Clouds of Points — `civil-t-LargeTerrainFiles-OpenEdit.htm`
+  - Extracting and Converting a Portion of a Large Point Cloud into a Regular Point Cloud — `civil-t-LargePointCloudExtract.htm`
+- **Aligning Clouds** — `dse-m-Align-sb.htm`
+  - Aligning using the Robot — `dse-t-AlignWithRobot.htm`
+  - Using Fast Alignment — `dse-t-FastAlign.htm`
+  - Aligning by Best Fit — `dse-t-AlignBestFit.htm`
+  - Aligning Clouds with Constraints — `dse-t-AlignConstraints.htm`
+  - Aligning with RPS — `dse-t-AlignRPS.htm`
+  - Aligning Clouds Using Spheres — `dse-t-AlignSpheres.htm`
+  - Aligning a Cloud Using the Previous Transformation — `dse-t-AlignPreviousTransfo.htm`
+  - Solving Constraints Errors While Aligning Clouds — `dse-t-AlignSolvingConstraints.htm`
+- **Performing Transformations** — `dse-m-Transformations-sb.htm`
+  - Translating Geometry — `gsd-t-Transformations-Translate.htm`
+  - Rotating Geometry — `gsd-t-Transformations-Rotate.htm`
+  - Performing a Symmetry on Geometry — `gsd-t-Transformations-Symmetry.htm`
+  - Transforming Geometry by Scaling — `gsd-t-Transformations-Scaling.htm`
+  - Transforming Geometry by Affinity — `gsd-t-Transformations-Affinity.htm`
+  - Transforming Elements from One Axis to Another — `gsd-t-Transformations-AxisToAxis.htm`
+- **Editing Clouds** — `dse-m-EditClouds-sb.htm`
+  - Filtering a Cloud — `dse-t-Filter.htm`
+  - Removing Elements from a Cloud of Points — `dse-t-Remove.htm`
+  - Protecting Characteristic Lines — `dse-t-ProtectCharacteristicLines.htm`
+- **Performing Operations on Clouds** — `dse-m-OperationsOnClouds-sb.htm`
+  - Merging Clouds of Points — `dse-t-MergeClouds.htm`
+  - Disassembling Data from a Cloud of Points — `dse-t-Disassemble.htm`
+  - Splitting Meshes or Clouds — `dse-t-Split.htm`
+- **Working with Meshes** — `dse-m-Meshes-sb.htm`
+  - Creating or Regenerating Meshes — `dse-m-Mesh-sb.htm`
+  - Tessellating — `dss-t-Tessellate.htm`
+  - Flipping Edges — `dse-t-FlipEdge.htm`
+  - Preparing Meshes — `dse-t-MeshPreparation.htm`
+  - Defining a Mesh Symmetry Plane — `dse-t-DefineMeshSymmetry.htm`
+  - Creating Cloud Primitives — `dse-t-CloudPrimitives.htm`
+  - Creating Clouds/Points — `dse-t-CloudsPoints.htm`
+  - Decimating Meshes — `dse-t-Decimate.htm`
+  - Refining Meshes — `dse-t-Refine.htm`
+  - Smoothing Meshes — `dse-t-MeshSmooth.htm`
+  - Smoothing With a Brush — `dse-t-SmoothWithBrush.htm`
+  - Optimizing Meshes — `dse-t-Optimize.htm`
+  - Offsetting the Mesh — `dse-t-OffsetMesh.htm`
+  - Creating a Rough Offset — `dse-t-RoughOffset.htm`
+  - Trimming or Splitting a Mesh — `dse-m-TrimSplit-sb.htm`
+  - Merging Meshes — `dse-t-MeshMerge.htm`
+  - Projecting a Mesh on a Plane — `dse-t-ProjectMeshOnPlane.htm`
+  - Performing Boolean Operations — `dss-t-BooleanOperations.htm`
+  - Modeling Using a Grid — `dse-t-ModelWithGrid.htm`
+  - Morphing Meshes — `dss-t-MorphMesh.htm`
+- **Performing Analyses** — `dse-m-Analyze-sb.htm`
+  - Displaying Information — `dse-t-Information.htm`
+  - Performing a Deviation Analysis — `dse-t-DevAnalysis.htm`
+- **Creating or Editing Scans** — `dse-m-Scans-sb.htm`
+  - Creating Free Edges — `dse-t-FreeEdge.htm`
+  - Creating Planar Sections — `dse-m-PlanarSections-sb.htm`
+  - Projecting Curves or Scans — `dse-t-CurveProject.htm`
+  - Creating Scans — `dse-t-CreateScans.htm`
+  - Discretizing Curves — `dse-t-DiscretizeCurve.htm`
+  - Editing Scans — `dse-t-EditScans.htm`
+- **Creating or Editing Curves** — `dse-m-Curves-sb.htm`
+  - Creating 3D Curves — `fss-t-3DCurve-Associative.htm`
+  - Applying a Tangency Constraint on a Point — `fss-t-3DCurve-Tangency.htm`
+  - Creating 3D Curves on a Scan — `fss-t-3DCurve-OnScan.htm`
+  - Creating a Curve on Mesh — `dse-t-CurveOnMesh.htm`
+  - Creating Curves from Scans — `dse-t-CurveFromScan.htm`
+- **Creating Wireframe Elements** — `dse-m-Wireframe-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+- **Techniques** — `dse-m-tc-sb.htm`
+  - About Keyboard Shortcuts — `dse-c-Shorcuts.htm`
+  - Using Points in Generative Shape Design — `dse-t-GSDPoint.htm`
+  - Working with Drafting — `dse-t-Drafting.htm`
+- **Reference Information** — `dse-m-rf-sb.htm`
+  - Digitized Shape Preparation File-based Design Import — `fbdi-r-shape-dse.htm`
+  - Digitized Shape Preparation Database Design Import — `dbdi-r-shape-dse.htm`
+  - Polyhedral Geometry in Digitized Shape Preparation — `dse-r-Polyhedral.htm`
+  - Converting a Mesh/Scan/Cloud of Points into a Polyhedral Feature — `dse-t-PolyhedralEntities.htm`
+
+### Digitized Shape Sculpting (`DssDeprecatedUserMap`)
+
+
+### Digitized Shape to Surface (`QsrUserMap`)
+
+- What's New: R2026x GA, R2025x GA, R2024x FD01, R2024x GA
+- **Digitized Shape to Surface Basics** — `qsr-m-ba-sb.htm`
+  - Related Guides and Resources — `qsr-r-rg.htm`
+  - Digitized Shape to Surface Access to Content — `qsr-c-AccessToContent.htm`
+  - Customizing Preferences — `qsr-t-cu-Settings.htm`
+  - Offline Mode — `qsr-r-Offline.htm`
+  - User Interface — `qsr-m-ui-sb.htm`
+  - Digitized Shape to Surface Shortcuts — `qsr-r-ui-Shortcuts.htm`
+  - Predefined Queries — `qsr-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `qsr-m-c-sb.htm`
+  - Wireframe Concepts — `qsr-m-c-Wireframe-sb.htm`
+  - Surfaces Concepts — `qsr-m-c-Surfaces-sb.htm`
+  - About Aligning — `dse-c-Align.htm`
+  - Deviation Checks Concepts — `qsr-m-c-CheckDeviation-sb.htm`
+- **Displaying Clouds of Points or Meshes** — `dse-t-GraphicProps.htm`
+- **Modifying Cell Properties** — `dse-t-CellProp-Modify.htm`
+- **Activating a Portion of a Cloud of Points** — `dse-t-Activate.htm`
+- **Managing Wireframes** — `qsr-m-ScansCurves-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Free Edges — `dse-t-FreeEdge.htm`
+  - Creating Planar Sections — `dse-t-PlanarSection.htm`
+  - Creating Automatic Planar Sections — `dse-t-AutomaticPlanarSections.htm`
+  - Projecting Curves or Scans — `dse-t-CurveProject.htm`
+  - Creating 3D Curves on a Scan — `fss-t-3DCurve-OnScan.htm`
+  - Creating a Sketch from Scan (Legacy) — `qsr-t-SketchFromScan.htm`
+  - Creating a Sketch from Scan — `qsr-t-SketchFromScanV2.htm`
+  - Creating a Sketch from Scan from a Mesh — `qsr-t-SketchFromScanFromMesh.htm`
+  - Creating 3D Curves — `fss-t-3DCurve-Associative.htm`
+  - Applying a Tangency Constraint on a Point — `fss-t-3DCurve-Tangency.htm`
+  - Creating Curves from Scans — `dse-t-CurveFromScan.htm`
+  - Creating a Curve on Mesh — `dse-t-CurveOnMesh.htm`
+  - Preparing Curves Networks — `qsr-m-CurveNetworkPrepare-sb.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating a Curves Network — `qsr-t-CurvesNetwork.htm`
+  - Creating a Curves Network from a Digitization — `qsr-t-DigitToCVNetwork.htm`
+  - Creating a Curves Network from a Digitization — `qsr-uapanel-t-DigitToCVNetwork.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Translating Geometry — `gsd-t-Transformations-Translate.htm`
+  - Rotating Geometry — `gsd-t-Transformations-Rotate.htm`
+  - Performing a Symmetry on Geometry — `gsd-t-Transformations-Symmetry.htm`
+  - Transforming Geometry by Scaling — `gsd-t-Transformations-Scaling.htm`
+  - Transforming Geometry by Affinity — `gsd-t-Transformations-Affinity.htm`
+  - Transforming Elements from One Axis to Another — `gsd-t-Transformations-AxisToAxis.htm`
+  - Creating a Curvature Map — `qsr-t-CurvatureMappingV2.htm`
+  - Creating an Associative Curvature Map — `qsr-t-CurvatureMapping.htm`
+  - Analyzing the Characteristic Lines of the Mesh with a Contrast Map — `qsr-t-CurvatureEvolutionMap.htm`
+  - Displaying Information — `dse-t-Information.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+- **Creating Surfaces** — `qsr-m-Surfaces-sb.htm`
+  - Creating a Surface Automatically from a Mesh — `qsr-t-AutomaticSurfaceV2.htm`
+  - Creating a Surface Automatically from a Mesh — `qsr-t-AutomaticSurface.htm`
+  - Recognizing Areas by Tessellation Segmentation — `qsr-t-TessellationSegmentation.htm`
+  - Creating a Surfaces Network — `qsr-t-SurfNetwork.htm`
+  - Using the Mechanical Shape Wizard — `qsr-t-MechanicalShapeWizard.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Defining Areas by Curvature Segmentation — `qsr-t-CurvatureSegmentation.htm`
+  - Defining Areas by Slope Segmentation — `qsr-t-SlopeSegmentation.htm`
+  - Defining Areas by Interactive Segmentation — `qsr-t-MeshSegmentation.htm`
+  - Defining Areas by Color Segmentation — `qsr-t-ColorSegmentation.htm`
+  - Creating 3D Primitives — `qsr-t-3DPrimitive.htm`
+  - Recognizing 3D Primitives (Automatic Generation) — `qsr-t-3DPrimitiveAuto.htm`
+  - Using the Pattern Wizard — `qsr-t-PatternWizard.htm`
+  - Using the Revolution Wizard — `qsr-t-RevolutionWizard.htm`
+  - Using the Extrude Wizard — `qsr-t-ExtrudeWizard.htm`
+  - Managing Holes in the Reconstruction Process — `qsr-t-HolesReconstruction.htm`
+  - Creating Surfaces with Power Fit — `qsr-t-PowerFit.htm`
+  - Extrapolating Surfaces — `gsd-t-Operations-ExtrapolateSurface.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Splitting and Trimming Geometry (common options) — `gsd-t-Operations-SplitTrim.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Creating Edge Fillets — `gsd-t-Operations-EdgeFillet.htm`
+  - Performing a Deviation Analysis — `dse-t-DevAnalysis.htm`
+  - Checking Connections between Curves — `gsd-t-ConnectCheckerAnalysis-Curves.htm`
+  - Checking Connections between Surfaces — `gsd-t-ConnectCheckerAnalysis-Surfaces.htm`
+- **Aligning Clouds** — `dse-m-Align-sb.htm`
+  - Aligning using the Robot — `dse-t-AlignWithRobot.htm`
+  - Using Fast Alignment — `dse-t-FastAlign.htm`
+  - Aligning by Best Fit — `dse-t-AlignBestFit.htm`
+  - Aligning Clouds with Constraints — `dse-t-AlignConstraints.htm`
+  - Aligning with RPS — `dse-t-AlignRPS.htm`
+  - Aligning Clouds Using Spheres — `dse-t-AlignSpheres.htm`
+  - Aligning a Cloud Using the Previous Transformation — `dse-t-AlignPreviousTransfo.htm`
+  - Solving Constraints Errors While Aligning Clouds — `dse-t-AlignSolvingConstraints.htm`
+- **Performing Deviation Checks** — `qsr-m-CheckDeviation-sb.htm`
+  - Creating Annotation Sets — `qsr-t-AnnotationSets.htm`
+  - Creating Annotations — `qsr-t-Annotations.htm`
+  - Creating Deviation Reports — `qsr-t-DeviationReports.htm`
+  - Checking Geometric Tolerances — `qsr-t-GDTChecker.htm`
+- **Techniques** — `qsr-m-tc-sb.htm`
+  - About Keyboard Shortcuts — `dse-c-Shorcuts.htm`
+  - Using Points in Generative Shape Design — `dse-t-GSDPoint.htm`
+  - Working with Drafting — `dse-t-Drafting.htm`
+- **Reference Information** — `qsr-m-rf-sb.htm`
+  - Digitized Shape to Surface File-based Design Import — `fbdi-r-shape-qsr.htm`
+  - Digitized Shape to Surface Database Design Import — `dbdi-r-shape-qsr.htm`
+  - Polyhedral Geometry in Digitized Shape to Surface — `qsr-r-Polyhedral.htm`
+
+### Experience Models Preparation (`DisUserMap`)
+
+- What's New: R2025x FD03
+- **Experience Models Preparation Basics** — `dis-m-ba-sb.htm`
+  - Related Guides and Resources — `dis-r-rg.htm`
+  - Experience Models Preparation Access to Content — `dis-c-AccessToContent.htm`
+  - User Interface — `dis-m-ui-sb.htm`
+  - Overview of the Interface for Experience Models Preparation app — `dis-c-ui-DistillerInterface.htm`
+  - About Smart Level Selector — `dis-c-ui-SmartLevelSelector.htm`
+  - About the Selection Tool — `dis-c-Basics-SelectionTool.htm`
+  - Using the Selection Tool — `dis-t-Basics-SelectionTool.htm`
+  - About Search — `dis-c-PredefinedQueries.htm`
+  - Offline Mode — `dis-r-ui-Offline.htm`
+- **Tutorial: Simplifying and Optimizing a Car Model** — `dis-m-tu-Basics-sb.htm`
+  - Setting Up the Preparation Process — `dis-t-tu-PreparationSetup.htm`
+  - Diagnosing the Structure of the Model — `dis-t-tu-ModelDiagnose.htm`
+  - Editing the Structure of the Model — `dis-t-tu-StructureEdit.htm`
+  - Specifying a Local Axis — `dis-t-tu-LocalAxisSpecify.htm`
+  - Applying a HSR Operation — `dis-t-tu-HSRApply.htm`
+  - Decimating the Model in Default Mode — `dis-t-tu-ModelDecimate.htm`
+- **Setting Up the Preparation Process** — `dis-m-Prepare-sb.htm`
+  - About Experience Models Preparation — `dis-c-Prepare-Distiller.htm`
+  - Experience Models Preparation Objects — `dis-c-Prepare-Objects.htm`
+- **Running the Preparation in Interactive Mode** — `dis-m-Running-sb.htm`
+  - About the Experience Models Preparation Wizard — `dis-c-Running-Distiller.htm`
+  - Starting a New Preparation — `dis-t-Running-Start.htm`
+- **Reviewing the Model** — `dis-m-Reviewing-sb.htm`
+  - About Triangle Density Shading — `dis-c-Reviewing-Density.htm`
+  - Retrieving Information about the Model — `dis-t-Reviewing-Information.htm`
+  - Displaying a History — `dis-t-Reviewing-History.htm`
+  - Reviewing the Model Mesh — `dis-t-Reviewing-Mesh.htm`
+  - Using the Animation Manager — `dis-t-Reviewing-AnimationManager.htm`
+- **Repurposing the Structure** — `dis-m-Repurposing-sb.htm`
+  - Editing the Structure — `dis-t-Repurposing-Edit.htm`
+  - Splitting the Geometry — `dis-t-Repurposing-Split.htm`
+  - Managing Merges — `dis-m-Merge-sb.htm`
+  - Managing the Local Axis System — `dis-m-Repurposing-Matrix-sb.htm`
+- **Simplifying the Geometry** — `dis-m-Simplifying-sb.htm`
+  - About Simplification — `dis-c-Simplifying.htm`
+  - Removing Hidden Elements — `dis-t-HiddenElementsRemove.htm`
+  - Decimating Tessellated Models — `dis-t-Decimate.htm`
+- **Applying Colors** — `dis-t-Beautifying-Painter.htm`
+- **Running the Preparation in Batch Mode** — `dis-m-RunningBatch-sb.htm`
+  - About Batch Execution — `dis-c-RunningBatch.htm`
+  - Executing the Preparation in Batch Mode — `dis-t-RunningBatch.htm`
+- **Using B.I. Essentials in Experience Models Preparation** — `dis-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `dis-r-DesignRange.htm`
+- **Geolocation Concepts** — `geolocation-m-Concepts-sb.htm`
+  - About Geolocation — `geolocation-c.htm`
+  - About Coordinate Reference Systems — `geolocation-c-CRS.htm`
+  - About Geolocation Positioning — `geolocation-c-positioning.htm`
+
+## Electrical & Electronic Systems
+
+
+### Circuit Board Design (`CbdUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01
+- **Action Bar** — `cbd-m-ui-ActionBar-sb.htm`
+  - Create Electronic Object Area — `cbd-r-ui-ActBar-CreateElectronicObj.htm`
+  - Create Layout Feature Area — `cbd-r-ui-ActBar-CreateLayoutFeature.htm`
+  - ECAD Collaboration Area — `cbd-r-ui-ActBar-ECADCollaboration.htm`
+  - Create Rigid Flex Feature Area — `cbd-r-ui-ActBar-CreateRigdFlxFtr.htm`
+- **Circuit Board Design Basics** — `cbd-m-Basics-sb.htm`
+  - Related Guides and Resources — `cbd-r-rg.htm`
+  - Circuit Board Design Access to Content — `cbd-c-AccessToContent.htm`
+  - Predefined Queries — `cbd-c-PredefinedQueries.htm`
+  - Customizing Preferences — `catcbd-t-cu-Settings.htm`
+- **Getting Started** — `cbd-m-GettingStarted-sb.htm`
+  - Creating a Bare Board — `cbd-t-BareBoard.htm`
+  - Creating a Board Assembly — `cbd-t-CreateBoardAssembly.htm`
+  - Creating Board Layouts — `cbd-t-SketchingOutline.htm`
+  - Creating Electronic Logical Components — `cbd-t-ElectronicalComponentPin.htm`
+- **Creating Electronic Objects** — `cbd-m-CreateElectronicObj-sb.htm`
+  - Creating Physical Components and Instances — `cbd-t-CreatePhysComponInsta.htm`
+  - Creating a 3D Package and Wrap — `cbd-t-Create3DPkgWrp.htm`
+  - Upgrading Electronics Data — `cbd-t-ElectronicUpgrade.htm`
+- **Creating Layout Features** — `cbd-m-CreateLayoutFeature-sb.htm`
+  - Creating Holes — `cbd-t-CreateHoles.htm`
+  - Creating Holes in Boards with Layer Stacks — `cbd-t-WorkLayerstack.htm`
+  - Creating Cutouts — `cbd-t-CreateCutout.htm`
+  - Creating Constraints — `cbd-t-CreateConstraint.htm`
+- **Creating Rigid Flex Features** — `cbd-m-CreateRigidFlexFeature-sb.htm`
+  - Adding Electrical Behavior to a Fluidic Part — `elb-t-ElecDevices-FluidicPart.htm`
+  - Adding a Cavity — `elb-t-ConnectionPoints-Cavity.htm`
+  - Adding a New Branch — `ehi-t-HarnessBundle-NewBranch.htm`
+  - Associating Obstacles to an Electrical Branch Geometry — `ehi-t-ObstaclesToBranchSet-Associate.htm`
+  - Creating a Fillet for a Flat Cable — `cbd-t-FilletFlatCable.htm`
+- **Navigating the Tree** — `cbd-m-NavigateTree-sb.htm`
+  - About Constraint Grouping — `cbd-c-ConstraintGrouping.htm`
+  - About Hole Grouping — `cbd-c-HoleGrouping.htm`
+- **Exchanging IDF and IDX Files** — `cbd-m-ECADCollab-sb.htm`
+  - About IDF and IDX Previsualization — `cbd-c-PrevisualizeIDFIDX.htm`
+  - About Exchanging IDX Data — `cbd-c-ManageResponseClearance.htm`
+  - About Filtering Capabilities for MCAD-ECAD Collaboration — `cbd-c-FilterECADMCAD.htm`
+  - Exchanging IDF Data — `cbd-t-ExchangeIDF.htm`
+  - Pushing, Pulling, and Importing IDX Files — `cbd-t-ExchangeIDX.htm`
+  - Mechatronics Seamless Collaboration — `cbd-c-MechatronicCollab.htm`
+- **Reference Information** — `cbd-m-rf-sb.htm`
+  - Offline Mode — `cbd-r-ui-Offline.htm`
+  - Circuit Board Design Commands in Editability Mode — `cbd-r-ui-CBDCommandsInEditabilityMode.htm`
+  - Circuit Board Design File-based Design Import — `fbdi-r-equipsystems-cbd.htm`
+  - Circuit Board Design Database Design Import — `dbdi-r-equipsystems-cbd.htm`
+- **Administration: About Data Setup for Circuit Board Design** — `cbd-c-DataSetup.htm`
+
+### Electrical 3D Design (`EhdAssemblyUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Electrical 3D Design Basics** — `ehdAssembly-m-ba-sb.htm`
+  - Related Guides and Resources — `ehdAssembly-r-rg.htm`
+  - Electrical 3D Design Access to Content — `ehd-c-AccessToContent.htm`
+  - Predefined Queries — `ehd-c-PredefinedQueries.htm`
+  - User Interface — `ehd-m-ui-Asm-sb.htm`
+  - Customizing Preferences — `ehd-t-CustomizingPreferences.htm`
+- **Tutorial: Using Network Assistant** — `ehd-m-tu-NetworkAssistant-sb.htm`
+  - Analyzing your Network — `ehd-t-tu-NetworkAssistant-NetworkAnalyze.htm`
+  - Filtering Objects According to Connectivity Status — `ehd-t-tu-NetworkAssistant-NetworkFilter.htm`
+  - Repairing Connectivity Problems in Network — `ehd-t-tu-NetworkAssistant-NetworkRepair.htm`
+  - Analyzing Segment Filling Ratio — `ehd-t-tu-NetworkAssistant-RatioAnalyze.htm`
+  - Filtering Segments According to Filling Ratio — `ehd-t-tu-NetworkAssistant-RatioFilter.htm`
+- **Creating Electrical Objects** — `ehd-m-Create-sb.htm`
+  - Creating an Electrical Conductor Reference — `elb-t-Conductors-ConductorReference.htm`
+  - Creating an Electrical Conductor Group Reference — `elb-t-Conductors-ConductorGroupReference.htm`
+  - Creating an Electrical Physical System — `ewr-t-WireHarness.htm`
+  - Creating an Electrical Branch Geometry — `ehi-t-Create-ElecBranchGeometry.htm`
+  - Creating an Electrical Geometry — `ehi-t-Create-ElecGeometry.htm`
+  - Creating a Programmable Logic Controller (PLC) — `elb-t-ProggramableLogicController.htm`
+  - Defining Seals — `elb-t-ElecDevices-Seal.htm`
+  - Defining Ducts — `elb-t-ElecDevices-Duct.htm`
+  - Defining Devices — `ehd-t-DeviceDefinition.htm`
+  - Defining a Connector Group — `elb-t-ElecDevices-ConnectorGroup.htm`
+  - Defining Multiple Ports — `ehd-t-MultiplePortCreation.htm`
+  - Replacing Rails and Ducts — `elb-t-ReplacingRailandDuct.htm`
+- **Migrating Connection Points** — `elb-t-MigratePublication.htm`
+- **Revealing Warnings** — `ehd-m-RevealWarning-sb.htm`
+  - About Broken Links in Electrical Data — `ehd-c-RevealWarning.htm`
+  - Cleaning Broken Links in Electrical Data — `ehd-t-RevealWarning.htm`
+- **Inserting Electrical Objects** — `ehd-m-Insert-sb.htm`
+  - Inserting an Electrical Geometry — `ehi-t-Insert-ElecGeometry.htm`
+  - Inserting an Electrical Branch Geometry — `ehi-m-ElecBranchGeom-sb.htm`
+  - Inserting an Electrical Physical System — `ewr-t-ElecPhysicalSystemInsert.htm`
+- **Inserting Conductors Manually** — `ewr-m-ConductorManuallyInsert-sb.htm`
+  - About the Copy/Cut-and-paste Capability Across Electrical Physical Systems — `ewr-c-Routing-CopyPasteEPS.htm`
+  - Inserting Conductors — `ewr-t-ConductorManuallyInsert-Wire.htm`
+  - Inserting Conductors with Customized Types — `ewr-t-ConductorManuallyInsert-CustomizedConductors.htm`
+  - Creating Spare Conductors — `ewr-t-ConductorManuallyInsert-SpareConductor.htm`
+  - Inserting Conductor Groups — `ewr-t-ConductorManuallyInsert-WireGroup.htm`
+  - Populating Conductor Groups — `ewr-t-ConductorManuallyInsert-WireGroupPopulate.htm`
+- **Mapping Conductors and Conductor Groups** — `ewr-m-WireMapping-sb.htm`
+  - About Mapping Conductors — `ewr-c-WireMapping.htm`
+  - Instantiating and Linking Conductors — `ewr-t-WireMapping-WireInstantiateAndLink.htm`
+  - Linking Conductors — `ewr-t-WireMapping-WireLink.htm`
+  - Unlinking Conductors — `ewr-t-WireMapping-WireUnlink.htm`
+  - Using Electrical Catalogs with the Map Conductors Command — `pjr-t-ElecAsmPRM-3DElecComponentsCatalogs_MapConductors.htm`
+- **Positioning Splices** — `ehd-t-Splice-AssistedPositioning.htm`
+- **Routing Conductors** — `ewr-m-Routing-sb.htm`
+  - Routing Concepts — `ewr-m-Route-Concepts-sb.htm`
+  - Simulating the Route — `ewr-t-RouteSimulate.htm`
+  - Routing Conductors Automatically — `ewr-t-Routing-ConductorAutomaticallyRoute.htm`
+  - Routing Conductors Manually — `ewr-t-Routing-ConductorManuallyRoute.htm`
+  - Routing Conductors through Spaces — `ehd-t-Spaces-ConductorRouting.htm`
+  - Working with the Conductor Routing Assistant — `ewr-m-ConductorRoutingAssistant-sb.htm`
+  - Loading Objects Related to Conductors — `ewr-t-Routing-LoadRelatedObjects.htm`
+  - Using a Compatibility Table during Conductors Routing — `pjr-t-ElecAsmPRM-CompatibilityTable.htm`
+  - Updating the Segments Diameter — `ewr-t-Routing-UpdateSegmentsDiameter.htm`
+- **Working with Cables** — `ewr-m-Cables-sb.htm`
+  - Cables Concepts — `ewr-m-Cables-Concepts-sb.htm`
+  - Creating Multi-Core Cables — `ewr-t-Cables-CreatingMultiCoreCables.htm`
+  - Creating a Cable Reference — `ewr-t-Cables-CableReference-Creation.htm`
+  - Creating a Cable — `ewr-t-Cables-Cable-Creation.htm`
+  - Generating Cables from Guide Curves — `ehd-t-3DCableGeneration.htm`
+  - Associating Junction Points with Cables — `ewr-t-Cables-Routing-AssociateJunctionPorts.htm`
+  - Routing Cables — `ewr-m-Cables-Routing-sb.htm`
+  - Managing Impacts on Cable Routes — `ewr-t-Cables-ImpactsAssistant.htm`
+  - Synchronizing Cables — `ewr-m-Cables-Synchronization-sb.htm`
+  - Managing Segregations on Guide Curves — `ehd-t-GuideCurveSegregation.htm`
+- **About Conductor or Cable Routing Prioritization** — `ewr-c-Route-Priorization.htm`
+- **Refreshing Electrical Branch Geometries** — `ewr-t-RefreshRepresentation.htm`
+- **Managing Local Slack** — `ehi-t-LocalSlack.htm`
+- **Splitting Branches** — `ehi-t-BranchSplit.htm`
+- **Merging Branches** — `ehi-t-BranchMerge.htm`
+- **Duplicating your Network** — `ehi-t-NetworkDuplication.htm`
+- **Manipulating your Network** — `ehi-t-NetworkManipulation.htm`
+- **Routing Multiple Elements Automatically** — `ehi-m-RouteMultipleElements-sb.htm`
+  - About Routing Multiple Elements Automatically — `ehi-c-RouteMultipleElements.htm`
+  - Routing Multiple Branches with Multiple Elements Automatically — `ehi-t-RouteMultipleElements.htm`
+- **Creating Electrical Symmetry** — `asdsym-m-AsmSymmetry-sb.htm`
+  - About Electrical Symmetry — `asdsym-c-AsmSymmetry.htm`
+  - Assembly Symmetry Dialog Box — `asdsym-r-AssemblySymmetrydb.htm`
+  - Creating an Electrical Symmetry — `asdsym-t-ElectricalSymmetryCreate.htm`
+- **Generating a Configured Harness** — `ewr-t-ConfiguredHarness.htm`
+- **Deforming Harness** — `ewr-m-DeformingHarness-sb.htm`
+  - Freezing Harness Lengths — `ewr-t-FreezingHarnessLengths.htm`
+  - Declaring Harness as Deformable — `ewr-t-DeclaringHarnessAsDeformable.htm`
+- **Creating a Protective Covering Reference** — `elb-t-ProtectiveCovering.htm`
+- **Connecting Segments** — `ehi-m-SegmentsConnect-sb.htm`
+  - About Segments Connections — `ehi-c-SegmentsConnect-DistantConnectionsBehavior.htm`
+  - Connecting Segments Geometrically — `ehi-t-SegmentsConnect.htm`
+  - Connecting Segments Distantly — `ehi-t-SegmentsConnectDistantly.htm`
+  - Connecting Segments with a Proxy Branch Point — `ehi-t-SegmentsConnectWithProxy.htm`
+  - Disconnecting Segments — `ehi-t-SegmentsDisconnect.htm`
+  - Connecting Segments to a Junction — `ehi-m-SegmentsConnect-Junction-sb.htm`
+- **Arranging Segments** — `ehi-m-SegmentsArrange-sb.htm`
+  - About Outer and Optimum Diameters — `ehi-c-SegmentsArrange-InSupport.htm`
+  - Arranging Segments in Supports Manually — `ehi-t-SegmentsArrange-InSupport.htm`
+  - Arranging Segments in Supports Automatically — `ehi-t-SegmentsArrangeAuto-InSupport.htm`
+  - Copying Arrangement between Supports — `ehi-t-SegmentsArrange-CopyArrangementInSupport.htm`
+  - Arranging Segments at Junction — `ehi-t-SegmentsArrange-AtJunction.htm`
+  - Arranging Branches with the Arrange Junction Assistant — `ehi-m-SegmentsArrange-Assistant-sb.htm`
+- **Analyzing Your Design** — `ehd-m-DesignAnalyze-sb.htm`
+  - Design Analysis Concepts — `ehd-m-AnalyzeConcepts-sb.htm`
+  - Checking Connectivity — `ehd-t-DesignAnalyze-ConnectivityCheck.htm`
+  - About the Electrical Network Exposition in the Enterprise Knowledge Language — `ehd-c-ElectricalNetworkExpositionEKL.htm`
+- **Simulating Flexible Objects** — `ehi-m-Branch-FlexObjectSimulation-sb.htm`
+  - About Scenarios with Flexible Objects — `kin-c-Specifications-ScenarioFlexible.htm`
+  - About the Review of Scenario Results — `kin-c-Probes-Review.htm`
+  - Creating Kinematics Scenarios with Flexible Objects — `kin-t-Scenarios-CreateFlexible.htm`
+  - Reviewing Scenario Results — `kin-t-Probes-Review.htm`
+- **Connecting Devices** — `elb-m-ElecDeviceConnect-sb.htm`
+  - About Connecting Electrical Devices — `elb-c-ElectricalDeviceConnect.htm`
+  - Connecting Electrical Devices Together — `elb-t-ElecDeviceConnect-Connect.htm`
+  - Connecting Electrical Devices to Branches Manually — `elb-t-ElecDeviceConnect-DistantLinks.htm`
+  - Connecting Electrical Devices to Branches Automatically — `elb-t-ElecDeviceConnect-DistantLinksAuto.htm`
+  - Disconnecting Electrical Devices — `elb-t-ElecDeviceConnect-Disconnect.htm`
+  - Connectable Devices Reference Table — `ehd-r-ConnectableDevicesRefTable.htm`
+- **Backshell Clocking Management** — `ehd-t-BackshellClockingManagement.htm`
+- **Replicating Port Manager** — `ehd-t-ReplicatingPortManager.htm`
+- **Electrical Accessory Placement** — `ehd-m-AccessoryPlacement-sb.htm`
+  - About Electrical Accessories Placement — `ehd-c-AccessoryPlacement.htm`
+  - Placing Electrical Accessories — `ehd-t-AccessoryPlacement.htm`
+- **Importing Electrical Data** — `elb-m-ElecDataImport-sb.htm`
+  - About Importing Electrical Data — `elb-c-ElecDataImport.htm`
+  - Selecting External Systems — `ehd-t-ExternalSystem.htm`
+  - Placing Electrical Devices from External Systems — `elb-t-ElecDataImport-ElecDevicePlace.htm`
+  - Linking Electrical Devices — `elb-t-ElecDataImport-ElecDeviceLink.htm`
+  - Using Electrical Catalogs with the Manage Links Command — `pjr-t-ElecAsmPRM-3DElecComponentsCatalogs_ManageLinks.htm`
+  - Removing a Link — `elb-t-ElecDataImport-LinkRemove.htm`
+  - Replacing an Electrical Device — `elb-t-ElecDataImport-ElecDeviceReplace.htm`
+- **Using Drag and Drop** — `ehi-t-DragDrop.htm`
+- **Placing Equipments** — `elb-t-PlaceEquipments.htm`
+- **Using Smart Place** — `elb-m-SmartPlace-sb.htm`
+  - About the Default Orientation of Placed Components — `elb-c-SmartPlaceDefaultOrientation.htm`
+  - Using Smart Place from Catalog — `elb-t-SmartPlace-FromCatalog.htm`
+  - Using Smart Place from Database — `elb-t-SmartPlace-FromDatabase.htm`
+  - Using Smart Place from Library — `elb-t-SmartPlace-FromLibrary.htm`
+  - Using Smart Move — `elb-t-SmartPlace-SmartMove.htm`
+- **Synchronizing Physical Data with Logical Data** — `ehi-m-LogicalToPhysical-sb.htm`
+  - Logical to Physical Concepts — `ehi-m-LogicaltoPhysical-Concepts-sb.htm`
+  - Creating Implement Links — `ehi-t-LogicalToPhysical-ImplementLinks.htm`
+  - Synchronizing in a Wiring Context — `ehi-t-LogicalToPhysical-Synchronize.htm`
+  - Synchronizing in a Cabling Context — `ehi-t-LogicalToPhysical-SynchronizeCableWay.htm`
+  - Synchronizing in an Intermediate Level — `ehi-t-LogicalToPhysical-SynchronizeIntermediateContext.htm`
+  - Synchronizing with Spaces — `ehi-t-LogicalToPhysical-SynchronizeSpaces.htm`
+  - Synchronizing a Logical System with Several Electrical Physical Systems — `ehi-t-LogicalToPhysical-SynchronizeMultipleEPS.htm`
+  - Physical Element Creation Reference Table — `ehi-r-LogicalToPhysical-SynchronizeBranch.htm`
+- **Working with Architecture Components** — `CATPhysicalItem-m-WorkingWithArchitectureComponents-sb.htm`
+  - Architecture Component Data Model — `CATItemInfra-c-ArchitectureComponentDataModel.htm`
+  - Activating the Architecture Component Mode — `CATItemInfra-t-ActivateArchitectureComponentMode.htm`
+  - Loading Selective Architecture Component and Logical Data — `CATPhysicalItem-t-OpenArchitectureComponentlFromPhysical.htm`
+  - Assigning an Architecture Number to a Physical Product — `CATPhysicalItem-t-SetArchitectureNumber.htm`
+  - Placing or Creating a Part, Equipment, Support, or Route in a Shell — `CATPhysicalItem-t-CreateAShell.htm`
+- **Analyzing Physical and Logical Objects Using the Logical to Physical Assistant** — `catl2p-m-LogicaltoPhysical-sb.htm`
+  - About the Logical to Physical Assistant — `catl2p-m-AboutLogicaltoPhysical-sb.htm`
+  - Selecting the Objects to Analyze Using the Logical to Physical Assistant — `catl2p-t-LogicaltoPhysical-Start.htm`
+  - Selecting Parents — `catl2p-t-SelectingParents.htm`
+  - Selecting 3D References — `catl2p-t-Selecting3DReference.htm`
+  - Creating 3D Objects — `catl2p-m-CreatingObjects-sb.htm`
+  - Positioning Splices Manually — `catl2p-t-PositioningSplices.htm`
+  - Moving 3D Objects — `catl2p-t-Managing3DInstances.htm`
+  - Deleting 3D Objects — `catl2p-t-Deleting3DInstances.htm`
+  - Synchronizing the Attributes of the Physical Objects — `catl2p-t-Synchronize.htm`
+  - Reconciling 2D Figures and 3D Figures — `catl2p-t-ManagingImplementLinks.htm`
+  - Replacing 3D References — `catl2p-t-Replace.htm`
+  - Assigning New Parents to Physical Objects — `catl2p-t-ChangeParents.htm`
+  - Replacing a Shell with a New Major Version — `catl2p-t-ReplacingWithNewMajorVersion.htm`
+- **Working with Weight** — `ehd-m-Weight-sb.htm`
+  - Defining Weight in a Design Context — `wcg-m-WeightDefine-sb.htm`
+  - Verifying the Weight Distribution — `wcg-t-WeightDistributionCheck.htm`
+  - Weight Computation for Electrical Content — `ehd-r-ComputeWeight.htm`
+- **Editing in a Spreadsheet** — `InfraSpreadsheet-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About the Floating Spreadsheet — `InfraSpreadsheet-c-FloatingSpreadSheet.htm`
+  - About Electrical Physical Entities Browsed, Created and Edited by the Spreadsheet — `ehdspreadsheet-r-Types.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+  - Browsing, Editing and Creating Electrical Physical Data via the Spreadsheet — `ehdspreadsheet-t-browseeditcreate.htm`
+  - Exporting a Spreadsheet — `InfraSpreadsheet-t-SpreadSheetExport.htm`
+- **Electrical Data Exchange** — `ewr-m-ElectricalDataExchange-sb.htm`
+  - Import/Export Concepts — `ewr-m-ImportExport-Concepts-sb.htm`
+  - Electrical Data Exchange Format — `ehd-r-DataExchangeFormat.htm`
+  - Importing Cables — `ewr-t-ImportingCables.htm`
+  - Importing Conductors — `ewr-m-WireListImport-sb.htm`
+  - Exporting Conductors — `ewr-m-WireExport-sb.htm`
+  - Electrical Physical System Export in KBL — `ehd-r-ExportKBL.htm`
+  - About Synchronizing Electrical Project Components with 3D Electrical Components — `ehd-c-ElectricalProjectToPhysicalAssistant.htm`
+  - Synchronizing Electrical Project Components with 3D Electrical Components — `ehd-t-ElectricalProjectToPhysicalAssistant.htm`
+  - Saving Electrical Project Changes Inside the Database — `ehd-t-CommitElectricalProject.htm`
+- **Export of Electrical Objects using the Downward Compatibility** — `DWC-c-ehd.htm`
+- **Unloading Objects** — `com-t-ObjectsUnload.htm`
+- **Using B.I. Essentials in Electrical 3D Design** — `ehdAssembly-t-BIEssentials.htm`
+- **Creating Electrical Specification Resources** — `ehd-m-ElectricalSpecificationResources-sb.htm`
+  - Creating Engineering Specification Resources — `ehd-c-CreatingEngineeringResources.htm`
+  - Electrical Specification Resources: Available Resources — `pjritem-r-ElectricalSpecificationResources.htm`
+  - Resource Files - Electrical Engineering Specification Tables — `ehd-m-ElectricalEngineeringSpecificationTables-sb.htm`
+- **Reference Information** — `ehd-m-rf-Assembly-sb.htm`
+  - About Interface in Read-Only Mode — `ehd-c-ReadOnlyMode.htm`
+  - Electrical File-based Design Import — `ehd-m-FBDI-sb.htm`
+  - Electrical Database Design Import — `ehd-m-DBDI-sb.htm`
+  - Polyhedral Geometry in Electrical 3D Design — `catehd-r-polyedral.htm`
+  - Design Range Management — `ehd-r-DesignRange.htm`
+  - Quality Rules Management — `ehd-r-QualityRulesCollection.htm`
+  - Knowledge Packages — `ehd-m-KnowledgePackages-sb.htm`
+- **Administration: About Data Setup for Electrical 3D Design** — `ehd-c-DataSetup.htm`
+
+### Electrical 3D Part Design (`EhdPartUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x GA, R2024x FD03, R2024x FD01, R2024x GA
+- **Electrical 3D Part Design Basics** — `ehdPart-m-ba-sb.htm`
+  - Related Guides and Resources — `ehdPart-r-rg.htm`
+  - Electrical 3D Part Design Access to Content — `ehd-c-AccessToContent.htm`
+  - Predefined Queries — `ehd-c-PredefinedQueries.htm`
+  - User Interface — `ehd-m-ui-Prt-sb.htm`
+  - Customizing Preferences — `ehd-t-CustomizingPreferences.htm`
+- **Tutorial: Creating Flat Cables** — `ehd-m-FlatCablesTutorial-sb.htm`
+  - Modify the Segment Section Parameters — `ehd-t-tu-FlatCable-Parameters.htm`
+  - Create a Flat Cable — `ehd-t-tu-FlatCable-Create.htm`
+  - Modify the Connection Point — `ehd-t-tu-FlatCable-ConnectionPoint.htm`
+  - Flip the Branch — `ehd-t-tu-FlatCable-BranchFlip.htm`
+  - Move a Connector — `ehd-t-tu-FlatCable-ConnectorMove.htm`
+  - Create a Fold — `ehd-t-tu-FlatCable-Fold.htm`
+  - Modify the Fold Angle — `ehd-t-tu-FlatCable-FoldAngle.htm`
+  - Define a Tangent — `ehd-t-tu-FlatCable-Tangent.htm`
+- **Creating Branches** — `ehi-m-Branch-sb.htm`
+  - Branch Concepts — `ehi-m-Branch-Concepts-sb.htm`
+  - About the Automation of Branch Creation in EKL — `ehi-c-Branch-AutomaticCreationEKL.htm`
+  - Adding a New Branch — `ehi-t-HarnessBundle-NewBranch.htm`
+  - Creating Multi-Profile Branches — `ehi-t-HarnessBundle-MultiProfileBranch.htm`
+  - Associating Obstacles to an Electrical Branch Geometry — `ehi-t-ObstaclesToBranchSet-Associate.htm`
+  - Using the FLEX Algorithm — `ehi-m-HarnessBundle-FLEXAlgorithm-sb.htm`
+  - Managing Flat Cables — `ehi-m-FlatCables-sb.htm`
+- **Routing Branches** — `ehi-m-BranchRoute-sb.htm`
+  - Routing Branches Concepts — `ehi-m-BranchRoute-Concepts-sb.htm`
+  - Routing Branches with Route Objects — `ehi-m-BranchRoute-RouteObjects-sb.htm`
+  - Routing on Surfaces between On-the-Fly Points — `ehi-t-BranchRoute-Surface.htm`
+  - Routing along External Curves — `ehi-t-BranchRoute-ExternalCurve.htm`
+  - Routing along Retainers — `ehd-t-BranchRoute-Retainer.htm`
+  - Adding Branches at On-the-Fly Branch Points — `ehi-t-BranchRoute-OntheFlyBranchPoint.htm`
+  - Routing Branches on a Floating Point — `ehi-t-Branches-FloatingPoint.htm`
+  - Routing Branches with Proxy Branch Points — `ehi-t-BranchRoute-ProxyBranchPoint.htm`
+  - Copying / Cutting and Pasting Branches — `ehi-t-BranchRoute-BranchCopyCutPaste.htm`
+- **Using Immersive Branch Definition** — `ehi-m-BranchRouteImmersive-sb.htm`
+  - Immersive Branch Definition Concepts — `ehi-m-BranchRouteImmersive-Concepts-sb.htm`
+  - Routing Branches — `ehi-m-BranchRouteImmersive-BranchRouting-sb.htm`
+  - Manipulating Branches — `ehi-m-BranchRouteImmersive-ManipulateBranch-sb.htm`
+  - Manipulating Route Elements — `ehi-m-BranchRouteImmersive-ManipulateRouteElements-sb.htm`
+  - Working with Branch Points — `ehi-m-BranchRouteImmersive-BranchPoints-sb.htm`
+  - Working with Routing Assistants — `ehi-m-BranchRouteImmersive-Options-sb.htm`
+  - Working with Data Setup — `ehi-m-BranchRouteImmersive-DataSetup-sb.htm`
+- **Working with Protective Coverings** — `ehi-m-HarnessCoverings-sb.htm`
+  - About Protective Coverings — `ehi-c-HarnessCoverings.htm`
+  - Inserting a New Protective Covering — `ehi-m-HarnessCovering-InsertNew-sb.htm`
+  - Inserting an Existing Protective Covering — `ehi-t-HarnessCoverings-InsertExisting.htm`
+  - Inserting Multiple Protective Coverings — `ehi-t-HarnessCoverings-MultipleProtectiveCovering.htm`
+  - Linking Protective Coverings — `ehi-t-HarnessCoverings-ProtectiveCoveringLink.htm`
+  - Using a Customized Type for Protective Covering Created from Scratch — `pjr-t-ElecPrtPRM-TechnologicalTypeForProtectiveCovering.htm`
+  - Adjusting Relationships between Harness Components — `ehi-t-HarnessCoverings-RelationshipsBetweenHarnessComponentsAdjust.htm`
+- **Working with Segments** — `ehi-m-WithSegmentsWorking-sb.htm`
+  - About Segment Modification — `ehi-c-WithSegmentsWorking-SegmentModify.htm`
+  - Modifying Segments — `ehi-t-WithSegmentsWorking-SegmentModify.htm`
+  - Rotating Profiles on Segment Ends — `ehd-m-ProfilesRotate-sb.htm`
+  - Branching Segments — `ehi-m-WithSegmentsWorking-SegmentBranch-sb.htm`
+  - Adding Splice Position Points — `ehi-t-WithSegmentsWorking-SplicePositionPoint.htm`
+- **Creating Electrical Devices** — `elb-m-ElecDevices-sb.htm`
+  - About Electrical Devices — `elb-c-ElecDevices.htm`
+  - Defining Connectors — `elb-t-ElecDevices-Connector.htm`
+  - Defining Equipments — `elb-t-ElecDevices-Equipment.htm`
+  - Defining Mounting Equipments — `elb-t-ElecDevices-MountingEquipment.htm`
+  - Defining Shells — `elb-t-ElecDevices-Shell.htm`
+  - Defining Backshells — `elb-t-ElecDevices-BackShell.htm`
+  - Defining Contacts — `elb-t-ElecDevices-Contact.htm`
+  - Defining Ducts — `elb-t-ElecDevices-Duct.htm`
+  - Defining Modules — `elb-t-ElecDevices-Module.htm`
+  - Defining Rails — `elb-t-ElecDevices-Rail.htm`
+  - Defining Seals — `elb-t-ElecDevices-Seal.htm`
+  - Defining Filler Plugs — `elb-t-ElecDevices-FillerPlug.htm`
+  - Defining Devices — `ehd-t-DeviceDefinition.htm`
+  - Adding Electrical Behavior — `elb-m-ElectricalBehavior-sb.htm`
+  - Removing Electrical Behavior — `elb-t-ElecDevices-ElecBehaviorRemove.htm`
+  - Creating a Guide Curve for the Duct — `elb-t-GuideCurve.htm`
+  - Creating a Guide Curve for the Electrical Branch Geometry — `elb-t-GuideCurveExtension.htm`
+  - Using a Predefined Subtype during Equipment Definition — `pjr-t-ElecPrtPRM-PhysicalEquipmentSubtypeTable.htm`
+  - Device Definition Reference Table — `ehd-r-DeviceDefinitionRefTable.htm`
+- **Adding Connection Points** — `elb-m-ConnectionPoints-sb.htm`
+  - About Connection Points — `elb-c-ConnectionPoints.htm`
+  - Adding a Cavity — `elb-t-ConnectionPoints-Cavity.htm`
+  - Adding a Cavity Connection Point — `elb-t-ConnectionPoints-CavityConnectionPoint.htm`
+  - Adding a Connector Connection Point — `elb-t-ConnectionPoints-ConnectorConnectionPoint.htm`
+  - Adding a Segment Connection Point — `elb-t-ConnectionPoints-SegmentConnectionPoint.htm`
+  - Adding a Backshell Connection Point — `elb-t-ConnectionPoints-BackShellConnectionPoint.htm`
+  - Adding a Segment Position Point — `elb-t-ConnectionPoints-SegmentPositionPoint.htm`
+  - Adding a Shell Connection Point — `elb-t-ConnectionPoints-ShellConnectionPoint.htm`
+  - Defining Multiple Ports — `ehd-t-MultiplePortCreation.htm`
+  - Adding a Junction Point — `ehi-t-RouteBranchToJunction.htm`
+  - Placing Connection Points Using the Advanced Method — `elb-t-ConnectionPoints-AdvancedMethod.htm`
+  - Editing Electrical Properties — `elb-t-ConnectionPoints-Properties.htm`
+- **Creating Supports** — `elb-m-Supports-sb.htm`
+  - About Multi-Section Supports — `elb-c-MultiSupports.htm`
+  - Creating Standard Supports — `elb-t-Supports-StandardSupport.htm`
+  - Creating Retainers — `elb-t-Supports-Retainer.htm`
+  - Handling Branch Points — `elb-t-Supports-BranchPoint.htm`
+- **Electrical Data Exchange Format** — `ehd-r-DataExchangeFormat.htm`
+- **Export of Electrical Objects using the Downward Compatibility** — `DWC-c-ehd.htm`
+- **Using B.I. Essentials in Electrical 3D Part Design** — `ehdPart-t-BIEssentials.htm`
+- **Creating Electrical Specification Resources** — `ehd-m-ElectricalSpecificationResources-sb.htm`
+  - Creating Engineering Specification Resources — `ehd-c-CreatingEngineeringResources.htm`
+  - Electrical Specification Resources: Available Resources — `pjritem-r-ElectricalSpecificationResources.htm`
+  - Resource Files - Electrical Engineering Specification Tables — `ehd-m-ElectricalEngineeringSpecificationTables-sb.htm`
+- **Reference Information** — `ehd-m-rf-Part-sb.htm`
+  - About Interface in Read-Only Mode — `ehd-c-ReadOnlyMode.htm`
+  - Electrical File-based Design Import — `ehd-m-FBDI-sb.htm`
+  - Electrical Database Design Import — `ehd-m-DBDI-sb.htm`
+  - Polyhedral Geometry in Electrical 3D Part Design — `catehd-r-polyedral.htm`
+  - Design Range Management — `ehd-r-DesignRange.htm`
+  - Quality Rules Management — `ehd-r-QualityRulesCollection.htm`
+  - Knowledge Packages — `ehdPart-m-KnowledgePackages-sb.htm`
+- **Administration: About Data Setup for Electrical 3D Part Design** — `ehd-c-DataSetup.htm`
+
+### Electrical Manufacturing Preparation (`EhfUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Electrical Manufacturing Preparation Basics** — `ehf-m-ba-sb.htm`
+  - Related Guides and Resources — `ehf-r-rg.htm`
+  - Electrical Manufacturing Preparation Access to Content — `ehd-c-AccessToContent.htm`
+  - User Interface — `ehf-m-ui-sb.htm`
+  - Predefined Queries — `ehd-c-PredefinedQueries.htm`
+  - Customizing Preferences — `ehf-t-cu-Preferences.htm`
+- **Procedure for Electrical Manufacturing Preparation** — `ehf-t-Workflow-ElectricalMfgPreparation.htm`
+- **Documentation Generation Process** — `ehf-m-DocumentationProcess-sb.htm`
+  - About the Documentation Generation Process — `ehf-c-DocumentationProcress.htm`
+  - Procedure for Generating the Documentation of a Harness — `ehf-t-DocumentationProcress.htm`
+  - Applying Filters — `ehf-t-FilterResults.htm`
+- **Formboard Generation Process** — `ehf-m-FormboardProcess-sb.htm`
+  - About the Formboard Generation Process — `ehf-c-FormboardProcess.htm`
+  - Generating a Flattened Layout — `ehf-t-FormboardProcess-WithoutTangency.htm`
+  - Procedure for Generating a Straightened and Torsion-free Layout — `ehf-t-FormboardProcess-WithTangency.htm`
+- **Validating Junctions** — `ehf-t-JunctionValidationProcess.htm`
+- **Instantiating Tables** — `ehf-t-TableManagement.htm`
+- **Generating a Drawing** — `ehf-t-GenerateDrawing.htm`
+- **Defining Harness Flattening Parameters** — `ehf-m-HarnessFlatteningParameters-sb.htm`
+  - General Parameters — `ehf-t-HarnessFlatteningParameters-GeneralParameters.htm`
+  - Flattening Orientation — `ehf-t-HarnessFlatteningParameters-FlatteningOrientation.htm`
+  - Scaling Options while Flattening — `ehf-t-HarnessFlatteningParameters-ScalingOptions.htm`
+  - Synchronization — `ehf-t-HarnessFlatteningParameters-Synchronization.htm`
+- **Extracting 3D Content** — `ehf-m-Extract-sb.htm`
+  - About Extracting 3D Content — `ehf-c-3DDataExtract.htm`
+  - Extracting the Geometry — `ehf-t-3DDataExtract.htm`
+  - Working with the Extract Report — `ehf-m-ExtractReport-sb.htm`
+- **Flattening an Electrical Geometry** — `ehf-m-HarnessFlatten-sb.htm`
+  - Flattening Concepts — `ehf-m-HarnessFlatten-Concepts-sb.htm`
+  - Preparing the Flattening Process — `ehf-t-ElectricalGeometryFlatten-FlatteningPrepare.htm`
+  - Flattening Entirely — `ehf-t-HarnessFlatten-EntireHarness.htm`
+  - Flattening Partially — `ehf-t-HarnessFlatten-PartialHarness.htm`
+  - Flattening without Torsion — `ehf-t-HarnessFlatten-TorsionFreeHarness.htm`
+- **Linking Electrical Geometries** — `ehf-t-LinkGeometry.htm`
+- **Preparing the Layout** — `ehf-m-LiveManipulator-sb.htm`
+  - About the Prepare Layout Command — `ehf-c-PrepareLayout.htm`
+  - Rotating Segments — `ehf-t-SegmentsRotate.htm`
+  - Rolling Branches — `ehf-m-LiveManipulator-Rolling-sb.htm`
+  - Mirroring Branches — `ehf-t-MirroringBranches.htm`
+  - Aligning Segments — `ehf-t-LiveManipulator-SegmentAlign.htm`
+  - Straightening Segments — `ehf-m-LiveManipulator-Straightening-sb.htm`
+  - Arranging Junctions — `ehf-m-JunctionArrange-sb.htm`
+  - Scaling Branches and Protections for Documentation Data — `ehf-t-SegmentsScaleforDocumentationData.htm`
+  - Scaling Branches and Protections for Formboard Data — `ehf-t-SegmentsScaleforFormboardData.htm`
+  - Rotating Components — `ehf-t-ComponentRotate.htm`
+  - Using Branch Recompute — `ehf-t-BranchRecompute.htm`
+  - Detecting and Resolving Clashes in the Laid-Out Data — `ehf-t-ClashDetectionResolution.htm`
+  - Closing Loops — `ehf-t-CloseLoop.htm`
+  - Using Several Commands in a Row — `ehf-t-LiveManipulator-SeveralCommands.htm`
+- **Managing Length** — `ehf-m-LengthManagement-sb.htm`
+  - Applying Length Tolerance — `ehf-t-LengthManagement-LengthApply.htm`
+  - Removing Length Tolerance — `ehf-t-LengthManagement-LengthRemove.htm`
+- **Managing Electrical Dimensions** — `ehf-m-ElectricalDimensions-sb.htm`
+  - Defining Measure Points — `ehf-t-ElectricalDimensions-MeasurePoints.htm`
+  - Creating Multiple Dimensions — `ehf-t-ElectricalDimensions-MultipleDimensions.htm`
+  - Creating Overall Dimension — `ehf-t-ElectricalDimensions-OverallDimension.htm`
+  - Removing Electrical Dimensions — `ehf-t-ElectricalDimensions-DimensionsRemove.htm`
+- **Managing Electrical Attributes Display** — `ehf-t-ElectricalAttributesDisplay.htm`
+- **Synchronizing the Environment** — `ehf-m-EnvironmentSynchronize-sb.htm`
+  - About Synchronization — `ehf-c-EnvironmentSynchronize.htm`
+  - Synchronizing the 3D Flattened Geometry — `ehf-t-EnvironmentSynchronize-3DFlattenedGeometry.htm`
+  - Synchronizing the Configuration of Electrical Elements — `ehf-t-EnvironmentSynchronize-Config.htm`
+  - Working with the Synchronization Report — `ehf-m-SynchronizationReport-sb.htm`
+- **Analyzing your Design** — `ehf-m-DesignAnalyze-sb.htm`
+  - Analyzing Flatten Links via the Impact Graph — `ehf-t-DesignAnalyze-ImpactGraph.htm`
+  - Checking Connectivity — `ehd-t-DesignAnalyze-ConnectivityCheck.htm`
+  - Using the Network Assistant — `ehf-t-NetworkAssistant.htm`
+- **Using Manufacturing Tool** — `ehf-t-ManufacturingTool.htm`
+- **Managing Torsion** — `ehf-m-TorsionManage-sb.htm`
+  - About Torsion Management — `ehf-c-TorsionManagement.htm`
+  - Analyzing and Editing Torsion — `ehf-t-TorsionAnalyze.htm`
+  - Working with the Torsion Analysis Report — `ehf-m-TorsionAnalysisReport-sb.htm`
+- **Working with Drafting** — `ehf-m-DrawingCapabilities-sb.htm`
+  - Customizing a Drawing View — `ehf-m-DrawingCapabilities-Customize-sb.htm`
+  - Generating and Updating the Front View — `ehf-t-DrawingCapabilities-FrontView.htm`
+  - Using the Electrical Dress-Up Commands — `ehf-m-DrawingCapabilities-ElectricalDressUpToolbar-sb.htm`
+- **Electrical Physical System Export in KBL** — `ehf-m-Export-sb.htm`
+  - About Electrical Physical System Export — `ehf-r-Export-ExportKBL.htm`
+  - Exporting an Electrical Physical System in KBL — `ehf-t-Export-ExportKBL.htm`
+- **Using B.I. Essentials in Electrical Manufacturing Preparation** — `ehf-t-BIEssentials.htm`
+- **Reference Information** — `ehf-m-rf-sb.htm`
+  - Electrical File-based Design Import — `ehd-m-FBDI-sb.htm`
+  - Electrical Manufacturing Preparation Database Design Import — `dbdi-r-equipsystems-ehf.htm`
+  - Export of Electrical Objects using the Downward Compatibility — `DWC-c-ehd.htm`
+  - Electrical Manufacturing Preparation Applicative Content — `ehf-r-ApplicativeContent.htm`
+  - Knowledge Packages — `ehd-m-KnowledgePackages-sb.htm`
+- **Administration: About Data Setup for Electrical Manufacturing Preparation** — `ehf-c-DataSetup.htm`
+
+### Electrical Raceway 3D Design (`RcwUserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01
+- **Electrical Raceway 3D Design Basics** — `rcw-m-ba-sb.htm`
+  - Related Guides and Resources — `rcw-r-rg.htm`
+  - Electrical Raceway Design Access to Content — `rcw-c-AccessToContent.htm`
+  - User Interface — `rcw-m-ui-sb.htm`
+  - Predefined Queries — `rcw-c-PredefinedQueries.htm`
+  - Customizing Preferences — `rcw-t-cu-Preferences.htm`
+  - Electrical Raceway 3D Design Keyboard Shortcuts — `fluidicinfra-r-ui-Shortcuts.htm`
+- **Table Browser** — `fluidicinfra-c-TableBrowser.htm`
+- **Data Information Panel** — `CATDataInfoPanel-m-DataInfoPanel-sb.htm`
+  - About the Data Information Panel — `CATDataInfoPanel-c-General.htm`
+  - Object Selection — `CATDataInfoPanel-c-Object.htm`
+  - Context Section — `CATDataInfoPanel-c-Context.htm`
+  - Identity Section — `CATDataInfoPanel-c-Identity.htm`
+  - Version Section — `CATDataInfoPanel-c-Version.htm`
+  - Applicative Information Section — `CATDataInfoPanel-c-ApplicativeInformation.htm`
+  - Logical Applicative Information Section — `CATDataInfoPanel-c-LogicalApplicativeInformation.htm`
+  - Branch Members Information Section — `CATDataInfoPanel-c-BranchMembersInformation.htm`
+  - Collaborative Section — `CATDataInfoPanel-c-Collaborative.htm`
+  - DS_Customer_Parameter Section — `CATDataInfoPanel-c-DSCustomerParameter.htm`
+  - Geometrical Information Section — `CATDataInfoPanel-c-GeometricalInformation.htm`
+  - Route Port Section — `CATDataInfoPanel-c-RoutePort.htm`
+  - Port Section — `CATDataInfoPanel-c-Port.htm`
+  - Extremity 1 Section — `CATDataInfoPanel-c-Extremity1.htm`
+  - Extremity 2 Section — `CATDataInfoPanel-c-Extremity2.htm`
+  - Spool Members Information Section — `CATDataInfoPanel-c-SpoolMembersInformation.htm`
+  - Cableway Segment and Tray Link Information — `CATDataInfoPanel-c-CablewayTray.htm`
+- **Managing Fluidic Resources Cache** — `fluidicinfra-t-ManageFluidicCache.htm`
+- **Defining a Context from an Object** — `fluidicinfra-t-DefineContextFromPart.htm`
+- **Creating a Route** — `fluidicinfra-t-CreateRoute.htm`
+- **Designing by Specification Driven** — `fluidicinfra-t-AutomaticDetailDesign.htm`
+- **Managing Trays** — `rcw-m-TrayManage-sb.htm`
+  - About Routes — `fluidicinfra-c-Pipe-CreatePipe.htm`
+  - Modifying Trays — `rcw-m-TrayModify-sb.htm`
+  - Upgrading or Cleaning Route Geometry — `fluidicinfra-t-PipeUpgrade.htm`
+- **Managing Parts** — `rcw-m-ManagePart-sb.htm`
+  - Placing Parts — `rcw-m-PlacePart-sb.htm`
+  - Positioning Parts — `rcw-m-PositionPart-sb.htm`
+  - Connecting and Disconnecting Parts — `fluidicinfra-t-Parts-Connect.htm`
+  - Replacing a Part — `fluidicinfra-t-Parts-Replace.htm`
+  - Deleting a Part or a Route — `fluidicinfra-t-Pipe-Delete.htm`
+  - Modifying the Gap — `rcw-t-ModifyTheGap.htm`
+  - Copying and Pasting Port Attributes — `fluidicinfra-t-Part-CopyPastePortAttributes.htm`
+- **Managing Network** — `rcw-m-NetworkManage-sb.htm`
+  - About the Adjust Layout — `fluidicinfra-c-AdjustLayout.htm`
+  - Adjusting the Layout — `fluidicinfra-t-Position-AdjustLayout.htm`
+  - Resizing the Network — `fluidicinfra-t-Pipe-ModifyNominalSize.htm`
+  - Using the Network Assistant — `fluidicinfra-t-NetworkAssistant.htm`
+  - Duplicating Instances — `fluidicinfra-t-DuplicateInstance.htm`
+- **Working with Spools** — `rcw-m-Spool-sb.htm`
+  - About Spools — `fluidicinfra-c-Spools.htm`
+  - Creating a Spool — `fluidicinfra-t-Spools-Creating.htm`
+  - Deleting a Spool — `fluidicinfra-t-Spools-Deleting.htm`
+  - Editing a Spool — `fluidicinfra-t-Spools-Editing.htm`
+  - Transferring Components between Spools — `fluidicinfra-t-Spools-TransferringComponents.htm`
+  - Managing Links between Spools — `rcw-m-Spool-Manage-sb.htm`
+  - Advanced Spool Capability — `rcw-m-AdvancedSpool-sb.htm`
+- **Working with Weight** — `rcw-m-Weight-sb.htm`
+  - Using the Weight Definition Command — `fluidicinfra-t-Compass-WeightDefinition.htm`
+  - Using the Weight Distribution Command — `fluidicinfra-t-Compass-WeightDistribution.htm`
+- **Computing Associations between Cableways and Trays** — `rcw-t-LinkCablewaysWithTrays.htm`
+- **Displaying Status between Cableways and Trays** — `rcw-t-DisplayStatusCablewaysTrays.htm`
+- **Cleaning Fluidic Links** — `fluidicinfra-t-CleanFluidicLinks.htm`
+- **Export of Raceway Objects using the Downward Compatibility** — `DWC-c-rcw.htm`
+- **Unloading Objects** — `com-t-ObjectsUnload.htm`
+- **Generating Output Data** — `rcw-m-Output-sb.htm`
+  - Exporting Content to 3D XML — `fluidicinfra-t-ExportDatato3dxml.htm`
+  - Generating a Drawing View — `fluidicinfra-t-Output-Gvs.htm`
+- **Reference Information** — `rcw-m-Reference-sb.htm`
+  - About Design Range Management — `fluidicinfra-c-DesignRangeManagement.htm`
+  - Quality Rules Management — `fluidicinfra-r-QualityRulesCollection.htm`
+  - Polyhedral Geometry in Electrical Raceway 3D Design — `rcw-r-Polyhedral.htm`
+
+### Electrical Raceway 3D Part Design (`RcwPartUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Electrical Raceway 3D Part Design Basics** — `rcwpart-m-ba-sb.htm`
+  - Related Guides and Resources — `rcwpart-r-rg.htm`
+  - User Interface — `rcwpart-m-ui-sb.htm`
+  - Customizing Preferences — `rcw-t-cu-Preferences.htm`
+  - Electrical Raceway 3D Design Keyboard Shortcuts — `fluidicinfra-r-ui-Shortcuts.htm`
+- **Data Information Panel** — `CATDataInfoPanel-m-DataInfoPanel-sb.htm`
+  - About the Data Information Panel — `CATDataInfoPanel-c-General.htm`
+  - Object Selection — `CATDataInfoPanel-c-Object.htm`
+  - Context Section — `CATDataInfoPanel-c-Context.htm`
+  - Identity Section — `CATDataInfoPanel-c-Identity.htm`
+  - Version Section — `CATDataInfoPanel-c-Version.htm`
+  - Applicative Information Section — `CATDataInfoPanel-c-ApplicativeInformation.htm`
+  - Logical Applicative Information Section — `CATDataInfoPanel-c-LogicalApplicativeInformation.htm`
+  - Branch Members Information Section — `CATDataInfoPanel-c-BranchMembersInformation.htm`
+  - Collaborative Section — `CATDataInfoPanel-c-Collaborative.htm`
+  - DS_Customer_Parameter Section — `CATDataInfoPanel-c-DSCustomerParameter.htm`
+  - Geometrical Information Section — `CATDataInfoPanel-c-GeometricalInformation.htm`
+  - Route Port Section — `CATDataInfoPanel-c-RoutePort.htm`
+  - Port Section — `CATDataInfoPanel-c-Port.htm`
+  - Extremity 1 Section — `CATDataInfoPanel-c-Extremity1.htm`
+  - Extremity 2 Section — `CATDataInfoPanel-c-Extremity2.htm`
+  - Spool Members Information Section — `CATDataInfoPanel-c-SpoolMembersInformation.htm`
+  - Cableway Segment and Tray Link Information — `CATDataInfoPanel-c-CablewayTray.htm`
+- **Node Table Panel** — `fluidicinfrapart-c-NodeTablePanel.htm`
+- **Table Browser** — `fluidicinfra-c-TableBrowser.htm`
+- **Creating a Rigid Route by Importing Nodes** — `fluidicinfrapart-t-RouteDefinedByNodes.htm`
+- **Editing Routes** — `fluidicinfrapart-m-EditRigidRoute-sb.htm`
+  - About Editing Routes — `fluidicinfrapart-c-EditRoute-About.htm`
+  - About Routes — `fluidicinfra-c-Pipe-CreatePipe.htm`
+  - Creating the First Node of a Route — `fluidicinfrapart-t-EditRoute-FirstNode.htm`
+  - Modifying Route Length — `fluidicinfrapart-t-EditRoute-ModifyLength.htm`
+  - Selecting a Virtual Point — `fluidicinfrapart-t-EditRoute-SelectVirtualPoint.htm`
+  - Routing with the Offset Manipulator — `fluidicinfrapart-t-EditRoute-RoutingWithOffsetManipulator.htm`
+  - Modifying a Bend — `fluidicinfrapart-t-EditRoute-ModifyBendAngle.htm`
+  - Modifying the Route Orientation — `fluidicinfrapart-t-EditRoute-ModifyRouteOrientation.htm`
+  - Adding a Node — `fluidicinfrapart-t-EditRoute-AddNode.htm`
+  - Moving a Node — `fluidicinfrapart-t-EditRoute-MoveANode.htm`
+  - Deleting a Node — `fluidicinfrapart-t-EditRoute-RemoveNode.htm`
+  - Replacing a Node — `fluidicinfrapart-t-EditRoute-ReplaceNode.htm`
+  - Removing Useless Nodes — `fluidicinfrapart-t-EditRoute-RemoveExtraPoints.htm`
+  - Removing a Local Bend Radius — `fluidicinfrapart-t-EditRoute-RemoveBendRadius.htm`
+  - Deleting a Segment — `fluidicinfrapart-t-EditRoute-DeleteSegment.htm`
+  - Modifying a Bend or a Segment — `fluidicinfrapart-t-EditRoute-EditNodeOrSegment.htm`
+  - Defining the Bend Angles of a Segment — `fluidicinfrapart-t-EditRoute-DefineBendAngles.htm`
+  - Orienting a Noncircular Route — `fluidicinfrapart-t-EditRoute-OrientNonCircularRoute.htm`
+  - Translating a Route Segment — `fluidicinfrapart-t-EditRoute-DirectManipulation.htm`
+  - Routing with Alternate Paths — `fluidicinfrapart-t-EditRoute-OrthogonalRouting.htm`
+  - Creating a Slope on a Route — `fluidicinfrapart-t-EditRoute-Slope.htm`
+  - Creating an Automated Offset — `fluidicinfrapart-t-EditRoute-AutomatedOffset.htm`
+  - Routing along a Surface — `fluidicinfrapart-t-EditRoute-RouteAlongSurface.htm`
+  - Managing a Branch Route — `fluidicinfrapart-m-EditRoute-Branch-sb.htm`
+  - Creating a Parallel Route — `fluidicinfrapart-t-EditRoute-ParallelRoute.htm`
+  - Routing a Tray on a Cableway — `fluidicinfrapart-t-EditRoute-TrayOnCableway.htm`
+  - Managing Directional Length — `fluidicinfrapart-t-EditRoute-ManageDirectionalLength.htm`
+  - Converting to 3D Point — `fluidicinfrapart-t-EditRoute-Convertingto3DPoint.htm`
+- **Isolating Route Nodes** — `fluidicinfrapart-t-IsolateNode.htm`
+- **Generating a Bendable Node Report** — `fluidicinfrapart-t-Output-BendableNodeReport.htm`
+- **Creating 3D Components** — `rcwpart-m-Create3DComponents-sb.htm`
+  - About Creating Parts — `fluidicinfrapart-c-CreateParts-AboutParts.htm`
+  - Creating Parts References — `fluidicinfrapart-t-CreateParts-Values.htm`
+  - Creating Supports — `fluidicinfrapart-t-CreateParts-Support.htm`
+  - Creating Equipment — `fluidicinfrapart-t-CreateParts-Equipment.htm`
+  - Creating Ports — `rcwpart-m-Ports-sb.htm`
+  - Modifying Insulation Attributes — `fluidicinfrapart-t-CreateParts-Insulation.htm`
+- **Reference Information: Polyhedral Geometry in Electrical Raceway 3D Part Design** — `rcwpart-r-Polyhedral.htm`
+
+### Electrical Systems Design (`EleUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Electrical Systems Design Basics** — `ele-m-ba-sb.htm`
+  - Related Guides and Resources — `ele-r-RelatedGuides.htm`
+  - Electrical Systems Design Access to Content — `ele-c-AccessToContent.htm`
+  - User Interface — `ele-m-ui-sb.htm`
+  - Customizing Preferences — `ele-t-cu-Preferences.htm`
+- **App Concepts** — `ele-m-AppConcepts-sb.htm`
+  - About Electrical Logical Systems — `ele-c-ElectricalLogicalSystem.htm`
+  - About RFLP — `fle-c-RFLPWorkbenches.htm`
+  - About Electrical Objects — `ele-c-InstanceName.htm`
+- **Data Information Panel** — `ele-m-DataInfoPanel-sb.htm`
+  - 1DFacet Info Section — `CATLogicalItem-c-DataInfoPanel-1DFacetInfo.htm`
+  - Collaborative Section — `ele-c-DataInfoPanel-Collaboration.htm`
+  - Instantiation Context Selection Section — `ele-c-DataInfoPanel-InstantiatonContextSelection.htm`
+  - Identity Section — `ele-c-DataInfoPanel-Identity.htm`
+  - Object Selection — `ele-c-DataInfoPanel-ObjectSelection.htm`
+  - Version Information Section — `ele-c-DataInfoPanel-VersionInformation.htm`
+- **Connecting Electrical Components Tutorial** — `ele-m-tu-sb.htm`
+  - Create the Diagram View — `ele-t-tu-DiagramViewCreate.htm`
+  - Create Harness Connectors — `ele-t-tu-ElectricalComponentsCreate.htm`
+  - Create Symbols Representations — `ele-t-tu-SymbolRepresentationCreate.htm`
+  - Place Harness Connectors in the Diagram View — `ele-t-tu-ElectricalComponentsPlace.htm`
+  - Connect Harness Connectors — `ele-t-tu-ElectricalComponentsConnect.htm`
+- **Managing Objects in the Tree** — `ele-m-ObjectManage-sb.htm`
+  - Components Display in Applicative Tree — `ele-r-ComponentDisplayRules.htm`
+  - Filtering Components Display in the Applicative Tree — `ele-t-ComponentsDisplayFilter.htm`
+  - Unloading Objects — `ele-t-UnloadObject.htm`
+- **Modifying Instances Names for Electrical Components/Routes** — `diagrample-t-InstanceNameManage.htm`
+- **Working with Diagram Views** — `diagramele-m-DiagramView-sb.htm`
+  - About Diagram View and Symbols — `diagramfle-c-About.htm`
+  - About Background View Structure — `diagramfle-c-BackgroundView.htm`
+  - About Deleting Objects from the Diagram View — `diagramele-c-LogicalObjectsDelete.htm`
+  - Creating a Diagram View — `diagramfle-t-LayoutSheetViewInsert.htm`
+  - Creating Templates for Layout/Sheet/View Structures — `diagramele-t-CreateTemplatesforLayouts.htm`
+  - Inserting an Existing Diagram View — `diagramele-t-ExistingViewInsert.htm`
+  - Creating a Diagram View with Selection of a Standard — `diagramfle-t-SheetWithStandardCreate.htm`
+  - Duplicating Diagram View — `diagramele-t-DiagramViewDuplicate.htm`
+  - Duplicating the Content of a Diagram View — `diagramele-t-DiagramViewContentDuplicate.htm`
+  - Printing Diagram View Area — `schematicinfra-t-DiagramViewPrint.htm`
+  - Managing Content Selection of a Diagram View — `diagramele-t-LockDiagamViewContent.htm`
+  - Controlling Editability — `diagrample-m-EditabilityControl-sb.htm`
+  - Replacing Diagram View by Revision — `diagramele-m-DiagramViewReplace-sb.htm`
+  - Embedding Plane Views — `diagrample-m-PlaneViewEmbed-sb.htm`
+- **Working in Location Plan View** — `elp-m-LocationPlanView-sb.htm`
+  - About Location Plan View — `elp-c-LocationPlanView.htm`
+  - Managing a Location Plan View — `elp-m-LocationPlanViewManage-sb.htm`
+  - Managing 3D Grid in Location Plan View — `elp-m-3DGridManage-sb.htm`
+  - Managing Symbols — `elp-m-SymbolsManage-sb.htm`
+  - Working with Contruction Geometries — `elp-m-ConstructionGeometries-sb.htm`
+  - Managing Equipments — `elp-m-EquipmentsManage-sb.htm`
+  - About Port Display — `elp-c-PortDisplay.htm`
+  - Routing Cables and Conductors — `elp-m-Routing-sb.htm`
+  - Managing Branch Route — `elp-m-BranchRoute-sb.htm`
+  - About Location Plan View Printing and Export — `elp-c-LocationPlanPrintExport.htm`
+- **Working with Frames and Titleblocks** — `diagramele-m-FrameTitleblockManage-sb.htm`
+  - Placing a Frame and a Titleblock in a Background View — `diagramele-t-FrameInsert.htm`
+  - Displaying Frame Coordinates on Symbols — `diagramele-t-FrameLocationDsiplay.htm`
+- **Placing Stamp Symbols** — `diagramele-t-AutomaticStampingManage.htm`
+- **Managing Equipments and its Content** — `ele-m-Equipment-sb.htm`
+  - Creating an Equipment Reference — `ele-t-Components-EquipmentCreate.htm`
+  - Creating an Equipment Connector — `ele-t-Components-EquipConnectorCreate.htm`
+  - Creating an Equipment Shell — `ele-t-Components-ShellCreate.htm`
+  - Placing Equipments — `diagramele-t-EquipmentPlace.htm`
+  - Adding a Nominal Power Attribute to an Equipment — `ele-t-Equipment-NominalPowerAdd.htm`
+- **Managing Electrical Components** — `ele-m-Components-sb.htm`
+  - About Electrical Components — `ele-c-Components.htm`
+  - About Electrical Component Representation — `diagramele-c-ComponentRepresentation.htm`
+  - About Main and Called Representations — `diagramele-c-MainCalledRepresentations.htm`
+  - Creating an Electrical Component Reference — `ele-t-Components-ComponentCreate.htm`
+  - Placing Components — `diagramele-t-ComponentPlace.htm`
+  - Removing Connected Component from View — `diagramele-t-RemoveFromViewComponent.htm`
+  - Renaming Content — `ele-t-Components-ContentRename.htm`
+  - Defining a Part Number — `ele-t-PartNumberDefine.htm`
+  - Creating Terminal Blocks and Terminals — `ele-m-ManageTerminals-sb.htm`
+  - Creating and Placing Disconnects — `ele-m-Disconnect-sb.htm`
+  - Creating and Placing Harness Connectors — `ele-m-HarnessConnector-sb.htm`
+  - Managing Connectors and Pins — `ele-m-ManageConnector-sb.htm`
+  - Working with Electrical Harness — `ele-m-Harness-sb.htm`
+- **Creating and Managing Cables** — `ele-m-Cable-sb.htm`
+  - About Cable Representation in Wiring Mode — `diagramele-c-CableRouteRepresentation.htm`
+  - About Connections between Cables and Electrical Ports in Cabling Mode — `diagramele-c-Cable-ConnectionWithConnectorPort.htm`
+  - Creating Cables — `ele-t-Wire-CableCreate.htm`
+  - Creating a Cable Group Reference — `ele-t-Wire-Cable-CableGroupCreate.htm`
+  - Creating Cable Group Content — `ele-t-Wire-Cable-CableGroupContentCreate.htm`
+  - Routing Cables — `diagramele-t-Cable-NewCableRoute.htm`
+  - Routing Cable Content — `diagramele-t-Cable-CableContentRoute.htm`
+  - Removing and Placing Cable — `diagramele-t-CableRoutePlace.htm`
+  - Deleting Cable Content — `diagramele-t-Cable-CableContentDelete.htm`
+  - Removing Cable Content from Diagram View — `diagramele-t-RemoveFromViewCableContent.htm`
+  - Routing Complex Cables — `diagramele-t-Cable-ComplexCableRoute.htm`
+  - Checking Cable Attributes — `ele-c-CableAttributesCheck.htm`
+- **Working with Wires** — `ele-m-Wire-sb.htm`
+  - Creating a Wire/Wire Shield Reference — `ele-t-Wire-WireCreate.htm`
+  - Routing Wires — `diagramele-t-EleRoutableRoute.htm`
+  - Linking Wires or Cables to a Cable — `ele-t-Wire-CableManage.htm`
+- **Working with Nets and Net Groups** — `ele-m-Net-sb.htm`
+  - About Net and Wire Links: Assignment Rules — `ele-r-Net-AssignmentRules.htm`
+  - Creating a Net Reference — `ele-t-Net-NetCreate.htm`
+  - Creating a Net Group Reference — `ele-t-Net-NetGroupCreate.htm`
+  - Routing Nets and Net Groups — `diagramele-t-Net-NetRoute.htm`
+  - Creating and Managing Net or Net Group Branches — `diagramele-t-Net-CreateNewConnections.htm`
+  - Managing Net Groups Ends Representations — `diagramele-t-Net-EndRepresentationManage.htm`
+  - About Net Group End Representation — `diagramele-c-NetGroupEndRepresentation.htm`
+  - Associating Nets/Net Groups with Wires/Cables — `ele-t-NetWireManage.htm`
+  - Managing Electrical Nets and Net Groups — `ele-t-Net-NetGroupManage.htm`
+  - Linking Wires with Nets — `diagramele-t-Net-NetWireLink.htm`
+  - Linking Cable Content with Existing Nets — `diagramele-t-Net-NetCableContentLink.htm`
+  - Replacing Nets by Wires — `diagramele-t-Net-ReplaceNetbyWire.htm`
+  - Routing a Shield Connection to a Net Group End — `diagramele-t-ShieldConnectionOnNet.htm`
+- **Generating Net Definition From E/E Architecture** — `ele-m-Eew-sb.htm`
+  - About Embedded Electrical Architecture — `ele-c-Eew.htm`
+  - E/E Architecture to Net Definition: Technological Tables — `ele-r-Eew-Tables.htm`
+  - Architecture to Net Assistant — `ele-r-Eew-ArchitectureToNetAssistant.htm`
+  - Generating Nets from a Hardware Architecture — `ele-t-Eew-NetDefinition.htm`
+- **Working with Relays** — `ele-m-Relay-sb.htm`
+  - About Relays Representations — `ele-c-RelaysDiagrams.htm`
+  - About Text Templates Resolution For Relays Components — `ele-c-TextTemplateCrosRef.htm`
+  - Creating Contacts and Operating Devices — `ele-m-Relay-Content-sb.htm`
+  - Creating Relays — `ele-t-Relay-RelayCreate.htm`
+  - Adding Content under a Relay — `ele-t-Relay-RelayContentAdd.htm`
+  - Placing the Relay in Wiring Diagrams — `ele-t-Relay-PlaceInView.htm`
+  - Placing Relay Content in a Electrotechnical Diagrams — `ele-t-Relay-ContactsCoilsPlace.htm`
+- **Generating Net To Wire and Diagram Views** — `ele-m-NetToWire-sb.htm`
+  - About Net to Wire Data Generation — `ele-c-NetToWire-DataGeneration.htm`
+  - Technological Table — `ele-r-NetToWire-Tables.htm`
+  - Classification Attributes — `ele-r-NetToWire-ClassificationAttributes.htm`
+  - Specification, Tables, and Filter Definition — `ele-r-NetToWire-TablesDefinition.htm`
+  - Generating Wiring Data from Net Data — `ele-t-NetToWire-WiringDataGenerate.htm`
+  - Generating Wiring Data from Cabling Data — `ele-t-NetToWire-WiringFromCablingGenerate.htm`
+  - Selecting a Physical Connector — `ele-t-NetToWire-PNSelect.htm`
+  - Managing Cavities Reservation — `ele-t-NetToWire-CavitiesReserve.htm`
+  - Connecting Manually Connectors — `ele-t-NetToWire-ConnectConnectors.htm`
+  - Managing Cavity Allocation — `ele-t-NetToWire-CavityAllocationManage.htm`
+  - Defining Cable Part Number — `ele-t-NetToWire-CablePartNumberDefine.htm`
+  - Generating Net and Wire Diagram View — `ele-m-NetToWire-ViewGenerate-sb.htm`
+- **Working with On/Off Sheet Connectors** — `diagramele-m-SheetConnectorsManage-sb.htm`
+  - About Sheet Connectors — `diagramele-c-SheetConnectors.htm`
+  - Routing a Wire or a Cable with On or Off Sheet Connectors — `diagramele-t-SheetConnectorRoute.htm`
+  - Routing a Cable Content with On/Off Sheet Connectors — `diagramele-t-SheetConnectorWithCableContent.htm`
+  - Routing a Net with On/Off Sheet Connectors — `diagramele-t-SheetConnectorRouteNet.htm`
+  - Displaying Customized On/Off Sheet Connectors Symbols — `diagramele-t-SheetSymbolDisplay.htm`
+  - Merging and Breaking Routes with Sheet Connectors — `diagramele-t-MergeRoutesWithSheetConnectors.htm`
+  - Locating Linked Sheet Connector — `diagramele-t-Net-SheetConnectorsDisplay.htm`
+  - Replacing Sheet Connectors Representations — `diagramele-t-SheetConnectorRepSwitch.htm`
+  - Managing Cross-References for Nets — `diagramele-t-Net-SheetConnectorsLink.htm`
+  - Listing Unpaired Sheet Connectors — `diagramele-t-UnpairedSheetConnector.htm`
+  - Analyzing Direction for Sheet Connector Symbol — `diagramele-t-FlowDirectionForSheetConnectorAnalyze.htm`
+- **Managing Overshields** — `diagramele-m-OverShield-sb.htm`
+  - About Over Shield Representation — `diagramele-c-OverShield.htm`
+  - Placing in View an over Shield Representation — `diagramele-t-OverShieldRepPlace.htm`
+- **Routing Shield Connection** — `diagramele-m-ShieldConnection-sb.htm`
+  - Routing a Shield Connection with an over Shield Symbol — `diagramele-t-ShieldConnectionWithOverShield.htm`
+  - Routing a Shield Connection with a Shield Symbol — `diagramele-t-ShieldConnectionCreate.htm`
+  - Routing Shield Connections as Graphical Links — `diagramele-t-CableExtremitiesGraphicalLink.htm`
+- **Managing Routes between Electrical Components** — `diagramele-m-Route-sb.htm`
+  - About Route in View Command — `Diagramele-c-RouteInView.htm`
+  - About Position Manipulators — `diagramele-c-RoutePositionManipulators.htm`
+  - About Routing Assistant — `diagramele-c-RoutingAssistant.htm`
+  - Place an Electrical Route Line in View — `diagramele-t-EleRoutablePlaceInView.htm`
+  - Branching an Electrical Route Line — `diagramele-t-EleRoutableBranch.htm`
+  - Breaking a Wire — `diagrample-t-PipeOrWireBreak.htm`
+  - Merging Wires — `diagrample-t-PipeOrWireMerge.htm`
+  - Routing a Route with an Unconnected Extremity — `diagrample-t-RouteUnconnectPipeOrWire.htm`
+  - Modifying Route Extremity — `diagramele-t-RouteExtremityModify.htm`
+  - Modifying Routes — `diagrample-t-RouteModify.htm`
+  - Routing Superimposed Routes — `diagramele-t-SuperimposedRoute.htm`
+  - Managing Crossing Route Display — `diagramele-t-CrossingRoutesDisplayManage.htm`
+  - Connecting/Disconnecting Route Ends — `diagramele-t-RouteEndConnect.htm`
+- **Fuse Dimensioning** — `ele-m-FuseLoadCompute-sb.htm`
+  - About Symbols for Fuse Dimensioning — `ele-c-FuseLoadCompute.htm`
+  - Computing the Total Load on a Fuse — `ele-t-FuseTotalLoadCalculate.htm`
+- **Managing Symbols in a Diagram View** — `diagramele-m-ManageSymbol-sb.htm`
+  - Placing/Removing a Component in a Diagram View — `diagramfle-t-ComponentPlace.htm`
+  - Connecting/Disconnecting Functional/Logical Symbols — `diagramele-t-Route.htm`
+  - Creating Symbols From Shapes — `diagramele-t-SymbolFromShapeCreate.htm`
+  - Creating Symbol Instance from Drafting 2D Component — `diagramele-t-SymbolInstanceFromDraftingCreate.htm`
+  - Reversing Symbols — `diagramele-t-ConnectionsFlip.htm`
+  - Inserting a Component on a Route — `diagrample-t-RouteComponentInsert.htm`
+  - Inserting a Symbol on Another Symbol — `diagrample-t-ComponentInsert.htm`
+  - Modifying Symbols Position and Orientation — `diagramele-t-SymbolPositionModify.htm`
+  - Updating Symbols — `schematicinfra-t-SymbolUpdate.htm`
+  - Reversing and Mirroring Symbols — `diagramele-t-SymbolsMirrorReverse.htm`
+  - Moving Connected Symbols — `diagramfle-t-ConnectedSymbolsMove.htm`
+  - Locating Representations for the Same Component — `diagramele-t-RepOfSameInstanceLocate.htm`
+  - Finding Standalone Symbol — `schematicinfra-t-StandolaneSymbol.htm`
+  - Deleting Orphans Symbols — `diagramele-t-OrphanSymbolDelete.htm`
+  - Replacing Symbol Through Properties Modification — `diagramele-t-SymbolReplace.htm`
+  - Managing Symbol Scale Factor — `diagramfle-m-SymbolScaleFactor-sb.htm`
+  - Associating Pattern to Geometry — `diagramele-m-SymbolPattern-sb.htm`
+- **Managing Containers** — `schematicinfra-m-ContainersManage-sb.htm`
+  - About Containers — `schematicinfra-c-ContainerEquipments.htm`
+  - Defining a Componnent as a Container — `schematicinfra-t-ContainerDefine.htm`
+- **Working with Logical Architecture Components** — `CATLogicalItem-m-Item-sb.htm`
+  - Architecture Component Data Model — `CATItemInfra-c-ArchitectureComponentDataModel.htm`
+  - About Architecture Components Mode — `CATLogicalItem-c-ItemModeActivation.htm`
+  - About Architecture Components Management — `CATLogicalItem-c-ItemManage.htm`
+  - Creating Architecture Components from a Diagram View — `CATLogicalItem-t-CreateItemFromDiagramView.htm`
+  - Associating Existing Architecture Components with a Electrical Logical Objects — `CATLogicalItem-t-AssociateItemFromSelection.htm`
+  - Breaking the Link between an Architecture Components and Logical Objects — `CATLogicalItem-t-BreakItemLink.htm`
+  - Managing Logical Facets — `CATLogicalItem-m-FacetsManage-sb.htm`
+  - Working with Proposed Solutions — `CATLogicalItem-m-PS-sb.htm`
+- **Managing Exposed Ports** — `diagramele-m-ManagingExposedPorts-sb.htm`
+  - Expose Port Panel — `CATLogicalItem-r-ui-ExposedPortPanel.htm`
+  - Creating an Exposed Port — `diagramele-t-CreateExposedPorts.htm`
+  - Remapping a Symbol and its Exposed Ports — `CATLogicalItem-t-ExposedPortsRemap.htm`
+  - Displaying Exposed Ports — `diagramele-t-ExposedPortsDisplay.htm`
+  - Merging Routes Using Exposed Connectors — `diagramele-t-MergeRoutesUsingExposedPorts.htm`
+  - Removing an Exposed Port — `diagramele-t-RemoveExposedPorts.htm`
+- **Working with Configuration and Effectivity** — `SystemEffectivity-m-Effectivity-sb.htm`
+  - About Configuration and Effectivity — `SystemEffectivity-c-About.htm`
+  - Delete Operation when Working with Configurations — `SystemEffectivity-r-Behaviors.htm`
+- **Working with Accessories** — `ele-m-Accessories-sb.htm`
+  - About Managing Electrical Accessories — `ele-c-ManagingElectricalAccessories-About.htm`
+  - Engineering Specifications Tables for Accessories Management — `ele-r-EngSpec-ManagingElectricalAccessories.htm`
+  - Managing Electrical Accessories — `ele-t-ManagingElectricalAccessories.htm`
+  - Defining Contact Part Numbers — `ele-t-NetToWire-PhysicalContactDefine.htm`
+- **Managing Space Links** — `schematicinfra-m-SpaceLinkManage-sb.htm`
+  - About Schematic Zones — `schematicinfra-c-SchematicZone.htm`
+  - Creating a Schematic Zone — `schematicinfra-t-SchematicZoneCreate.htm`
+  - Generating Zones — `schematicinfra-t-ZonesAutomaticGeneration.htm`
+  - Modifying Schematic Zone Reading Direction — `schematicinfra-t-SchematicZoneModify.htm`
+  - Creating Space Links — `schematicinfra-t-SpaceLinksCreate.htm`
+  - Deleting Space Links — `schematicinfra-t-SpaceLinksDelete.htm`
+  - Assigning Spaces to Routes — `schematicinfra-t-SpaceAssignOnRoute.htm`
+- **Analyzing Physical and Logical Objects Using the Logical to Physical Assistant** — `ele-m-LogicaltoPhysical-sb.htm`
+  - Using the Assistant Widgets — `catl2p-t-LogicaltoPhysical-DisplayingWidgets.htm`
+  - Selecting the Objects to Analyze Using the Logical to Physical Assistant — `catl2p-t-LogicaltoPhysical-Start.htm`
+  - Assigning a Predefined Part Number to Logical Objects — `catl2p-t-SetPredefinedPartNumber.htm`
+- **Working with Text Templates** — `ele-m-TextTemplate-sb.htm`
+  - About Text Template Resolution on Electrical Components — `diagramele-c-TextTemplateResolution.htm`
+  - Text Templates Packages For Electrical Systems Design — `ele-r-TextTemplatePackages.htm`
+  - Displaying Automatic Texts on Routes — `diagramele-t-TextsOnRoutesDisplay.htm`
+  - Managing Overlapping Texts — `diagramele-t-OverlappingTextsManage.htm`
+  - Updating Text Templates — `schematicinfra-t-CheckUpdateTextTemplates.htm`
+- **Managing Electrical Properties** — `ele-m-Properties-sb.htm`
+  - About Electrical Properties — `ele-c-Properties-Properties.htm`
+  - Editing Electrical Properties — `ele-t-Properties-Edit.htm`
+  - Accessing Properties for Symbols and Routes — `schematicinfra-t-SymbolRoutePropertiesEdit.htm`
+  - Managing Component Properties By Modifying Symbol — `diagramele-t-PropertiesManage.htm`
+- **Working with Texts and Tables** — `diagramele-m-Drafting-sb.htm`
+  - About Frame Color Fills and Margins — `diagramfle-c-Annotations-Frame.htm`
+  - Creating Texts — `gdr3dmaster-t-Annotations-TextFree.htm`
+  - Locking Text Orientation — `diagrample-t-TextOrientation.htm`
+  - Creating a Text With a Leader — `gdr3dmaster-t-Annotations-TextWithLeader.htm`
+  - Instantiating Table Templates — `gdr3dmaster-t-TextTemplates-InstantiateTableTemplate.htm`
+  - Instantiating a Label — `gdr3dmaster-t-Labels-LabelInstantiate.htm`
+  - Managing Labels — `schematicinfra-t-ManagingLabels.htm`
+  - Flipping Labels — `diagrample-t-FlipLabel.htm`
+  - Synchronizing Labels and Symbols Scaling — `diagrample-t-SynchronizeLabelSymbolScaling.htm`
+  - Creating Tables — `gdr3dmaster-t-Annotations-TableCreate.htm`
+  - Creating a Legend Table — `gdr3dmaster-t-LegendTableCreate.htm`
+  - Copying Table Content — `gdr3dmaster-t-TableCopy.htm`
+  - Creating Balloons — `gdr3dmaster-t-Annotations-BalloonCreate.htm`
+  - Inserting a Knowledge Report in a Representation — `gdr3dmaster-t-Annotations-KnowledgeReportCreate.htm`
+  - Querying Annotation Links — `gdr3dmaster-t-Annotations-LinksQuery.htm`
+  - Modifying Annotation Positioning — `gdr3dmaster-t-Annotations-PositionModify.htm`
+- **Managing Components in Catalog** — `schematicinfra-m-Catalog-sb.htm`
+  - Electrical Catalog Content — `ele-r-V5CatalogImport.htm`
+  - Placing an Electrical Component Using the Catalog Browser — `schematicinfra-t-Catalog-ComponentPlace.htm`
+  - Adding a Symbol from Catalog — `diagramfle-t-SymbolFromCatalog.htm`
+  - Generating Schematic Thumbnails — `schematicinfra-t-SchematicThumbnailsGenerate.htm`
+  - Displaying Symbol Representations as Thumbnails — `schematicinfra-t-SymbolRepAsThumbnail.htm`
+  - Placing a Group of Components from the Catalog — `schematicinfra-t-PlacePart-ComponentGroup.htm`
+  - Inserting Standalone Symbol in a Catalog — `schematicinfra-t-StandaloneSymbolCatalogInsert.htm`
+- **Electrical Systems Import/Export** — `ele-m-ImportExport-sb.htm`
+  - Importing an Electrical System — `ele-t-Import.htm`
+  - Exporting an Electrical System — `ele-t-Export.htm`
+  - About iXF Model Import/Export in Electrical Systems Design — `ele-r-ImportExport.htm`
+  - About ELOG Model Import/Export in Electrical Systems Design — `ele-r-ELOGImportExport.htm`
+- **Using the Spreadsheet** — `ele-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About the Floating Spreadsheet — `InfraSpreadsheet-c-FloatingSpreadSheet.htm`
+  - About Electrical Components in the Spreadsheet — `elespreadsheet-r-Electrical.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Managing Connections via the Spreadsheet — `elespreadsheet-t-ElectricalConnectionEdit.htm`
+  - Selecting the Subtype Attribute Predefined in Data Setup — `elespreadsheet-t-SubtypeEdit.htm`
+- **Using B.I. Essentials in Electrical Systems Design** — `ele-t-BIEssentials.htm`
+- **About Report Generation with Electrical Data** — `ele-c-ElectricalDataNavigationRGD.htm`
+- **Reference Information: Knowledge Packages** — `ele-m-ReferenceInformation-sb.htm`
+  - Electrical Logical Functions and Methods — `eklele-r-ElectricalLogicalFunctionsFunctions.htm`
+  - Electrical Logical Types — `eklele-r-ElectricalLogicalTypesTypes.htm`
+  - Schematic Design Functions — `eklple-r-SchematicDesignFunctionsFunctions.htm`
+  - Electrical Logical Extended Text Templates Types — `eklele-r-ElectricalLogicalTypesExtendedTypes.htm`
+  - Ens Logical Types: LogicalEquipmentOcc — `eklele-r-EnsLogicalTypesTypes.htm`
+  - Schematic Design Types — `eklfle-r-SchematicDesignTypes.htm`
+  - RFLPLMKnowledge Types — `eklfle-r-RFLPLMKnowledgeTypes.htm`
+  - RFLPLMKnowledge Methods — `eklfle-r-RFLPLMKnowledgeMethods.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+- **Administration: Data Setup** — `ele-m-ad-sb.htm`
+  - About Data Setup for Electrical Systems Design — `ele-c-DataSetup.htm`
+  - Electrical Component Subtype — `pjr-c-ComponentSubtype.htm`
+  - Defining Electrical Component Representation in Data Setup — `ele-t-PRM-ComponentDefine.htm`
+
+### Flexible Circuit Board Design (`FcbUserMap`)
+
+- What's New: R2026x GA
+- **Flexible Circuit Board Design Basics** — `fcb-m-ba-sb.htm`
+  - Related Guides and Resources — `fcb-r-rg.htm`
+  - Flexible Circuit Board Design Access to Content — `cbd-c-AccessToContent.htm`
+  - User Interface: Action Bar — `fcb-m-ui-sb.htm`
+  - Customizing Preferences — `catcbd-t-cu-Settings.htm`
+- **Creating a Flexible Board** — `fcb-t-FlexBoard.htm`
+- **Creating Constraints Areas** — `fcb-t-ConstraintAreas.htm`
+- **Creating Holes and Cutouts** — `fcb-m-Holes-sb.htm`
+  - Cutouts and Holes Concepts — `fcb-m-Holes-Concepts-sb.htm`
+  - Creating Holes — `smd-t-Hole.htm`
+  - Creating Cutouts — `smd-t-Cutout.htm`
+  - Creating Circular Cutouts — `smd-t-Cutout-CircularCutout.htm`
+- **Drilling Holes** — `fcb-t-HoleDrill.htm`
+- **Working with Components** — `fcb-m-Components-sb.htm`
+  - Placing Components — `fcb-t-ComponentPlace.htm`
+  - Removing Components — `fcb-t-ComponentUnplace.htm`
+- **Folding/Unfolding Flexible Circuit Boards** — `fcb-t-Fold.htm`
+- **Working with a Multistate Flexible Circuit Board** — `fcb-m-Multistate-sb.htm`
+  - About Multistate — `fcb-c-Multistate.htm`
+  - Creating a Multistate Structure — `fcb-t-CreateMultistate.htm`
+- **Exchanging Data via IDF** — `fcb-m-DataViaIDFExchange-sb.htm`
+  - About IDF Files — `cbd-c-DataViaIDFExchange-IDFFile.htm`
+  - About CSV Files — `cbd-c-DataViaIDFExchange-CSVFile.htm`
+  - Exporting Data — `cbd-t-DataViaIDFExchange-DataExport.htm`
+  - Updating a Flexible Board Assembly from an IDF File — `fcb-t-DataViaIDFExchange-BoardUpdate.htm`
+- **Using B.I. Essentials in Flexible Circuit Board Design** — `fcb-t-BIEssentials.htm`
+- **Reference Information: Offline Mode** — `fcb-r-ui-Offline.htm`
+- **Administration: About Data Setup for Flexible Circuit Board Design** — `cbd-c-DataSetup.htm`
+
+### Hanger Design (`HgrUserMap`)
+
+- What's New: R2026x GA, R2025x GA, R2024x FD03, R2024x FD01, R2024x GA
+- **Hanger Design Basics** — `hgr-m-ba-sb.htm`
+  - Related Guides and Resources — `hgr-r-RelatedGuides.htm`
+  - Hanger Design Access to Content — `hgr-c-AccessToContent.htm`
+  - User Interface: Action Bar — `hgr-m-ui-new-sb.htm`
+  - Customizing Preferences — `hgr-t-cu-Preferences.htm`
+- **Setting up the Environment** — `hgr-t-SetupEnvironment.htm`
+- **Introductory Concepts** — `hgr-m-IntroductoryConcepts-sb.htm`
+  - About Object Types — `hgr-c-ObjectTypeDefine.htm`
+  - Hanger Design Concepts — `hgr-c-HangerSupport.htm`
+  - About Component-based Design — `hgr-c-ComponentBasedDesign.htm`
+  - About Skeleton Representations — `ceg-c-SkeletonRep.htm`
+- **Defining Hanger Objects** — `hgr-m-HangerObjects-Define-sb.htm`
+  - Defining Components — `hgr-t-ad-DefToolingComponent.htm`
+  - Defining Support Assembly — `hgr-m-SupportAssembly-Define-sb.htm`
+  - Defining Following Support — `hgr-m-PrimarySupport-Define-sb.htm`
+  - Creating a Mechanical Interface — `mit-t-Create-BasicMI.htm`
+  - Creating an Intermediate Part — `hgr-t-IntermediatePart-Define.htm`
+  - Defining Engineering Specifications — `hgr-t-EngineeringSpecification-Define.htm`
+- **Instantiating Hanger Objects** — `hgr-m-HangerObjects-Instantiate-sb.htm`
+  - Instantiating Support Assembly — `hgr-m-SupportAssembly-Instantiate-sb.htm`
+  - About Following Support Management — `hgr-c-PrimarySupportMgmt.htm`
+  - About Intermediate Part Management — `hgr-c-IntPartMgmt.htm`
+- **Validating Following Support Design** — `hgr-t-Design-Validate.htm`
+- **Using B.I. Essentials in Hanger Design** — `hgr-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `hgr-r-DesignRange.htm`
+- **Administration: About Data Setup for Hanger Design** — `hgr-c-DataSetup.htm`
+- **Hanger Design Legacy Workflow and Commands** — `hgr-m-HangerLegacy-sb.htm`
+  - User Interface: Action Bar — `hgr-m-ui-sb.htm`
+  - Working with Hangers — `hgr-m-Hanger-sb.htm`
+  - Managing Ports — `hgr-t-ManagePort.htm`
+  - Defining Components — `hgr-m-DefineComponents-sb.htm`
+  - Creating Engineering Templates — `hgr-t-EngineeringTemplates.htm`
+  - Creating a Catalog or a Library of Hangers — `hgr-t-Create-HangerCatalog.htm`
+  - Placing Components — `hgr-m-PlaceComponents-sb.htm`
+  - Multi-Instantiation — `asd-m-MultiInstantiation-sb.htm`
+  - Working with Visu Assistant — `srs-m-VisuAssistant-sb.htm`
+  - Generating a Report — `hgr-t-GenerateReport.htm`
+
+## Fluid Systems
+
+
+### Engineering Specification Capture & Reuse (`EseUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x GA, R2024x FD02, R2024x FD01
+- **Engineering Specification Capture &amp; Reuse Basics** — `ese-m-ba-sb.htm`
+  - Related Guides and Resources — `ese-r-rg.htm`
+  - Engineering Specification Capture &amp; Reuse Access to Content — `ese-c-AccessToContent.htm`
+  - User Interface — `ese-m-ui-sb.htm`
+  - Engineering Specification Capture & Reuse Keyboard Shortcuts — `ese-r-ui-Shortcuts.htm`
+  - Predefined Queries — `ese-c-PredefinedQueries.htm`
+- **Working with Technological Tables** — `ese-m-Tables-sb.htm`
+  - About Technological Tables — `ese-c-Table.htm`
+  - Creating Technological Tables — `ese-t-Table-Create.htm`
+  - Inserting, Moving and Deleting Rows in Technological Tables — `ese-t-Table-Edit.htm`
+  - Inserting, Moving and Deleting Columns in Technological Tables — `ese-t-Table-EditColumn.htm`
+  - Editing Technological Tables Columns — `ese-m-Tables-Edit-sb.htm`
+  - Entering Data in Technological Tables — `ese-t-Table-EditData.htm`
+  - Refreshing Referenced Objects — `ese-t-RefreshReferencedObjects.htm`
+  - Creating a Design Table from a Technological Table — `ese-t-Table-DesignTableFromTechnoTableCreate.htm`
+  - Selecting Cells in Technological Table — `ese-t-Table-CellsSelect.htm`
+  - Cutting, Copying and Pasting in Technological Table — `ese-t-Table-CutCopyPaste.htm`
+  - Creating Technological Tables from Files — `ese-t-Table-CreateFromFile.htm`
+  - Creating a Subtable — `ese-t-Table-CreateSubtable.htm`
+  - Upgrading a Technological Table — `ese-t-Table-UpgradeTable.htm`
+  - Finding and Replacing Values in a Table — `ese-t-Table-FindReplace.htm`
+- **Working with Part Filters** — `ese-m-Filters-sb.htm`
+  - About Part Filters and Filter Units — `ese-c-Filter.htm`
+  - About the Repair Filter Dialog Box — `ese-c-Filter-UpgradeFilterPanel.htm`
+  - Creating or Editing Part Filters — `ese-t-Filter-CreateEdit.htm`
+  - Working with Filter Units — `ese-m-FilterUnit-sb.htm`
+  - Switching from Explicit Lists to Units — `ese-t-Filter-SwitchExplicit.htm`
+  - Duplicating a Part Filter — `ese-t-Filter-DuplicatePartsFilter.htm`
+  - Creating Parts Filters from Files — `ese-t-Filter-CreateFromFile.htm`
+  - Repairing the Data Source from the Part Filter — `ese-t-Filter-UpgradeFilter.htm`
+  - XML File Format for Imported Parts Filters — `ese-c-Filter-XMLFileFormatForImport.htm`
+- **Analyzing Technological Tables and Part Filters** — `ese-t-Table-AnalyzeTable.htm`
+- **Working with Specifications** — `ese-m-Specifications-sb.htm`
+  - Creating Specifications — `ese-t-Spec-Create.htm`
+  - Defining Specifications in Engineering Specification Capture & Reuse — `ese-t-Spec-DefineSpecInESE.htm`
+  - Defining Specifications Using the Spreadsheet — `ese-m-Spreadsheet-sb.htm`
+  - Comparing Specifications — `ese-t-CompareSpec.htm`
+- **Extracting Engineering Specification Objects to File** — `ese-t-ExtractDataFromFile.htm`
+- **Filtering Objects in the Engineering Specification Tree Viewer** — `ese-t-SmartTree.htm`
+- **Optimization Tools for Specification Processes** — `ese-m-Operations-sb.htm`
+  - About Duplicating Technological Tables, Part Filters, Specifications and Design Entities — `ese-c-Duplicate.htm`
+  - About Deleting Technological Tables, Part Filters and Specifications — `ese-c-Delete.htm`
+  - About Exporting - Importing Technological Tables, Part Filters and Specifications — `ese-c-ExportImport.htm`
+  - About New Major Versioning — `ese-c-Version.htm`
+- **Reference Information** — `ese-m-Reference-sb.htm`
+  - Engineering Specification Basic Objects — `ese-m-EseSpecificationBasicObjects-sb.htm`
+  - Knowledge Packages — `ese-m-KnowledgePackages-sb.htm`
+  - Equipment and Systems Engineering Specification Objets — `ese-m-EnsSpecificationObjects-sb.htm`
+  - Piping & Tubing Specification Objects — `ese-m-PipingSpecificationObjects-sb.htm`
+  - HVAC Engineering Specification Objects — `ese-m-HVACSpecificationObjects-sb.htm`
+  - Raceway Engineering Specification Objects — `ese-m-RacewaySpecificationsObjects-sb.htm`
+- **Administration** — `ese-m-Administration-sb.htm`
+  - Data Setup: Fluidic Engineering Specification Resources — `pjrese-r-FluidicEngineeringSpecificationResources.htm`
+  - Accessing Engineering Specification Resources through Business Logic — `ese-t-SmartEseResourcesAccess.htm`
+  - Types for Engineering Specifications — `ese-c-TypesForEngineeringSpecifications.htm`
+
+### Generative Fluid 3D Design (`SdpUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Generative Fluid 3D Design Basics** — `sdp-m-ba-sb.htm`
+  - Related Guides and Resources — `sdp-r-rg.htm`
+  - User Interface — `sdp-m-ui-sb.htm`
+- **Inserting Automatic Parts** — `sdp-t-InsertAuto.htm`
+- **Advanced Spool Capability** — `sdp-m-SpoolAdvanced-sb.htm`
+  - Creating Spools Automatically — `fluidicinfra-t-AdvancedSpool-AutomaticSpool.htm`
+  - Forecasting Spool Information for Manufacturing — `fluidicinfra-t-AdvancedSpool-Forecast.htm`
+  - Converting to Manufacturing Mode — `fluidicinfra-t-AdvancedSpool-ConvertToManufacturingMode.htm`
+  - Running the CATEnsAutoSpoolCreation Batch — `sdp-t-RunningAutoSpoolBatch.htm`
+  - Managing Spool Revision — `fluidicinfra-m-SpoolRevision-sb.htm`
+- **Replacing a Part by a Fluidic Part Inside a Specification** — `sdp-t-ReplaceByPartInSpec.htm`
+- **Working with Schematic and Specifications Driven Design** — `sdp-m-RFLP-sb.htm`
+  - About Specification on Physical Objects — `sdp-c-AboutSpecificationOnPhysicalObjects.htm`
+  - Using Specification or Logical Driven — `sdp-m-SpecOrLogicalDriven-sb.htm`
+  - Complying with Specifications — `sdp-t-ComplyWithSpec.htm`
+  - Analyzing Physical and Logical Objects Using the Logical to Physical Assistant — `catl2p-m-LogicaltoPhysical-sb.htm`
+  - Logical to Physical — `sdp-m-LToP-sb.htm`
+  - Transferring an Object from a Line ID to Another One. — `sdp-t-TransferLineID.htm`
+  - Accessing Schematic Data from Physical Data — `sdp-m-RFLP-Logical-sb.htm`
+- **Working with Architecture Components** — `CATPhysicalItem-m-WorkingWithArchitectureComponents-sb.htm`
+  - Architecture Component Data Model — `CATItemInfra-c-ArchitectureComponentDataModel.htm`
+  - Activating the Architecture Component Mode — `CATItemInfra-t-ActivateArchitectureComponentMode.htm`
+  - Loading Selective Architecture Component and Logical Data — `CATPhysicalItem-t-OpenArchitectureComponentlFromPhysical.htm`
+  - Displaying Information about Architecture Numbers in Relational Explorer — `CATPhysicalItem-t-DragItemizedSpoolToEngineeringRelease.htm`
+  - Transforming a Spool into an Architecture Component — `CATPhysicalItem-t-TransformSpoolIntoArchitectureComponent.htm`
+  - Assigning an Architecture Number to a Physical Product — `CATPhysicalItem-t-SetArchitectureNumber.htm`
+  - Placing or Creating a Part, Equipment, Support, or Route in a Shell — `CATPhysicalItem-t-CreateAShell.htm`
+
+### HVAC 3D Design (`HvaUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01
+- **HVAC 3D Design Basics** — `hva-m-ba-sb.htm`
+  - Related Guides and Resources — `hva-r-rg.htm`
+  - HVAC Design Access to Content — `hva-c-AccessToContent.htm`
+  - User Interface — `hva-m-ui-sb.htm`
+  - Predefined Queries — `hva-c-PredefinedQueries.htm`
+  - Customizing Preferences — `hva-t-cu-Preferences.htm`
+  - HVAC 3D Design Keyboard Shortcuts — `fluidicinfra-r-ui-Shortcuts.htm`
+- **Table Browser** — `fluidicinfra-c-TableBrowser.htm`
+- **Data Information Panel** — `CATDataInfoPanel-m-DataInfoPanel-sb.htm`
+  - About the Data Information Panel — `CATDataInfoPanel-c-General.htm`
+  - Object Selection — `CATDataInfoPanel-c-Object.htm`
+  - Context Section — `CATDataInfoPanel-c-Context.htm`
+  - Identity Section — `CATDataInfoPanel-c-Identity.htm`
+  - Version Section — `CATDataInfoPanel-c-Version.htm`
+  - Applicative Information Section — `CATDataInfoPanel-c-ApplicativeInformation.htm`
+  - Logical Applicative Information Section — `CATDataInfoPanel-c-LogicalApplicativeInformation.htm`
+  - Branch Members Information Section — `CATDataInfoPanel-c-BranchMembersInformation.htm`
+  - Collaborative Section — `CATDataInfoPanel-c-Collaborative.htm`
+  - DS_Customer_Parameter Section — `CATDataInfoPanel-c-DSCustomerParameter.htm`
+  - Geometrical Information Section — `CATDataInfoPanel-c-GeometricalInformation.htm`
+  - Route Port Section — `CATDataInfoPanel-c-RoutePort.htm`
+  - Port Section — `CATDataInfoPanel-c-Port.htm`
+  - Extremity 1 Section — `CATDataInfoPanel-c-Extremity1.htm`
+  - Extremity 2 Section — `CATDataInfoPanel-c-Extremity2.htm`
+  - Line ID Properties Section — `CATDataInfoPanel-c-LineIDProperties.htm`
+  - Spool Members Information Section — `CATDataInfoPanel-c-SpoolMembersInformation.htm`
+  - Insulation Members Information Section — `CATDataInfoPanel-c-InsulationMembersInformation.htm`
+- **Managing Fluidic Resources Cache** — `fluidicinfra-t-ManageFluidicCache.htm`
+- **Defining a Context from an Object** — `fluidicinfra-t-DefineContextFromPart.htm`
+- **Placing Equipment** — `fluidicinfra-t-EquipmentPlace.htm`
+- **Working with Ducts** — `hva-m-WorkingWithDucts-sb.htm`
+  - About Routes — `fluidicinfra-c-Pipe-CreatePipe.htm`
+  - Creating a Route — `fluidicinfra-t-CreateRoute.htm`
+  - Managing Rigid Ducts — `hva-m-RigidDuctManage-sb.htm`
+  - Managing Flexible Ducts — `hva-m-FlexDuctManage-sb.htm`
+  - Modifying the End Style of a Route — `fluidicinfra-t-Pipe-ModifyEndStyle.htm`
+- **Managing HVAC Parts** — `hva-m-HVACPartsManage-sb.htm`
+  - Placing HVAC Parts — `hva-m-HVACPartPlace-sb.htm`
+  - Positioning HVAC Parts — `hva-m-HVACPartPosition-sb.htm`
+  - Connecting and Disconnecting Parts — `fluidicinfra-t-Parts-Connect.htm`
+  - Replacing a Part — `fluidicinfra-t-Parts-Replace.htm`
+  - Deleting a Part or a Route — `fluidicinfra-t-Pipe-Delete.htm`
+  - Copying and Pasting Port Attributes — `fluidicinfra-t-Part-CopyPastePortAttributes.htm`
+- **Applying Insulation** — `hva-m-Insulation-sb.htm`
+  - About Applying Insulation — `fluidicinfra-c-Insulation-About.htm`
+  - Adding Insulation — `fluidicinfra-t-Insulation-Add.htm`
+  - Modifying Insulation — `fluidicinfra-t-Insulation-Modify.htm`
+  - Deleting Insulation — `fluidicinfra-t-Insulation-Delete.htm`
+- **Managing Network** — `hva-m-NetworkManage-sb.htm`
+  - About the Adjust Layout — `fluidicinfra-c-AdjustLayout.htm`
+  - Adjusting the Layout — `fluidicinfra-t-Position-AdjustLayout.htm`
+  - Resizing the Network — `fluidicinfra-t-Pipe-ModifyNominalSize.htm`
+  - Using the Network Assistant — `fluidicinfra-t-NetworkAssistant.htm`
+  - Duplicating Instances — `fluidicinfra-t-DuplicateInstance.htm`
+- **Working with Spools** — `hva-m-Spools-sb.htm`
+  - About Spools — `fluidicinfra-c-Spools.htm`
+  - Creating a Spool — `fluidicinfra-t-Spools-Creating.htm`
+  - Deleting a Spool — `fluidicinfra-t-Spools-Deleting.htm`
+  - Editing a Spool — `fluidicinfra-t-Spools-Editing.htm`
+  - Transferring Components between Spools — `fluidicinfra-t-Spools-TransferringComponents.htm`
+  - Managing Links between Spools — `hva-m-Spool-Manage-sb.htm`
+- **Working with B.I. Essentials** — `hva-m-Compass-sb.htm`
+  - Using the Weight Definition Command — `fluidicinfra-t-Compass-WeightDefinition.htm`
+  - Using the Weight Distribution Command — `fluidicinfra-t-Compass-WeightDistribution.htm`
+- **Cleaning Fluidic Links** — `fluidicinfra-t-CleanFluidicLinks.htm`
+- **Export of HVAC Objects using the Downward Compatibility** — `DWC-c-hva.htm`
+- **Unloading Objects** — `com-t-ObjectsUnload.htm`
+- **Generating Output Data** — `hva-m-Output-sb.htm`
+  - Exporting Content to 3D XML — `fluidicinfra-t-ExportDatato3dxml.htm`
+  - Generating a Drawing View — `fluidicinfra-t-Output-Gvs.htm`
+- **Using the Spreadsheet** — `hva-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+  - Exporting a Spreadsheet — `InfraSpreadsheet-t-SpreadSheetExport.htm`
+- **Reference Information** — `hva-m-Reference-sb.htm`
+  - About Design Range Management — `fluidicinfra-c-DesignRangeManagement.htm`
+  - Quality Rules Management — `fluidicinfra-r-QualityRulesCollection.htm`
+  - Polyhedral Geometry in HVAC 3D Design — `hva-r-Polyhedral.htm`
+
+### HVAC 3D Part Design (`HvaPartUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD02, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **HVAC 3D Part Design Basics** — `hvapart-m-ba-sb.htm`
+  - Related Guides and Resources — `hvapart-r-rg.htm`
+  - User Interface — `hvapart-m-ui-sb.htm`
+  - Customizing Preferences — `hva-t-cu-Preferences.htm`
+  - HVAC 3D Design Keyboard Shortcuts — `fluidicinfra-r-ui-Shortcuts.htm`
+- **Data Information Panel** — `CATDataInfoPanel-m-DataInfoPanel-sb.htm`
+  - About the Data Information Panel — `CATDataInfoPanel-c-General.htm`
+  - Object Selection — `CATDataInfoPanel-c-Object.htm`
+  - Context Section — `CATDataInfoPanel-c-Context.htm`
+  - Identity Section — `CATDataInfoPanel-c-Identity.htm`
+  - Version Section — `CATDataInfoPanel-c-Version.htm`
+  - Applicative Information Section — `CATDataInfoPanel-c-ApplicativeInformation.htm`
+  - Logical Applicative Information Section — `CATDataInfoPanel-c-LogicalApplicativeInformation.htm`
+  - Branch Members Information Section — `CATDataInfoPanel-c-BranchMembersInformation.htm`
+  - Collaborative Section — `CATDataInfoPanel-c-Collaborative.htm`
+  - DS_Customer_Parameter Section — `CATDataInfoPanel-c-DSCustomerParameter.htm`
+  - Geometrical Information Section — `CATDataInfoPanel-c-GeometricalInformation.htm`
+  - Route Port Section — `CATDataInfoPanel-c-RoutePort.htm`
+  - Port Section — `CATDataInfoPanel-c-Port.htm`
+  - Extremity 1 Section — `CATDataInfoPanel-c-Extremity1.htm`
+  - Extremity 2 Section — `CATDataInfoPanel-c-Extremity2.htm`
+  - Line ID Properties Section — `CATDataInfoPanel-c-LineIDProperties.htm`
+  - Spool Members Information Section — `CATDataInfoPanel-c-SpoolMembersInformation.htm`
+  - Insulation Members Information Section — `CATDataInfoPanel-c-InsulationMembersInformation.htm`
+- **Node Table Panel** — `fluidicinfrapart-c-NodeTablePanel.htm`
+- **Route Information Panel** — `fluidicinfrapart-c-EditFlexibeRoute-RouteInformationPanel.htm`
+- **Table Browser** — `fluidicinfra-c-TableBrowser.htm`
+- **Editing Routes** — `fluidicinfrapart-m-EditingRoute-sb.htm`
+  - About Editing Routes — `fluidicinfrapart-c-EditRoute-About.htm`
+  - Creating the First Node of a Route — `fluidicinfrapart-t-EditRoute-FirstNode.htm`
+  - Editing Rigid Routes — `fluidicinfrapart-m-EditRigidRoute-sb.htm`
+  - Editing Flexible Routes — `fluidicinfrapart-m-EditFlexibleRoute-sb.htm`
+  - Managing Directional Length — `fluidicinfrapart-t-EditRoute-ManageDirectionalLength.htm`
+- **Isolating Route Nodes** — `fluidicinfrapart-t-IsolateNode.htm`
+- **Generating a Bendable Node Report** — `fluidicinfrapart-t-Output-BendableNodeReport.htm`
+- **Creating 3D Components** — `hvapart-m-3DComponentsCreate-sb.htm`
+  - About Creating Parts and Equipment — `fluidicinfrapart-c-CreateParts-AboutParts.htm`
+  - Creating Parts References — `fluidicinfrapart-t-CreateParts-Values.htm`
+  - Creating Supports — `fluidicinfrapart-t-CreateParts-Support.htm`
+  - Creating Ports — `hvapart-m-PortsCreate-sb.htm`
+  - Creating Equipment — `fluidicinfrapart-t-CreateParts-Equipment.htm`
+  - Modifying Insulation Attributes — `fluidicinfrapart-t-CreateParts-Insulation.htm`
+- **Reference Information: Polyhedral Geometry in HVAC 3D Part Design** — `hvapart-r-Polyhedral.htm`
+
+### HVAC Systems Design (`HleUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **HVAC Systems Design Basics** — `hle-m-ba-sb.htm`
+  - Related Guides and Resources — `fluidsysteminfra-r-RelatedGuides.htm`
+  - HVAC Systems Design Access to Content — `hle-c-AccessToContent.htm`
+  - User Interface — `hle-m-ui-sb.htm`
+  - Customizing Preferences — `fluidsysteminfra-t-cu-Preferences.htm`
+- **App Concepts** — `hle-m-AppConcepts-sb.htm`
+  - About RFLP — `fle-c-RFLPWorkbenches.htm`
+  - About HVAC Logical Systems — `hle-c-AboutHvacLogicalSystems.htm`
+  - About Tree Organization — `fluidsysteminfra-c-OrganizingSpecificationTree.htm`
+  - About 3D Logical Routing of Line ID — `fluidsysteminfra-c-LID3DLogicalRouting.htm`
+  - About Instances of HVAC Objects — `fluidsysteminfra-c-PipingInstanceName.htm`
+- **Data Information Panel** — `fluidsysteminfra-m-DataInfoPanel-sb.htm`
+  - 1DFacet Info Section — `CATLogicalItem-c-DataInfoPanel-1DFacetInfo.htm`
+  - Object Selection — `fluidsysteminfra-c-DataInfoPanel-ObjectSelection.htm`
+  - Instantiation Context Selection Section — `fluidsysteminfra-c-DataInfoPanel-InstantiatonContextSelection.htm`
+  - Identity Section — `fluidsysteminfra-c-DataInfoPanel-Identity.htm`
+  - Applicative Information Section — `fluidsysteminfra-c-DataInfoPanel-ApplicativeInformation.htm`
+  - Version Information Section — `fluidsysteminfra-c-DataInfoPanel-VersionInformation.htm`
+  - Line ID Information Section — `fluidsysteminfra-c-DataInfoPanel-LineIDInformation.htm`
+  - Collaborative Section — `fluidsysteminfra-c-DataInfoPanel-Collaboration.htm`
+- **Managing Objects in the Tree** — `hle-m-ObjectManage-sb.htm`
+  - Components Display in Applicative Tree — `fluidsysteminfra-r-ComponentDisplayRules.htm`
+  - Filtering Components Display in the Applicative Tree — `fluidsysteminfra-t-ComponentsDisplayFilter.htm`
+  - Unloading Objects — `fluidsysteminfra-t-UnloadObject.htm`
+- **Working with Diagram Views** — `diagramele-m-DiagramView-sb.htm`
+  - About Diagram View and Symbols — `diagramfle-c-About.htm`
+  - About Background View Structure — `diagramfle-c-BackgroundView.htm`
+  - Creating a Diagram View — `diagramfle-t-LayoutSheetViewInsert.htm`
+  - Creating Templates for Layout/Sheet/View Structures — `diagramele-t-CreateTemplatesforLayouts.htm`
+  - Inserting an Existing Diagram View — `diagramele-t-ExistingViewInsert.htm`
+  - Creating a Diagram View with Selection of a Standard — `diagramfle-t-SheetWithStandardCreate.htm`
+  - Duplicating Diagram View — `diagramele-t-DiagramViewDuplicate.htm`
+  - Duplicating the Content of a Diagram View — `diagramele-t-DiagramViewContentDuplicate.htm`
+  - Printing Diagram View Area — `schematicinfra-t-DiagramViewPrint.htm`
+  - Managing Content Selection of a Diagram View — `diagramele-t-LockDiagamViewContent.htm`
+  - Controlling Editability — `diagrample-m-EditabilityControl-sb.htm`
+  - Replacing Diagram View by Revision — `diagramele-m-DiagramViewReplace-sb.htm`
+  - Embedding Plane Views — `diagrample-m-PlaneViewEmbed-sb.htm`
+- **Working with Frames and Titleblocks** — `diagramele-m-FrameTitleblockManage-sb.htm`
+  - Placing a Frame and a Titleblock in a Background View — `diagramele-t-FrameInsert.htm`
+  - Displaying Frame Coordinates on Symbols — `diagramele-t-FrameLocationDsiplay.htm`
+- **Placing Stamp Symbols** — `diagramele-t-AutomaticStampingManage.htm`
+- **Working with Line ID** — `hle-m-LineID-sb.htm`
+  - About Line ID Propagation — `diagrample-c-LineIDPropagation.htm`
+  - Creating a Line ID — `hle-t-LineID-Create.htm`
+  - Selecting a Line ID — `fluidsysteminfra-t-LineID-Select.htm`
+  - Transferring a Line ID — `fluidsysteminfra-t-LineID-Transfer.htm`
+  - Merging Line IDs — `fluidsysteminfra-t-LineID-Merge.htm`
+- **Working with HVAC Components** — `hle-m-HvacComponents-sb.htm`
+  - About Object Deletion from Tree — `fluidsysteminfra-c-ObjectInTreeDelete.htm`
+  - Creating a n HVAC Component — `fluidsysteminfra-t-PipingComponents-Define.htm`
+  - Creating an Equipment Reference — `fluidsysteminfra-t-PipingComponents-CreateEquipment.htm`
+  - About Main and Called Representations — `diagramele-c-MainCalledRepresentations.htm`
+  - Adding a Nominal Power Attribute to an HVAC Component — `ele-t-Equipment-NominalPowerAdd.htm`
+  - Moving Components Already Placed in the Diagram View — `diagrample-t-ComponentMove.htm`
+  - Assigning Physical Part Number — `fluidsysteminfra-t-PhysicalPNAssign.htm`
+- **Creating and Managing HVAC Ports** — `hle-m-HvacPort-sb.htm`
+  - Creating HVAC /Electrical Port — `fluidsysteminfra-t-PipingComponents-PipingPortDefine.htm`
+  - Managing a HVAC Port Size — `fluidsysteminfra-t-PipingComponents-PipingPortManage.htm`
+- **Working with Ducts** — `hle-m-Duct-sb.htm`
+  - Creating a Duct — `fluidsysteminfra-t-PipingComponents-Pipe.htm`
+  - Routing Superimposed Routes — `diagramele-t-SuperimposedRoute.htm`
+  - Routing a New Duct — `diagrample-t-NewPipeRoute.htm`
+  - Routing an Existing Duct — `diagrample-t-RoutePipe.htm`
+  - Routing a Route with an Unconnected Extremity — `diagrample-t-RouteUnconnectPipeOrWire.htm`
+  - Connecting and Disconnecting Ducts — `diagrample-m-PipesConnect-sb.htm`
+  - Modifying Route Extremity — `diagramele-t-RouteExtremityModify.htm`
+  - Breaking a Duct — `diagrample-t-PipeOrWireBreak.htm`
+  - Merging Ducts — `diagrample-t-PipeOrWireMerge.htm`
+  - Modifying Routes — `diagrample-t-RouteModify.htm`
+  - Extending Ducts — `diagrample-t-ExtendRoute.htm`
+- **Working with Branches** — `diagrample-m-Branch-sb.htm`
+  - About Branch Symbols — `diagrample-c-BranchSymbol.htm`
+  - Branching a Duct — `diagrample-t-BranchPipe.htm`
+- **Working with Instrumentation and Control Routes** — `fluidsysteminfra-m-ICLoop-sb.htm`
+  - About Instrumentation and Control Routes — `diagrample-c-ICLoop.htm`
+  - Creating and Routing Instrumentation and Control Routes — `diagrample-t-ICLoopRoute.htm`
+  - Creating an Instrumentation and Control Branch — `diagrample-t-ICLoopBranch.htm`
+- **Managing Route for HVAC Components** — `diagrample-m-Route-sb.htm`
+  - About Route in View Command — `Diagramele-c-RouteInView.htm`
+  - About Position Manipulators — `diagramele-c-RoutePositionManipulators.htm`
+  - About Routing Assistant — `diagramele-c-RoutingAssistant.htm`
+  - Displaying/Managing Routes Flow Directions — `diagrample-t-FlowDirectionDisplay.htm`
+  - Managing Crossing Route Display — `diagramele-t-CrossingRoutesDisplayManage.htm`
+  - Modifying Routes Display — `diagrample-t-SplineDisplay.htm`
+  - Analyzing Networks — `diagrample-t-NetworkAnalyze.htm`
+- **Managing Symbols in a Diagram View** — `diagrample-m-ManageSymbol-sb.htm`
+  - Placing/Removing a Component in a Diagram View — `diagramfle-t-ComponentPlace.htm`
+  - Connecting/Disconnecting Functional/Logical Symbols — `diagramele-t-Route.htm`
+  - Creating Symbols From Shapes — `diagramele-t-SymbolFromShapeCreate.htm`
+  - Creating Symbol Instance from Drafting 2D Component — `fluidsysteminfra-t-SymbolInstanceFromDraftingCreate.htm`
+  - Inserting a Component on a Route — `diagrample-t-RouteComponentInsert.htm`
+  - Inserting a Symbol on Another Symbol — `diagrample-t-ComponentInsert.htm`
+  - Reversing and Mirroring Symbols — `diagramele-t-SymbolsMirrorReverse.htm`
+  - Modifying Symbols Position and Orientation — `diagramele-t-SymbolPositionModify.htm`
+  - Updating Symbols — `schematicinfra-t-SymbolUpdate.htm`
+  - Locating Representations for the Same Component — `diagramele-t-RepOfSameInstanceLocate.htm`
+  - Finding Standalone Symbol — `schematicinfra-t-StandolaneSymbol.htm`
+  - Deleting Orphans Symbols — `diagramele-t-OrphanSymbolDelete.htm`
+  - Replacing Symbol Through Properties Modification — `diagramele-t-SymbolReplace.htm`
+  - Managing Symbol Scale Factor — `diagramfle-m-SymbolScaleFactor-sb.htm`
+  - Associating Pattern to Geometry — `diagramele-m-SymbolPattern-sb.htm`
+- **Working with On/Off Sheet Connectors** — `diagramele-m-SheetConnectorsManage-sb.htm`
+  - About Sheet Connectors — `diagramele-c-SheetConnectors.htm`
+  - Routing a Duct with On or Off Sheet Connectors — `diagramele-t-SheetConnectorRoute.htm`
+  - Displaying Customized On/Off Sheet Connectors Symbols — `diagramele-t-SheetSymbolDisplay.htm`
+  - Merging and Breaking Routes with Sheet Connectors — `diagramele-t-MergeRoutesWithSheetConnectors.htm`
+  - Locating Linked Sheet Connector — `diagramele-t-Net-SheetConnectorsDisplay.htm`
+  - Replacing Sheet Connectors Representations — `diagramele-t-SheetConnectorRepSwitch.htm`
+  - Listing Unpaired Sheet Connectors — `diagramele-t-UnpairedSheetConnector.htm`
+  - Analyzing Direction for Sheet Connector Symbol — `diagramele-t-FlowDirectionForSheetConnectorAnalyze.htm`
+- **Managing Components in Catalog** — `schematicinfra-m-Catalog-sb.htm`
+  - Placing an HVAC Component Using the Catalog Browser — `schematicinfra-t-Catalog-ComponentPlace.htm`
+  - Adding a Symbol from Catalog — `diagramfle-t-SymbolFromCatalog.htm`
+  - Generating Schematic Thumbnails — `schematicinfra-t-SchematicThumbnailsGenerate.htm`
+  - Displaying Symbol Representations as Thumbnails — `schematicinfra-t-SymbolRepAsThumbnail.htm`
+  - Placing a Group of Components from the Catalog — `schematicinfra-t-PlacePart-ComponentGroup.htm`
+  - Inserting Standalone Symbol in a Catalog — `schematicinfra-t-StandaloneSymbolCatalogInsert.htm`
+- **HVAC Properties** — `hle-m-Properties-sb.htm`
+  - About HVAC Properties — `hle-c-Properties-Properties.htm`
+  - Editing HVAC Properties — `fluidsysteminfra-t-Properties-Edit.htm`
+  - Accessing Properties for Symbols and Routes — `schematicinfra-t-SymbolRoutePropertiesEdit.htm`
+  - Managing Component Properties By Modifying Symbol — `diagramele-t-PropertiesManage.htm`
+- **Managing Containers** — `schematicinfra-m-ContainersManage-sb.htm`
+  - About Containers — `schematicinfra-c-ContainerEquipments.htm`
+  - Defining a Componnent as a Container — `schematicinfra-t-ContainerDefine.htm`
+- **Working with Logical Architecture Components** — `CATLogicalItem-m-Item-sb.htm`
+  - Architecture Component Data Model — `CATItemInfra-c-ArchitectureComponentDataModel.htm`
+  - About Architecture Components Mode — `CATLogicalItem-c-ItemModeActivation.htm`
+  - About Architecture Components Management — `CATLogicalItem-c-ItemManage.htm`
+  - Creating Architecture Components from a Diagram View — `CATLogicalItem-t-CreateItemFromDiagramView.htm`
+  - Associating Existing Architecture Components with a HVAC Logical Objects — `CATLogicalItem-t-AssociateItemFromSelection.htm`
+  - Breaking the Link between an Architecture Components and Logical Objects — `CATLogicalItem-t-BreakItemLink.htm`
+  - Managing Logical Facets — `CATLogicalItem-m-FacetsManage-sb.htm`
+  - Working with Proposed Solutions — `CATLogicalItem-m-PS-sb.htm`
+- **Managing Exposed Ports** — `diagramele-m-ManagingExposedPorts-sb.htm`
+  - Expose Port Panel — `CATLogicalItem-r-ui-ExposedPortPanel.htm`
+  - Creating an Exposed Port — `diagramele-t-CreateExposedPorts.htm`
+  - Remapping a Symbol and its Exposed Ports — `CATLogicalItem-t-ExposedPortsRemap.htm`
+  - Displaying Exposed Ports — `diagramele-t-ExposedPortsDisplay.htm`
+  - Merging Routes Using Exposed Connectors — `diagramele-t-MergeRoutesUsingExposedPorts.htm`
+  - Removing an Exposed Port — `diagramele-t-RemoveExposedPorts.htm`
+- **Working with Configuration and Effectivity** — `SystemEffectivity-m-Effectivity-sb.htm`
+  - About Configuration and Effectivity — `SystemEffectivity-c-About.htm`
+  - Delete Operation when Working with Configurations — `SystemEffectivity-r-Behaviors.htm`
+  - Splitting Network — `SystemEffectivity-t-NetworkSplit.htm`
+- **Managing Space Links** — `schematicinfra-m-SpaceLinkManage-sb.htm`
+  - About Schematic Zones — `schematicinfra-c-SchematicZone.htm`
+  - Creating a Schematic Zone — `schematicinfra-t-SchematicZoneCreate.htm`
+  - Generating Zones — `schematicinfra-t-ZonesAutomaticGeneration.htm`
+  - Modifying Schematic Zone Reading Direction — `schematicinfra-t-SchematicZoneModify.htm`
+  - Creating Space Links — `schematicinfra-t-SpaceLinksCreate.htm`
+  - Deleting Space Links — `schematicinfra-t-SpaceLinksDelete.htm`
+  - Assigning Spaces to Routes — `schematicinfra-t-SpaceAssignOnRoute.htm`
+- **Working with Texts and Tables** — `diagramele-m-Drafting-sb.htm`
+  - About Frame Color Fills and Margins — `diagramfle-c-Annotations-Frame.htm`
+  - Creating Texts — `gdr3dmaster-t-Annotations-TextFree.htm`
+  - Locking Text Orientation — `diagrample-t-TextOrientation.htm`
+  - Creating a Text With a Leader — `gdr3dmaster-t-Annotations-TextWithLeader.htm`
+  - Instantiating Table Templates — `gdr3dmaster-t-TextTemplates-InstantiateTableTemplate.htm`
+  - Instantiating a Label — `gdr3dmaster-t-Labels-LabelInstantiate.htm`
+  - Managing Labels — `schematicinfra-t-ManagingLabels.htm`
+  - Flipping Labels — `diagrample-t-FlipLabel.htm`
+  - Synchronizing Labels and Symbols Scaling — `diagrample-t-SynchronizeLabelSymbolScaling.htm`
+  - Creating Tables — `gdr3dmaster-t-Annotations-TableCreate.htm`
+  - Copying Table Content — `gdr3dmaster-t-TableCopy.htm`
+  - Creating Balloons — `gdr3dmaster-t-Annotations-BalloonCreate.htm`
+  - Inserting a Knowledge Report in a Representation — `gdr3dmaster-t-Annotations-KnowledgeReportCreate.htm`
+  - Querying Annotation Links — `gdr3dmaster-t-Annotations-LinksQuery.htm`
+- **Working with Text Templates** — `fluidSystemInfra-m-TextTemplate-sb.htm`
+  - Managing Overlapping Texts — `diagramele-t-OverlappingTextsManage.htm`
+  - Updating Text Templates — `schematicinfra-t-CheckUpdateTextTemplates.htm`
+- **Using the Spreadsheet View** — `hle-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About the Floating Spreadsheet — `InfraSpreadsheet-c-FloatingSpreadSheet.htm`
+  - About HVAC Components in the Spreadsheet — `hle-c-Spreadsheet-HvacComponent.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+- **Using B.I. Essentials in HVAC Systems Design** — `hle-t-BIEssentials.htm`
+- **About Report Generation with HVAC Data** — `fluidsysteminfra-c-PipingDataNavigationRGD.htm`
+- **Reference Information: Knowledge Packages** — `hle-m-Reference-sb.htm`
+  - Ens Logical Types: LogicalEquipmentOcc — `eklele-r-EnsLogicalTypesTypes.htm`
+  - Schematic Design Types — `eklfle-r-SchematicDesignTypes.htm`
+  - Schematic Design Functions — `eklple-r-SchematicDesignFunctionsFunctions.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+  - RFLPLMKnowledge Types — `eklfle-r-RFLPLMKnowledgeTypes.htm`
+  - RFLPLMKnowledge Methods — `eklfle-r-RFLPLMKnowledgeMethods.htm`
+- **About Data Setup for HVAC Systems Design** — `hle-c-DataSetup.htm`
+
+### Piping & Tubing 3D Design (`PipUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01
+- **Piping &amp; Tubing 3D Design Basics** — `pip-m-ba-sb.htm`
+  - Related Guides and Resources — `pip-r-rg.htm`
+  - Piping &amp; Tubing Design Access to Content — `pip-c-AccessToContent.htm`
+  - User Interface — `pip-m-ui-sb.htm`
+  - Predefined Queries — `pip-c-PredefinedQueries.htm`
+  - Customizing Preferences — `pip-t-cu-Preferences.htm`
+  - Piping & Tubing 3D Design Keyboard Shortcuts — `fluidicinfra-r-ui-Shortcuts.htm`
+- **Table Browser** — `fluidicinfra-c-TableBrowser.htm`
+- **Data Information Panel** — `CATDataInfoPanel-m-DataInfoPanel-sb.htm`
+  - About the Data Information Panel — `CATDataInfoPanel-c-General.htm`
+  - Object Selection — `CATDataInfoPanel-c-Object.htm`
+  - Context Section — `CATDataInfoPanel-c-Context.htm`
+  - Identity Section — `CATDataInfoPanel-c-Identity.htm`
+  - Version Section — `CATDataInfoPanel-c-Version.htm`
+  - Applicative Information Section — `CATDataInfoPanel-c-ApplicativeInformation.htm`
+  - Logical Applicative Information Section — `CATDataInfoPanel-c-LogicalApplicativeInformation.htm`
+  - Branch Members Information Section — `CATDataInfoPanel-c-BranchMembersInformation.htm`
+  - Collaborative Section — `CATDataInfoPanel-c-Collaborative.htm`
+  - DS_Customer_Parameter Section — `CATDataInfoPanel-c-DSCustomerParameter.htm`
+  - Geometrical Information Section — `CATDataInfoPanel-c-GeometricalInformation.htm`
+  - Route Port Section — `CATDataInfoPanel-c-RoutePort.htm`
+  - Port Section — `CATDataInfoPanel-c-Port.htm`
+  - Extremity 1 Section — `CATDataInfoPanel-c-Extremity1.htm`
+  - Extremity 2 Section — `CATDataInfoPanel-c-Extremity2.htm`
+  - Line ID Properties Section — `CATDataInfoPanel-c-LineIDProperties.htm`
+  - Spool Members Information Section — `CATDataInfoPanel-c-SpoolMembersInformation.htm`
+  - Insulation Members Information Section — `CATDataInfoPanel-c-InsulationMembersInformation.htm`
+- **Managing Fluidic Resources Cache** — `fluidicinfra-t-ManageFluidicCache.htm`
+- **Defining a Context from an Object** — `fluidicinfra-t-DefineContextFromPart.htm`
+- **Placing Equipment** — `fluidicinfra-t-EquipmentPlace.htm`
+- **Working with Pipes/Tubes** — `pip-m-WorkingWithPipeTube-sb.htm`
+  - About Routes — `fluidicinfra-c-Pipe-CreatePipe.htm`
+  - Creating a Route — `fluidicinfra-t-CreateRoute.htm`
+  - Managing Rigid Pipes/Tubes — `pip-m-RigidPipeManage-sb.htm`
+  - Managing Flexible Pipes/Tubes — `pip-m-FlexiblePipeManage-sb.htm`
+  - Modifying the End Style of a Route — `fluidicinfra-t-Pipe-ModifyEndStyle.htm`
+- **Managing Parts** — `pip-m-PartManage-sb.htm`
+  - Placing Parts — `pip-m-Parts-sb.htm`
+  - Positioning Parts — `pip-m-Position-sb.htm`
+  - Connecting and Disconnecting Parts — `fluidicinfra-t-Parts-Connect.htm`
+  - Replacing a Part — `fluidicinfra-t-Parts-Replace.htm`
+  - Deleting a Part or a Route — `fluidicinfra-t-Pipe-Delete.htm`
+  - Copying and Pasting Port Attributes — `fluidicinfra-t-Part-CopyPastePortAttributes.htm`
+- **Applying Insulation** — `pip-m-Insulation-sb.htm`
+  - About Applying Insulation — `fluidicinfra-c-Insulation-About.htm`
+  - Adding Insulation — `fluidicinfra-t-Insulation-Add.htm`
+  - Modifying Insulation — `fluidicinfra-t-Insulation-Modify.htm`
+  - Deleting Insulation — `fluidicinfra-t-Insulation-Delete.htm`
+- **Managing Network** — `pip-m-NetworkManage-sb.htm`
+  - About the Adjust Layout — `fluidicinfra-c-AdjustLayout.htm`
+  - Adjusting the Layout — `fluidicinfra-t-Position-AdjustLayout.htm`
+  - Resizing the Network — `fluidicinfra-t-Pipe-ModifyNominalSize.htm`
+  - Using the Network Assistant — `fluidicinfra-t-NetworkAssistant.htm`
+  - Duplicating Instances — `fluidicinfra-t-DuplicateInstance.htm`
+  - Creating Piping/Tubing Symmetry — `asdsym-m-sb.htm`
+- **Working with Spools** — `pip-m-Spools-sb.htm`
+  - About Spools — `fluidicinfra-c-Spools.htm`
+  - Creating a Spool — `fluidicinfra-t-Spools-Creating.htm`
+  - Deleting a Spool — `fluidicinfra-t-Spools-Deleting.htm`
+  - Editing a Spool — `fluidicinfra-t-Spools-Editing.htm`
+  - Transferring Components between Spools — `fluidicinfra-t-Spools-TransferringComponents.htm`
+  - Managing Links between Spools — `pip-m-Spools-Manage-sb.htm`
+- **Working with Weight** — `pip-m-Compass-sb.htm`
+  - Computing Weight — `wcg-t-WeightDefine-WeightCompute.htm`
+  - Verifying the Weight Distribution — `wcg-t-WeightDistributionCheck.htm`
+- **Cleaning Fluidic Links** — `fluidicinfra-t-CleanFluidicLinks.htm`
+- **Export of Piping Objects using the Downward Compatibility** — `DWC-c-pip.htm`
+- **Unloading Objects** — `com-t-ObjectsUnload.htm`
+- **Calculating a Pressure Drop** — `fluidicinfra-t-PressureDropCalculator.htm`
+- **Generating Output Data** — `pip-m-Output-sb.htm`
+  - Exporting Content to 3D XML — `fluidicinfra-t-ExportDatato3dxml.htm`
+  - Working with PCF files — `pip-m-Isogen-sb.htm`
+  - Generating a Drawing View — `fluidicinfra-t-Output-Gvs.htm`
+- **Using the Spreadsheet** — `pip-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About Piping/Tubing Objects in the Spreadsheet View — `pip-r-Spreadsheet-Types.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+  - Exporting a Spreadsheet — `InfraSpreadsheet-t-SpreadSheetExport.htm`
+- **Reference Information** — `pip-m-Reference-sb.htm`
+  - About Design Range Management — `fluidicinfra-c-DesignRangeManagement.htm`
+  - Quality Rules Management — `fluidicinfra-r-QualityRulesCollection.htm`
+  - Polyhedral Geometry in Piping & Tubing 3D Design — `pip-r-Polyhedral.htm`
+
+### Piping & Tubing 3D Part Design (`PipPartUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD02, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Piping &amp; Tubing 3D Part Design Basics** — `pippart-m-ba-sb.htm`
+  - Related Guides and Resources — `pippart-r-rg.htm`
+  - User Interface — `pippart-m-ui-sb.htm`
+  - Customizing Preferences — `pip-t-cu-Preferences.htm`
+  - Piping & Tubing 3D Design Keyboard Shortcuts — `fluidicinfra-r-ui-Shortcuts.htm`
+- **Data Information Panel** — `CATDataInfoPanel-m-DataInfoPanel-sb.htm`
+  - About the Data Information Panel — `CATDataInfoPanel-c-General.htm`
+  - Object Selection — `CATDataInfoPanel-c-Object.htm`
+  - Context Section — `CATDataInfoPanel-c-Context.htm`
+  - Identity Section — `CATDataInfoPanel-c-Identity.htm`
+  - Version Section — `CATDataInfoPanel-c-Version.htm`
+  - Applicative Information Section — `CATDataInfoPanel-c-ApplicativeInformation.htm`
+  - Logical Applicative Information Section — `CATDataInfoPanel-c-LogicalApplicativeInformation.htm`
+  - Branch Members Information Section — `CATDataInfoPanel-c-BranchMembersInformation.htm`
+  - Collaborative Section — `CATDataInfoPanel-c-Collaborative.htm`
+  - DS_Customer_Parameter Section — `CATDataInfoPanel-c-DSCustomerParameter.htm`
+  - Geometrical Information Section — `CATDataInfoPanel-c-GeometricalInformation.htm`
+  - Route Port Section — `CATDataInfoPanel-c-RoutePort.htm`
+  - Port Section — `CATDataInfoPanel-c-Port.htm`
+  - Extremity 1 Section — `CATDataInfoPanel-c-Extremity1.htm`
+  - Extremity 2 Section — `CATDataInfoPanel-c-Extremity2.htm`
+  - Line ID Properties Section — `CATDataInfoPanel-c-LineIDProperties.htm`
+  - Spool Members Information Section — `CATDataInfoPanel-c-SpoolMembersInformation.htm`
+  - Insulation Members Information Section — `CATDataInfoPanel-c-InsulationMembersInformation.htm`
+- **Node Table Panel** — `fluidicinfrapart-c-NodeTablePanel.htm`
+- **Route Information Panel** — `fluidicinfrapart-c-EditFlexibeRoute-RouteInformationPanel.htm`
+- **Table Browser** — `fluidicinfra-c-TableBrowser.htm`
+- **Editing Routes** — `fluidicinfrapart-m-EditingRoute-sb.htm`
+  - About Editing Routes — `fluidicinfrapart-c-EditRoute-About.htm`
+  - Creating the First Node of a Route — `fluidicinfrapart-t-EditRoute-FirstNode.htm`
+  - Editing Rigid Routes — `fluidicinfrapart-m-EditRigidRoute-sb.htm`
+  - Editing Flexible Routes — `fluidicinfrapart-m-EditFlexibleRoute-sb.htm`
+  - Managing Directional Length — `fluidicinfrapart-t-EditRoute-ManageDirectionalLength.htm`
+- **Isolating Route Nodes** — `fluidicinfrapart-t-IsolateNode.htm`
+- **Generating a Bendable Node Report** — `fluidicinfrapart-t-Output-BendableNodeReport.htm`
+- **Creating 3D Components** — `pippart-m-CreateParts-sb.htm`
+  - About Creating Parts and Equipment — `fluidicinfrapart-c-CreateParts-AboutParts.htm`
+  - Creating Parts References — `fluidicinfrapart-t-CreateParts-Values.htm`
+  - Creating Supports — `fluidicinfrapart-t-CreateParts-Support.htm`
+  - Creating Equipment — `fluidicinfrapart-t-CreateParts-Equipment.htm`
+  - Creating Ports — `pippart-m-Ports-sb.htm`
+  - Modifying Insulation Attributes — `fluidicinfrapart-t-CreateParts-Insulation.htm`
+- **Reference Information: Polyhedral Geometry in Piping & Tubing 3D Part Design** — `pippart-r-Polyhedral.htm`
+
+### Piping & Tubing Systems Design (`PleUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Piping &amp; Tubing Systems Design Basics** — `ple-m-ba-sb.htm`
+  - Related Guides and Resources — `fluidsysteminfra-r-RelatedGuides.htm`
+  - Piping &amp; Tubing Systems Design Access to Content — `fluidsysteminfra-c-AccessToContent.htm`
+  - User Interface — `ple-m-ui-sb.htm`
+  - Customizing Preferences — `fluidsysteminfra-t-cu-Preferences.htm`
+- **App Concepts** — `ple-m-AppConcepts-sb.htm`
+  - About RFLP — `fle-c-RFLPWorkbenches.htm`
+  - About Piping Logical Systems — `fluidsysteminfra-c-AboutPipingLogicalSystems.htm`
+  - About Tree Organization — `fluidsysteminfra-c-OrganizingSpecificationTree.htm`
+  - About 3D Logical Routing of Line ID — `fluidsysteminfra-c-LID3DLogicalRouting.htm`
+  - About Instances of Piping Objects — `fluidsysteminfra-c-PipingInstanceName.htm`
+- **Data Information Panel** — `fluidsysteminfra-m-DataInfoPanel-sb.htm`
+  - 1DFacet Info Section — `CATLogicalItem-c-DataInfoPanel-1DFacetInfo.htm`
+  - Object Selection — `fluidsysteminfra-c-DataInfoPanel-ObjectSelection.htm`
+  - Instantiation Context Selection Section — `fluidsysteminfra-c-DataInfoPanel-InstantiatonContextSelection.htm`
+  - Identity Section — `fluidsysteminfra-c-DataInfoPanel-Identity.htm`
+  - Applicative Information Section — `fluidsysteminfra-c-DataInfoPanel-ApplicativeInformation.htm`
+  - Version Information Section — `fluidsysteminfra-c-DataInfoPanel-VersionInformation.htm`
+  - Line ID Information Section — `fluidsysteminfra-c-DataInfoPanel-LineIDInformation.htm`
+  - Collaborative Section — `fluidsysteminfra-c-DataInfoPanel-Collaboration.htm`
+- **Managing Objects in the Tree** — `ple-m-ObjectManage-sb.htm`
+  - Components Display in Applicative Tree — `fluidsysteminfra-r-ComponentDisplayRules.htm`
+  - Filtering Components Display in the Applicative Tree — `fluidsysteminfra-t-ComponentsDisplayFilter.htm`
+  - Unloading Objects — `fluidsysteminfra-t-UnloadObject.htm`
+- **Working with Diagram Views** — `diagramele-m-DiagramView-sb.htm`
+  - About Diagram View and Symbols — `diagramfle-c-About.htm`
+  - About Background View Structure — `diagramfle-c-BackgroundView.htm`
+  - Creating a Diagram View — `diagramfle-t-LayoutSheetViewInsert.htm`
+  - Creating Templates for Layout/Sheet/View Structures — `diagramele-t-CreateTemplatesforLayouts.htm`
+  - Inserting an Existing Diagram View — `diagramele-t-ExistingViewInsert.htm`
+  - Creating a Diagram View with Selection of a Standard — `diagramfle-t-SheetWithStandardCreate.htm`
+  - Duplicating Diagram View — `diagramele-t-DiagramViewDuplicate.htm`
+  - Duplicating the Content of a Diagram View — `diagramele-t-DiagramViewContentDuplicate.htm`
+  - Printing Diagram View Area — `schematicinfra-t-DiagramViewPrint.htm`
+  - Managing Content Selection of a Diagram View — `diagramele-t-LockDiagamViewContent.htm`
+  - Controlling Editability — `diagrample-m-EditabilityControl-sb.htm`
+  - Replacing Diagram View by Revision — `diagramele-m-DiagramViewReplace-sb.htm`
+  - Embedding Plane Views — `diagrample-m-PlaneViewEmbed-sb.htm`
+- **Working with Piping Diagrams** — `diagrample-m-PipingDiagram-sb.htm`
+  - About Piping Diagram Generation Rules — `diagrample-c-PipingDiagramGenerationRules.htm`
+  - Generating Piping Diagram — `diagrample-t-PipingDiagramGenerate.htm`
+- **Working with Frames and Titleblocks** — `diagramele-m-FrameTitleblockManage-sb.htm`
+  - Placing a Frame and a Titleblock in a Background View — `diagramele-t-FrameInsert.htm`
+  - Displaying Frame Coordinates on Symbols — `diagramele-t-FrameLocationDsiplay.htm`
+- **Placing Stamp Symbols** — `diagramele-t-AutomaticStampingManage.htm`
+- **Modifying Instances Names for Piping Components/Routes** — `diagrample-t-InstanceNameManage.htm`
+- **Line ID** — `ple-m-LineID-sb.htm`
+  - About Line ID Propagation — `diagrample-c-LineIDPropagation.htm`
+  - Creating a Line ID — `fluidsysteminfra-t-LineID-Create.htm`
+  - Selecting a Line ID — `fluidsysteminfra-t-LineID-Select.htm`
+  - Transferring a Line ID — `fluidsysteminfra-t-LineID-Transfer.htm`
+  - Merging Line IDs — `fluidsysteminfra-t-LineID-Merge.htm`
+- **Managing Piping Components** — `ple-m-PipingComponents-sb.htm`
+  - About Object Deletion from Tree — `fluidsysteminfra-c-ObjectInTreeDelete.htm`
+  - About Nominal Size Management for Reducers — `fluidsysteminfra-c-ReducerNominalSize.htm`
+  - Creating a Piping Component — `fluidsysteminfra-t-PipingComponents-Define.htm`
+  - About Main and Called Representations — `diagramele-c-MainCalledRepresentations.htm`
+  - Placing a Piping Component Using the Insert Existing Reference Command — `fluidsysteminfra-t-PlacePart-ExistingReference.htm`
+  - Creating an Equipment Reference — `fluidsysteminfra-t-PipingComponents-CreateEquipment.htm`
+  - Adding a Piping Extension — `fluidsysteminfra-t-PipingComponents-PipingExtensionAdd.htm`
+  - Moving Components Already Placed in the Diagram View — `diagrample-t-ComponentMove.htm`
+  - Adding a Nominal Power Attribute to a Piping Component — `ele-t-Equipment-NominalPowerAdd.htm`
+  - Modifying/Propagating a Piping Component Nominal Size — `fluidsysteminfra-t-PipingComponents-NominalSizePropagate.htm`
+  - Assigning Physical Part Number — `fluidsysteminfra-t-PhysicalPNAssign.htm`
+- **Creating and Managing Piping Ports** — `ple-m-PipingPort-sb.htm`
+  - Creating Piping /Electrical Port — `fluidsysteminfra-t-PipingComponents-PipingPortDefine.htm`
+  - Managing a Piping Port Size — `fluidsysteminfra-t-PipingComponents-PipingPortManage.htm`
+- **Working with Pipes** — `ple-m-Pipe-sb.htm`
+  - Creating a Pipe — `fluidsysteminfra-t-PipingComponents-Pipe.htm`
+  - Routing a New Pipe — `diagrample-t-NewPipeRoute.htm`
+  - Routing an Existing Pipe — `diagrample-t-RoutePipe.htm`
+  - Routing a Route with an Unconnected Extremity — `diagrample-t-RouteUnconnectPipeOrWire.htm`
+  - Modifying Route Extremity — `diagramele-t-RouteExtremityModify.htm`
+  - Connecting and Disconnecting Pipes — `diagrample-m-PipesConnect-sb.htm`
+  - Breaking a Pipe — `diagrample-t-PipeOrWireBreak.htm`
+  - Merging Pipes — `diagrample-t-PipeOrWireMerge.htm`
+  - Modifying Routes — `diagrample-t-RouteModify.htm`
+  - Placing an Annotation Break on a Pipe — `diagrample-t-AnnotationBreakPlace.htm`
+  - Routing Superimposed Routes — `diagramele-t-SuperimposedRoute.htm`
+- **Working with Branches** — `diagrample-m-Branch-sb.htm`
+  - About Branch Symbols — `diagrample-c-BranchSymbol.htm`
+  - Branching a Pipe — `diagrample-t-BranchPipe.htm`
+- **Working with Instrumentation and Control Routes** — `fluidsysteminfra-m-ICLoop-sb.htm`
+  - About Instrumentation and Control Routes — `diagrample-c-ICLoop.htm`
+  - Creating and Routing Instrumentation and Control Routes — `diagrample-t-ICLoopRoute.htm`
+  - Creating an Instrumentation and Control Branch — `diagrample-t-ICLoopBranch.htm`
+- **Working with On/Off Sheet Connectors** — `diagramele-m-SheetConnectorsManage-sb.htm`
+  - About Sheet Connectors — `diagramele-c-SheetConnectors.htm`
+  - Routing a Pipe with On or Off Sheet Connectors — `diagramele-t-SheetConnectorRoute.htm`
+  - Displaying Customized On/Off Sheet Connectors Symbols — `diagramele-t-SheetSymbolDisplay.htm`
+  - Merging and Breaking Routes with Sheet Connectors — `diagramele-t-MergeRoutesWithSheetConnectors.htm`
+  - Locating Linked Sheet Connector — `diagramele-t-Net-SheetConnectorsDisplay.htm`
+  - Replacing Sheet Connectors Representations — `diagramele-t-SheetConnectorRepSwitch.htm`
+  - Listing Unpaired Sheet Connectors — `diagramele-t-UnpairedSheetConnector.htm`
+  - Analyzing Direction for Sheet Connector Symbol — `diagramele-t-FlowDirectionForSheetConnectorAnalyze.htm`
+- **Managing Route for Piping Components** — `diagrample-m-Route-sb.htm`
+  - About Route in View Command — `Diagramele-c-RouteInView.htm`
+  - About Position Manipulators — `diagramele-c-RoutePositionManipulators.htm`
+  - About Routing Assistant — `diagramele-c-RoutingAssistant.htm`
+  - Displaying/Managing Routes Flow Directions — `diagrample-t-FlowDirectionDisplay.htm`
+  - Managing Crossing Route Display — `diagramele-t-CrossingRoutesDisplayManage.htm`
+  - Modifying Routes Display — `diagrample-t-SplineDisplay.htm`
+  - Analyzing Networks — `diagrample-t-NetworkAnalyze.htm`
+- **Managing Symbols in a Diagram View** — `diagrample-m-ManageSymbol-sb.htm`
+  - About Component Insertion on Routes — `diagrample-c-ComponentInsertiononRoute.htm`
+  - Placing/Removing a Component in a Diagram View — `diagramfle-t-ComponentPlace.htm`
+  - Connecting/Disconnecting Functional/Logical Symbols — `diagramele-t-Route.htm`
+  - Creating Symbols From Shapes — `diagramele-t-SymbolFromShapeCreate.htm`
+  - Creating Symbol Instance from Drafting 2D Component — `fluidsysteminfra-t-SymbolInstanceFromDraftingCreate.htm`
+  - Inserting a Component on a Route — `diagrample-t-RouteComponentInsert.htm`
+  - Inserting a Symbol on Another Symbol — `diagrample-t-ComponentInsert.htm`
+  - Reversing and Mirroring Symbols — `diagramele-t-SymbolsMirrorReverse.htm`
+  - Modifying Symbols Position and Orientation — `diagramele-t-SymbolPositionModify.htm`
+  - Updating Symbols — `schematicinfra-t-SymbolUpdate.htm`
+  - Locating Representations for the Same Component — `diagramele-t-RepOfSameInstanceLocate.htm`
+  - Finding Standalone Symbol — `schematicinfra-t-StandolaneSymbol.htm`
+  - Deleting Orphans Symbols — `diagramele-t-OrphanSymbolDelete.htm`
+  - Replacing Symbol Through Properties Modification — `diagramele-t-SymbolReplace.htm`
+  - Managing Symbol Scale Factor — `diagramfle-m-SymbolScaleFactor-sb.htm`
+  - Associating Pattern to Geometry — `diagramele-m-SymbolPattern-sb.htm`
+- **Managing Components in Catalog** — `schematicinfra-m-Catalog-sb.htm`
+  - Piping & Tubing Systems Design Catalog Import — `fluidsysteminfra-r-V5CatalogImport.htm`
+  - Placing an Piping Component Using the Catalog Browser — `schematicinfra-t-Catalog-ComponentPlace.htm`
+  - Adding a Symbol from Catalog — `diagramfle-t-SymbolFromCatalog.htm`
+  - Generating Schematic Thumbnails — `schematicinfra-t-SchematicThumbnailsGenerate.htm`
+  - Displaying Symbol Representations as Thumbnails — `schematicinfra-t-SymbolRepAsThumbnail.htm`
+  - Placing a Group of Components from the Catalog — `schematicinfra-t-PlacePart-ComponentGroup.htm`
+  - Placing a Piping Component Using the Catalog Browser — `schematicinfra-t-PlacePart-CatalogBrowser.htm`
+  - Inserting Standalone Symbol in a Catalog — `schematicinfra-t-StandaloneSymbolCatalogInsert.htm`
+- **Managing Containers** — `schematicinfra-m-ContainersManage-sb.htm`
+  - About Containers — `schematicinfra-c-ContainerEquipments.htm`
+  - Defining a Componnent as a Container — `schematicinfra-t-ContainerDefine.htm`
+- **Working with Logical Architecture Components** — `CATLogicalItem-m-Item-sb.htm`
+  - Architecture Component Data Model — `CATItemInfra-c-ArchitectureComponentDataModel.htm`
+  - About Architecture Components Mode — `CATLogicalItem-c-ItemModeActivation.htm`
+  - About Architecture Components Management — `CATLogicalItem-c-ItemManage.htm`
+  - Creating Architecture Components from a Diagram View — `CATLogicalItem-t-CreateItemFromDiagramView.htm`
+  - Associating Existing Architecture Components with a Piping Logical Objects — `CATLogicalItem-t-AssociateItemFromSelection.htm`
+  - Breaking the Link between an Architecture Components and Logical Objects — `CATLogicalItem-t-BreakItemLink.htm`
+  - Managing Logical Facets — `CATLogicalItem-m-FacetsManage-sb.htm`
+  - Working with Proposed Solutions — `CATLogicalItem-m-PS-sb.htm`
+- **Managing Exposed Ports** — `diagramele-m-ManagingExposedPorts-sb.htm`
+  - Expose Port Panel — `CATLogicalItem-r-ui-ExposedPortPanel.htm`
+  - Creating an Exposed Port — `diagramele-t-CreateExposedPorts.htm`
+  - Remapping a Symbol and its Exposed Ports — `CATLogicalItem-t-ExposedPortsRemap.htm`
+  - Displaying Exposed Ports — `diagramele-t-ExposedPortsDisplay.htm`
+  - Merging Routes Using Exposed Connectors — `diagramele-t-MergeRoutesUsingExposedPorts.htm`
+  - Removing an Exposed Port — `diagramele-t-RemoveExposedPorts.htm`
+- **Working with Configuration and Effectivity** — `SystemEffectivity-m-Effectivity-sb.htm`
+  - About Configuration and Effectivity — `SystemEffectivity-c-About.htm`
+  - Delete Operation when Working with Configurations — `SystemEffectivity-r-Behaviors.htm`
+  - Splitting Network — `SystemEffectivity-t-NetworkSplit.htm`
+- **Managing Space Links** — `schematicinfra-m-SpaceLinkManage-sb.htm`
+  - About Schematic Zones — `schematicinfra-c-SchematicZone.htm`
+  - Creating a Schematic Zone — `schematicinfra-t-SchematicZoneCreate.htm`
+  - Generating Zones — `schematicinfra-t-ZonesAutomaticGeneration.htm`
+  - Modifying Schematic Zone Reading Direction — `schematicinfra-t-SchematicZoneModify.htm`
+  - Creating Space Links — `schematicinfra-t-SpaceLinksCreate.htm`
+  - Deleting Space Links — `schematicinfra-t-SpaceLinksDelete.htm`
+  - Assigning Spaces to Routes — `schematicinfra-t-SpaceAssignOnRoute.htm`
+- **Piping Properties** — `ple-m-Properties-sb.htm`
+  - About Piping Properties — `fluidsysteminfra-c-Properties-Properties.htm`
+  - Editing Piping Properties — `fluidsysteminfra-t-Properties-Edit.htm`
+  - Accessing Properties for Symbols and Routes — `schematicinfra-t-SymbolRoutePropertiesEdit.htm`
+  - Managing Component Properties By Modifying Symbol — `diagramele-t-PropertiesManage.htm`
+- **Using the Spreadsheet** — `ple-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About Piping Components in the Spreadsheet — `ple-c-Spreadsheet-PipingComponent.htm`
+  - About the Floating Spreadsheet — `InfraSpreadsheet-c-FloatingSpreadSheet.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Editing Line ID Extremities — `ple-t-Spreadsheet-LineIDExtremities.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+- **Working with Text Templates** — `fluidSystemInfra-m-TextTemplate-sb.htm`
+  - Managing Overlapping Texts — `diagramele-t-OverlappingTextsManage.htm`
+  - Updating Text Templates — `schematicinfra-t-CheckUpdateTextTemplates.htm`
+- **Working with Texts and Tables** — `diagramele-m-Drafting-sb.htm`
+  - About Frame Color Fills and Margins — `diagramfle-c-Annotations-Frame.htm`
+  - Creating Texts — `gdr3dmaster-t-Annotations-TextFree.htm`
+  - Locking Text Orientation — `diagrample-t-TextOrientation.htm`
+  - Creating a Text With a Leader — `gdr3dmaster-t-Annotations-TextWithLeader.htm`
+  - Instantiating Table Templates — `gdr3dmaster-t-TextTemplates-InstantiateTableTemplate.htm`
+  - Instantiating a Label — `gdr3dmaster-t-Labels-LabelInstantiate.htm`
+  - Managing Labels — `schematicinfra-t-ManagingLabels.htm`
+  - Flipping Labels — `diagrample-t-FlipLabel.htm`
+  - Synchronizing Labels and Symbols Scaling — `diagrample-t-SynchronizeLabelSymbolScaling.htm`
+  - Creating Tables — `gdr3dmaster-t-Annotations-TableCreate.htm`
+  - Copying Table Content — `gdr3dmaster-t-TableCopy.htm`
+  - Creating Balloons — `gdr3dmaster-t-Annotations-BalloonCreate.htm`
+  - Inserting a Knowledge Report in a Representation — `gdr3dmaster-t-Annotations-KnowledgeReportCreate.htm`
+  - Querying Annotation Links — `gdr3dmaster-t-Annotations-LinksQuery.htm`
+- **Using B.I. Essentials in Piping & Tubing Systems Design** — `fluidsysteminfra-t-BIEssentials.htm`
+- **About Report Generation with Piping Data** — `fluidsysteminfra-c-PipingDataNavigationRGD.htm`
+- **Reference Information** — `ple-m-Reference-sb.htm`
+  - Piping & Tubing Systems Design File-based Design Import — `fbdi-r-equipsystems-ple.htm`
+  - Knowledge Packages — `ple-m-Knowledge-sb.htm`
+- **Administration: Data Setup** — `ple-m-ad-sb.htm`
+  - About Data Setup for Piping & Tubing Systems Design — `fluidsysteminfra-c-DataSetup.htm`
+  - Pipe Specification — `system-c-ad-FileBased-PipeSpecificationDefinitionTable.htm`
+  - Insulation Part — `system-c-ad-FileBased-Insulation.htm`
+
+## Mechanical Systems
+
+
+### 2D Layout for 3D Design (`Lo1UserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **2D Layout for 3D Design Basics** — `lo1-m-ba-sb.htm`
+  - Related Guides and Resources — `lo1-r-rg.htm`
+  - 2D Layout for 3D Design Access to Content — `lo1-c-AccessToContent.htm`
+  - User Interface — `lo1-m-ui-sb.htm`
+  - 2D Layout for 3D Design Keyboard Shortcuts — `lo1-r-ui-Shortcuts.htm`
+  - Basic Concepts — `lo1-m-BasicConcepts-sb.htm`
+  - Predefined Queries — `lo1-c-PredefinedQueries.htm`
+  - Customizing Preferences — `lo1-t-CustomizingPreferences.htm`
+  - Offline Mode — `lo0-r-Offline.htm`
+- **Workflow** — `lo1-t-Workflow-CreatingLayout.htm`
+- **Inserting an Object** — `gdr3dmaster-t-ObjectInsert.htm`
+- **Managing Layout Representation** — `lo0-m-LayoutRepresentationManagement-sb.htm`
+  - Layout Representation Concepts — `lo0-m-LayoutRepresentationManagement-Concepts-sb.htm`
+  - Creating a Layout — `lo0-t-LayoutRepresentationManagement-LayoutCreate.htm`
+  - Opening a Layout — `lo0-t-LayoutRepresentationManagement-LayoutOpen.htm`
+  - Navigating Between Tabs — `lo0-t-LayoutRepresentationManagement-BetweenWindowsNavigate.htm`
+  - Updating and Synchronizing External Links — `lo0-t-LayoutRepresentationManagement-ExtLinksSyncAndUpdate.htm`
+  - Inserting from Files — `gdr3dmaster-t-FromFileImport.htm`
+  - Exporting a Layout Representation — `DWC-t-lo0.htm`
+- **Managing Layout Sheets** — `lo0-m-LayoutSheets-sb.htm`
+  - About Using Standard-Defined Styles — `gdr3dmaster-c-Sheets-StandardDefinedStylesUse.htm`
+  - About Defining a Sheet: Sheet Browser — `gdr3dmaster-c-SheetDefine.htm`
+  - About the Sheet Browser — `lo0-c-SheetBrowser.htm`
+  - Editing a Sheet and Its Background — `lo0-t-LayoutSheets-SheetAndBackgroundEdit.htm`
+  - Modifying a Sheet — `lo0-t-LayoutSheets-SheetModify.htm`
+  - Setting a Sheet as Current — `lo0-t-LayoutSheets-SheetAsCurrentSet.htm`
+  - Managing a Sheet — `gdr3dmaster-t-Sheets-AddDeleteEdit.htm`
+  - Reordering a Sheet or a View — `gdr3dmaster-t-SheetsOrViewsReorder.htm`
+  - Using Standard-Defined Styles — `gdr3dmaster-t-Sheets-StandardDefinedStylesUse.htm`
+  - Working with Frame and Title Block — `gdr3dmaster-m-FrameTitleblock-sb.htm`
+- **Creating and Managing Views** — `lo1-m-Views-sb.htm`
+  - About Views — `lo1-m-AboutViews-sb.htm`
+  - About Displaying 3D Grid in a View — `lo1-c-Display3DGrid.htm`
+  - Design Views — `lo1-m-DesignView-sb.htm`
+  - Views from a Profile — `lo1-m-MultiPlaneSectionView-sb.htm`
+  - Views from a Reference Element — `lo1-m-ViewCreationFrom-sb.htm`
+  - Creating a Layout from 3D Tolerancing &amp; Annotation — `gdr3dmaster-t-ViewLayout.htm`
+  - Managing Views — `lo1-m-ViewManagement-sb.htm`
+  - Displaying 3D Grid in a View — `lo1-t-Display3DGrid.htm`
+- **Creating 2D Geometry** — `lo1-m-2DGeometry-sb.htm`
+  - 2D Geometry Concepts — `lo1-m-2DGeometryConcepts-sb.htm`
+  - Creating Profiles — `dys-t-SimpleProfileSketch-Profile.htm`
+  - Creating Rectangles — `dys-t-SimpleProfileSketch-Rectangle.htm`
+  - Creating Oriented Rectangles — `dys-t-PreDefinedProfileSketch-OrientedRectangle.htm`
+  - Creating Parallelograms — `dys-t-PreDefinedProfileSketch-Parallelogram.htm`
+  - Creating Elongated Holes — `dys-t-PreDefinedProfileSketch-ElongatedHole.htm`
+  - Creating Cylindrical Elongated Holes — `dys-t-PreDefinedProfileSketch-CylindricalElongatedHole.htm`
+  - Creating Keyhole Profiles — `dys-t-PreDefinedProfileSketch-KeyholeProfile.htm`
+  - Creating Polygons — `dys-t-PreDefinedProfileSketch-Polygon.htm`
+  - Creating Centered Rectangles — `dys-t-PreDefinedProfileSketch-CenteredRectangle.htm`
+  - Creating Centered Parallelograms — `dys-t-PreDefinedProfileSketch-CenteredParallelogram.htm`
+  - Creating Circles — `dys-t-SimpleProfileSketch-Circle.htm`
+  - Creating Three Point Circles — `dys-t-SimpleProfileSketch-ThreePointCircle.htm`
+  - Creating Circles Using Coordinates — `dys-t-SimpleProfileSketch-CircleCoordinateUse.htm`
+  - Creating Tri-Tangent Circles — `dys-t-SimpleProfileSketch-TriTangentCircle.htm`
+  - Creating Arcs — `dys-t-SimpleProfileSketch-Arc.htm`
+  - Creating Three Point Arcs — `dys-t-SimpleProfileSketch-ThreePointArc.htm`
+  - Creating Three Point Arcs Starting with Limits — `dys-t-SimpleProfileSketch-ThreePointArcLimit.htm`
+  - Creating a Tangent Arc — `dys-t-OperationProfilePerform-TangentArc.htm`
+  - Creating Splines — `dys-t-SimpleProfileSketch-Spline.htm`
+  - Connecting Curves — `dys-t-SimpleProfileSketch-CurveConnect.htm`
+  - Creating Ellipses — `dys-t-SimpleProfileSketch-Ellipse.htm`
+  - Creating Parabolas by Focus — `dys-t-SimpleProfileSketch-ParabolaFocus.htm`
+  - Creating Hyperbolas by Focus — `dys-t-SimpleProfileSketch-HyperbolaFocus.htm`
+  - Creating Conic Curves — `dys-t-SimpleProfileSketch-ConicCurve.htm`
+  - Creating Lines — `dys-t-SimpleProfileSketch-Line.htm`
+  - Creating Infinite Lines — `dys-t-SimpleProfileSketch-InfiniteLine.htm`
+  - Creating Bi-Tangent Lines — `dys-t-SimpleProfileSketch-BiTangentLine.htm`
+  - Creating Bisecting Lines — `dys-t-SimpleProfileSketch-BisectingLine.htm`
+  - Creating Lines Normal to a Curve — `dys-t-SimpleProfileSketch-LineNormalCurve.htm`
+  - Creating a Point — `dys-t-SimpleProfileSketch-Point.htm`
+  - Creating Points Using Coordinates — `dys-t-SimpleProfileSketch-PointUsingCoordinate.htm`
+  - Creating Equidistant Points — `dys-t-SimpleProfileSketch-EquidistantPoint.htm`
+  - Creating Points Using Intersection — `dys-t-SimpleProfileSketch-PointUsingIntersection.htm`
+  - Creating Points Using Projection — `dys-t-SimpleProfileSketch-PointUsingProjection.htm`
+  - Creating Text — `dys-t-PreDefinedProfileSketch-Text.htm`
+- **Modifying and Analyzing 2D Geometry** — `lo1-m-2DGeometryModification-sb.htm`
+  - Modifying 2D Geometry Concepts — `lo1-m-2DGeometryModificationConcepts-sb.htm`
+  - Modifying Element Coordinates — `dys-t-SketchEdit-ElementCoordinatesModify.htm`
+  - Converting Standard into Construction Elements — `dys-t-BeforeYoubegin-StandardConstructionElementConvert.htm`
+  - Editing a Spline — `dys-t-SketchEdit-SplineEdit.htm`
+  - Creating Corners — `dys-t-OperationProfilePerform-Corner.htm`
+  - Creating Chamfers — `dys-t-OperationProfilePerform-Chamfer.htm`
+  - Trimming Elements — `dys-t-OperationProfilePerform-ElementTrim.htm`
+  - Breaking Elements — `dys-t-OperationProfilePerform-ElementBreak.htm`
+  - Breaking and Trimming Elements — `dys-t-OperationProfilePerform-ElementBreakTrim.htm`
+  - Closing Elements — `dys-t-OperationProfilePerform-ElementClose.htm`
+  - Complementing an Arc (Circle or Ellipse) — `dys-t-OperationProfilePerform-ArcComplement.htm`
+  - Creating Mirrored Elements — `dys-t-OperationProfilePerform-MirroredElement.htm`
+  - Moving Elements by Symmetry — `dys-t-OperationProfilePerform-ElementSymmetryMove.htm`
+  - Translating Elements — `dys-t-OperationProfilePerform-ElementTranslate.htm`
+  - Rotating Elements — `dys-t-OperationProfilePerform-ElementRotate.htm`
+  - Scaling Elements — `dys-t-OperationProfilePerform-ElementScale.htm`
+  - Transforming using Robot — `dys-t-RobotTransformation.htm`
+  - Duplicating 2D Elements Using Offset — `dys-t-OperationProfilePerform-2DElementOffsetDuplicate.htm`
+  - Duplicating Multiple 2D Elements Using Offset — `dys-t-OperationProfilePerform-Multiple2DElementOffsetDuplicate.htm`
+  - Offsetting 2D Elements — `lo1-t-2DGeometryModification-2DOffset.htm`
+  - Aligning Points — `dys-t-OperationProfilePerform-AlignPoints.htm`
+  - Measuring — `gdr3dmaster-t-ItemsOrBetweenItemsMeasure.htm`
+  - Analyzing View Geometries — `lo1-t-ViewGeometriesAnalyze.htm`
+  - Analyzing a Curve by Porcupine Analysis — `dys-t-SketchAnalyze-PorcupineAnalysis.htm`
+  - Upgrading Views — `gdr3dmaster-t-GeometryInViewsUpgrade.htm`
+  - Performing Auto-Search on Profiles — `dys-t-BeforeYouBegin-AutoSearchProfilePerform.htm`
+- **Using SmartPick** — `dys-m-SmartPick-sb.htm`
+  - What is SmartPick ? — `dys-c-SmartPick-WhatSmartPick.htm`
+  - SmartPicking — `dys-c-SmartPick-SmartPick.htm`
+  - About Geometry Using SmartPick — `dys-c-SmartPick-GeometryUsingSmartPick.htm`
+  - About Dragging Using SmartPick — `dys-c-SmartPick-DraggingUsingSmartPick.htm`
+- **Working with 2D Components** — `lo1-m-2DComponents-sb.htm`
+  - 2D Components Concepts — `lo1-m-2DComponentsConcepts-sb.htm`
+  - Creating a 2D Component Reference — `lo1-t-2DComponents-2DComponentReference.htm`
+  - Creating a Catalog — `gdr3dmaster-t-2DComponents-2DComponentInCatalog.htm`
+  - Instantiating a 2D Component — `lo1-t-2DComponents-2DComponentInstantiate.htm`
+  - Multiple Instantiation From a List of Points — `lo1-t-2DComponents-Multiple2DComponentsFromListOfPointsInstantiate.htm`
+  - Editing a 2D Component Instance — `lo1-t-2DComponents-2DComponentInstanceEdit.htm`
+  - Instantiating a 2D Component from a Catalog — `gdr3dmaster-t-2DComponents-2DComponentFromCatalogInstantiate.htm`
+  - Exploding a 2D Component from a Detail Sheet — `gdr3dmaster-t-2DComponents-2DComponentInstanceFromDetailSheetInstantiate.htm`
+  - Exposing a 2D Component from a Catalog — `gdr3dmaster-t-2DComponents-2DComponentInstanceFromCatalogExpose.htm`
+- **Working with Fix Together Items** — `gdr3dmaster-m-FixTogether-sb.htm`
+  - About Grouping Elements Together — `dys-c-ElementTogetherFix.htm`
+  - About the Catalog Structure — `dys-c-ConstraintSet-CatalogCreation.htm`
+  - Creating a Group Reference — `gdr3dmaster-t-FixTogether-FixTogetherReference.htm`
+  - Creating a Catalog — `dys-t-ConstraintSet-CatalogCreation.htm`
+  - Grouping Sketch Elements Together — `dys-t-ConstraintSet-ElementTogetherFix.htm`
+  - Inserting Groups in an Existing Catalog — `dys-t-ConstraintSet-InsertingFixTogetherCatalog.htm`
+  - Instantiating Group Items — `dys-t-ConstraintSet-InstantiatingFixTogetherCatalog.htm`
+- **Applying Constraints** — `lo1-m-Constraints-sb.htm`
+  - About Constraints — `lo1-m-ConstraintsConcepts-sb.htm`
+  - Creating Constraints — `gdr3dmaster-t-ConstraintsQuick.htm`
+  - Applying Same Constraints to a Set of Elements — `dys-t-ConstraintSet-ApplySameConstraint.htm`
+  - Creating Contact Constraints — `dys-t-ConstraitSet-ContactConstraint.htm`
+  - Creating Constraints via SmartPick — `gdr3dmaster-t-ConstraintsViaSmartPick.htm`
+- **Working with Annotations** — `lo1-m-Annotations-sb.htm`
+  - Annotations Concepts — `lo1-m-AnnotationsConcepts-sb.htm`
+  - Creating Annotations in Assembly Context — `lo1-t-Annotations-Assembly.htm`
+  - Working with Texts — `gdr3dmaster-m-Texts-sb.htm`
+  - Working with Labels — `gdr3dmaster-m-Labels-sb.htm`
+  - Working with Tables and Balloons — `lo1-m-Tables-sb.htm`
+  - Dimensioning — `lo1-m-Dimensioning-sb.htm`
+  - Working with Tolerances — `gdr3dmaster-m-Tolerances-sb.htm`
+  - Working with Symbols — `gdr-m-Symbols-sb.htm`
+  - Modifying Annotation Positioning — `gdr3dmaster-t-Annotations-PositionModify.htm`
+  - Performing an Advanced Search — `gdr3dmaster-t-Annotations-AdvancedSearch.htm`
+  - Querying Annotation Links — `gdr3dmaster-t-Annotations-LinksQuery.htm`
+  - Adding Attribute Links — `gdr3dmaster-t-AttributeLinksToTextAdd.htm`
+  - Adding Global Attributes — `gdr3dmaster-t-AttributeLinksGlobal.htm`
+  - Managing Text and Table Templates — `gdr3dmaster-m-TextTemplates-sb.htm`
+- **Library Integration** — `gdr3dmaster-m-Library-sb.htm`
+  - About Library Integration — `gdr3dmaster-c-Library.htm`
+  - Generating a Library — `gdr3dmaster-t-GeneratingLibrary.htm`
+- **Dressing Up Elements** — `lo1-m-DressUp-sb.htm`
+  - About Creating Dress-up in 2D Layout for 3D Design — `lo1-c-DressUp.htm`
+  - About Creating Arrows — `gdr3dmaster-c-DressUp-Arrow.htm`
+  - Creating Center Lines With a Reference — `gdr3dmaster-t-DressUp-CenterLineWithReference.htm`
+  - Creating Center Lines Without a Reference — `gdr3dmaster-t-DressUp-CenterLineNoReference.htm`
+  - Creating Arrows — `gdr3dmaster-t-DressUp-Arrow.htm`
+  - Creating Threads With a Reference — `gdr3dmaster-t-DressUp-ThreadWithReference.htm`
+  - Creating Threads Without a Reference — `gdr3dmaster-t-DressUp-ThreadNoReference.htm`
+  - Creating Axis Lines — `gdr3dmaster-t-DressUp-AxisLine.htm`
+  - Creating Axis Lines and Center Lines — `gdr3dmaster-t-DressUp-AxisLineAndCenterLine.htm`
+  - Modifying Center Lines or Axis Lines — `gdr3dmaster-t-DressUp-AxisLineOrCenterLineModify.htm`
+  - Working with Area Fill — `gdr3dmaster-m-AreaFill-sb.htm`
+- **Working with 3D Outputs** — `lo1-m-3DOutputs-sb.htm`
+  - About 3D Outputs — `lo1-c-3DOutputs.htm`
+  - Creating a 3D Plane — `lo1-t-3DOutputs-3DPlane.htm`
+  - Creating a 3D Profile — `lo1-t-3DOutputs-3DProfile.htm`
+  - Creating a 3D Axis — `lo1-t-3DOutputs-3DAxis.htm`
+- **Working with Use-Edges** — `lo1-m-UseEdges-sb.htm`
+  - About Use-Edges — `lo1-c-UseEdges.htm`
+  - Creating Associative Use-Edges — `lo1-t-UseEdges-AssociativeUseEdgesCreate.htm`
+  - Replacing Reference Elements in Associative Use-Edges — `lo1-t-UseEdges-ReferenceElmtInAssocUseEdgeReplace.htm`
+  - Projecting 3D Elements — `lo1-m-Project3DElements-sb.htm`
+  - Deleting Useless Elements — `lo1-t-UseEdges-UselessElementsDelete.htm`
+- **Working with Favorite Context** — `lo0-m-FavoriteContext-sb.htm`
+  - About Favorite Context — `lo0-c-FavoriteContext.htm`
+  - About Generating Drawings from a 2D Layout with Favorite Context — `lo0-c-FavoriteContext-DrawingGeneration.htm`
+  - Creating a Favorite Context — `lo0-t-FavoriteContext-Define.htm`
+  - Opening with Favorite Context — `lo0-t-FavoriteContext-Open3DShape.htm`
+- **Working in Integration with the Drafting app** — `lo0-m-IntegrationWithDrafting-sb.htm`
+  - Working in Integration with Drafting Concepts — `lo0-m-IntegrationWithDraftingConcepts-sb.htm`
+  - Exporting a Drawing View to a Layout — `lo0-t-IntegrationWithDrafting-DrawingViewToLayoutExport.htm`
+  - Migrating DRAW Data from .Model Files to a Layout — `lo0-t-IntegrationWithDrafting-AUXVIEW2ViewsFromModelToLayoutMigrate.htm`
+  - Generating Drawings from a Layout — `lo0-t-IntegrationWithDrafting-DrawingFromLayoutGenerate.htm`
+  - Generating Layouts and Drawings using the Batch Monitor — `lo0-t-IntegrationWithDrafting-DrawingFromLayoutGenerateUsingBatch.htm`
+  - Using the Batch Utility from the Top Bar — `lo0-t-IntegrationWithDrafting-RemoteDrawingGenerateFromLayout.htm`
+  - Creating a View from 3D — `gdr3dmaster-t-ViewFrom3DCreate.htm`
+  - Creating a View Using Generative View Styles — `lo0-t-IntegrationWithDrafting-ViewsUsingGVSCreate.htm`
+- **Working with Images** — `gdr3dmaster-m-Images-sb.htm`
+  - About Inserting a Picture in a Table Cell — `gdr3dmaster-c-Annotations-TableInsertPicture.htm`
+  - About Inserting Images — `gdr3dmaster-c-Images-RasterOrVectorInsert.htm`
+  - Inserting a Picture in a Table Cell — `gdr3dmaster-t-Annotations-TableInsertPicture.htm`
+  - Inserting Images (Raster or Vector) — `gdr3dmaster-t-Images-RasterOrVectorInsert.htm`
+  - Modifying a Picture — `gdr3dmaster-t-Annotations-TableInsertPictureModify.htm`
+  - Editing Raster Images — `gdr3dmaster-t-Images-RasterEdit.htm`
+- **Printing Layouts** — `lo0-m-LayoutPrint-sb.htm`
+  - About Printing a Layout — `lo0-c-LayoutPrint.htm`
+  - Printing a Sheet — `gdr3dmaster-t-Print-Sheet.htm`
+  - Visualizing the Print Area — `gdr3dmaster-t-Print-VisualizePrintArea.htm`
+- **Customizing** — `gdr3dmaster-m-ToolbarsCustomize-sb.htm`
+  - About Customizing Properties — `gdr3dmaster-c-ToolbarsCustomize.htm`
+  - Customizing Properties Boxes — `gdr3dmaster-t-ToolbarsCustomize.htm`
+  - Customizing an Action Bar by Adding Commands — `gdr3dmaster-t-ToolbarCustomizeAddCommands.htm`
+- **Administration** — `standards-m-ad-sb.htm`
+  - Administration Concepts — `standards-m-ad-Concepts-sb.htm`
+  - Working with Standards and Generative View Styles — `standards-t-ad-StandardsAdminister.htm`
+  - Upgrading Standard and Generative View Style Files from Previous Releases — `standards-t-ad-StandardsUpgrade.htm`
+  - Setting General Generative View Style Parameters — `generativeviewstyles-m-ad-GeneralGVSParams-sb.htm`
+  - Setting App-Specific Generative View Style Parameters — `generativeviewstyles-m-WorkbenchSpecificGVSParams-sb.htm`
+  - Setting Standard Parameters — `standards-m-ad-StandardParameters-sb.htm`
+  - Setting Styles — `standards-m-ad-StandardStyles-sb.htm`
+- **Reference Information** — `lo1-m-rf-sb.htm`
+  - 2D Layout Insight and 2D Layout for 3D Design File-based Design Import — `fbdi-r-mechanical-lo0.htm`
+  - 2D Layout Insight and 2D Layout for 3D Design Database Design Import — `dbdi-r-mechanical-lo0.htm`
+  - Polyhedral Geometry in 2D Layout for 3D Design — `catlo1-r-polyhedral.htm`
+  - Design Range Management — `CATlo0-r-DesignRange.htm`
+  - Quality Rules Management — `gdr3dmaster-r-QualityRulesCollection.htm`
+  - Knowledge Packages — `gdr3dmaster-m-KnowledgeTemplates-sb.htm`
+
+### 2D Layout Insight (`Lo0UserMap`)
+
+- What's New: R2026x GA
+- **2D Layout Insight Basics** — `lo0-m-ba-sb.htm`
+  - Related Guides and Resources — `lo0-r-rg.htm`
+  - 2D Layout Insight Access to Content — `lo0-c-AccessToContent.htm`
+  - User Interface: View Section — `gdr3dmaster-r-ui-ActBar-View-Primary.htm`
+  - Predefined Queries — `lo0-c-PredefinedQueries.htm`
+  - Customizing Preferences — `lo0-t-CustomizingPreferences.htm`
+  - Offline Mode — `lo0-r-Offline.htm`
+- **Managing Layout Representation** — `lo0-m-LayoutRepresentationManagement-sb.htm`
+  - Layout Representation Concepts — `lo0-m-LayoutRepresentationManagement-Concepts-sb.htm`
+  - Opening a Layout — `lo0-t-LayoutRepresentationManagement-LayoutOpen.htm`
+  - Navigating Between Tabs — `lo0-t-LayoutRepresentationManagement-BetweenWindowsNavigate.htm`
+  - Updating and Synchronizing External Links — `lo0-t-LayoutRepresentationManagement-ExtLinksSyncAndUpdate.htm`
+  - Inserting from Files — `gdr3dmaster-t-FromFileImport.htm`
+  - Exporting a Layout Representation — `DWC-t-lo0.htm`
+- **Managing Layout Sheets** — `lo0-m-LayoutSheets-sb.htm`
+  - About Defining a Sheet: Sheet Browser — `gdr3dmaster-c-SheetDefine.htm`
+  - About the Sheet Browser — `lo0-c-SheetBrowser.htm`
+  - Editing a Sheet and Its Background — `lo0-t-LayoutSheets-SheetAndBackgroundEdit.htm`
+  - Setting a Sheet as Current — `lo0-t-LayoutSheets-SheetAsCurrentSet.htm`
+- **Displaying Views** — `lo0-t-DisplayViews.htm`
+- **Browsing and Editing Templates: Template Browser** — `gdr3dmaster-t-TemplateBrowser.htm`
+- **Browsing, Organizing, and Editing Views: View Browser** — `gdr3dmaster-t-ViewBrowser.htm`
+- **Favorite Context** — `lo0-m-FavoriteContext-sb.htm`
+  - About Favorite Context — `lo0-c-FavoriteContext.htm`
+  - About Generating Drawings from a 2D Layout with Favorite Context — `lo0-c-FavoriteContext-DrawingGeneration.htm`
+  - Creating a Favorite Context — `lo0-t-FavoriteContext-Define.htm`
+  - Opening with Favorite Context — `lo0-t-FavoriteContext-Open3DShape.htm`
+- **Working in Integration with the Drafting app** — `lo0-m-IntegrationWithDrafting-sb.htm`
+  - Working in Integration with Drafting Concepts — `lo0-m-IntegrationWithDraftingConcepts-sb.htm`
+  - Generating Drawings from a Layout — `lo0-t-IntegrationWithDrafting-DrawingFromLayoutGenerate.htm`
+  - Generating Layouts and Drawings using the Batch Monitor — `lo0-t-IntegrationWithDrafting-DrawingFromLayoutGenerateUsingBatch.htm`
+  - Using the Batch Utility from the Top Bar — `lo0-t-IntegrationWithDrafting-RemoteDrawingGenerateFromLayout.htm`
+- **Printing Layouts** — `lo0-m-LayoutPrint-sb.htm`
+  - About Printing a Layout — `lo0-c-LayoutPrint.htm`
+  - Printing a Sheet — `gdr3dmaster-t-Print-Sheet.htm`
+  - Visualizing the Print Area — `gdr3dmaster-t-Print-VisualizePrintArea.htm`
+- **Reference Information** — `lo0-m-rf-sb.htm`
+  - 2D Layout Insight and 2D Layout for 3D Design File-based Design Import — `fbdi-r-mechanical-lo0.htm`
+  - 2D Layout Insight and 2D Layout for 3D Design Database Design Import — `dbdi-r-mechanical-lo0.htm`
+  - Design Range Management — `CATlo0-r-DesignRange.htm`
+  - Knowledge Packages — `gdr3dmaster-m-KnowledgeTemplates-sb.htm`
+
+### 3D Annotation Experience (`Lf0UserMap`)
+
+- What's New: R2026x GA
+- **3D Annotation Experience Basics** — `lf0-m-ba-sb.htm`
+  - Related Guides and Resources — `lft-r-rg.htm`
+  - 3D Annotation Insight Access to Content — `lft-c-AccessToContent.htm`
+  - User Interface — `lft-m-ui-sb.htm`
+- **Annotation Display** — `lft-m-AnnotationDisplay-sb.htm`
+  - About Annotations Display — `lft-c-AnnotationDisplay.htm`
+  - Displaying Annotations — `lft-t-AnnotationDisplay-Manage.htm`
+  - Applying Blanking on Annotations and Dimensions — `fta-t-AnnotationDisplay-BlankingApply.htm`
+  - Showing/Hiding Annotation Sets — `lft-t-AnnotationDisplay-EnableDisableAnnotationSets.htm`
+  - Filtering Annotations — `fta-t-AnnotationDisplay-Filter.htm`
+- **Browsing Attributes: Attribute Browser** — `fta-t-BrowsingAttributes.htm`
+- **Captures** — `lft-m-Captures-sb.htm`
+  - About Captures — `lft-c-Captures.htm`
+  - Displaying Captures — `lft-t-Captures-Display.htm`
+  - Playing Captures — `lft-t-Captures-Play.htm`
+
+### 3D Annotation Insight (`LftUserMap`)
+
+- What's New: R2026x GA, R2025x FD01
+- **3D Annotation Insight Basics** — `lft-m-ba-sb.htm`
+  - Related Guides and Resources — `lft-r-rg.htm`
+  - 3D Annotation Insight Access to Content — `lft-c-AccessToContent.htm`
+  - User Interface — `lft-m-ui-sb.htm`
+  - Offline Mode — `lft-r-Offline.htm`
+- **Exploring an Authoring Data in 3D Annotation Insight** — `lft-t-NavigationExperience.htm`
+- **Browsing Attributes: Attribute Browser** — `fta-t-BrowsingAttributes.htm`
+- **About Visualization Modes** — `d3cp-c-Visualization.htm`
+- **Annotation Display** — `lft-m-AnnotationDisplay-sb.htm`
+  - About Annotations Display — `lft-c-AnnotationDisplay.htm`
+  - About Filtering Annotations — `fta-c-AboutFilteringAnnotations.htm`
+  - Displaying Annotations — `lft-t-AnnotationDisplay-Manage.htm`
+  - Applying Blanking on Annotations and Dimensions — `fta-t-AnnotationDisplay-BlankingApply.htm`
+  - Showing/Hiding Annotation Sets — `lft-t-AnnotationDisplay-EnableDisableAnnotationSets.htm`
+  - Filtering Annotations — `fta-t-AnnotationDisplay-Filter.htm`
+- **Measuring Items** — `review-m-measure-sb.htm`
+  - About Measurements — `review-c-Measure.htm`
+  - About Pre-Selection and Selection Behavior — `review-c-MeasureAssemblies.htm`
+  - About Measuring Angles — `review-c-MeasureAngle.htm`
+  - Measuring Items — `review-t-Measure.htm`
+  - Measuring 2D Elements — `review-t-2DMeasure.htm`
+  - Customizing Measurements — `review-t-MeasureCustomize.htm`
+- **Captures** — `lft-m-Captures-sb.htm`
+  - About Captures — `lft-c-Captures.htm`
+  - Displaying Captures — `lft-t-Captures-Display.htm`
+  - Playing Captures — `lft-t-Captures-Play.htm`
+
+### 3D Annotation Insight Web App (`A3iUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x GA
+- **3D Annotation Insight Web App Basics** — `a3i-m-ba-sb.htm`
+  - Related Guides and Resources — `a3i-r-rg.htm`
+  - 3D Annotation Insight Access to Content — `a3i-c-accessToConent.htm`
+  - User Interface — `a3i-m-ui-sb.htm`
+  - Basic Concepts — `a3i-c-BasicConcepts.htm`
+  - Customizing 3D Annotation Insight Web App — `a3i-m-cu-sb.htm`
+- **About the Home Page** — `sc2d-c-AboutWelcomePanel.htm`
+- **About Linked Widgets** — `review-c-AboutWidgetLinkings.htm`
+- **About Advanced Dynamic Loading in 3D Web Apps** — `review-c-AboutLargeAssemblyMarkers.htm`
+- **About Visualization Modes** — `d3cp-c-Visualization.htm`
+- **Revealing Data Related to Geometry** — `X3dplaw-t-RelatedDataReveal.htm`
+- **About Annotations and Visualization** — `a3i-m-annotationsandvisualiz-sb.htm`
+  - Browsing Annotations — `a3i-t-Browser.htm`
+  - Filtering Annotations — `a3i-t-Filter.htm`
+  - Applying Blanking on Annotations and Dimensions — `a3i-t-AnnotationBlanking.htm`
+  - Filtering Annotations from the 3D Area — `a3i-t-Filter3DArea.htm`
+  - Displaying 3D Tolerancing & Annotation Content — `X3dplay-t-displayingViewsAndCaptures.htm`
+- **Browsing and Focusing on Attributes** — `a3i-m-AttributeFocus-sb.htm`
+  - Browsing Attributes — `a3i-t-BrowserAttributes.htm`
+  - Focusing on Selected Objects — `sc3d-t-FocusOn.htm`
+- **Opening a 3DShape in a Favorite Context** — `a3i-t-FavoriteContext.htm`
+- **Navigating a 3D Scene** — `X3dplaw-t-Navigate.htm`
+- **Selecting a Structure Level** — `sc3d-t-LevelSelector.htm`
+- **Displaying and Editing the 3D Grid** — `X3dplay-t-Grid.htm`
+- **Refreshing Data** — `a3i-t-Refresh.htm`
+- **Work Under a Change Action** — `workunderCA-m-sb.htm`
+  - About Working Under a Change Action — `workunderCA-c-About.htm`
+  - Starting Work Under a Change Action — `workunderCA-t-Start.htm`
+  - Stopping Work Under a Change Action — `workunderCA-t-Stop.htm`
+  - Suspending Work Under a Change Action — `workunderCA-t-Suspend.htm`
+  - Resuming Work Under a Change Action — `workunderCA-t-Reenable.htm`
+  - Working Under Generic Change Required — `workunderCA-t-Unified.htm`
+  - Change — `shared-r-Changes.htm`
+- **Measuring Items** — `review-m-measure-sb.htm`
+  - About Measurements — `review-c-Measure.htm`
+  - About Pre-Selection and Selection Behavior — `review-c-MeasureAssemblies.htm`
+  - About Measuring Angles — `review-c-MeasureAngle.htm`
+  - Measuring Items — `review-t-Measure.htm`
+  - Measuring 2D Elements — `review-t-2DMeasure.htm`
+  - Customizing Measurements — `review-t-MeasureCustomize.htm`
+- **Working with the Clipping Tool** — `review-m-Clipping-sb.htm`
+  - About the Clipping Tool — `review-c-Clipping.htm`
+  - Using the Clipping Tool — `review-t-Clipping.htm`
+  - Customizing Clipping — `review-t-ClippingCustomize.htm`
+- **Working with Real World Survey Data** — `widget-t-R2VDataWork.htm`
+- **Reference Information** — `widget-m-Reference-sb.htm`
+  - Reference Information: Multiselection for Measurements — `review-r-MeasureMultiSelection.htm`
+  - Geometry Selection for Plane Positioning. — `review-r-SectionMultiSelection.htm`
+
+### 3D Compose (`Catc3dUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **3D Compose Basics** — `catc3d-m-ba-sb.htm`
+  - Related Guides and Resources — `catc3d-r-rg.htm`
+  - 3D Compose Access to Content — `catc3d-c-AccessToContent.htm`
+  - Action Bar — `catc3d-m-ui-ActBar-sb.htm`
+  - Shortcut Toolbars — `catc3d-r-ui-ContextToolbar.htm`
+  - Shortcut Menus — `catc3d-r-ui-ContextMenus.htm`
+  - Basic Concepts — `catc3d-c-BasicConcepts.htm`
+  - About the Loading Information Status Bar — `d3re-c-AboutLoadingToolbar.htm`
+  - Customizing 3D Compose — `catc3d-m-cu-sb.htm`
+- **About the Home Page** — `sc2d-c-AboutWelcomePanel.htm`
+- **About Linked Widgets** — `review-c-AboutWidgetLinkings.htm`
+- **About Visualization Modes** — `d3cp-c-Visualization.htm`
+- **About Examine Selection and Edit Structure** — `catc3d-c-Navigating.htm`
+- **Moving and Positioning Objects** — `Catc3d-m-MovePosition-sb.htm`
+  - Moving Objects — `catc3d-t-Move.htm`
+  - Positioning Objects Relative to Each Other — `catc3d-t-RobotSnap.htm`
+- **3D Position Synchronization with Product Structure Editor** — `catc3d-c-PositionSynchronization.htm`
+- **Navigating the Structure** — `catc3d-t-StructureEdit.htm`
+- **Selecting a Structure Level** — `sc3d-t-LevelSelector.htm`
+- **Navigating a 3D Scene** — `X3dplaw-t-Navigate.htm`
+- **Focusing on Selected Objects** — `sc3d-t-FocusOn.htm`
+- **Measuring Items** — `review-m-measure-sb.htm`
+  - About Measurements — `review-c-Measure.htm`
+  - About Pre-Selection and Selection Behavior — `review-c-MeasureAssemblies.htm`
+  - About Measuring Angles — `review-c-MeasureAngle.htm`
+  - Measuring Items — `review-t-Measure.htm`
+  - Measuring 2D Elements — `review-t-2DMeasure.htm`
+  - Customizing Measurements — `review-t-MeasureCustomize.htm`
+- **Working with the Clipping Tool** — `review-m-Clipping-sb.htm`
+  - About the Clipping Tool — `review-c-Clipping.htm`
+  - Using the Clipping Tool — `review-t-Clipping.htm`
+  - Customizing Clipping — `review-t-ClippingCustomize.htm`
+- **Revealing Data Related to Geometry** — `X3dplaw-t-RelatedDataReveal.htm`
+- **Displaying and Editing the 3D Grid** — `X3dplay-t-Grid.htm`
+- **Working with Real World Survey Data** — `widget-t-R2VDataWork.htm`
+- **Using Change Action** — `catc3d-m-ChangeAction-sb.htm`
+  - About Change Action — `catc3d-c-ChangeAction.htm`
+  - Work Under a Change Action — `workunderCA-m-sb.htm`
+- **Reference Information** — `widget-m-Reference-sb.htm`
+  - Multiselection for Measurements — `review-r-MeasureMultiSelection.htm`
+  - Geometry Selection for Plane Positioning. — `review-r-SectionMultiSelection.htm`
+
+### 3D Geometry Insight (`LdaUserMap`)
+
+- What's New: R2026x GA, R2025x FD01
+- **3D Geometry Insight Basics** — `lda-m-ba-sb.htm`
+  - Related Guides and Resources — `lda-r-rg.htm`
+  - 3D Geometry Insight Access to Content — `lda-c-AccessToContent.htm`
+  - User Interface — `lda-m-ui-sb.htm`
+  - Predefined Queries — `lda-c-PredefinedQueries.htm`
+  - Offline Mode — `lda-r-ui-OfflineMode.htm`
+  - Customizing Preferences — `lda-t-cu-settings.htm`
+- **Entering 3D Geometry Insight** — `lda-t-Entering3DGeomInsight.htm`
+- **Creating Support Geometries** — `lda-m-ContextToolbars-sb.htm`
+  - About Working with Shortcut Toolbars — `gsd-c-ContextToolbar.htm`
+  - Creating and Manipulating Geometry — `gsd-t-ContextToolbar-Create.htm`
+  - Using Interaction Techniques — `gsd-t-ContextToolbar-Interaction.htm`
+  - Creating a Join and an Extruded Surface — `gsd-t-ContextToolbar-JoinExtrude.htm`
+  - Creating Points, Axes, and Planes — `gsd-t-ContextToolbar-PointsAxesPlanes.htm`
+  - Creating Patterns — `gsd-t-ContextToolbar-Pattern.htm`
+  - Creating a Blend Between Curves — `gsd-t-ContextToolbar-Blend.htm`
+  - Creating Intersections — `lda-t-ContextToolbar-Intersection.htm`
+  - Creating Projections — `lda-t-ContextToolbar-Projection.htm`
+  - Creating Splines and Polylines — `lda-t-ContextToolbar-SplinePolyline.htm`
+  - Creating a Line Between Two Points — `lda-t-ContextToolbar-LineUsing2Points.htm`
+- **Browsing Attributes: Attribute Browser** — `fta-t-BrowsingAttributes.htm`
+- **Working with Reviews** — `lda-m-Reviews-sb.htm`
+  - About the Context — `lda-c-AboutContext.htm`
+  - Searching, Exploring and Opening Reviews — `review-t-Validation-ValidationSearchExploreOpen.htm`
+  - Creating a Review — `lda-t-CreateReview.htm`
+  - Defining a Context — `review-t-Validation-Create-ContextDefine.htm`
+  - Defining a Community — `review-t-Validation-Create-CommunityDefine.htm`
+  - Saving Reviews — `review-t-ValidationSave.htm`
+  - Working with Markups — `lda-m-Markups-sb.htm`
+- **Working with Slides** — `lda-m-Slides-sb.htm`
+  - Creating a Slide — `slide-t-SlideCreate.htm`
+  - Applying a Slide — `review-t-SlideApply.htm`
+  - Updating a Slide — `slide-t-Slide-SlideUpdate.htm`
+  - Replying a Slide — `slide-t-Slide-SlideReply.htm`
+  - Deleting a Slide — `slide-t-Slide-SlideDelete.htm`
+  - Exporting an Image of a Slide — `slide-t-SlideExportImage.htm`
+  - Archiving and Animating Archives — `review-m-Slide-SlideArchive-sb.htm`
+- **Working with Highlights** — `lda-m-Highlights-sb.htm`
+  - Creating a Highlight — `review-t-Validation-Create-Highlight.htm`
+  - Loading Slides Associated with a Highlight — `review-t-Validation-Browse-SlidesLoad.htm`
+  - Applying a Highlight — `review-t-Validation-Browse-HighlightApply.htm`
+  - Exploring a Highlight — `review-t-Validation-Browse-HighlightExplore.htm`
+  - Modifying a Highlight — `review-t-Validation-Modify-Highlight.htm`
+  - Setting Impacted Check — `review-t-Validation-Browse-SetImpactedCheck.htm`
+- **Creating a Check** — `review-t-Validation-Create-Check.htm`
+- **Sectioning** — `lda-m-Sections-sb.htm`
+  - Creating a Section — `review-t-Sectioning.htm`
+  - Viewing Sections in the Secondary Viewer — `review-t-2DViewer.htm`
+  - Exporting Sections — `section-m-Export-sb.htm`
+- **Working with Measures** — `lda-m-Measures-sb.htm`
+  - About Measure Pointers — `measuretools-c-Measure-Cursor.htm`
+  - About Refining Criteria — `measure-c-Measure-CriteriaRefine.htm`
+  - Creating Measures — `review-t-Measure-Create.htm`
+  - Measuring an Arc Using Three Points — `measure-t-Measure-MeasureArc.htm`
+  - Measuring Inertia in the Context of a Product — `inertia-t-AssemblyContext.htm`
+  - Customizing Measures — `measure-t-Measure-Customize.htm`
+  - Exporting Measures — `measure-m-Export-sb.htm`
+- **Working with 2D Reviews** — `lda-m-2DReviews-sb.htm`
+  - About 2D Review — `review-c-2DValidation.htm`
+  - Creating 2D Markers — `review-t-2DMarker-Create.htm`
+- **3DSwym with Co-Review** — `com-m-Collaborate-CoReview-sb.htm`
+  - About Co-Review — `com-c-Collaborate-CoReview.htm`
+  - Starting a Co-Review in a 3DSwym Conversation — `com-t-Collaborate-Connect.htm`
+  - Working in a Co-Review — `com-t-Collaborate-CoReview.htm`
+  - Copying Features — `com-t-Collaborate-CopyFeatures.htm`
+  - Sharing a Design — `com-t-Collaborate-SnapshotSharing.htm`
+  - Capturing a 3D Snapshot — `com-t-Collaborate-Screenshot.htm`
+  - Collaboration Invitations — `com-c-CollaborationInvitations.htm`
+- **Working with Captures** — `lda-m-Captures-sb.htm`
+  - About Captures — `lft-c-Captures.htm`
+  - About Filtering Annotations — `fta-c-AboutFilteringAnnotations.htm`
+  - Displaying Captures — `lft-t-Captures-Display.htm`
+  - Playing Captures — `lft-t-Captures-Play.htm`
+  - Managing Hide/Show in Captures — `fta-t-TolerancingCapture-HideShowManage.htm`
+  - Filtering Annotations — `fta-t-AnnotationDisplay-Filter.htm`
+- **Clipping Annotations Plane** — `fta-m-ViewAnnotationPlanesClip-sb.htm`
+  - About Clipping View or Annotation Planes — `fta-c-ViewAnnotationPlanesClip.htm`
+  - Clipping Annotation Planes — `fta-t-ViewAnnotationPlanesClip-OnActivate.htm`
+- **Applying Blanking on Annotations and Dimensions** — `fta-t-AnnotationDisplay-BlankingApply.htm`
+- **Adding Hyperlinks** — `fta-t-Annotations-Hyperlinks.htm`
+- **Using B.I. Essentials in 3D Geometry Insight** — `lda-t-BIEssentials.htm`
+- **Reference Information** — `lda-m-rf-sb.htm`
+  - Design Range Management — `lda-r-DesignRange.htm`
+  - Thumbnail Views — `review-r-ui-ThumbnailViews.htm`
+
+### 3D Tolerancing & Annotation (`FtaUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Working with 3D Tolerancing & Annotation workbenches** — `fta-m-nFTAn-sb.htm`
+  - About 3D Tolerancing & Annotation Workbenches — `fta-c-FTAWorkbenches.htm`
+  - Entering the 3D Tolerancing & Annotation Workbenches — `fta-t-FTAWorkbenchManage.htm`
+- **3D Tolerancing &amp; Annotation Basics** — `fta-m-ba-sb.htm`
+  - Related Guides and Resources — `fta-r-rg.htm`
+  - 3D Tolerancing &amp; Annotation Access to Content — `fta-c-AccessToContent.htm`
+  - User Interface — `fta-m-ui-sb.htm`
+  - Predefined Queries — `fta-c-PredefinedQueries.htm`
+  - Offline Mode — `fta-r-Offline.htm`
+  - Customizing Preferences — `fta-t-cu-Preferences.htm`
+- **Workflows** — `fta-m-workflow-Procedure-sb.htm`
+  - Generating Annotations and Tolerances Automatically — `fta-t-workflow-Generation.htm`
+  - Creating Annotations and Tolerances Manually — `fta-t-workflow-CreatingTolerances.htm`
+  - Managing Annotations and Tolerances — `fta-t-workflow-ManagingTolerances.htm`
+- **Annotations in Representation and Assembly Context** — `fta-m-AnnotationsAndPartsAndShapes-sb.htm`
+  - About Creating Annotations in Assembly Context — `lo1-c-Annotations-Assembly.htm`
+  - Creating Annotations in Assembly Context — `lo1-t-Annotations-Assembly.htm`
+  - Generating a Presentation — `fta-t-AnnotationsAndPartsAndShapes-PresentationGenerate.htm`
+  - Visualizing 3D Tolerancing & Annotation Features — `fta-t-AnnotationsAndPartsAndShapes-FTAFeaturesVisualize.htm`
+- **Working with Annotation Sets** — `fta-m-AnnotationSet-sb.htm`
+  - About Annotation Sets — `fta-c-AnnotationSet.htm`
+  - Defining a Default Annotation Set Standard — `fta-t-AnnotationSet-DefaultStandardDefine.htm`
+  - Modifying the Annotation Set Standard and Display ISO Specifications — `fta-t-AnnotationSet-StandardModify.htm`
+  - Importing an Annotation Set — `fta-t-AnnotationSet-Import.htm`
+  - Upgrading the Annotation Set — `fta-t-AnnotationSet-Upgrade.htm`
+  - Using PowerCopy with an Annotation Set — `fta-t-AnnotationSet-Powercopy.htm`
+- **Working with Mechanical Interfaces** — `mit-m-WorkingWithMI-sb.htm`
+  - Creating a Mechanical Interface — `mit-t-Create-BasicMI.htm`
+  - Instantiating Mechanical Interface Template — `mit-t-MIInstantiate.htm`
+  - Instantiating Mechanical Interface Template Automatically — `mit-t-MIReveal.htm`
+  - Querying a Mechanical Interface — `mit-t-Associativity-3DMasterQuery-Published.htm`
+  - Mechanical Interface Assistant — `pdg-m-MIAssistant-sb.htm`
+  - Working with Mechanical Interfaces Prediction — `mit-m-MIPredictions-sb.htm`
+- **Working with Functional Surfaces** — `mit-m-WorkingWithFS-sb.htm`
+  - Creating a Basic Functional Surface — `mit-t-Create-BasicFS.htm`
+  - Instantiating a Functional Surface Template — `mit-t-FSInstantiate.htm`
+  - Instantiating a Functional Surface Template Automatically — `mit-t-FSReveal.htm`
+- **Working with Tolerancing Generation** — `fta-m-TolerancingGeneration-sb.htm`
+  - About Mechanical Junctions — `fta-c-MechcanicalJunction.htm`
+  - Creating a Mechanical Junction — `fta-t-CreateMechanicalJunction.htm`
+  - About Consumable Credits Query — `fta-c-consumableCreditsQuery.htm`
+  - Generating and Validating Tolerances — `fta-t-TolerancingGeneration.htm`
+- **About Tolerancing Generation Tutorials** — `fta-m-TutrialTolGen-sb.htm`
+  - Functional Tolerancing: Approach and Methodology — `fta-c-functionaltolerancing.htm`
+  - Description of Mechanical Interfaces and Mechanical Junctions of the Damper Mechanism — `fta-c-functionaltolerancingMIandMJ.htm`
+  - Description of the Functional Surface (FS) of the Damper Mechanism — `fta-c-FC.htm`
+  - Description of the Positioning Constraints between the Mechanical Junction and the Functional Surface of the Damper Mechanism — `fta-c-positioningconstraintsbetweenmjandfs.htm`
+  - Tolerancing Generation — `fta-c-TolerancingGeneration.htm`
+- **Working with Geometrical Requirement Instantiation** — `fta-m-GoemetricalReqInstantiation-sb.htm`
+  - Instantiating Geometrical Requirements Using Existing Annotations — `fta-t-GeomReqInstExistAnnot.htm`
+  - Replacing Items by Latest Revision — `fta-t-ReplaceByLatestRevision.htm`
+  - Instantiating Geometrical Requirements Using New Annotations — `fta-t-GeomReqInstNewAnnot.htm`
+  - About Synchronizing the Geometrical Instances — `fta-c-SynchInstans.htm`
+  - Synchronizing and Updating Geometrical Requirements — `fta-t-GeomReqInstSyncUpdate.htm`
+- **Working with View and Annotation Planes** — `fta-m-ViewAnnotationPlanes-sb.htm`
+  - About View/Annotation Planes — `fta-c-ViewAnnotationPlanes.htm`
+  - View/Annotation Plane Creation — `fta-m-ViewAnnotationPlanesCreation-sb.htm`
+  - Creating a View from a Profile — `lo1-t-ViewFromProfile.htm`
+  - Creating Principal Views — `lo1-t-ViewCreation-PrincipalViews.htm`
+  - Creating an Aligned Section View/Section Cut — `fta-t-ViewAnnotationPlanes-AlignedSectionViewSectionCut.htm`
+  - Creating an Offset Section View/Section Cut — `fta-t-ViewAnnotationPlanes-OffsetSectionViewSectionCut.htm`
+  - Managing View/Annotation Plane Associativity — `fta-t-ViewAnnotationPlanes-AssociativityManage.htm`
+  - Browsing, Organizing, and Editing Views and Captures: View Browser — `gdr3dmaster-t-ViewBrowser.htm`
+  - Clipping Annotations Plane — `fta-m-ViewAnnotationPlanesClip-sb.htm`
+  - Displaying a View/Annotation Plane or a Capture — `fta-t-ViewAnnotationPlanes-Display.htm`
+  - Managing View Texts — `gdr3dmaster-t-ViewTextCustomize.htm`
+  - Capturing the Display Area — `fta-t-ViewAnnotationPlanes-DisplayAreaCapture.htm`
+- **About Use-Edges** — `lo1-c-UseEdges.htm`
+- **Creating an Annotation Sketch** — `fta-t-AnnotationSketches.htm`
+- **Working with Layouts and Drawings** — `fta-m-GenerateLayout-sb.htm`
+  - Creating a Layout from 3D Tolerancing & Annotation — `gdr3dmaster-t-ViewLayout.htm`
+  - Generating Layouts and Drawings using the Batch Monitor — `lo0-t-IntegrationWithDrafting-DrawingFromLayoutGenerateUsingBatch.htm`
+  - Using the Batch Utility from the Top Bar — `lo0-t-IntegrationWithDrafting-RemoteDrawingGenerateFromLayout.htm`
+- **Working with Dimensions** — `fta-m-Dimensions-sb.htm`
+  - Dimensions Concepts — `fta-m-AboutDimensions-sb.htm`
+  - Creating Length Dimensions — `fta-t-Dimensions-Length.htm`
+  - Creating Angle Dimensions — `fta-t-Dimensions-Angle.htm`
+  - Framed/Basic Dimensions — `fta-m-FramedBasicDimensions-sb.htm`
+  - Coordinate Dimensions — `fta-m-CoordinatesDimensions-sb.htm`
+  - Generating Dimensions from a Part Design Hole — `fta-t-DimensionsFromPartDesignFeatures-Hole.htm`
+  - Generating Dimensions from a Part Design chamfer — `fta-t-DimensionsFromPartDesignFeatures-Chamfer.htm`
+  - Creating Cumulated Dimensions — `fta-t-Dimensions-Cumulated.htm`
+  - Creating Stacked Dimensions — `fta-t-Dimensions-Stacked.htm`
+  - Creating Curvilinear Dimensions — `fta-t-Dimensions-Curvilinear.htm`
+  - Setting Dimension Representations — `fta-t-Dimensions-RepresentationSet.htm`
+  - Positioning Dimension Anchor Points on Geometries of Revolution — `fta-t-Dimensions-AnchorPointsRevolutionGeometry.htm`
+  - Interrupting Extension Lines — `gdr3dmaster-t-Dimensions-ExtensionLinesInterrupt.htm`
+- **Working with Annotations** — `fta-m-Annotations-sb.htm`
+  - About Annotations — `gdr3dmaster-c-Annotations.htm`
+  - About Leaders — `gdr3dmaster-c-Annotations-LeaderAdd.htm`
+  - About Adding Attribute Links — `fta-c-AttributeLinks.htm`
+  - Texts — `fta-m-Texts-sb.htm`
+  - Flag Notes — `fta-m-FlagNotes-sb.htm`
+  - Datums and Datum Targets — `fta-m-DatumAndDatumTarget-sb.htm`
+  - Note Object Attributes — `fta-m-NoteObjectAttributes-sb.htm`
+  - Creating Complementary and Principal Annotations — `fta-t-complemetaryPricipalAnnotations.htm`
+  - About Surface Texture — `gdr3dmaster-c-Annotations-RoughnessSymbol.htm`
+  - Creating Surface Texture Symbols — `fta-t-Annotations-RoughnessSymbols.htm`
+  - Creating the Edges of Undefined Shapes — `gdr3dmaster-t-AnnotatingEdgeOfUndefinedShape.htm`
+  - Creating Transition Specification — `gdr3dmaster-t-AnnotatingTransitionSpecification.htm`
+  - Creating a Weld Feature — `fta-t-Annotations-WeldFeature.htm`
+  - Adding an Attribute Link — `fta-t-Annotations-AttributLink.htm`
+  - Adding Global Attributes — `gdr3dmaster-t-AttributeLinksGlobal.htm`
+  - Adding Hyperlinks — `fta-t-Annotations-Hyperlinks.htm`
+  - Creating Geometrical Tolerances — `fta-t-Annotations-GeometricalTolerance.htm`
+  - Creating Isolated Annotations — `fta-t-Annotations-Isolate.htm`
+  - Managing Annotation Leaders — `fta-m-AnnotationLeaders-sb.htm`
+- **Finding and Replacing Text** — `gdr3dmaster-t-Annotations-TextFindReplace.htm`
+- **Working with Geometry and Annotations** — `fta-m-GeometryAndAnnotations-sb.htm`
+  - About Annotations and Geometry — `fta-c-GeometryAndAnnotations.htm`
+  - Connections Management for Annotations — `fta-m-ConnectionsManagementForAnnotations-sb.htm`
+  - Re-specifying Geometry Canonicity — `fta-t-GeometryAndAnnotations-GeometryCanonicityRespecify.htm`
+  - Constructed Geometry for Annotations — `fta-m-ConstructedGeometryForAnnotations-sb.htm`
+  - About Annotating Sheet Metal Design Components — `fta-c-sheetMetalComponents.htm`
+  - Creating a Restricted Area — `fta-t-GeometryAndAnnotations-RestrictedArea.htm`
+  - Using Paste Special for Annotations — `fta-t-PasteSpecialforAnnotations.htm`
+- **Automatic Positioning of FTA Annotations** — `fta-c-Auto.htm`
+- **Requirement Generation in 3D Tolerancing and Annotation** — `fta-c-req1.htm`
+- **Selecting the Geometries for Annotation Creation** — `fta-c-semant.htm`
+- **Working with Tolerancing Advisor** — `fta-m-TolerancingAdvisor-sb.htm`
+  - About Tolerancing Advisor — `fta-c-TolerancingAdvisor.htm`
+  - Introducing the Tolerancing Advisor — `fta-t-TolerancingAdvisor-Introduction.htm`
+  - Dimensioning and Tolerancing Threads — `fta-t-TolerancingAdvisor-DimensioningAndTolerancingThreads.htm`
+  - Creating Semantic Dimensions — `fta-t-CreatingSemanticDimensions.htm`
+  - Creating Semantic Geometrical Tolerance — `fta-t-TolerancingAdvisor-SemanticGeoTolerance.htm`
+  - Tolerancing Schema — `fta-m-TolerancingAdvisor-TolShema-sb.htm`
+  - Tolerancing Body in White — `fta-m-BodyInWhiteTolerancing-sb.htm`
+- **Working with 3D Tolerancing & Annotation Display** — `fta-m-Display-sb.htm`
+  - Annotation Display — `fta-m-AnnotationDisplay-sb.htm`
+  - Dimension Display — `fta-m-DimensionDisplay-sb.htm`
+  - Capture — `fta-m-TolerancingCapture-sb.htm`
+  - Tree — `fta-m-SpecificationTree-sb.htm`
+- **Browsing Attributes: Attribute Browser** — `fta-t-BrowsingAttributes.htm`
+- **Working with Annotations Management** — `fta-m-AnnotationsManagement-sb.htm`
+  - Selecting Annotation/Annotation Plane — `fta-t-AnnotationsManagement-Selection.htm`
+  - Moving Annotations — `fta-t-AnnotationsManagement-Move.htm`
+  - Transferring Existing Annotations — `fta-t-AnnotationsManagement-ExistingTransfer.htm`
+  - Transferring Annotations During Creation — `fta-t-AnnotationsManagement-AtCreationTransfer.htm`
+  - Grouping Annotations — `fta-m-AnnotationsGroup-sb.htm`
+  - Positioning the Annotations Automatically — `fta-t-annotationPositioning.htm`
+  - Making the Position of a Text Associative — `fta-t-AnnotationsManagement-AssociativePositionMake.htm`
+  - Making the Orientation of a Text Associative — `fta-t-AnnotationsManagement-AssociativeOrientationMake.htm`
+  - Replacing a Datum Reference Frame — `fta-t-AnnotationsManagement-DatumReferenceFrameReplace.htm`
+  - Using a 3D Grid — `fta-t-AnnotationsManagement-3DGrid.htm`
+- **Working with Graphical Properties** — `fta-m-GraphicalProperties-sb.htm`
+  - Setting Basic Graphical Properties — `fta-t-GraphicalProperties-Basic.htm`
+  - Setting Advanced Graphical Properties — `fta-t-GraphicalProperties-Advanced.htm`
+  - Copying Graphical Properties — `fta-t-GraphicalProperties-Copy.htm`
+- **Working with Annotations Report** — `fta-m-AnnotationsReport-sb.htm`
+  - Customizing the Reporting — `fta-t-AnnotationsReport-Customize.htm`
+  - Generating a Check Report — `fta-t-AnnotationsReport-Checks.htm`
+- **Specifying Failure Modes** — `fta-t-failureModes.htm`
+- **Working with Annotation Associativity** — `fta-m-Associativity-sb.htm`
+  - About Annotation Associativity: 3D Annotation Query — `fta-c-Associativity.htm`
+  - Querying 3D Annotations — `fta-t-Associativity-3DAnnotationsQuery.htm`
+- **Favorite Context** — `lo0-m-FavoriteContext-sb.htm`
+  - About Favorite Context — `lo0-c-FavoriteContext.htm`
+  - About Generating Drawings from a 2D Layout with Favorite Context — `lo0-c-FavoriteContext-DrawingGeneration.htm`
+  - Creating a Favorite Context — `lo0-t-FavoriteContext-Define.htm`
+  - Opening with Favorite Context — `lo0-t-FavoriteContext-Open3DShape.htm`
+- **3D Tolerancing & Annotation in 3D XML** — `fta-m-3DXMLExport-sb.htm`
+  - About Export in 3D XML — `fta-c-3DXMLExport.htm`
+  - Exporting Features in 3D XML — `fta-t-3DXMLExport.htm`
+- **Importing and Exporting STEP Files** — `fta-c-STEPExportImport.htm`
+- **About Manufacturing Requirements** — `fta-c-ManufacturingReq.htm`
+- **Creating Manufacturing Requirements** — `fta-t-ManufacturingRequirements.htm`
+- **Creating Geometrical Requirements** — `fta-t-GeomReqCreate.htm`
+- **Reference Information** — `fta-m-rf-sb.htm`
+  - 3D Tolerancing & Annotation File-based Design Import — `fbdi-r-mechanical-fta.htm`
+  - 3D Tolerancing &amp; Annotation Database Design Import — `dbdi-r-mechanical-fta.htm`
+  - Export of 3D Tolerancing & Annotation Features — `DWC-r-rf-fta.htm`
+  - Standards — `fta-m-rf-Standards-sb.htm`
+  - Geometrical Tolerancing — `fta-m-rf-GeometricalTolerancing-sb.htm`
+  - Concepts — `fta-m-rf-Concepts-sb.htm`
+  - Symbols — `fta-m-rf-Symbols-sb.htm`
+  - Text Properties: Text Graphical Properties — `fta-r-rf-TextProperties-Graphical.htm`
+  - Using 3D Tolerancing & Annotation with Design Range Management — `fta-r-rf-DesignRange.htm`
+  - Quality Rules Management — `fta-r-QualityRulesCollection.htm`
+  - Knowledge Packages — `fta-m-KnowledgePackages-sb.htm`
+- **Administration** — `standards-m-ad-sb.htm`
+  - Administration Concepts — `standards-m-ad-Concepts-sb.htm`
+  - Working with Standards and Generative View Styles — `standards-t-ad-StandardsAdminister.htm`
+  - Upgrading Standard and Generative View Style Files from Previous Releases — `standards-t-ad-StandardsUpgrade.htm`
+  - Setting Standard Parameters — `standards-m-ad-StandardParameters-sb.htm`
+  - Setting Styles — `standards-m-ad-StandardStyles-sb.htm`
+
+### Assembly Design (`AsdUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2024x FD02, R2024x FD01, R2024x GA
+- **Assembly Design Basics** — `asd-m-ba-sb.htm`
+  - Related Guides and Resources — `asd-r-rg.htm`
+  - Assembly Design Access to Content — `asd-c-AccessToContent.htm`
+  - User Interface — `asd-m-ui-sb.htm`
+  - Offline Mode — `asd-r-Offline.htm`
+  - Customizing Preferences — `asd-t-cu-Preferences.htm`
+- **Tutorial: Creating Instances of Inserts in a Milling Cutter** — `asd-m-tu-MillingCutter-sb.htm`
+  - Preparing the Insert — `asd-t-tu-MillingCutter-Insert-Prepare.htm`
+  - Preparing the Screw — `asd-t-tu-MillingCutter-Screw-Prepare.htm`
+  - Assembling the Insert and the Screw — `asd-t-tu-MillingCutter-InsertAndScrew-Assemble.htm`
+  - Assembling the Insert-Screw with the Milling Core — `asd-t-tu-MillingCutter-InsertAndScrew-Core-Assemble.htm`
+  - Creating Instances of Insert-Screw in a Slot — `asd-t-tu-MillingCutter-Core-InsertAndScrewInstances-Slot-Create.htm`
+  - Creating Instances of Insert-Screw in All Slots — `asd-t-tu-MillingCutter-Core-InsertAndScrewInstances-AllSlots-Create.htm`
+- **Working with the Product Flexibility** — `vpe-t-EditProdRepresent-ProductFlexibility.htm`
+- **Adding Components** — `asd-m-AssemblyComponents-sb.htm`
+  - Inserting an Existing Product — `vpe-t-ExistAssemblyInsert-ExistProduct.htm`
+  - Inserting an Existing 3D Part — `vpe-t-ExistAssemblyInsert-Exist3DPart.htm`
+  - Inserting a New or Existing Product from Catalog or Library — `vpe-t-RefFromCatalogInsert.htm`
+  - Defining a Linear Multi-Instantiation in Context — `asd-t-MultiInstantiation-DefineInContext.htm`
+- **Analyzing the Mechanical Design** — `asd-m-MechanicalDesignAnalyze-sb.htm`
+  - Analyzing Degrees of Freedom — `asd-t-MechanicalDesignAnalyze-DegreesOfFreedom.htm`
+  - Displaying Degrees of Freedom — `asd-t-MechanicalDesignAnalyze-DegreesOfFreedomDisplay.htm`
+  - Analyzing Threads and Taps — `asd-t-AssemblyAnalyze-ThreadsAndTapsAnalyze.htm`
+  - Managing Interference Simulation — `infi-m-ItfSimuManaging-sb.htm`
+- **Moving Components** — `asd-m-Move-sb.htm`
+  - About Moving Components — `asd-c-Move.htm`
+  - Moving Components with the Robot — `asd-t-Move-Robot.htm`
+  - Moving Components with the Robot (Advanced) — `asd-t-Move-RobotAdvanced.htm`
+  - Manipulating Components — `asd-t-Move-Manipulate.htm`
+  - Detecting Clash When Moving Components — `asd-t-Move-StopOnClashManipulation.htm`
+  - Snapping Components — `asd-t-Move-Snap.htm`
+  - Smart Move — `asd-m-SmartMove-sb.htm`
+- **Engineering Connections** — `engconnect-m-sb.htm`
+  - Engineering Connection Definition Dialog Box — `engconnect-r-EngineeringConnectionDefinition.htm`
+  - Display Options in the Engineering Connection Definition Dialog Box — `engconnect-r-EngineeringConnectionDefinition-DisplayOption.htm`
+  - Engineering Connection Concepts — `engconnect-m-Concepts-sb.htm`
+  - Creating Engineering Connections — `engconnect-m-Create-sb.htm`
+  - Defining Engineering Connections Using Templates — `engconnect-t-Define.htm`
+  - Enriching an Existing Engineering Connection — `engconnect-t-Enrich.htm`
+  - Deactivating or Activating Constraints — `engconnect-t-ConstraintsDeactivateActivate.htm`
+  - Displaying Constraints under the Active Product — `engconnect-t-DisplayConstraintsActiveProduct.htm`
+  - Editing Constraints in Engineering Connections from the 3D Area — `engconnect-t-Constraints3DEdit.htm`
+  - Customizing Engineering Connection Templates Using Data Setup — `engconnect-t-Customize-EngineeringConnectionTemplates.htm`
+  - Engineering Connection References — `engconnect-m-rf-sb.htm`
+- **Generative Assembly** — `itfconnectGenAssembly-m-sb.htm`
+  - Working with Mechanical Interfaces Prediction — `mit-m-MIPredictions-sb.htm`
+  - Interface-Based Connection Assistant Dialog Box — `itfconnect-r-dbInterfaceConnectionAssistant.htm`
+  - About Selecting Components and Mechanical Interfaces — `itfconnect-c-Select.htm`
+  - About Highlighting Components — `itfconnect-c-Highlight.htm`
+  - Creating Engineering Connections Using Predicted Mechanical Interfaces — `itfconnect-t-CreatetEnginCon.htm`
+  - Automatically Creating Multiple Engineering Connections Using Predicted Mechanical Interfaces — `itfconnect-t-CreatetEnginConAuto.htm`
+- **Interface Connections** — `itfconnectOrigin-m-sb.htm`
+  - About Interface Connections — `itfconnect-c.htm`
+  - Options Dialog Box — `itfconnect-r-dbOptions.htm`
+  - Placing Components — `itfconnect-t-ProductPlace.htm`
+  - Connecting Components Using Engineering Connections — `itfconnect-t-ProductConnect.htm`
+- **Assembly Features** — `asd-m-AssemblyFeatures-sb.htm`
+  - About Assembly Features — `asd-c-AssemblyFeatures.htm`
+  - Assembly Features Dialog Box — `asd-r-AssemblyFeaturesDialogBox.htm`
+  - Creating an Assembly Hole — `asd-t-AssemblyFeatures-AssemblyHole.htm`
+  - Creating an Assembly Protected — `asd-t-AssemblyFeatures-AssemblyProtected.htm`
+  - Creating an Assembly Added — `asd-t-AssemblyFeatures-AssemblyAdded.htm`
+  - Creating an Assembly Cut — `asd-t-AssemblyFeatures-AssemblyCut.htm`
+  - Creating from a Functional Modeling Part Pattern — `asd-t-AssemblyFeatures-FunctionalModelingPartPatternFrom.htm`
+  - Instantiating Assembly Features in a Pattern — `asd-t-AssemblyFeatures-PatternInstantiate.htm`
+  - Editing Assembly Features — `asd-t-AssemblyFeatures-Edit.htm`
+- **Assembly Geometry** — `asd-m-AssemblyGeometry-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Positioned Sketches — `dys-t-PositionedSketch.htm`
+  - Creating Rectangular Patterns Using Single Elements — `gsd-t-Patterning-RectangularPattern.htm`
+  - Creating Circular Patterns Using Single Elements — `gsd-t-Patterning-CircularPattern.htm`
+  - Creating User Patterns Using Single Elements — `gsd-t-Patterning-UserPattern.htm`
+- **Assembly Symmetry** — `asdsym-m-AsmSymmetry-sb.htm`
+  - About Assembly Symmetry — `asdsym-c-AsmSymmetry.htm`
+  - Assembly Symmetry Dialog Box — `asdsym-r-AssemblySymmetrydb.htm`
+  - Creating Symmetric Products — `asdsym-t-AsmSymmetryCreate.htm`
+  - Creating a Symmetric Root Product — `asdsym-t-AsmSymmetryCreate-RootProduct.htm`
+  - Editing Symmetric Products — `asdsym-t-AsmSymmetryEdit.htm`
+- **Assembly Pattern** — `asd-m-AsmPattern-sb.htm`
+  - About Assembly Patterns — `asd-c-AsmPattern.htm`
+  - Assembly Pattern Dialog Box — `asd-r-ui-AsmPattern-AssemblyPatterndb.htm`
+  - Creating Assembly Patterns — `asd-m-AsmPattern-Creation-sb.htm`
+  - Deactivating or Activating Instances in Assembly Patterns — `asd-t-AsmPattern-Edit.htm`
+  - Modifying the Pattern Specification Referenced in an Assembly Pattern — `asd-t-AsmPattern-PatternSpecificationModify.htm`
+  - Reusing a Pattern Specification in Another Product — `asd-t-AsmPattern-PatternSpecificationAnotherLocationReuse.htm`
+- **Derived Representations** — `asd-m-DerivedRep-sb.htm`
+  - About Derived Representations — `asd-c-DerivedRep.htm`
+  - Derived Representation Dialog Box — `asd-r-DerivedRepDialogBox.htm`
+  - Creating a Derived Representation — `asd-t-DerivedRepCreate.htm`
+  - Editing a Derived Representation — `asd-t-DerivedRepEdit.htm`
+- **Design in Assembly Context** — `asd-c-DesignInAssemblyContext.htm`
+- **Measuring Inertia** — `inertia-m-sb.htm`
+  - About the Computation of Inertia — `inertia-c.htm`
+  - Measure Inertia Product Dialog Box — `inertia-r-MeasureInertiadb.htm`
+  - Measuring Inertia in the Context of a Product — `inertia-t-AssemblyContext.htm`
+  - Exporting Inertia Information — `inertia-t-Export.htm`
+  - Inertia References — `inertia-m-References-sb.htm`
+- **Updating Components** — `plmupdate-m-sb.htm`
+  - About PLM Update — `plmupdate-c.htm`
+  - About the PLM Update Graph — `plmupdate-c-UpdateGraph.htm`
+  - Updating the Relational Design — `plmupdate-t-PLMRelationalDesignUpdate.htm`
+  - Updating the Relational Design Using the Update Assistant — `plmupdate-t-PLMRelationalDesignAssistantUpdate.htm`
+  - CATBatchPLMUpdate Batch File — `plmupdate-c-UpdateBatch.htm`
+- **Links and Relations** — `editlinks-m-LinksAndRelations-sb.htm`
+  - Links and Relations Concepts — `editlinks-m-Concepts-sb.htm`
+  - Synchronizing Links and Relations — `editlinks-t-RelationSynchronize.htm`
+  - Reconnecting a Component to Another Major Revision — `editlinks-t-MajorVersionChange.htm`
+  - Reconnecting a Component to Another Minor Revision — `editlinks-t-MinorVersionChange.htm`
+- **Using B.I. Essentials in Assembly Design** — `asd-t-BIEssentials.htm`
+- **Reference Information** — `asd-m-rf-sb.htm`
+  - Assembly Design File-based Design Import — `fbdi-r-mechanical-asd.htm`
+  - Assembly Design Database Design Import — `dbdi-r-mechanical-asd.htm`
+  - Using Design Range Management with Assembly Design — `asd-r-rf-DesignRange.htm`
+  - Assembly Snaps — `asd-r-rf-Snaps.htm`
+  - CATIA V5 POWER'BY Integration in Assembly Design — `asd-r-rf-PowerBy.htm`
+  - Quality Rules Management — `asd-r-QualityRulesCollection.htm`
+- **Administration: About Data Setup for Assembly Design** — `asd-c-DataSetup.htm`
+- **Troubleshooting** — `asd-m-Troubleshooting-sb.htm`
+  - Inertia Measure of Polyhedral Bodies — `asd-tr-InertiaPolyhedralBodies.htm`
+  - Nature of a New 3D Shape Created in Assembly Commands Context — `asd-tr-CreateNew3DShape.htm`
+  - No Update of a 3D Part in a Derived Representation — `asd-tr-Replace3DPartDerivedRepresentation.htm`
+  - Icons Do Not Display Keep Link Statuses — `asd-tr-TreeDerivedRepresentation.htm`
+
+### Core & Cavity Separation (`CcvUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2024x FD02, R2024x FD01, R2024x GA
+- **Core &amp; Cavity Separation Basics** — `ccv-m-ba-sb.htm`
+  - Related Guides and Resources — `ccv-r-rg.htm`
+  - Core &amp; Cavity Separation Access to Content — `ccv-c-AccessToContent.htm`
+  - Customizing Preferences — `ccv-t-cu-Settings.htm`
+  - Offline Mode — `ccv-r-Offline.htm`
+  - User Interface — `ccv-m-ui-sb.htm`
+  - Predefined Queries — `ccv-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `ccv-m-c-sb.htm`
+  - About Working with Shortcut Toolbars — `gsd-c-ContextToolbar.htm`
+  - About the Extension Process — `tdf-c-Extension.htm`
+  - About the Transformations Commands — `gsd-c-Transformations.htm`
+  - About the Projected Area — `ccv-c-ProjectedArea.htm`
+  - About Light Surface — `ccv-c-LightSurface.htm`
+  - About the Fill Command — `gsd-c-Surfaces-Fill.htm`
+  - About the Preparation of Holders — `ccv-c-Holder.htm`
+  - Tooling Geometry Concepts — `ccv-m-c-ToolingGeometry-sb.htm`
+  - Molded Part Concepts — `ccv-m-c-MoldedPart-sb.htm`
+- **Tutorial: Creating a Molded Part** — `ccv-m-tu-MoldedPart-sb.htm`
+  - Defining the Pulling Directions — `ccv-t-tu-PullingDirection.htm`
+  - Creating the Parting Line — `ccv-t-tu-PartingLine.htm`
+  - Creating the Separation Sides — `ccv-t-tu-SeparationSide.htm`
+  - Creating the Parting Surface — `ccv-t-tu-PartingSurface.htm`
+  - Filling Holes in Separation Sides — `ccv-t-tu-PlugFace.htm`
+  - Creating Molded Part Side Surfaces — `ccv-t-tu-Joins.htm`
+  - Creating Inserts — `ccv-t-tu-Insert.htm`
+  - Generating the Molded Part and Its Publications — `ccv-t-tu-MoldedPart.htm`
+- **Using the Player** — `ccv-t-Player.htm`
+- **Editing Face Color** — `ccv-t-FaceColorEditor.htm`
+- **Smoothing Edges** — `ccv-t-SmoothEdges.htm`
+- **Analyzing and Preparing** — `ccv-m-AnalyzePrepare-sb.htm`
+  - Creating Close Surface Features — `pdg-t-SurfaceBasedFeatures-CloseSurface.htm`
+  - Creating a Partition — `ccv-t-Partition.htm`
+  - Creating Pads — `pdg-t-Pad-Pad.htm`
+  - Creating a Disconnect Feature — `ccv-t-Disconnect.htm`
+  - Creating Translations — `pdg-t-TransformationFeatures-Translation.htm`
+  - Creating Rotations — `pdg-t-TransformationFeatures-Rotation.htm`
+  - Creating Symmetries — `pdg-t-TransformationFeatures-Symmetry.htm`
+  - Transforming Elements from an Axis to Another — `pdg-t-TransformationFeatures-AxisToAxisElement.htm`
+  - Creating Scalings — `pdg-t-TransformationFeatures-Scaling.htm`
+  - Transforming Geometry by Affinity — `pdg-t-TransformationFeatures-GeometryAffinity.htm`
+  - Retrieving the Model Properties — `ccv-t-ModelProperties.htm`
+  - Computing a Bounding Box — `ccv-t-BoundingBox.htm`
+  - Analyzing the Pulling Direction — `ccv-t-AnalyzePullingDirection.htm`
+  - Defining the Projected Area as a Formula — `ccv-t-ProjectedAreaFormula.htm`
+  - Checking Connections between Surfaces — `gsd-t-ConnectCheckerAnalysis-Surfaces.htm`
+  - Checking Connections between Curves — `gsd-t-ConnectCheckerAnalysis-Curves.htm`
+  - Orienting Faces — `ccv-t-OrientFaces.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Detecting Sharp Faces — `ccv-t-SharpFaces.htm`
+  - Working with Fillets — `ccv-m-Fillets-sb.htm`
+- **Managing the Molded Part** — `ccv-m-MoldedPart-sb.htm`
+  - Creating Injection Points and Gates — `tg1-t-InjectionPoint.htm`
+  - Creating Undercut Geometries — `ccv-t-UndercutGeometries.htm`
+  - Creating a Pulling Direction — `ccv-t-PullingDirection.htm`
+  - Using the Robot in Pulling Direction — `ccv-t-PullingDirectionRobot.htm`
+  - Extracting Mold Areas Surfaces — `ccv-t-SurfaceExtract.htm`
+  - Exploding Mold Areas — `ccv-t-Explode.htm`
+  - Transferring Elements — `ccv-t-TransferElement.htm`
+  - Aggregating Mold Areas — `ccv-t-Aggregate.htm`
+  - Splitting a Mold Area — `ccv-t-SplitMoldArea.htm`
+  - Creating a Parting Line — `ccv-t-PartingLine.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Creating Free Form Curves on Surfaces — `fss-t-CurveCreation-OnSurface.htm`
+  - Chaining Edges — `ccv-t-ChainingEdges.htm`
+  - Specifying a Functional Area by a Stable Split Curve — `tdf-t-StableSplitCurve.htm`
+  - Creating a Separation Manager — `ccv-t-SeparationManager.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Filling Holes on Surfaces or Solids and Volumes — `tdf-t-FillSurface.htm`
+  - Creating Smooth Contours — `tdf-t-SmoothContour.htm`
+  - Creating Parting Surfaces — `ccv-t-PartingSurface.htm`
+  - Creating Clean Extrusions — `tdf-t-CleanExtrusion.htm`
+  - Creating a Ruled Parting Surface — `ccv-t-RuledPartingSurface.htm`
+  - Creating a Boundary Analysis Manager — `tdf-t-BoundaryAnalysis.htm`
+  - Creating a Surface Extension Manager — `tdf-t-SurfaceExtensionManager.htm`
+  - Creating a Surface Extension — `tdf-t-SurfaceExtension.htm`
+  - Creating a Fillet Connect — `tdf-t-FilletConnect.htm`
+  - Creating a Connect Surface — `tdf-t-ConnectSurface.htm`
+  - Creating a Wall Surface Manager — `tdf-t-WallSurfaceManager.htm`
+  - Creating Wall Surfaces — `tdf-t-WallSurface.htm`
+  - Creating a Local Offset on a Surface — `tdf-t-SurfaceOffset.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Fill Surfaces — `gsd-t-Surfaces-Fill.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+  - Creating a Light Surface — `ccv-t-LightSurface.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Creating Molded Part Side Surfaces — `ccv-t-MoldedPartSideSurfaces.htm`
+  - Creating a Form Block — `ccv-t-FormBlockV2.htm`
+  - Creating an Insert Manager — `ccv-t-InsertManager.htm`
+  - Defining a Molded Part and the Publications — `tg1-t-MoldedPartPub.htm`
+- **Creating Electrodes** — `ccv-m-Electrodes-sb.htm`
+  - Creating an Active Geometry by Extraction — `ccv-t-ElectrodesExtract.htm`
+  - Creating an Active Geometry by Selecting Edges — `ccv-t-ElectrodesEdges.htm`
+  - Creating the Active Geometry from a Sketch — `ccv-t-ElectrodesSketch.htm`
+  - Creating the Reinforcement and the Holder — `ccv-t-ElectrodesReinforce.htm`
+  - Generating the Electrode Documentation — `ccv-t-ElectrodesDoc.htm`
+- **Creating Tooling Geometry** — `ccv-m-ToolingGeometry-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating a Middle Point — `ccv-t-MiddlePoint.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Working with a Support — `gsd-t-Tools-WorkOnSupport.htm`
+  - Working with a 3D Support — `gsd-t-Tools-WorkOnSupport3D.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Reflect Lines — `gsd-t-Wireframe-ReflectLine.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating a 3D Curve Offset — `gsd-t-Wireframe-3DCurveOffset.htm`
+  - Creating Corners — `gsd-t-Wireframe-Corner.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Creating Offset Surfaces — `gsd-t-Surface-Offset.htm`
+  - Creating a Generative Form Block — `ccv-t-FormBlock.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Creating a Surface by Color — `ccv-t-SurfaceByColor.htm`
+  - Creating Bitangent Shape Fillets — `gsd-t-Operations-BitangentFillet.htm`
+  - Creating Edge Fillets — `gsd-t-Operations-EdgeFillet.htm`
+  - Creating Edge Fillets Using Variable Radius — `gsd-t-Operations-VariableFillet.htm`
+  - Creating Face-Face Fillets — `gsd-t-Operations-FaceFaceFillet.htm`
+  - Creating Chordal Fillets — `pdg-t-DressUpModifierFeatures-ChordalFillet.htm`
+  - Creating Tritangent Fillets — `gsd-t-Operations-TritangentFillet.htm`
+  - Translating Geometry — `gsd-t-Transformations-Translate.htm`
+  - Rotating Geometry — `gsd-t-Transformations-Rotate.htm`
+  - Performing a Symmetry on Geometry — `gsd-t-Transformations-Symmetry.htm`
+  - Transforming Geometry by Scaling — `gsd-t-Transformations-Scaling.htm`
+  - Transforming Geometry by Affinity — `gsd-t-Transformations-Affinity.htm`
+  - Transforming Elements from One Axis to Another — `gsd-t-Transformations-AxisToAxis.htm`
+  - Extrapolating Curves — `gsd-t-Operations-ExtrapolateCurve.htm`
+  - Extrapolating Surfaces — `gsd-t-Operations-ExtrapolateSurface.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+  - Creating the Nearest or the Farthest Entity of a Multiple Element — `gsd-t-Transformations-Near.htm`
+- **Selecting Faces Up To Boundary** — `ccv-t-UpToBoundary.htm`
+- **Reference Information** — `ccv-m-rf-sb.htm`
+  - Core & Cavity Separation File-based Design Import — `fbdi-r-mechanical-ccv.htm`
+  - Core &amp; Cavity Separation Database Design Import — `dbdi-r-mechanical-ccv.htm`
+  - Knowledge Packages — `ccv-m-Knowledge-sb.htm`
+- **About Data Setup for Core & Cavity Separation** — `ccv-c-ad-DataSetup.htm`
+
+### Die Face Design (`TdfUserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01, R2024x GA
+- **Terms of Use** — `tdf-r-condition.htm`
+- **Die Face Design Basics** — `tdf-m-ba-sb.htm`
+  - Related Guides and Resources — `tdf-r-rg.htm`
+  - Die Face Design Access to Content — `tdf-c-AccessToContent.htm`
+  - Customizing Preferences — `tdf-t-cu-Settings.htm`
+  - Offline Mode — `tdf-r-Offline.htm`
+  - User Interface — `tdf-m-ui-sb.htm`
+  - Predefined Queries — `tdf-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `tdf-m-c-sb.htm`
+  - About Working with Shortcut Toolbars — `gsd-c-ContextToolbar.htm`
+  - About the Extension Process — `tdf-c-Extension.htm`
+  - About Fillet Connect — `tdf-c-FilletConnect.htm`
+  - About Automatic Fillets — `gsd-c-Operations-AutomaticFillet.htm`
+  - About Parallel Curves — `gsd-c-Wireframe-ParallelCurve.htm`
+  - About Swept Surfaces — `gsd-c-SweptSurface.htm`
+  - About the Offset Command — `gsd-c-Surface-Offset.htm`
+  - About Intersections — `gsd-c-Wireframe-Intersection.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - About the Transformations Commands — `gsd-c-Transformations.htm`
+  - About Light Surface — `ccv-c-LightSurface.htm`
+  - About Punch Contour — `tdf-c-PunchContour.htm`
+  - About Cost Process Export — `tdf-c-CostExport.htm`
+  - About Insertion Depth Analysis — `tdf-c-InsertionDepthAnalysis.htm`
+  - About Relations Created by Analyses — `tdf-c-TrimPartHoles.htm`
+  - About Die Face Design Standards — `tdf-c-AdminStandard.htm`
+  - About Die Face Design and Knowledge — `tdf-c-Knowledge.htm`
+- **Analyzing and Preparing the Part** — `tdf-m-AnalyzePrepare-sb.htm`
+  - Transforming Elements from One Axis to Another — `gsd-t-Transformations-AxisToAxis.htm`
+  - Transforming Geometry by Scaling — `gsd-t-Transformations-Scaling.htm`
+  - Transforming Geometry by Affinity — `gsd-t-Transformations-Affinity.htm`
+  - Using Digitized Morphing — `rso-m-DigitizedMorphing-sb.htm`
+  - Creating Stamping Directions — `tdf-t-StampingDirection.htm`
+  - Editing Stamping Directions — `tdf-t-ToolDirection.htm`
+  - Positioning the Part — `tdf-t-ProcessPositioning.htm`
+  - Editing the Robot Coordinates — `tdf-t-RobotCoordinates.htm`
+  - Performing a Draft Analysis — `tdf-t-DraftAnalysis.htm`
+  - Performing a Depth Analysis — `tdf-t-DepthAnalysis.htm`
+  - Performing a Cutout Analysis — `tdf-t-TimLineCheck.htm`
+  - Performing a Circle Analysis — `tdf-t-CircleAnalysis.htm`
+  - Performing a Radius Analysis — `tdf-t-RadiusAnalysis.htm`
+  - Creating a Light Surface — `ccv-t-LightSurface.htm`
+- **Using Method Planning** — `tdf-m-MethodPlanning-sb.htm`
+  - Using the Process Generator Wizard — `tdf-t-ProcessGeneratorWizard.htm`
+  - Using the Detailed Geometry Wizard — `tdf-t-DetailedGeometryWizard.htm`
+  - Computing All Unfolds — `tdf-t-ComputeAllUnfolds.htm`
+  - Creating a Press Direction — `tdf-t-PressDirection.htm`
+  - Creating a Cam Direction — `tdf-t-CamDirection.htm`
+  - Creating a Follower Axis System — `tdf-t-DrivenAxisSystem.htm`
+  - Defining the Blank Material Properties — `tdf-t-BlankMaterialProperties.htm`
+  - Creating a Material Partition — `tdf-t-MaterialPartition.htm`
+  - Computing the Boundaries of the Flange — `tdf-t-FlangeBoundaries.htm`
+  - Creating a Stamp Partition — `tdf-t-SurfacePartition.htm`
+  - Unfolding a Surface — `tdf-t-Unfold.htm`
+  - Computing a Global Unfold — `tdf-t-GlobalUnfold.htm`
+  - Creating a Flange Tool — `tdf-t-FlangeTool.htm`
+  - Evaluating the Formability of a Surface — `tdf-t-Formability.htm`
+  - Creating a Trim Partition — `tdf-t-TrimPartition.htm`
+  - Creating a Scrap Partition — `tdf-t-ScrapPartition.htm`
+  - Creating a Process Method Plan — `tdf-t-ProcessMethodPlan.htm`
+  - Defining a Process Step — `tdf-t-ProcessStep.htm`
+  - Attaching an Action to an Existing Step — `tdf-t-ProcessAction.htm`
+  - Checking the Result of a Process — `tdf-t-CheckResult.htm`
+  - Generating the Structure — `tdf-t-StructureGenerator.htm`
+  - Creating a Concept to Detail Link — `tdf-t-CreateOpDesignPart.htm`
+  - Creating a Detail to Detail Link — `tdf-t-LinkDetailToDetail.htm`
+  - Creating a Detail to Result Link — `tdf-t-LinkDetailToResult.htm`
+  - Exporting Process Data to an XML File — `tdf-t-CostExport.htm`
+  - Managing BReps Links — `tdf-t-BRepRelink.htm`
+  - Replacing the Detailed Process Part — `tdf-t-DetailedProcessPartReplace.htm`
+  - Replacing the Process Part — `tdf-t-ProcessPartReplace.htm`
+  - Performing a Bulk Upgrade — `tdf-t-BulkUpgrade.htm`
+- **Using Die Face** — `tdf-m-DieFace-sb.htm`
+  - Filling Holes on Surfaces — `tdf-t-FillSurface.htm`
+  - Creating Binder Surfaces — `tdf-t-BinderSurface.htm`
+  - Removing Face Corners — `tdf-t-CornerRemoval.htm`
+  - Computing a Convex Polygon — `tdf-t-ConvexPolygon.htm`
+  - Creating Smooth Contours — `tdf-t-SmoothContour.htm`
+  - Creating a Surface Extension — `tdf-t-SurfaceExtension.htm`
+  - Creating a Connect Surface — `tdf-t-ConnectSurface.htm`
+  - Creating a Fillet Connect — `tdf-t-FilletConnect.htm`
+  - Filling a Concave Area — `tdf-t-FillConcaveArea.htm`
+  - Creating Profiles — `tdf-t-Profiles.htm`
+  - Creating Addenda Surfaces — `tdf-t-AddendaSurface.htm`
+  - Creating an Addendum Surface — `tdf-t-AddendumSurfaceV2.htm`
+  - Creating Top Surfaces — `tdf-t-TopSurface.htm`
+  - Creating Wall Surfaces — `tdf-t-WallSurface.htm`
+  - Creating a Wall Surface Manager — `tdf-t-WallSurfaceManager.htm`
+  - Creating a Local Offset on a Surface — `tdf-t-SurfaceOffset.htm`
+  - Creating a Drawbead — `tdf-t-Drawbead.htm`
+  - Creating Clean Extrusions — `tdf-t-CleanExtrusion.htm`
+  - Compensating Flange Springback Effect — `tdf-t-PivotFlange.htm`
+  - Searching Constant Fillets — `ccv-t-SearchFillets.htm`
+  - Searching Fillets — `tdf-t-SearchFillets.htm`
+  - Reducing the Constant Radius of Fillets — `ccv-t-ReduceFilletRadius.htm`
+  - Reducing the Radius of Fillets — `tdf-t-ReduceFillets.htm`
+  - Solving Problems in Reducing the Radius of Fillets — `ccv-t-ReduceFilletRadiusCorrect.htm`
+  - Extracting the Ribbon Curves from a Fillet — `tdf-t-ExtractRibbonCurves.htm`
+  - Creating a Detailed Trim Line — `tdf-t-DetailedTrimLine.htm`
+  - Creating a Boundary Partition — `tdf-t-BoundaryPartition.htm`
+  - Creating a Variable Offset Curve — `tdf-t-VariableOffsetCurve.htm`
+  - Creating a Fillet Based Projected Curve with an Angle — `tdf-t-FilletBasedProjectedCurve.htm`
+  - Creating a Boundary Analysis Manager — `tdf-t-BoundaryAnalysis.htm`
+  - Creating a Surface Extension Manager — `tdf-t-SurfaceExtensionManager.htm`
+- **Creating Geometry** — `tdf-m-Geometry-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Reflect Lines — `gsd-t-Wireframe-ReflectLine.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating Silhouettes — `gsd-t-Wireframe-Silhouette.htm`
+  - Creating a 3D Curve Offset — `gsd-t-Wireframe-3DCurveOffset.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating Corners — `gsd-t-Wireframe-Corner.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Extrapolating Curves — `gsd-t-Operations-ExtrapolateCurve.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Offset Surfaces — `gsd-t-Surface-Offset.htm`
+  - Creating Swept Surfaces — `gsd-m-SweptSurface-sb.htm`
+  - Creating Conic Curves — `gsd-t-Wireframe-ConicCurve.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Creating an Automatic Fillet — `gsd-t-Operations-AutomaticFillet.htm`
+  - Creating Tritangent Shape Fillets — `gsd-t-Operations-TritangentShapeFillet.htm`
+  - Creating Edge Fillets Using Variable Radius — `gsd-t-Operations-VariableFillet.htm`
+  - Creating Face-Face Fillets — `gsd-t-Operations-FaceFaceFillet.htm`
+  - Creating Bitangent Shape Fillets — `gsd-t-Operations-BitangentFillet.htm`
+  - Creating Tritangent Fillets — `gsd-t-Operations-TritangentFillet.htm`
+  - Creating a Styling Fillet — `gsd-t-SurfaceCreation-StylingFillet.htm`
+  - Creating Edge Fillets — `gsd-t-Operations-EdgeFillet.htm`
+  - Translating Geometry — `gsd-t-Transformations-Translate.htm`
+  - Rotating Geometry — `gsd-t-Transformations-Rotate.htm`
+  - Performing a Symmetry on Geometry — `gsd-t-Transformations-Symmetry.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+  - Creating the Nearest or the Farthest Entity of a Multiple Element — `gsd-t-Transformations-Near.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Managing Warnings — `gsd-t-Tools-Warning.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+- **Performing Quick Views** — `tdf-m-QuickView-sb.htm`
+  - Performing Quick Analyses — `tdf-t-QuickView.htm`
+  - Reviewing Analyses — `tdf-t-ReviewAnalysis.htm`
+  - Analyzing Piercing of Holes — `tdf-t-PierceAnalysis.htm`
+  - Analyzing the Insertion Depth — `tdf-t-InsertionDepth.htm`
+- **Selection Tools** — `tdf-m-SelectionTools-sb.htm`
+  - Specifying a Functional Area by a Stable Split Curve — `tdf-t-StableSplitCurve.htm`
+  - Chaining Edges — `ccv-t-ChainingEdges.htm`
+  - Selecting Faces Up To Boundary — `ccv-t-UpToBoundary.htm`
+  - Converting a Wireframe to a 3D Spline — `tdf-t-Convert3DSpline.htm`
+  - Creating a 3D Polyline — `tdf-t-Create3DPolyline.htm`
+  - Creating a 3D Spline — `tdf-t-Create3DSpline.htm`
+- **Administration: Managing Standards** — `tdf-t-Admin-Standard.htm`
+- **Die Face Design Knowledge Packages** — `tdf-m-Knowledge-sb.htm`
+  - Die Face Design Functions — `ekltdf-r-DieFaceDesignFunctions.htm`
+  - DieFaceDesign (no NLS) Types — `ekltdf-r-DieFaceDesignTypes.htm`
+  - MechanicalModelerHide (no NLS) Types — `eklpdg-r-MechanicalModelerHideTypes.htm`
+  - 3D Shape Types — `eklpdg-r-MechanicalModelerTypes.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+  - Advanced Mathematics Methods — `eklkwa-r-CATKweAdvancedMathsMethods.htm`
+  - Advanced Mathematics Types — `eklkwa-r-CATKweAdvancedMathsTypes.htm`
+  - BasicWireframePackage (no NLS) Methods — `eklgsd-r-BasicWireframePackageMethods.htm`
+  - BasicWireframePackage (no NLS) Types — `eklgsd-r-BasicWireframePackageTypes.htm`
+- **About Data Setup for Die Face Design** — `tdf-c-ad-DataSetup.htm`
+- **Running Solver Computations with Embedded Compute Licensing** — `tdf-t-RunningSolverComputations.htm`
+
+### Drafting (`GdrUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Drafting Basics** — `gdr-m-ba-sb.htm`
+  - Related Guides and Resources — `gdr-r-rg.htm`
+  - Drafting Access to Content — `gdr-c-AccessToContent.htm`
+  - User Interface — `gdr-m-ui-sb.htm`
+  - Drafting Keyboard Shortcuts — `gdr-r-ui-Shortcuts.htm`
+  - Basic Concepts — `gdr-m-BasicConcepts-sb.htm`
+  - Predefined Queries — `gdr-c-PredefinedQueries.htm`
+  - Customizing Preferences — `gdr3dmaster-t-CustomizingPreferences.htm`
+  - Offline Mode — `gdr-r-ui-OfflineMode.htm`
+- **Workflow** — `gdr-t-Workflow-CreatingADrawing.htm`
+- **Managing Drawing Representation** — `gdr-m-DrawingRepresentationManagement-sb.htm`
+  - About Drawing Representations — `gdr-c-DrawingRepresentation.htm`
+  - Generating a New Drawing — `gdr-t-DrawingRepresentationManagement-NewDrawingGenerate.htm`
+  - Creating a Drawing Interactively — `gdr-t-CreateNewDrawing.htm`
+  - Exporting a Drawing Representation (Save As) — `gdr-t-DrawingRepresentationExport.htm`
+  - Working with Drawing Representation — `gdr-m-WorkwithDrawingRepresentation-sb.htm`
+- **Copying and Pasting Elements** — `gdr-t-ElementsCopyPaste.htm`
+- **Inserting an Object** — `gdr3dmaster-t-ObjectInsert.htm`
+- **Working with Sheets** — `gdr-m-Sheets-sb.htm`
+  - About Defining a Sheet: Sheet Browser — `gdr3dmaster-c-SheetDefine.htm`
+  - Defining a Sheet — `gdr-t-SheetDefine.htm`
+  - Modifying a Sheet — `gdr-t-SheetModify.htm`
+  - Managing a Sheet — `gdr3dmaster-t-Sheets-AddDeleteEdit.htm`
+  - Reordering a Sheet or a View — `gdr3dmaster-t-SheetsOrViewsReorder.htm`
+  - Copying Background View from First Sheet — `gdr-t-Sheets-BackgroundViewFromFirstSheetCopy.htm`
+  - Working with Frame and Title Block — `gdr3dmaster-m-FrameTitleblock-sb.htm`
+  - Managing Drawing Standards — `gdr-m-Sheets-DrawingStandardManage-sb.htm`
+- **Creating Views** — `gdr-m-ViewCreation-sb.htm`
+  - View Creation Concepts — `gdr-m-ViewCreation-Concepts-sb.htm`
+  - Creating Views — `gdr-t-ViewCreation-Views.htm`
+  - Defining the View Plane — `gdr-t-ViewCreation-ViewPlaneDefine.htm`
+  - Creating Views Using Folding Lines — `gdr-t-ViewCreation-ViewUsingFoldingLines.htm`
+  - Creating a Multiple View Projection — `gdr-t-ViewCreation-MultipleViewProjection.htm`
+  - Reframing a View — `gdr-t-ViewModification-ViewReframe.htm`
+  - Creating a Front View — `gdr-t-ViewCreation-FrontView.htm`
+  - Working with Views with Object Filters — `gdr-t-ViewCreation-ViewWithFilters.htm`
+  - Creating Quick Generative Views — `gdr-t-ViewCreation-DelayedUpdate.htm`
+  - Creating an Unfolded View — `gdr-t-ViewCreation-UnfoldedView.htm`
+  - Creating a View from 3D — `gdr3dmaster-t-ViewFrom3DCreate.htm`
+  - Creating a Projection View — `gdr-t-ViewCreation-ProjectionView.htm`
+  - Creating an Auxiliary View — `gdr-t-ViewCreation-AuxiliaryView.htm`
+  - Creating an Isometric View — `gdr-t-ViewCreation-IsometricView.htm`
+  - Creating an Exploded View from Design Review — `gdr-t-ViewCreation-ExplodedView.htm`
+  - Creating Sections — `gdr-m-Sections-sb.htm`
+  - Creating Detail Views — `gdr-m-DetailViews-sb.htm`
+  - Creating and Modifying Clippings — `gdr-m-Clipping-sb.htm`
+  - Adding and Modifying 3D Clippings — `gdr3dmaster-m-3DClipping-sb.htm`
+  - Creating and Modifying Breaks — `gdr-m-BreakViews-sb.htm`
+  - Creating and Modifying Breakout Views — `gdr-m-BreakoutViews-sb.htm`
+  - Creating Views via the Wizard — `gdr-t-ViewCreation-ViewsViaTheWizard.htm`
+- **Customizing View Content** — `gdr-m-ViewContentCustomization-sb.htm`
+  - View Content Customizing Concepts — `gdr-m-ViewContentCustomization-Concepts-sb.htm`
+  - Overloading Element Properties — `gdr-t-ViewModification-ElementPropertiesOverload.htm`
+  - Modifying a Callout Geometry — `gdr-t-ViewModification-CalloutGeometry.htm`
+  - Duplicating Generative Geometry — `gdr-t-ViewModification-GenerativeGeometryDuplicate.htm`
+  - Generating Hatched Areas from 3D Specifications — `gdr-t-ViewModification-GenerateHatchedAreas.htm`
+  - Copying View Format — `gdr-t-CopyViewFormat.htm`
+  - Managing the Graphical Properties of Generated Geometry and Dress-Up — `gdr-m-GraphPropsOfGenGeomAndDressUp-sb.htm`
+- **Managing Views** — `gdr-m-ViewManagement-sb.htm`
+  - About Moving Views — `gdr-c-ViewModification-ViewMove.htm`
+  - About Copy View with Link Object — `gdr3dmaster-c-Annotations-CopyViewWithLinks.htm`
+  - Browsing, Organizing, and Editing Views: View Browser — `gdr3dmaster-t-ViewBrowser.htm`
+  - Moving Views — `gdr3dmaster-t-ViewModification-MovingViews.htm`
+  - Positioning a View — `gdr-t-ViewPosition.htm`
+  - Positioning a View Independently of its Reference View — `gdr3dmaster-t-ViewPositionIndependentlyOfReference.htm`
+  - Locating Reference/Resulting Views — `gdr-t-ViewModification-ReferenceResultingViewLocate.htm`
+  - Isolating Views — `gdr-t-ViewModification-GeneratedViewIsolate.htm`
+  - Creating a Copy View with Link Object — `gdr3dmaster-t-Annotations-CopyViewWithLinks.htm`
+  - Locking a View — `gdr-t-ViewModification-ViewLock.htm`
+  - Modifying Views — `gdr-m-ViewModification-sb.htm`
+  - Editing S Break Symbols — `gdr-t-EditingSBreakSymbol.htm`
+  - Showing Geometry in Views — `gdr-t-ViewModification-GeometryInViewShow.htm`
+  - Analyzing View Geometries — `gdr3dmaster-t-GeometryInViewsAnalyze.htm`
+  - Upgrading Views — `gdr3dmaster-t-GeometryInViewsUpgrade.htm`
+  - Managing View Texts — `gdr3dmaster-t-ViewTextCustomize.htm`
+- **Managing View Update** — `gdr-m-ViewUpdate-sb.htm`
+  - About Update and PLM Update — `gdr-c-ViewUpdate.htm`
+  - Updating Views — `gdr-t-ViewUpdate-ViewsUpdate.htm`
+  - Updating Drawings Including the Bills of Materials Using the Batch Monitor — `gdr-t-DrawingsUsingBatchMonitorUpdate.htm`
+  - Updating Specific Views Using the Batch Monitor — `gdr-t-UpdateSpecificViewsBatchMonitor.htm`
+  - Computing the Drawing PLM Update Status — `gdr-t-ViewUpdate-DrawingPLMUpdateStatusCompute.htm`
+- **Creating 2D Geometry** — `gdr-m-2DGeometry-sb.htm`
+  - 2D Geometry Concepts — `gdr-m-2DGeometryConcepts-sb.htm`
+  - Creating Profiles — `dys-t-SimpleProfileSketch-Profile.htm`
+  - Creating Rectangles — `dys-t-SimpleProfileSketch-Rectangle.htm`
+  - Creating Oriented Rectangles — `dys-t-PreDefinedProfileSketch-OrientedRectangle.htm`
+  - Creating Parallelograms — `dys-t-PreDefinedProfileSketch-Parallelogram.htm`
+  - Creating Elongated Holes — `dys-t-PreDefinedProfileSketch-ElongatedHole.htm`
+  - Creating Cylindrical Elongated Holes — `dys-t-PreDefinedProfileSketch-CylindricalElongatedHole.htm`
+  - Creating Keyhole Profiles — `dys-t-PreDefinedProfileSketch-KeyholeProfile.htm`
+  - Creating Polygons — `dys-t-PreDefinedProfileSketch-Polygon.htm`
+  - Creating Centered Rectangles — `dys-t-PreDefinedProfileSketch-CenteredRectangle.htm`
+  - Creating Centered Parallelograms — `dys-t-PreDefinedProfileSketch-CenteredParallelogram.htm`
+  - Creating Circles — `dys-t-SimpleProfileSketch-Circle.htm`
+  - Creating Three Point Circles — `dys-t-SimpleProfileSketch-ThreePointCircle.htm`
+  - Creating Circles Using Coordinates — `dys-t-SimpleProfileSketch-CircleCoordinateUse.htm`
+  - Creating Tri-Tangent Circles — `dys-t-SimpleProfileSketch-TriTangentCircle.htm`
+  - Creating Arcs — `dys-t-SimpleProfileSketch-Arc.htm`
+  - Creating Three Point Arcs — `dys-t-SimpleProfileSketch-ThreePointArc.htm`
+  - Creating Three Point Arcs Starting with Limits — `dys-t-SimpleProfileSketch-ThreePointArcLimit.htm`
+  - Creating a Tangent Arc — `dys-t-OperationProfilePerform-TangentArc.htm`
+  - Creating Splines — `dys-t-SimpleProfileSketch-Spline.htm`
+  - Connecting Curves — `dys-t-SimpleProfileSketch-CurveConnect.htm`
+  - Creating Ellipses — `dys-t-SimpleProfileSketch-Ellipse.htm`
+  - Creating Parabolas by Focus — `dys-t-SimpleProfileSketch-ParabolaFocus.htm`
+  - Creating Hyperbolas by Focus — `dys-t-SimpleProfileSketch-HyperbolaFocus.htm`
+  - Creating Conic Curves — `dys-t-SimpleProfileSketch-ConicCurve.htm`
+  - Creating Lines — `dys-t-SimpleProfileSketch-Line.htm`
+  - Creating Infinite Lines — `dys-t-SimpleProfileSketch-InfiniteLine.htm`
+  - Creating Bisecting Lines — `dys-t-SimpleProfileSketch-BisectingLine.htm`
+  - Creating Bi-Tangent Lines — `dys-t-SimpleProfileSketch-BiTangentLine.htm`
+  - Creating Lines Normal to a Curve — `dys-t-SimpleProfileSketch-LineNormalCurve.htm`
+  - Creating a Point — `dys-t-SimpleProfileSketch-Point.htm`
+  - Creating Points Using Coordinates — `dys-t-SimpleProfileSketch-PointUsingCoordinate.htm`
+  - Creating Equidistant Points — `dys-t-SimpleProfileSketch-EquidistantPoint.htm`
+  - Creating Points Using Intersection — `dys-t-SimpleProfileSketch-PointUsingIntersection.htm`
+  - Creating Points Using Projection — `dys-t-SimpleProfileSketch-PointUsingProjection.htm`
+  - Performing Auto-Search on Profiles — `dys-t-BeforeYouBegin-AutoSearchProfilePerform.htm`
+- **Modifying 2D Geometry** — `gdr-m-2DGeometryModification-sb.htm`
+  - Modifying 2D Geometry Concepts — `gdr-m-2DGeometryModificationConcepts-sb.htm`
+  - Modifying Element Coordinates — `dys-t-SketchEdit-ElementCoordinatesModify.htm`
+  - Converting Standard into Construction Elements — `dys-t-BeforeYoubegin-StandardConstructionElementConvert.htm`
+  - Editing a Spline — `dys-t-SketchEdit-SplineEdit.htm`
+  - Creating Corners — `dys-t-OperationProfilePerform-Corner.htm`
+  - Creating Chamfers — `dys-t-OperationProfilePerform-Chamfer.htm`
+  - Trimming Elements — `dys-t-OperationProfilePerform-ElementTrim.htm`
+  - Breaking Elements — `dys-t-OperationProfilePerform-ElementBreak.htm`
+  - Breaking and Trimming Elements — `dys-t-OperationProfilePerform-ElementBreakTrim.htm`
+  - Trimming Elements using Boolean Trim Operations — `dys-t-OperationProfilePerform-BooleanTrim.htm`
+  - Closing Elements — `dys-t-OperationProfilePerform-ElementClose.htm`
+  - Complementing an Arc (Circle or Ellipse) — `dys-t-OperationProfilePerform-ArcComplement.htm`
+  - Creating Mirrored Elements — `dys-t-OperationProfilePerform-MirroredElement.htm`
+  - Moving Elements by Symmetry — `dys-t-OperationProfilePerform-ElementSymmetryMove.htm`
+  - Translating Elements — `dys-t-OperationProfilePerform-ElementTranslate.htm`
+  - Rotating Elements — `dys-t-OperationProfilePerform-ElementRotate.htm`
+  - Scaling Elements — `dys-t-OperationProfilePerform-ElementScale.htm`
+  - Duplicating 2D Elements Using Offset — `dys-t-OperationProfilePerform-2DElementOffsetDuplicate.htm`
+  - Duplicating Multiple 2D Elements Using Offset — `dys-t-OperationProfilePerform-Multiple2DElementOffsetDuplicate.htm`
+  - Aligning Points — `dys-t-OperationProfilePerform-AlignPoints.htm`
+  - Measuring — `gdr3dmaster-t-ItemsOrBetweenItemsMeasure.htm`
+- **Using SmartPick** — `dys-m-SmartPick-sb.htm`
+  - What is SmartPick ? — `dys-c-SmartPick-WhatSmartPick.htm`
+  - SmartPicking — `dys-c-SmartPick-SmartPick.htm`
+  - About Geometry Using SmartPick — `dys-c-SmartPick-GeometryUsingSmartPick.htm`
+  - About Dragging Using SmartPick — `dys-c-SmartPick-DraggingUsingSmartPick.htm`
+- **Applying Constraints** — `gdr-m-Constraints-sb.htm`
+  - About Constraints — `gdr-m-ConstraintsConcepts-sb.htm`
+  - Creating Constraints — `gdr3dmaster-t-ConstraintsQuick.htm`
+  - Applying Same Constraints to a Set of Elements — `dys-t-ConstraintSet-ApplySameConstraint.htm`
+  - Creating Constraints via SmartPick — `gdr3dmaster-t-ConstraintsViaSmartPick.htm`
+  - Creating Contact Constraints — `dys-t-ConstraitSet-ContactConstraint.htm`
+  - Creating Constraints Between 2D and Generated Elements — `gdr-t-Constraints-CnstsBtwn2DAndGeneratedElmnts.htm`
+  - Visualizing Broken Constraints between 2D and Generated Elements — `gdr-t-Constraints-BrokenCnstsBtwn2DAndGeneratedElmntsVisualize.htm`
+- **Working with Fix Together Items** — `gdr3dmaster-m-FixTogether-sb.htm`
+  - About Grouping Elements Together — `dys-c-ElementTogetherFix.htm`
+  - About the Catalog Structure — `dys-c-ConstraintSet-CatalogCreation.htm`
+  - Creating a Group Reference — `gdr3dmaster-t-FixTogether-FixTogetherReference.htm`
+  - Creating a Catalog — `dys-t-ConstraintSet-CatalogCreation.htm`
+  - Grouping Sketch Elements Together — `dys-t-ConstraintSet-ElementTogetherFix.htm`
+  - Inserting Groups in an Existing Catalog — `dys-t-ConstraintSet-InsertingFixTogetherCatalog.htm`
+  - Instantiating Group Items — `dys-t-ConstraintSet-InstantiatingFixTogetherCatalog.htm`
+- **Working with 2D Components** — `gdr3dmaster-m-2DComponents-sb.htm`
+  - 2D Components Concepts — `gdr3dmaster-m-2DComponents-Concepts-sb.htm`
+  - Creating a 2D Component Reference — `gdr3dmaster-t-2DComponents-2DComponentReference.htm`
+  - Instantiating a 2D Component — `gdr3dmaster-t-2DComponents-2DComponentInstantiate.htm`
+  - Multiple Instantiation From a List of Points — `gdr3dmaster-t-2DComponents-Multiple2DComponentsFromListOfPointsInstantiate.htm`
+  - Creating a Catalog — `gdr3dmaster-t-2DComponents-2DComponentInCatalog.htm`
+  - Editing a 2D Component — `gdr3dmaster-t-2DComponents-2DComponentEdit.htm`
+  - Instantiating a 2D Component from a Catalog — `gdr3dmaster-t-2DComponents-2DComponentFromCatalogInstantiate.htm`
+  - Exploding a 2D Component from a Detail Sheet — `gdr3dmaster-t-2DComponents-2DComponentInstanceFromDetailSheetInstantiate.htm`
+  - Exposing a 2D Component from a Catalog — `gdr3dmaster-t-2DComponents-2DComponentInstanceFromCatalogExpose.htm`
+  - Modifying Annotation Text and Orientation in a 2D Component — `gdr3dmaster-t-2DComponents-AnnotationTextAndOrientationIn2DComponentInstanceModify.htm`
+- **Working with Generative View Style** — `gdr-m-GVS-sb.htm`
+  - About Generative View Styles — `gdr-c-GVS.htm`
+  - Creating a View using Generative View Styles — `gdr-t-GVS-ViewUsingGVSCreate.htm`
+  - Switching a View to Another Generative View Style — `gdr-t-GVS-ViewToAnotherGVSSwitch.htm`
+  - Applying the Generative Style of a View to Another View — `gdr-t-GVS-GVSToAnotherViewApply.htm`
+  - Managing Generative View Styles — `gdr-t-GVS-GVSToAViewApply.htm`
+- **Generating and Analyzing Dimensions** — `gdr-m-DimensionGeneration-sb.htm`
+  - About Dimension Generation — `gdr-c-DimensionGeneration.htm`
+  - Generating Dimensions in One Shot — `gdr-t-DimensionGeneration-DimensionsInOneShot.htm`
+  - Generating Dimensions Semi-Automatically — `gdr-t-DimensionGeneration-DimensionsSemiAutomatically.htm`
+  - Positioning Dimensions (View per View) — `gdr-t-DimensionGeneration-DimensionsViewPerViewPosition.htm`
+  - Filtering Dimension Generation — `gdr-t-DimensionGeneration-GeneratedDimensionsFilter.htm`
+  - Analyzing Generated Dimensions — `gdr-t-DimensionGeneration-GeneratedDimensionsAnalyze.htm`
+  - Analyzing Interfering Dimensions — `gdr-t-DimensionGeneration-InterferingDimensionsAnalyze.htm`
+- **Working with Annotations** — `gdr-m-Annotations-sb.htm`
+  - Annotations Concepts — `gdr-m-Annotations-Concepts-sb.htm`
+  - Modifying Annotation Positioning — `gdr3dmaster-t-Annotations-PositionModify.htm`
+  - Performing an Advanced Search — `gdr3dmaster-t-Annotations-AdvancedSearch.htm`
+  - Querying Annotation Links — `gdr3dmaster-t-Annotations-LinksQuery.htm`
+  - Adding Attribute Links — `gdr3dmaster-t-AttributeLinksToTextAdd.htm`
+  - Adding Global Attributes — `gdr3dmaster-t-AttributeLinksGlobal.htm`
+  - Working with Texts — `gdr3dmaster-m-Texts-sb.htm`
+  - Working with Tables, Balloons, and Bill of Materials — `gdr3dmaster-m-Tables-sb.htm`
+  - Working with Labels — `gdr3dmaster-m-Labels-sb.htm`
+  - Working with Dimensions — `gdr3dmaster-m-Dimensions-sb.htm`
+  - Working with Tolerances — `gdr3dmaster-m-Tolerances-sb.htm`
+  - Working with Symbols — `gdr-m-Symbols-sb.htm`
+  - Creating a Weld — `gdr-t-Annotations-GeometryWeld.htm`
+- **Managing Text and Table Templates** — `gdr3dmaster-m-TextTemplates-sb.htm`
+  - About Text and Table Templates — `gdr3dmaster-c-TextTemplates.htm`
+  - Browsing and Editing Templates: Template Browser — `gdr3dmaster-t-TemplateBrowser.htm`
+  - Creating Text and Table Templates — `gdr3dmaster-t-TextTemplates-TextTemplateCreate.htm`
+  - Storing Text and Table Templates in a Catalog — `gdr3dmaster-t-TextTemplates-TextTemplateStore.htm`
+  - Instantiating Templates — `gdr3dmaster-m-TemplatesInstantiate-sb.htm`
+- **Library Integration** — `gdr3dmaster-m-Library-sb.htm`
+  - About Library Integration — `gdr3dmaster-c-Library.htm`
+  - Generating a Library — `gdr3dmaster-t-GeneratingLibrary.htm`
+- **Dressing Up Elements** — `gdr-m-DressUpElements-sb.htm`
+  - About Dress-Up Elements — `gdr-c-DressUpElements.htm`
+  - About Creating Arrows — `gdr3dmaster-c-DressUp-Arrow.htm`
+  - Creating Center Lines Without a Reference — `gdr3dmaster-t-DressUp-CenterLineNoReference.htm`
+  - Creating Center Lines With a Reference — `gdr3dmaster-t-DressUp-CenterLineWithReference.htm`
+  - Modifying Center Lines or Axis Lines — `gdr3dmaster-t-DressUp-AxisLineOrCenterLineModify.htm`
+  - Creating Arrows — `gdr3dmaster-t-DressUp-Arrow.htm`
+  - Creating Threads Without a Reference — `gdr3dmaster-t-DressUp-ThreadNoReference.htm`
+  - Creating Threads With a Reference — `gdr3dmaster-t-DressUp-ThreadWithReference.htm`
+  - Creating Axis Lines — `gdr3dmaster-t-DressUp-AxisLine.htm`
+  - Creating Axis Lines and Center Lines — `gdr3dmaster-t-DressUp-AxisLineAndCenterLine.htm`
+  - Working with Area Fill — `gdr3dmaster-m-AreaFill-sb.htm`
+- **Working with Navigation between 2D and 3D Objects** — `gdr3dmaster-c-Navigation.htm`
+- **Using Knowledgeware Tools** — `gdr-m-KnowledgewareTools-sb.htm`
+  - Deactivating Annotations — `gdr-t-KnowledgewareTools-AnnotationsDeactivate.htm`
+  - Deactivating Table Rows — `gdr-t-KnowledgewareTools-TableRowsDeactivate.htm`
+  - Setting Relations Between Dimensional Constraints — `gdr-t-KnowledgewareTools-RelationsBtwnDimensionalCnstsSet.htm`
+  - Synchronizing External Parameters — `gdr-t-KnowledgewareTools-ExternalParametersSynchronize.htm`
+- **Working with Images** — `gdr3dmaster-m-Images-sb.htm`
+  - About Inserting a Picture in a Table Cell — `gdr3dmaster-c-Annotations-TableInsertPicture.htm`
+  - About Inserting Images — `gdr3dmaster-c-Images-RasterOrVectorInsert.htm`
+  - Inserting a Picture in a Table Cell — `gdr3dmaster-t-Annotations-TableInsertPicture.htm`
+  - Inserting Images (Raster or Vector) — `gdr3dmaster-t-Images-RasterOrVectorInsert.htm`
+  - Modifying a Picture — `gdr3dmaster-t-Annotations-TableInsertPictureModify.htm`
+  - Editing Raster Images — `gdr3dmaster-t-Images-RasterEdit.htm`
+- **Printing** — `gdr3dmaster-m-Print-sb.htm`
+  - Printing a Sheet — `gdr3dmaster-t-Print-Sheet.htm`
+  - Visualizing the Print Area — `gdr3dmaster-t-Print-VisualizePrintArea.htm`
+- **Dealing with DXF/DWG Data** — `dxf-m-DXF-sb.htm`
+  - DXF/DWG Concepts — `dxf-m-c-DXF-sb.htm`
+  - Importing a DXF/DWG File — `dxf-t-Import.htm`
+  - Exporting Data to a DXF/DWG File — `dxf-t-Export.htm`
+  - Using DataExchangePLMBatch — `FormatExchange-t-PLMBatch.htm`
+- **Customizing** — `gdr3dmaster-m-ToolbarsCustomize-sb.htm`
+  - About Customizing Properties — `gdr3dmaster-c-ToolbarsCustomize.htm`
+  - Customizing Properties Boxes — `gdr3dmaster-t-ToolbarsCustomize.htm`
+  - Customizing an Action Bar by Adding Commands — `gdr3dmaster-t-ToolbarCustomizeAddCommands.htm`
+- **Administration** — `standards-m-ad-sb.htm`
+  - Administration Concepts — `standards-m-ad-Concepts-sb.htm`
+  - Working with Standards and Generative View Styles — `standards-t-ad-StandardsAdminister.htm`
+  - Upgrading Standard and Generative View Style Files from Previous Releases — `standards-t-ad-StandardsUpgrade.htm`
+  - Setting General Generative View Style Parameters — `generativeviewstyles-m-ad-GeneralGVSParams-sb.htm`
+  - Setting App-Specific Generative View Style Parameters — `generativeviewstyles-m-WorkbenchSpecificGVSParams-sb.htm`
+  - Setting Standard Parameters — `standards-m-ad-StandardParameters-sb.htm`
+  - Setting Styles — `standards-m-ad-StandardStyles-sb.htm`
+- **Reference Information** — `gdr-m-rf-sb.htm`
+  - Drafting File-based Design Import — `fbdi-r-mechanical-gdr.htm`
+  - Drafting Database Design Import — `dbdi-r-mechanical-gdr.htm`
+  - Polyhedral Geometry in Drafting — `catgdr-r-polyedral.htm`
+  - Using Drafting with the Design Range Management — `gdr-c-DrawingGenerationUsingLargeRange.htm`
+  - Quality Rules Management — `gdr3dmaster-r-QualityRulesCollection.htm`
+  - Dialog Boxes — `gdr-m-DialogBoxes-sb.htm`
+  - Drafting Interface in Editability Mode — `gdr-r-ui-EditabilityMode.htm`
+  - Knowledge Packages — `gdr3dmaster-m-KnowledgeTemplates-sb.htm`
+
+### Drafting Template Essentials (`CATDteUserMap`)
+
+- What's New: R2026x GA, R2025x FD03
+- **Drafting Template Essentials Basics** — `catdte-m-ba-sb.htm`
+  - Customizing Preferences — `catdte-t-cu-Settings.htm`
+  - Related Guides and Resources — `catdte-r-rg.htm`
+  - Drafting Template Essentials Access to Content — `catdte-c-AccessToContent.htm`
+  - User Interface — `catdte-m-ui-sb.htm`
+  - Drafting Template Essentials Keyboard Shortcuts — `catdte-r-ui-Shortcuts.htm`
+  - Object Properties Panel — `gdr3dmaster-r-ui-ObjectProperties.htm`
+  - Predefined Queries — `catdte-c-PredefinedQueries.htm`
+- **Working with Standards** — `catdte-t-Standards.htm`
+- **Adding Attribute Links** — `gdr3dmaster-t-AttributeLinksToTextAdd.htm`
+- **About Querying Annotation Links** — `gdr3dmaster-c-Annotations-LinksQuery.htm`
+- **Refresh Texts** — `gdr3dmaster-t-Annotations-RefreshTexts.htm`
+- **Woking with Label Templates** — `catdte-m-LabelTemplate-sb.htm`
+  - About Labels — `gdr3dmaster-c-Labels-Label.htm`
+  - Creating a Label — `gdr3dmaster-t-Labels-LabelCreate.htm`
+  - Replacing the Content of a Label — `catdte-t-ReplaceLabelContent.htm`
+- **Working with Text and Table Templates** — `catdte-m-TextTableTemplate-sb.htm`
+  - About Text and Table Templates — `gdr3dmaster-c-TextTemplates.htm`
+  - Creating Text and Table Templates — `gdr3dmaster-t-TextTemplates-TextTemplateCreate.htm`
+  - Creating a Text Template — `gdr3dmaster-uapanel-t-TextTemplate.htm`
+  - Creating a Table Template — `gdr3dmaster-t-TableTemplate.htm`
+- **Creating a 2D Component Template** — `catdte-t-2DComponentTemplate.htm`
+- **Instantiating a Template** — `catdte-t-InstantiateTemplate.htm`
+- **Reference Information: Design Range Management** — `catdte-r-DesignRange.htm`
+
+### Mechanical Systems Design (`KimUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2024x FD02, R2024x FD01, R2024x GA
+- **Mechanical Systems Design Basics** — `kim-m-ba-sb.htm`
+  - Related Guides and Resources — `kim-r-rg.htm`
+  - Mechanical Systems Design Access to Content — `kim-c-AccessToContent.htm`
+  - User Interface — `kim-m-ui-sb.htm`
+  - Offline Mode — `kim-r-ui-Offline.htm`
+  - Customizing Preferences — `kim-t-cu-Preferences.htm`
+  - Predefined Queries — `kim-c-PredefinedQueries.htm`
+- **Getting Started** — `kim-m-tu-sb.htm`
+  - What Is a Mechanism? — `kim-c-tu-Mechanism.htm`
+  - Creating and Animating Landing Gears — `kim-t-tu-MechCreate.htm`
+- **Managing Engineering Connections** — `engconnect-m-sb.htm`
+  - Engineering Connection Definition Dialog Box — `engconnect-r-EngineeringConnectionDefinition.htm`
+  - Display Options in the Engineering Connection Definition Dialog Box — `engconnect-r-EngineeringConnectionDefinition-DisplayOption.htm`
+  - Engineering Connection Concepts — `engconnect-m-Concepts-sb.htm`
+  - Creating Engineering Connections — `engconnect-m-Create-sb.htm`
+  - Defining Engineering Connections Using Templates — `engconnect-t-Define.htm`
+  - Defining Force Elements — `kim-t-ForceElements-Create.htm`
+  - Enriching an Existing Engineering Connection — `engconnect-t-Enrich.htm`
+  - Deactivating or Activating Constraints — `engconnect-t-ConstraintsDeactivateActivate.htm`
+  - Editing Constraints in Engineering Connections from the 3D Area — `engconnect-t-Constraints3DEdit.htm`
+  - Customizing Engineering Connection Templates Using Data Setup — `engconnect-t-Customize-EngineeringConnectionTemplates.htm`
+  - Engineering Connection References — `engconnect-m-rf-sb.htm`
+- **Defining the Mechanical Design** — `kim-m-EditAssembly-sb.htm`
+  - Adding Components — `asd-m-AssemblyComponents-sb.htm`
+  - Moving Components — `asd-m-Move-sb.htm`
+  - Interface Connections — `itfconnect-m-sb.htm`
+  - Analyzing the Mechanical Design — `asd-m-MechanicalDesignAnalyze-sb.htm`
+  - Updating Components — `plmupdate-m-sb.htm`
+  - Links and Relations — `editlinks-m-LinksAndRelations-sb.htm`
+  - Using B.I. Essentials in Mechanical Systems Design — `kim-t-BIEssentials.htm`
+- **Creating Mechanism Representations** — `kim-m-MechReps-sb.htm`
+  - About Mechanism Representations — `kim-c-MechReps-About.htm`
+  - Creating Mechanism Representations — `kim-t-MechRep-MechRepInsert.htm`
+  - Duplicating Mechanical Representations — `kim-t-MechRep-MechRepDuplicate.htm`
+- **Defining Mechanisms** — `kim-m-MechDefine-sb.htm`
+  - Mechanism Concepts — `kim-m-MechDefine-Concepts-sb.htm`
+  - Defining Mechanisms — `kim-t-MechDefine-MechSetup.htm`
+  - Defining Mechanism Assemblies — `kim-t-MechDefine-MechAssemble.htm`
+  - Managing Mechanism Commands — `kim-t-CommandOrientation.htm`
+  - Defining Dressup Products in Mechanisms — `kim-t-MechDefine-Dressup.htm`
+  - Attaching Motors to Mechanism Commands — `kim-t-MechDefine-MotorAttach.htm`
+  - Editing the Gravity — `kim-t-MechDefine-GravityEdit.htm`
+  - Creating Axial Springs — `kim-t-MechDefine-SpringAdd.htm`
+  - Creating Bushing Connections — `kim-t-MechDefine-BushingAdd.htm`
+  - Managing Contacts — `kim-t-MechDefine-ContactManage.htm`
+  - Using Topology Maps — `kim-t-TopologyMap-Create.htm`
+- **Playing and Reviewing Mechanisms** — `kim-m-PlayMechanisms-sb.htm`
+  - Mechanism Animation Concepts — `kim-m-Review-Concepts-sb.htm`
+  - Playing Mechanisms Using the Compass — `kim-t-PlayMechanisms-Play.htm`
+  - Animating Mechanisms Using the Mechanism Player — `kim-t-AnimateMechanisms-MechanismPlayer.htm`
+  - Reviewing Mechanisms Configurations — `kim-t-AnimateMechanisms-ActiveReviewMechanismPlayer.htm`
+  - Locking and Unlocking Commands — `kim-t-Review-CommandLock.htm`
+  - Detecting Clashes and Contacts during the Animation of Mechanisms — `kim-t-Review-ClashDetect.htm`
+  - Diagnosing Computation Incidents — `kim-t-Incident.htm`
+- **Defining and Playing Motion Mechanisms** — `kim-m-MotionMechanismDefine-sb.htm`
+  - Motion Mechanism Concepts — `kim-m-MotionMechanismAbout-sb.htm`
+  - Using Motion Mechanisms — `kim-m-MotionMechanisms-sb.htm`
+  - Modifying Elements — `motion-t-ElementEdit.htm`
+  - Transforming Bodies — `motion-t-AttachedProducts.htm`
+  - Using the Robot — `motion-t-BodyMove.htm`
+  - Creating Joint Drivers — `motion-t-DriverCreate.htm`
+  - Detecting Contact Interactions between Bodies — `motion-t-ThreeDiContact.htm`
+  - Contact Interactions: Issues with Edges of Open Surfaces — `motion-tr-ContactsOpenSurfaces.htm`
+  - Previewing the Motion of Mechanisms — `motion-t-MechanismKinematicsPlayer.htm`
+  - Displaying Information about Degrees of Freedom — `motion-t-MechanismStatus.htm`
+- **Reference Information** — `kim-m-rf-sb.htm`
+  - Mechanical Systems Design File-based Design Import — `fbdi-r-simulation-kim.htm`
+  - Mechanical Systems Design Database Design Import — `dbdi-r-simulation-kim.htm`
+  - Export of Mechanical Systems Design Data into CATIA V5 — `DWC-r-rf-kim.htm`
+  - Design Range Management — `kim-r-rf-DesignRange.htm`
+  - Assembly Snaps — `asd-r-rf-Snaps.htm`
+  - Polyhedral Geometry in Mechanical Systems Design — `kim-r-polyhedral.htm`
+  - Knowledge Packages — `kim-m-KnowledgePackages-sb.htm`
+
+### Mechanical Systems Experience (`KinUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **Mechanical Systems Experience Basics** — `kin-m-ba-sb.htm`
+  - Related Guides and Resources — `kin-r-rg.htm`
+  - Mechanical Systems Experience Access to Content — `kin-c-AccessToContent.htm`
+  - Offline Mode — `kin-r-ui-Offline.htm`
+  - Predefined Queries — `kin-c-PredefinedQueries.htm`
+  - User Interface — `kin-m-ui-sb.htm`
+  - Customizing Preferences — `kin-t-cu-Preferences.htm`
+- **Creating and Working with Simulations** — `kin-m-Simulations-sb.htm`
+  - Creating a New Simulation — `rsi-t-SimCreate.htm`
+  - Creating a Kinematics Simulation in Mechanical Systems Experience — `kin-t-Simulations-WorkbenchAccess.htm`
+  - Opening an Existing Simulation — `rsi-t-SimOpen.htm`
+  - Associating a Model with a Simulation — `rsi-t-modelassociate.htm`
+  - Replacing the Model with a New Branch or Revision — `rsi-t-SimReplaceModel.htm`
+  - Exporting Simulations to 3DXML — `rsi-t-SimExport3DXML.htm`
+- **Defining the Simulation Specifications** — `kin-m-Specifications-sb.htm`
+  - Defining Excitations — `kin-m-Excitations-sb.htm`
+  - Defining Probes — `kin-m-ProbesDefine-sb.htm`
+  - Defining Scenarios — `kin-m-Scenarios-sb.htm`
+  - User Sets — `rsi-m-UserSets-sb.htm`
+  - Assembly Sequences — `fit-m-AssemblySequences-sb.htm`
+  - Defining Visibility Actions — `kin-t-Specifications-VisibilityActionDefine.htm`
+- **Running Simulations** — `kin-m-Running-sb.htm`
+  - Simulation Concepts — `kin-m-Running-Concepts-sb.htm`
+  - Updating Scenarios — `kin-t-Running-Update.htm`
+  - Previewing the Simulation Results — `kin-t-Running-Preview.htm`
+  - Managing Contacts — `kin-m-Contact-Manage-sb.htm`
+  - Computing and Generating Results — `kin-t-Running-Results.htm`
+  - Diagnosing Computation Incidents — `kin-t-Incident.htm`
+- **Viewing the Simulation Results** — `kin-m-Results-sb.htm`
+  - Animating Simulations — `kin-t-Results-Animation.htm`
+  - Exporting Simulations — `kin-t-Results-Animation-Export.htm`
+  - Replaying Animations in 3DPlay Web App — `X3dplaw-t-Kinematics-AnimReplay.htm`
+  - Tracing and Sweeping — `kin-m-TraceSweep-sb.htm`
+  - About the Interference Probes History — `kin-c-Results-InterferenceProbesHistory.htm`
+  - Scenario Results — `kin-m-Probes-sb.htm`
+  - Creating Snapshots — `kin-t-Results-Snapshots.htm`
+  - Using Snapshots in the Review Process App — `kin-t-Results-SnapshotsUsing.htm`
+  - Working with Plots — `xyplot-m-Plot-sb.htm`
+- **Using B.I. Essentials in Mechanical Systems Experience** — `kin-t-BIEssentials.htm`
+- **Reference Information** — `kin-m-rf-sb.htm`
+  - Mechanical Systems Experience File-based Design Import — `fbdi-r-simulation-kin.htm`
+  - Mechanical Systems Experience Database Design Import — `dbdi-r-simulation-kin.htm`
+  - Export of Mechanical Systems Experience Data into CATIA V5 — `DWC-r-rf-kin.htm`
+  - Design Range Management — `kin-r-rf-DesignRange.htm`
+  - About Polyhedral Geometry in Mechanical Systems Experience — `kin-r-polyhedral.htm`
+
+### Mechanical Systems Kinematic Design (`CATKilUserMap`)
+
+- What's New: R2026x GA
+- **Mechanical Systems Kinematics Design Basics** — `kim-m-ba-sb.htm`
+  - Related Guides and Resources — `kim-r-rg.htm`
+  - Mechanical Systems Kinematics Design Access to Content — `kim-c-AccessToContent.htm`
+  - User Interface — `kim-m-ui-sb.htm`
+  - Offline Mode — `kim-r-ui-Offline.htm`
+  - Customizing Preferences — `kim-t-cu-Preferences.htm`
+  - Predefined Queries — `kim-c-PredefinedQueries.htm`
+- **Getting Started** — `kim-m-tu-sb.htm`
+  - What Is a Mechanism? — `kim-c-tu-Mechanism.htm`
+  - Creating and Animating Landing Gears — `kim-t-tu-MechCreate.htm`
+- **Engineering Connections** — `engconnect-m-sb.htm`
+  - Engineering Connection Definition Dialog Box — `engconnect-r-EngineeringConnectionDefinition.htm`
+  - Display Options in the Engineering Connection Definition Dialog Box — `engconnect-r-EngineeringConnectionDefinition-DisplayOption.htm`
+  - Engineering Connection Concepts — `engconnect-m-Concepts-sb.htm`
+  - Creating Engineering Connections — `engconnect-m-Create-sb.htm`
+  - Defining Engineering Connections Using Templates — `engconnect-t-Define.htm`
+  - Defining Force Elements — `kim-t-ForceElements-Create.htm`
+  - Enriching an Existing Engineering Connection — `engconnect-t-Enrich.htm`
+  - Deactivating or Activating Constraints — `engconnect-t-ConstraintsDeactivateActivate.htm`
+  - Editing Constraints in Engineering Connections from the 3D Area — `engconnect-t-Constraints3DEdit.htm`
+  - Customizing Engineering Connection Templates Using Data Setup — `engconnect-t-Customize-EngineeringConnectionTemplates.htm`
+  - Engineering Connection References — `engconnect-m-rf-sb.htm`
+- **Defining the Mechanical Design** — `kim-m-EditAssembly-sb.htm`
+  - Adding Components — `asd-m-AssemblyComponents-sb.htm`
+  - Moving Components — `asd-m-Move-sb.htm`
+  - Interface Connections — `itfconnect-m-sb.htm`
+  - Analyzing the Mechanical Design — `asd-m-MechanicalDesignAnalyze-sb.htm`
+  - Updating Components — `plmupdate-m-sb.htm`
+  - Links and Relations — `editlinks-m-LinksAndRelations-sb.htm`
+  - Using B.I. Essentials in Mechanical Systems Kinematics Design — `kim-t-BIEssentials.htm`
+- **Creating Mechanism Representations** — `kim-m-MechReps-sb.htm`
+  - About Mechanism Representations — `kim-c-MechReps-About.htm`
+  - Creating Mechanism Representations — `kim-t-MechRep-MechRepInsert.htm`
+  - Duplicating Mechanical Representations — `kim-t-MechRep-MechRepDuplicate.htm`
+- **Defining Mechanisms** — `kim-m-MechDefine-sb.htm`
+  - Mechanism Concepts — `kim-m-MechDefine-Concepts-sb.htm`
+  - Defining Mechanisms — `kim-t-MechDefine-MechSetup.htm`
+  - Defining Mechanism Assemblies — `kim-t-MechDefine-MechAssemble.htm`
+  - Managing Mechanism Commands — `kim-t-CommandOrientation.htm`
+  - Defining Dressup Products in Mechanisms — `kim-t-MechDefine-Dressup.htm`
+  - Attaching Motors to Mechanism Commands — `kim-t-MechDefine-MotorAttach.htm`
+  - Editing the Gravity — `kim-t-MechDefine-GravityEdit.htm`
+  - Creating Axial Springs — `kim-t-MechDefine-SpringAdd.htm`
+  - Creating Bushing Connections — `kim-t-MechDefine-BushingAdd.htm`
+  - Managing Contacts — `kim-t-MechDefine-ContactManage.htm`
+  - Using Topology Maps — `kim-t-TopologyMap-Create.htm`
+- **Playing and Reviewing Mechanisms** — `kim-m-PlayMechanisms-sb.htm`
+  - Mechanism Animation Concepts — `kim-m-Review-Concepts-sb.htm`
+  - Playing Mechanisms Using the Compass — `kim-t-PlayMechanisms-Play.htm`
+  - Animating Mechanisms Using the Mechanism Player — `kim-t-AnimateMechanisms-MechanismPlayer.htm`
+  - Reviewing Mechanisms Configurations — `kim-t-AnimateMechanisms-ActiveReviewMechanismPlayer.htm`
+  - Locking and Unlocking Commands — `kim-t-Review-CommandLock.htm`
+  - Detecting Clashes and Contacts during the Animation of Mechanisms — `kim-t-Review-ClashDetect.htm`
+  - Diagnosing Computation Incidents — `kim-t-Incident.htm`
+- **Reference Information** — `kim-m-rf-sb.htm`
+  - Mechanical Systems Kinematics Design File-based Design Import — `fbdi-r-simulation-kim.htm`
+  - Mechanical Systems Kinematics Design Database Design Import — `dbdi-r-simulation-kim.htm`
+  - Export of Mechanical Systems Kinematics Design Data into CATIA V5 — `DWC-r-rf-kim.htm`
+  - Design Range Management — `kim-r-rf-DesignRange.htm`
+  - Assembly Snaps — `asd-r-rf-Snaps.htm`
+  - Polyhedral Geometry in Mechanical Systems Kinematics Design — `kim-r-polyhedral.htm`
+  - Knowledge Packages — `kim-m-KnowledgePackages-sb.htm`
+
+### Motion Design (`CATMdeUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Motion Design Basics** — `catmde-m-ba-sb.htm`
+  - Related Guides and Resources — `catmde-r-rg.htm`
+  - Motion Design Access to Content — `catmde-c-AccessToContent.htm`
+  - Predefined Queries — `catmde-c-PredefinedQueries.htm`
+  - User Interface — `catmde-m-ui-sb.htm`
+  - Keyboard Shortcuts — `exp3dbasics-r-ui-KeyboardShortcuts.htm`
+  - Basic Viewing Commands — `exp3dbasics-r-BasicViewingCommands.htm`
+  - Customizing Preferences — `catmde-t-cu-Preferences.htm`
+- **Introductory Concepts** — `catmde-m-intro-sb.htm`
+  - About Kinematic and Dynamic Simulations — `motion-c-KinematicsDynamics.htm`
+  - About the Migration of Kinematics Simulations — `motion-c-KinematicsSimulationMigration.htm`
+  - About the Motion Data Model — `motion-c-MotionDataModel.htm`
+  - About Model Compatibility between Apps — `motion-c-AppScale.htm`
+  - Opening Mechanisms and Simulation Elements in Different Apps — `motion-t-AppScaleMechanism.htm`
+  - Migrating Kinematics Simulations from Mechanical Systems Experience — `motion-t-MigrateKinematicsSimulations.htm`
+- **Tutorials** — `motion-m-Tutorials-sb.htm`
+  - Simulating Contact Interactions — `motion-t-tl-BallSorter.htm`
+  - Creating Mechanism Assemblies — `motion-t-tl-MiniExcavator.htm`
+- **Creating Mechanisms** — `catmde-m-MechanismCreationAbout-sb.htm`
+  - Mechanism Concepts — `catmde-m-MechanismsAbout-sb.htm`
+  - Creating Mechanisms — `motion-t-AssyMechanism.htm`
+  - Defining the Gravity of Mechanisms — `motion-t-MechanismGravityDefine.htm`
+  - Defining the Mechanism Preferences — `motion-t-MechanismSettings.htm`
+  - Specifying the Model Time — `motion-t-MechanismTime.htm`
+  - Using Knowledge Parameters and Formulas — `motion-t-MechanismKnowledgeParameters.htm`
+  - Creating Submechanisms — `motion-t-MechanismSubCreate.htm`
+  - Displaying Information about Degrees of Freedom — `motion-t-MechanismStatus.htm`
+  - Converting Legacy Mechanisms — `motion-t-MigrateMechanisms.htm`
+  - Working with STEPXML Files and Data — `motion-t-ImportExportJointsSTEP.htm`
+  - Conversion of Motion and STEP Elements — `motion-r-STEPConversion.htm`
+- **Creating Mechanism Elements** — `catmde-m-MechanismDefine-sb.htm`
+  - Mechanism Element Concepts — `catmde-m-MechanismElements-sb.htm`
+  - Using Bodies — `catmde-m-Bodies-sb.htm`
+  - Creating Markers — `motion-t-MarkerCreate.htm`
+  - Using Joints — `catmde-m-Joints-sb.htm`
+  - Detecting Contact Interactions between Bodies — `motion-t-ThreeDiContact.htm`
+  - Creating State Sets — `motion-t-MechanismStateSets.htm`
+  - Creating Initial Conditions — `motion-t-InitialConditionCreate.htm`
+  - Creating Joint Drivers — `motion-t-DriverCreate.htm`
+  - Applying Loads — `motion-t-LoadApply.htm`
+  - Creating Functions — `motion-m-Functions-sb.htm`
+  - Generating Swept Volumes — `motion-t-SweptVolume.htm`
+  - Generating Geometric Traces — `motion-t-GeometricTrace.htm`
+  - Using Probes — `motion-m-Probes-sb.htm`
+  - Previewing the Motion of Mechanisms — `motion-t-MechanismKinematicsPlayer.htm`
+  - Creating Slides and Markups to Capture Mechanism Positions — `motion-t-SlideMarkupCreate.htm`
+- **Creating Machine Elements** — `catmde-m-MachineElements-sb.htm`
+  - Machine Element Concepts — `catmde-m-MachineElementsAbout-sb.htm`
+  - Creating Springs — `catmde-m-SpringsCreate-sb.htm`
+  - Creating Dampers — `motion-t-Damper.htm`
+  - Creating Cylindrical Bushings — `motion-t-MountBushing.htm`
+- **Updating Mechanisms** — `catmde-m-Update-sb.htm`
+  - Mechanism Update Concepts — `catmde-m-MechanismUpdate-sb.htm`
+  - Updating Mechanisms — `motion-t-MechanismUpdate.htm`
+  - Resetting the State of Mechanisms — `motion-t-MechanismStateReset.htm`
+  - Solving Mechanisms — `motion-t-MechanismSolve.htm`
+  - Solving the Initial State of Mechanisms — `motion-t-InitialStateSolve.htm`
+- **Animating Mechanisms** — `catmde-m-MechanismPlay-sb.htm`
+  - Mechanism Computation Concepts — `catmde-m-MechanismPlayAbout-sb.htm`
+  - Creating Analysis Cases — `motion-t-ScenarioAnalysisCaseCreate.htm`
+  - Creating Analysis Steps — `motion-t-ScenarioAnalysisStepCreate.htm`
+  - Previewing the Animation of Analysis Cases — `motion-t-MotionManager.htm`
+  - Computing Analysis Cases — `motion-t-ScenarioAnalysisCaseRun.htm`
+  - Displaying Solver Messages — `motion-t-SolverMessages.htm`
+- **Analyzing Simulation Results** — `catmde-m-MechanismResults-sb.htm`
+  - Simulation Results Concepts — `catmde-m-SimulationResults-sb.htm`
+  - Using 2D Plots — `motion-t-TwoDiPlotUse.htm`
+  - Replaying Animation Results — `motion-t-AnimationPlayer.htm`
+  - Exporting Animation Results — `motion-t-ExportAnimation.htm`
+  - Transferring Loads for Structural Analyses — `motion-t-ExportLoads.htm`
+  - Analyzing Clashes and Clearance Situations — `motion-t-InterferenceProbeReport.htm`
+  - Saving the End State of Analysis Step Results as State Sets — `motion-t-SaveStepEndState.htm`
+- **Troubleshooting** — `motion-m-Troubleshooting-sb.htm`
+  - Contact Interactions: Issues with Edges of Open Surfaces — `motion-tr-ContactsOpenSurfaces.htm`
+  - Contact Interactions: Issues with Non-3D Geometry — `motion-tr-ContactsWireframeGeometry.htm`
+  - Contact Interactions: Unexpected 2D Plot Results Due to the Dynamic Tolerance — `motion-tr-ContactsGeneralTolerance.htm`
+
+### Mold Tooling Design (`MtdUserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Mold Tooling Design Basics** — `mtd-m-ba-sb.htm`
+  - Related Guides and Resources — `mtd-r-rg.htm`
+  - Mold Tooling Design Access to Content — `mtd-c-AccessToContent.htm`
+  - Customizing Preferences — `mtd-t-cu-Settings.htm`
+  - Offline Mode — `tg1-r-offline.htm`
+  - User Interface — `mtd-m-ui-sb.htm`
+  - Predefined Queries — `tg1-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `mtd-m-c-sb.htm`
+  - About the Molded Part — `mtd-c-MoldedPart.htm`
+  - About Command Access — `mtd-c-CommandAccess.htm`
+  - About the Insert Unit — `mtd-c-InsertUnit.htm`
+  - About Physical Inserts — `mtd-c-PhysicalInserts.htm`
+  - About Multiple Layout Insert — `mtd-c-LayoutUnit.htm`
+  - About Mold Bases — `mtd-c-MoldBase.htm`
+  - About Gate Types — `mtd-c-Gate-Types.htm`
+  - About Component Specifications — `tg1-c-Anchors.htm`
+  - About Place Components — `tg1-c-MultiDisciplinePositioning.htm`
+  - About Components without a Tooling Extension — `tg1-c-NonToolingComponent.htm`
+  - About Form Ejection Components — `mtd-c-FormEjectionComponent.htm`
+  - About Adaptive Components — `tg1-c-AdaptiveComponent.htm`
+  - About Adaptive Systems — `tg1-c-ToolingSystem.htm`
+  - About Technological Impacts — `tg1-c-Impacts.htm`
+  - About Cooling Circuits and Runners — `mtd-c-CoolingCircuit.htm`
+  - About Injection Points — `tg1-c-InjectionPoints.htm`
+- **Working with Mold Tooling Design** — `mtd-m-MTD-sb.htm`
+  - Adding Content — `tg1-t-NewTyping.htm`
+  - Managing the Display of Plates — `tg1-t-ManagePlateDisplay.htm`
+  - Working with Tooling Skeletons — `mtd-t-Skeletons.htm`
+  - Creating a Mold Structure — `mtd-m-MoldStructure-sb.htm`
+  - Creating a Mold Base — `mtd-m-MoldBase-sb.htm`
+  - Creating Injection Points and Gates — `tg1-t-InjectionPoint.htm`
+  - Creating Runners and Cooling Circuits — `mtd-m-RunnersCoolingCircuits-sb.htm`
+  - Validating Mold Mechanisms — `mtd-t-ValidateMoldMechanism.htm`
+  - Preparing for Fill and Cool Simulation — `mtd-t-PrepareFCSimulation.htm`
+  - Creating a Form Ejection Component Reservation — `mtd-t-FormEjectionComponentReservation.htm`
+  - Creating Component Specifications — `tg1-m-CompSpec-sb.htm`
+  - Placing a Mold Component — `mtd-t-MoldCompPlace.htm`
+  - Quick Placement of Components — `mtd-t-MRU.htm`
+  - Creating and Using a Component Family — `tg1-t-ComponentFamily.htm`
+  - Reconnecting Adaptive Components in the Context — `tg1-t-ReplaceIsolatedReferences.htm`
+  - Inserting an Adaptive System — `tg1-t-ToolingSystem.htm`
+  - Editing Tooling Components Parameters — `mtd-t-EditCompParameters.htm`
+  - Moving Components — `tg1-t-MoveComponent.htm`
+  - Creating Technological Impacts on Representations — `tg1-t-ImpactedByComponents.htm`
+  - Defining Technological Impacts of a Component on Its Environment — `tg1-t-ToolingImpacts.htm`
+  - Managing Technological Results to Improve Performances — `tg1-t-ManageImpacts.htm`
+  - Deleting Technological Impacts — `tg1-t-DeleteImpacts.htm`
+  - Cutting Components — `tg1-t-ToolingSplit.htm`
+  - Creating Engineering Constraints — `tg1-t-EngineeringConstraints.htm`
+  - Removing Components — `tg1-t-RemoveToolingComponent.htm`
+  - Working without Inserts — `mtd-t-WithoutInserts.htm`
+  - Using the Player — `mtd-t-Player.htm`
+- **Working with Mechanical Interfaces** — `mit-m-WorkingWithMI-sb.htm`
+  - Creating a Mechanical Interface — `mit-t-Create-BasicMI.htm`
+  - Instantiating Mechanical Interface Template — `mit-t-MIInstantiate.htm`
+  - Instantiating Mechanical Interface Template Automatically — `mit-t-MIReveal.htm`
+  - Querying a Mechanical Interface — `mit-t-Associativity-3DMasterQuery-Published.htm`
+  - Mechanical Interface Assistant — `pdg-m-MIAssistant-sb.htm`
+  - Working with Mechanical Interfaces Prediction — `mit-m-MIPredictions-sb.htm`
+- **Working with Functional Surfaces** — `mit-m-WorkingWithFS-sb.htm`
+  - Creating a Basic Functional Surface — `mit-t-Create-BasicFS.htm`
+  - Instantiating a Functional Surface Template — `mit-t-FSInstantiate.htm`
+  - Instantiating a Functional Surface Template Automatically — `mit-t-FSReveal.htm`
+- **Creating Geometrical Elements** — `tg1-m-Geometry-sb.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - About Mirror Features — `pdg-c-Mirror-Mirror.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Pads — `pdg-t-Pad-Pad.htm`
+  - Creating Basic Draft Features — `pdg-t-DraftFeatures-BasicDraft.htm`
+  - Creating Edge Fillets — `gsd-t-Operations-EdgeFillet.htm`
+  - Creating Mirror Features — `pdg-t-TransformationFeatures-Mirror.htm`
+  - Creating Symmetries — `pdg-t-TransformationFeatures-Symmetry.htm`
+- **Creating Splines and Polylines** — `mtd-m-Geometry-sb.htm`
+  - Converting a Wireframe to a 3D Spline — `tdf-t-Convert3DSpline.htm`
+  - Creating a 3D Polyline — `tdf-t-Create3DPolyline.htm`
+  - Creating a 3D Spline — `tdf-t-Create3DSpline.htm`
+- **Reference Information** — `mtd-m-rf-sb.htm`
+  - Smart Mechanical Components And Mold Tooling Design File-Based Design Import — `fbdi-r-mechanical-tg1.htm`
+  - Smart Mechanical Components and Mold Tooling Design Database Design Import — `dbdi-r-mechanical-tg1.htm`
+  - Polyhedral Geometry in Mold Tooling Design — `tg1-r-Polyhedral.htm`
+- **Administration: Preparing Resources for Mold Tooling Design** — `mtd-m-ad-sb.htm`
+  - Preparation Concepts — `mtd-m-ad-c-sb.htm`
+  - Defining Components — `tg1-t-ad-DefToolingComponent.htm`
+  - Using V5 Tooling Components — `tg1-t-UseV5Comp.htm`
+  - Editing the Dimension Properties of Components — `tg1-t-ad-EditProperties.htm`
+  - Importing and Organizing Mold Bases Components from CATParts — `mtd-t-ad-PartMoldBaseResources.htm`
+
+### Natural Assembly (`LcpUserMap`)
+
+- What's New: R2026x GA, R2024x FD02
+- **Natural Assembly Basics** — `lcp-m-ba-sb.htm`
+  - Related Guides and Resources — `lcp-r-rg.htm`
+  - Natural Assembly Access to Content — `lcp-c-AccessToContent.htm`
+  - User Interface — `lcp-m-ui-sb.htm`
+  - Natural Assembly Keyboard Shortcuts — `lcp-r-ui-Shortcuts.htm`
+  - Basic Concepts — `lcp-c-ui-Basics.htm`
+  - Predefined Queries — `lcp-c-PredefinedQueries.htm`
+- **Tutorials** — `lcp-m-tu-sb.htm`
+  - Natural Assembly Basics — `lcp-m-tu-Compose-sb.htm`
+  - Advanced Positioning Tools — `lcp-m-tu-Position-sb.htm`
+- **Composing a New Design from Existing Products** — `lcp-t-Reuse.htm`
+- **Working with 3D Parts and Products** — `lcp-m-Position-sb.htm`
+  - About Local Moves with the Robot — `lcp-c-3DParts-Move.htm`
+  - Using 3D Bounding Boxes to Move 3D Parts and Products — `lcp-t-BoundingBox-Move.htm`
+  - Snapping 3D Parts into Position — `lcp-t-Position-Snap.htm`
+  - Smart Positioning 3D Parts — `lcp-t-Position-SmartPosition.htm`
+  - Locking a 3D Part in Position — `lcp-t-Position-Fix.htm`
+  - Creating Engineering Connections — `lcp-t-EngineeringConnection.htm`
+  - Unloading Objects — `com-t-ObjectsUnload.htm`
+  - Reordering the Tree Manually — `vpe-t-GraphTree-Reorder.htm`
+  - Inserting a New Product — `vpe-t-ExistAssemblyInsert-Product.htm`
+  - Inserting an Existing Product — `vpe-t-ExistAssemblyInsert-ExistProduct.htm`
+- **Managing Graphic Properties in Products** — `vpe-m-GraphicProperties-Manage-sb.htm`
+  - About Graphic Properties — `vpe-c-GraphicProperties-About.htm`
+  - About Graphic Properties and Links and Relations — `vpe-c-GraphicProperties_LinksRelations.htm`
+  - Resources to Identity Deformed or Deformable Products — `vpe-r-DeformedDeformableProductCheck.htm`
+  - Keeping Graphical Properties — `vpe-t-PersistentProdGraphProp-Working.htm`
+  - Resetting Graphical Properties — `vpe-t-GrapProp-Reset.htm`
+  - Resetting All Graphical Properties — `vpe-t-GrapProp-ResetAll.htm`
+- **Collaborative Review** — `lcp-m-CollaborativeEnvironment-sb.htm`
+  - About Collaborative Review — `lcp-c-CollaborativeEnvironment.htm`
+  - Availability of Commands and Actions in Co-Review — `lcp-r-CollaborativeReview.htm`
+- **Working with Publications** — `vpe-m-Publication-sb.htm`
+  - About Publications — `vpe-c-Publication.htm`
+  - Creating a Publication — `vpe-t-PublicationCreate.htm`
+  - Editing Publication Properties to Modify the Pointed Element — `vpe-t-PublicationEdit.htm`
+  - Renaming a Publication — `vpe-t-PublicationRename.htm`
+  - Importing Publications — `vpe-t-PublicationImport.htm`
+  - Exporting Publications — `vpe-t-PublicationExport.htm`
+  - Selecting a Publication Using a Selection Filter — `vpe-t-PublicationFilterSelect.htm`
+  - Optimizing the Publication Network — `vpe-t-OptimizePublicationNetwork.htm`
+- **Editing in a Spreadsheet** — `InfraSpreadsheet-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+  - Exporting a Spreadsheet — `InfraSpreadsheet-t-SpreadSheetExport.htm`
+- **Using B.I. Essentials in Natural Assembly** — `lcp-t-BIEss.htm`
+- **Touch and Multi-Touch** — `lcp-r-Touch-Gestures.htm`
+- **Reference Information** — `lcp-m-rf-sb.htm`
+  - Offline Mode — `lcp-r-ui-Offline.htm`
+  - Design Methods — `lcp-r-DesignMethods.htm`
+  - Design Range Management — `catlcp-r-DesignRange.htm`
+
+### xDrawing (`CATXtaUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **xDrawing Basics** — `catxta-m-Basics-sb.htm`
+  - Related Guides and Resources — `catxta-r-rg.htm`
+  - xDrawing Access to Content — `catxta-c-AccessToContent.htm`
+  - Action Bar — `catxta-m-Action_Bar-sb.htm`
+  - User Interface — `catxta-m-UserInterface-sb.htm`
+  - Using Mouse, Trackpad, and Touch Devices — `catxta-m-Mouse-Trackpad-Touch-sb.htm`
+  - xDrawing Keyboard Shortcuts — `catxta-r-ui-Shortcuts.htm`
+  - Predefined Queries — `catxta-c-PredefinedQueries.htm`
+  - Keyboard Shortcuts — `SwxCom-r-kb-shortcuts.htm`
+  - Viewing a Model Normal To — `SwxCom-t-View-Normal-To.htm`
+  - App Management — `SwxCom-r-App-Mgmt.htm`
+- **Working with 3DSpace and Other Apps** — `catxta-m-Collaborations-sb.htm`
+  - Working with 3DSpace — `SwxCom-t-Workflow-3DSpace.htm`
+  - Working with Content from 3DSpace and 3DDrive — `SwxCom-t-Workflow-Workingwith3DSpace_3DDrive.htm`
+  - Opening Content Using Drag and Drop — `swxxmwi-t-DragDrop.htm`
+  - Switching to the Other 3DEXPERIENCE Apps — `swxxmwi-t-SwitchApps.htm`
+  - Collaboration with SOLIDWORKS Design — `SwxCom-t-Workflow-3DX-SWdesktop-3DSpace.htm`
+  - Converting SOLIDWORKS Files — `SwxCom-m-DerivedOutput-Converter-sb.htm`
+- **Workflows** — `swxxmwi-m-Workflows-sb.htm`
+  - Workflow for Adding Annotations to MBD Views — `swxxmwi-t-Workflow_AddAnnotations.htm`
+  - Workflow for Adding Annotations in Drawings — `swxxmwi-t-Workflow_DrawingAnnotations.htm`
+- **Home Page** — `SwxCom-r-ui-LandingPage.htm`
+- **Standard Area** — `catxta-m-Assembly-Components-sb.htm`
+  - Searching for Commands — `SwxCom-t-Standard-CommandSearch.htm`
+  - Creating a Component — `SwxCom-t-Essentials-Component-New.htm`
+  - Opening and Closing Components — `SwxCom-t-Essentials-Component-Open-Close.htm`
+  - Opening Your Recent Components — `SwxCom-t-Essentials-Component-Open-From.htm`
+  - Importing Geometry — `SwxCom-t-Essentials-ImportFile.htm`
+  - Saving Components — `SwxCom-t-Essentials-Component-Save.htm`
+  - Bookmarking Components — `SwxCom-m-Standard-Bookmark-sb.htm`
+  - Exporting Geometry — `SwxCom-t-Essentials-ExportFile.htm`
+  - Reloading Components — `SwxCom-t-Essentials-Reloading.htm`
+  - Refreshing Components — `SwxCom-t-Essentials-Update.htm`
+  - Solving Components — `SwxCom-t-Essentials-Solve.htm`
+  - Switching Apps — `SwxCom-t-Essentials-SwitchApp.htm`
+  - Specifying Preferences — `SwxCom-t-Prefererences-Widget.htm`
+  - Checking the System Status — `SwxCom-t-Essentials-SysHealthStatus.htm`
+  - Changing the System GPU — `SwxCom-t-Essentials-SysStatusGPU.htm`
+  - User Assistance Panel — `SwxCom-c-Essentials-Help-UA-Panel.htm`
+  - Learning Assistant Panel — `SwxCom-c-Essentials-LearnAssist-Panel.htm`
+- **Working with MBD Views** — `swxxmwi-m-3DViews-sb.htm`
+  - Creating 3D Views — `swxxmwi-t-3DViews-CreateViews.htm`
+  - Creating 2D Views — `swxxmwi-t-3DViews-2DViews.htm`
+  - Creating Auxiliary Views — `swxxmwi-t-3DViews-AuxillaryViews.htm`
+  - Creating Flatten Views — `swxxmwi-t-3DViews-FlattenViews.htm`
+  - Creating a Section View — `swxxmwi-t-SectionView.htm`
+  - Creating Detailed Views — `swxxmwi-t-3DViews-DetailedViews.htm`
+  - Creating Exploded Views — `swxxmwi-t-3DViews-ExplodedViews.htm`
+- **Working with Annotations** — `catxta-m-Annotations-sb.htm`
+  - Creating Dimensions — `swxxmwi-t-Annotations-Dimensions.htm`
+  - Radial, Angular, and Diameter Dimensions — `swxxmwi-r-RadialDimensions.htm`
+  - Creating Dimension Tolerances — `swxxmwi-t-DimensionTolerance.htm`
+  - Creating Datums — `swxxmwi-t-Annotations-Datum.htm`
+  - Attaching Datum — `swxxmwi-t-DatumtoDimension.htm`
+  - Creating Hole Center Mark — `swxxmwi-t-Annotations-HoleCentreMark.htm`
+  - Creating Datum Targets — `swxxmwi-t-Annotations-DatumTarget.htm`
+  - Creating Geometric Tolerances — `swxxmwi-t-Annotations-Tolerance.htm`
+  - Creating Surface Finishes — `swxxmwi-t-Annotations-SurfaceFinish.htm`
+  - Creating Notes — `swxxmwi-t-Annotations-Notes.htm`
+  - Creating Balloons — `swxxmwi-t-Annotations-Balloons.htm`
+  - Creating Auto Balloons — `swxxmwi-t-Annotations-Auto_Balloons.htm`
+  - Creating and Editing General Tables — `swxxmwi-t-Annotations-Tables.htm`
+  - Creating and Editing Bills of Materials — `swxxmwi-t-Annotations-BOM.htm`
+  - Creating and Editing Cutlist Tables — `swxxmwi-t-Annotations-CutlistTable.htm`
+  - Moving Annotations — `swxxmwi-t-Annotations-Movements.htm`
+  - Snapping Types — `swxxmwi-r-Annotation-SnappingTypes.htm`
+  - Visualization of Annotation States — `swxxmwi-r-AnnotationStates.htm`
+  - Using a Touch Device — `swxxmwi-r-TouchDevices.htm`
+  - Creating Hole Callouts — `swxxmwi-t-Annotations-HoleCallout.htm`
+  - Creating and Editing Bend Tables — `swxxmwi-t-Annotations-BendTables.htm`
+  - Managing Annotation Sets — `swxxmwi-t-AnnotationSet.htm`
+- **Working with Drawings** — `catxta-m-2DDrawing-sb.htm`
+  - Switching to Drawing Mode — `swxxmwi-t-Drawing-Switching.htm`
+  - Creating Sheets — `swxxmwi-t-Drawing-SheetCreation.htm`
+  - Saving Sheet Templates — `swxxmwi-t-Drawing-SheetTemplate.htm`
+  - Creating Notes in Drawing Sheets — `swxxmwi-t-Drawing-AddNotes.htm`
+  - Working in the Sheet Background — `swxxmwi-t-Drawing-SheetFormat.htm`
+  - Creating Drawing Views — `swxxmwi-m-Drawing-Views-sb.htm`
+  - Display of Drawing Views in the Sheet — `swxxmwi-r-DrawViewDisplay.htm`
+  - Creating Annotations in Drawings — `swxxmwi-t-Drawing-Annotations.htm`
+  - Generating Automatic Drawing Views — `swxxmwi-t-Drawing-AI_GenerateDrawings.htm`
+- **Working with Tools** — `catxta-m-Tools-sb.htm`
+  - Box and Lasso Selections — `SwxCom-c-UI-BoxSelection.htm`
+  - Measure — `SwxCom-t-Tools-MeasureEntities.htm`
+  - Creating 2D Output — `swxxmwi-t-2DOutput.htm`
+  - System Options — `swxxmwi-r-SystemOptions.htm`
+  - Document Options — `swxxmwi-r-Document_Options.htm`
+  - Inserting Pictures Into a Plane — `SwxCom-t-Tools-Picture-Insert.htm`
+  - Sharing — `SwxCom-m-Tools-Share-sb.htm`
+- **Lifecycle Section** — `SwxCom-m-Lifecycle-sb.htm`
+  - Component Information — `SwxCom-t-Lifecycle-Properties-Component.htm`
+  - Revisions — `SwxCom-r-Lifecycle-History.htm`
+  - Creating New Revisions and Branches — `SwxCom-t-Lifecycle-ExploreVersions.htm`
+  - Changing Maturity — `SwxCom-t-Lifecycle-Maturity.htm`
+  - Locking and Unlocking Components — `SwxCom-m-LifeCycle-LockUnlock-sb.htm`
+- **Working with Views** — `catxta-m-Views-sb.htm`
+  - Zoom, Pan, Rotate, Reframe — `SwxCom-t-View-ZoomPanRot.htm`
+  - Changing Views — `SwxCom-t-View-Isometric.htm`
+  - View Filters — `SwxCom-t-View-Filter-View.htm`
+  - Customizing the View Modes — `SwxCom-t-View-ViewSettings.htm`
+  - Tablet or Mobile Device Option — `SwxCom-t-View-Touch-Mode.htm`
+  - Activating Analysis Display Mode — `swxxmwi-t-Annotations-AnalysisDisplayMode.htm`
+  - Ambience Options — `SwxCom-r-View-Ambience-Options.htm`
+  - Default Appearance Options — `SwxCom-r-View-default-appearance-Options.htm`
+  - Shading and Edges Options — `SwxCom-r-View-shading-Edges-Options.htm`
+
+## Multidiscipline Automated Engineering
+
+
+### Component Family Definition (`Kt1UserMap`)
+
+- What's New: R2025x FD03, R2025x FD01, R2024x FD02
+- **Component Family Basics** — `kt1-m-ba-sb.htm`
+  - Related Guides and Resources — `kt1-r-rg.htm`
+  - Component Family Access to Content — `kt1-c-AccessToContent.htm`
+  - Component Family Section — `kt1-r-ui-ActBar-UserInterface-ComponentFamily-Primary.htm`
+  - About Search — `kt1-c-searchpredefinedquery.htm`
+  - About Component Families — `kt1-c-ComponentFamilyAbout.htm`
+- **Tutorial** — `kt1-m-tu-sb.htm`
+  - Creating a Table — `kt1-t-TableNew.htm`
+  - Creating a Generic Model — `kt1-t-ComponentFamilyNew.htm`
+- **Managing Options** — `kt1-m-HandlingOptions-sb.htm`
+  - Managing the Naming of Component Family Definition Items — `kt1-m-AssignNameToCompoFamily-sb.htm`
+  - Managing the Maturity — `kt1-m-ChangeMaturity-sb.htm`
+  - Adding and Visualizing Pictures — `kt1-t-AddVisualizePicture.htm`
+  - Computing the Weight of Family Items — `kt1-t-ComputeWeight.htm`
+  - Creating a Filter — `kt1-t-FilterNew.htm`
+  - Defining the Generic Model Components Behavior at Generation — `kt1-t-DuplicateComponents.htm`
+  - Managing Deformability Mode — `kt1-t-ManageDeformability.htm`
+  - Valuating Attributes — `kt1-t-AttributeValuate.htm`
+- **Managing Families** — `kt1-m-HandlingFamilies-sb.htm`
+  - About the Revisioning and Overwrite Behavior of Families — `kt1-c-revisioningoverwriting.htm`
+  - Managing Component Family Modifications — `kt1-t-ComponentFamilyModificationHandle.htm`
+  - About Relations Explorer Integration — `kt1-c-RelationExplorerIntegration.htm`
+  - About Testing and Resolving Family Items — `kt1-c-FamilyItemTestResolve.htm`
+  - Testing and Resolving Family Items — `kt1-t-FamilyItemTestResolve.htm`
+  - Fixing Family Items — `kt1-t-FixFamilyItems.htm`
+  - Deleting Resolved Models — `kt1-t-DeleteResolvedModels.htm`
+  - Looking for Catalog Chapters Referencing Component Family Definition Items — `kt1-t-FindChapterReferencingComponentFamilyItems.htm`
+  - Looking for Components Using Resolved Models — `kt1-t-FindComponentsUsingResolvedModels.htm`
+  - Export of Component Families to 3D XML — `kwa-c-ComponentFamily3DxmlExport.htm`
+  - Managing Family Connections in a Collaborative Space Context — `kt1-t-CompoFamilyPandO.htm`
+- **Instantiating Families Items** — `kt1-m-InstiatingFamilies-sb.htm`
+  - Catalogs of Component Families — `kt1-m-catalog-sb.htm`
+  - Instantiating a Component Using the Immersive Chooser Integration — `kt1-t-CompFamilyImmersivePLMChooser.htm`
+  - About the Component Family Item Tab — `kt1-t-ComponentFamilyNew-OnItemTab.htm`
+- **About Data Setup for Component Family Definition** — `kt1-c-PRM.htm`
+- **Using B.I. Essentials in Component Family Definition** — `kt1-t-Biessentials.htm`
+- **Customizing Component Family Definition** — `kt1-m-CustomizingCompoFamily-sb.htm`
+  - Enabling Test Mode — `kt1-t-TestMode.htm`
+  - Defining Components Not to Duplicate — `kt1-t-DefineComponentsNoDuplicate.htm`
+  - About Using Items with Target Maturity — `kt1-c-TargetMaturity.htm`
+- **Customizing Preferences** — `kt1-t-PrefCustomize.htm`
+- **Reference Information: Design Range Management** — `catkt1-r-designrange.htm`
+
+### Design Optimization (`PeoUserMap`)
+
+- What's New: R2026x GA, R2024x FD02
+- **Design Optimization Basics** — `peo-m-ba-sb.htm`
+  - Related Guides and Resources — `peo-r-rg.htm`
+  - Design Optimization Section — `peo-r-ui-ActBar-ProductEngineeringOptimizer-Primary.htm`
+  - Sample — `peo-t-OptimizationFunction-GradientAlgo-Sample.htm`
+- **Using the Optimization Function** — `peo-m-OptimizationFunction-sb.htm`
+  - About the Definition of an Optimization — `peo-c-OptimizationFunction-Define.htm`
+  - Specifying the Algorithm to Run — `peo-c-OptimizationFunction-AlgorithmSpecify.htm`
+  - Searching for a Maximum Value — `peo-t-OptimizationFunction-MaxValue.htm`
+  - Searching for a Minimum Value — `peo-t-OptimizationFunction-MinValue.htm`
+  - Performing an Optimization Using the Local Update Mode — `peo-t-OptimizationFunction-LocalUpdateMode.htm`
+  - Using the Gradient Based Algorithm to Optimize Problems With Non Satisfied Constraints — `peo-t-OptimizationFunction-GradientAlgo.htm`
+  - Using Constraints — `peo-t-OptimizationFunction-Constraint.htm`
+  - Running a Constrained Optimization With Weights — `peo-t-OptimizationFunction-Constrained.htm`
+  - Valuating the Ranges of Free Parameters Using Relations — `peo-t-OptimizationFunction-FreeParameter.htm`
+  - Methodology — `peo-c-OptimizationFunction-Methodology.htm`
+- **Using the Constraint Satisfaction Function** — `peo-m-ConstraintSatisfaction-sb.htm`
+  - Using the Constraint Satisfaction Function — `peo-t-ConstraintSatisfaction-Use.htm`
+  - Using the Constraint Satisfaction Function in a Product Context — `peo-t-ConstraintSatisfaction-ProductContext.htm`
+  - Using Measured Parameters in a Constraint Satisfaction Computation — `peo-t-ConstraintSatisfaction-MeasuredParameter.htm`
+  - Constraint Satisfaction: Methodology — `peo-c-ConstraintSatisfaction-Methodology.htm`
+- **Using the Design of Experiments Tool** — `peo-m-DesignExperiment-sb.htm`
+  - About the Design of Experiments Tool — `peo-c-DesignExperiment.htm`
+  - Using the Design of Experiments Tool — `peo-t-DesignExperiment-Use.htm`
+- **Interpreting Results** — `peo-c-ResultInterpretationAbout.htm`
+- **Optimization, Design of Experiments Tool and Constraint Satisfaction** — `peo-c-OptimizationDesignExperimentConstraintSatisfaction.htm`
+  - Optimization, Design of Experiments Tool and Constraint Satisfaction — `peo-t-OptimizationDesignExperimentConstraintSatisfaction.htm`
+- **Design Optimization Quick Reference** — `peo-r-QuickReference.htm`
+- **Customizing Preferences** — `peo-t-PrefCustomize.htm`
+- **Reference Information** — `peo-m-reference-sb.htm`
+  - Design Optimization File-based Design Import — `fbdi-r-prodsynthesis-peo.htm`
+  - Dialog Boxes — `peo-m-ui-DialogBoxes-sb.htm`
+
+### Drafting Template Design (`SdwAdminMap`)
+
+- What's New: R2026x GA
+- **Drafting Template Design Basics** — `sdw-m-ba-sb.htm`
+  - Related Guides and Resources — `sdw-r-rg.htm`
+  - Drafting Template Design Access to Content — `sdw-c-AccessToContent.htm`
+  - Action Bar — `sdw-m-ui-ActBar-sb.htm`
+  - Predefined Queries — `sdw-c-PredefinedQueries.htm`
+- **Working with Sheet Templates** — `sdw-m-SheetTemplates-sb.htm`
+  - About Sheet Templates — `sdw-c-SheetTemplates.htm`
+  - Creating a Sheet Template — `sdw-t-SheetTemplates.htm`
+- **Working with Dress-up Templates** — `sdw-m-DressupTemplates-sb.htm`
+  - About Dress-up Templates — `sdw-c-DressupTemplates.htm`
+  - Creating a Frame or a Title Block Template — `sdw-t-FrameTitleBlockTemplate.htm`
+- **Working with View Templates** — `sdw-m-ViewTemplates-sb.htm`
+  - About View Looking Direction and View Orientation — `sdw-c-ViewDirectionOrientation.htm`
+  - Creating a View Template — `sdw-t-ViewTemplate.htm`
+  - Creating Structural View Templates — `sdw-t-ViewTemplate-Structural.htm`
+  - Creating an Alignment Section View Template — `sdw-t-ViewTemplateAlignmentSectionView.htm`
+- **Working with View Update Rule Templates** — `sdw-m-ViewRuleTemplates-sb.htm`
+  - About View Update Rule Templates — `sdw-c-ViewUpdateRules.htm`
+  - About Knowledgeware Scripts for View Update Rules — `sdw-c-EklScripts.htm`
+  - About Specifying View Action in Knowledgeware Scripts — `sdw-c-SpecifyingViewAction.htm`
+  - Creating a View Update Rule Template — `sdw-t-ViewUpdateRuleTemplate.htm`
+- **Working with Table Templates** — `sdw-m-TableTemplates-sb.htm`
+  - About Table Templates — `sdw-c-TableTemplates.htm`
+  - About Creating Table Templates using a DS Report Template — `sdw-c-TableTemplatesUsingDSReportTemplate.htm`
+  - Defining a Table Template — `sdw-t-DefineTableTemplate.htm`
+  - Creating a Table Template Using the DS Report Template — `sdw-t-TableTemplateUsingDSReportTemplate.htm`
+- **Working with Text Templates** — `sdw-m-TextTemplates-sb.htm`
+  - About Text Templates — `sdw-c-TextTemplates.htm`
+  - Creating a Text with Attribute Link — `sdw-t-TextTemplate-AttributeLink.htm`
+  - Creating a Text with Link Template — `sdw-t-TextTemplate-LinkTemplate.htm`
+- **Retrieving and Inserting a Template in the Catalog Chapter** — `sdw-t-RetrieveTemplateChapters.htm`
+- **Creating and Editing the Extension Line Features** — `sdw-t-ExtensionLineFeature.htm`
+- **Configuring a Catalog** — `sdw-t-SettingCatalogChapter.htm`
+- **Working with Annotation Templates** — `sdw-m-AnnotationTemplates-sb.htm`
+  - About Annotation Templates — `sdw-c-AnnotationTemplates.htm`
+  - About Advanced Annotation Templates — `sdw-c-AnnotationTemplatesAdvanced.htm`
+  - About Annotation Templates with Knowledgeware Actions — `sdw-c-AnnotationTemplatesKWEActions.htm`
+  - About Symbol Annotation Templates — `sdw-c-SymbolAnnotationTemplates.htm`
+  - About Elevation Annotation Templates — `sdw-c-AnnotationTemplate-Elevation.htm`
+  - About Fluidic Annotation Templates — `sdw-c-AnnotationTemplate-Fluidic.htm`
+  - About Slope Annotation Templates — `sdw-c-AnnotationTemplate-Slope.htm`
+  - About Coordinate Templates — `sdw-c-AnnotationTemplate-Coordinate.htm`
+  - About Compass Annotation — `sdw-c-AnnotationTemplate-Compass.htm`
+  - About Multi-Object Annotation Templates — `sdw-c-AnnotationTemplate-MultiObject.htm`
+  - About View Title Annotation Templates — `sdw-c-AnnotationTemplate-ViewTitle.htm`
+  - About Grid Annotation Templates — `sdw-c-AnnotationTemplate-Grid.htm`
+  - About Parametric Annotation Templates — `sdw-c-AnnotationTemplate-Parametric.htm`
+  - About the Stationing Grid Annotation Template — `sdw-c-AnnotationTemplate-StationingGrid.htm`
+  - About Key Points Grid Annotation Template — `sdw-c-AnnotationTemplate-KeyPoints.htm`
+  - About Transition Curves Annotation Template — `sdw-c-AnnotationTemplate-TransitionCurves.htm`
+  - About Horizontal Point Intersection Annotation Template — `sdw-c-AnnotationTemplate-HorizontalPointIntersection.htm`
+  - About Vertical Curve Annotation Template — `sdw-c-AnnotationTemplate-VerticalCurve.htm`
+  - About Vertical Point Intersection Annotation Template — `sdw-c-AnnotationTemplate-VerticalPointIntersection.htm`
+  - About Vertical Alignment Annotation Template — `sdw-c-AnnotationTemplate-VerticalAlignment.htm`
+  - About Alignment Section Grid Annotation Template — `sdw-c-AnnotationTemplate-SectionAlignmentGrid.htm`
+  - About Road Surface Main Curve Annotation Template — `sdw-c-AnnotationTemplate-SectionAlignRoadSurface.htm`
+  - About Boundary Curve Annotation Template — `sdw-c-AnnotationTemplate-SectionAlignmentBoundaryCurve.htm`
+  - About Bridge Grid Annotation Template — `sdw-c-AnnotationTemplate-BridgeGrid.htm`
+  - Configuring Annotation Templates — `sdw-t-ConfigureTemplates.htm`
+- **Working with Automation Processes** — `sdw-m-AutomationProcesses-sb.htm`
+  - About Automation Processes — `sdw-c-AutomationProcesses.htm`
+  - About the Types of Automation Processes — `sdw-c-AutomationProcess-Types.htm`
+  - About Specifications Logic — `sdw-c-AutomationProcess-SpecificationLogic.htm`
+  - About Trigger Logic — `sdw-c-AutomationProcess-TriggerLogic.htm`
+  - Creating an Automation Process Manager — `sdw-t-AutomationProcess-ProcessManager.htm`
+  - Creating a Drawing Automation Process — `sdw-t-AutomationProcess-Drawing.htm`
+  - Creating a Sheet Automation Process — `sdw-t-AutomationProcess-Sheet.htm`
+  - Creating a Front View Automation Process — `sdw-t-AutomationProcess-FrontView.htm`
+  - Creating a Structural View Automation Process — `sdw-t-AutomationProcess-StructuralView.htm`
+  - Creating a Horizontal Alignment View Automation Process — `sdw-t-AutomationProcess-HorizontalAlignment.htm`
+  - Creating a Vertical Alignment View Automation Process — `sdw-t-AutomationProcess-VerticalAlignment.htm`
+  - Creating an Alignment Section View Automation Process — `sdw-t-AutomationProcess-AlignmentSectionView.htm`
+  - Editing an Automation Process — `sdw-t-AutomationProcess-Edit.htm`
+  - Defining a Specification Logic — `sdw-t-AutomationProcess-SpecificationLogic.htm`
+  - Defining a Trigger Logic — `sdw-t-AutomationProcess-TriggerLogic.htm`
+- **Working with Batches** — `sdw-m-Batches-sb.htm`
+  - About Fluidic System Bill of Materials Native Report — `sdw-c-NativeBOMReport.htm`
+  - Types of Isometric Symbols — `sdw-c-TypesIsometricSymbols.htm`
+  - Creating an Isometric Symbol — `sdw-t-CreatingIsometricSymbol.htm`
+  - Creating an Piping ISO BOM Table Template — `sdw-t-PipingIsoBomTemplate.htm`
+  - Setting the Batch Resources — `sdw-t-SetBatchResources.htm`
+- **Administration** — `sdw-m-ad-sb.htm`
+  - About Customizing an Opening Symbol on the Welded Stiffener — `sdw-c-AboutCustomizingOpeningSymbol.htm`
+  - Data Setup — `sdw-m-DataSetup-sb.htm`
+  - Annotation Template Parameters — `sdw-r-ad-AnnotationTemplateParams.htm`
+  - Automation Process Specifications — `sdw-r-ad-AutomationSpecifications.htm`
+  - Properties Configuration — `sdw-r-ad-PropertiesConfiguration.htm`
+  - Object Types and Action Inputs — `sdw-r-ad-KWEActionInputs.htm`
+  - Isometric and Assembly Piping Batch Parameters — `sdw-r-ad-IsoPipingBatchParams.htm`
+  - Orthogonal Piping Batch Parameters — `sdw-r-ad-OrthoPipingBatchParams.htm`
+  - Orthogonal HVAC Batch Parameters — `sdw-r-ad-OrthoHVACBatchParams.htm`
+- **Knowledgeware Samples** — `sdw-m-KnowledgewareSamples-sb.htm`
+  - Properties Configuration Sample — `sdw-r-Samples-PropertiesConfiguration.htm`
+  - Specifications Logic Samples — `sdw-r-Samples-SpecificationsLogic.htm`
+  - Trigger Logic Sample — `sdw-r-Samples-TriggerLogic.htm`
+  - Annotation Template Samples — `sdw-r-Samples-AnnotationTemplates.htm`
+  - View Update Rule Samples — `sdw-m-ViewRuleSamples-sb.htm`
+
+### Engineering IP Control (`Df1UserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Engineering IP Control Basics** — `df1-m-ba-sb.htm`
+  - Related Guides and Resources — `df1-r-rg.htm`
+  - Engineering IP Control Access to Content — `df1-c-AccessToContent.htm`
+  - User Interface — `df1-r-ui-ActBar-IPProtect-Primary.htm`
+  - Predefined Queries — `df1-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `df1-m-c-sb.htm`
+  - About the Filtering of 3D Tolerancing & Annotation — `df1-c-Annotations.htm`
+  - About Product Filtering — `df1-c-PrdFiltering.htm`
+  - About Product Filtering and Merging — `df1-c-PrdFilteringMerging.htm`
+  - About Product Simplification and Merging — `df1-c-PrdSimplifyMerging.htm`
+  - About Identifications in Engineering IP Control — `df1-c-UserExit.htm`
+- **Filtering a Product** — `df1-t-PrdFiltering.htm`
+- **Filtering and Merging a Product** — `df1-t-PrdFilteringMerging.htm`
+- **Simplifying and Merging a Product** — `df1-t-PrdSimplifMerging.htm`
+- **Removing IP from a Product** — `df1-t-RemoveIP.htm`
+- **Removing Small Elements** — `df1-t-RemoveSmallElements.htm`
+- **Filtering in Batch Mode** — `df1-t-batch.htm`
+- **Reference Information** — `df1-m-rf-sb.htm`
+  - Design Range Management — `df1-r-DesignRange.htm`
+  - Polyhedral Geometry in Engineering IP Control — `df1-r-Polyhedral.htm`
+
+### Engineering Rules Capture (`KwaUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD01
+- **Engineering Rules Capture Basics** — `kwa-m-ba-sb.htm`
+  - Related Guides and Resources — `kwa-r-rg.htm`
+  - Engineering Rules Capture Section — `kwa-r-ui-ActBar-KnowledgeAdvisor-Primary.htm`
+  - Offline Mode — `kwa-r-offline.htm`
+- **Working With Parameters** — `kwa-m-parameters-sb.htm`
+  - Adding a Parameter to an Edge — `kwa-t-ParameterToEdgeAdd.htm`
+  - Adding a Parameter to a Feature — `kwa-t-ParameterToFeatureAdd.htm`
+  - Applying Ranges to Parameters Using a Rule — `kwa-t-RangeToParameterUsingRuleApply.htm`
+  - About the Valuation of Parameters Located in Other Components — `kwa-c-Parameter-ParameterLocatedInOtherComponentValuate.htm`
+  - Valuating Parameters Located in Different Components — `kwa-t-ParameterInOtherComponentValuate.htm`
+  - Locking and Unlocking a Parameter — `kwa-t-Parameter-ParameterLockUnlock.htm`
+- **About Working with Reference and Specification Documents** — `kwa-c-RefDocs.htm`
+- **IP Protection** — `kwa-m-WorkwithIPProtection-sb.htm`
+  - About IP Protection — `kwa-c-AboutIPProtection.htm`
+  - Working with IP Protection — `Kwa-t-WorkingwithIPProtection.htm`
+- **About Parametric Record** — `kwa-m-ParameterRecord-sb.htm`
+  - About Parametric Record and Replay — `kwa-c-ParametricRecord.htm`
+  - Recording Parameters — `kwa-t-RecordingParameters.htm`
+  - Replaying Recorded Parameters — `kwa-t-ReplayingParameters.htm`
+- **Associating URLs and Comments with Relations** — `kwa-m-URLComments-sb.htm`
+  - Assigning a Comment to a Knowledge Feature — `kwa-t-URLComment-CommenttoKnowledgeFeatureAssign.htm`
+  - Associating URLs and Comments with Parameters and Relations — `kwa-t-URLComment-URLCommentWithParameterRelation.htm`
+- **Working with Rules** — `kwa-m-RuleFeature-sb.htm`
+  - About Rules — `kwa-c-RuleFeature-Rule.htm`
+  - Creating a Rule — `kwa-t-RuleFeature-RuleNew.htm`
+  - Sample — `kwa-t-rf-Reference-Sample.htm`
+  - Handling Errors — `kwa-t-RuleFeature-HandlingError.htm`
+- **Creating a Check** — `kwa-t-CheckFeature-CheckNew.htm`
+- **Creating Reactions** — `kwa-m-ReactionFeature-sb.htm`
+  - About Reactions — `kwa-c-ReactionFeature-OnReaction.htm`
+  - Creating a Reaction: AttributeModification Event — `kwa-t-ReactionFeature-ReactioNewAttributeModificationReaction.htm`
+  - Creating a Reaction: PLMTemplateInstantiation Event — `kwa-t-Reaction-PLMTemplateInstantiation.htm`
+  - Creating a Reaction: BeforeDelete and NameChange Events — `kwa-t-Reaction-NameChangeandBeforeDeleteEvents.htm`
+  - Creating a Loop in a Reaction — `kwa-t-ReactionFeature-LoopInReactionNew.htm`
+- **Working with Relations** — `kwa-m-Relations-sb.htm`
+  - Creating Sets of Relations — `kwa-t-Relation-relationSetNew.htm`
+  - Updating Relations Using Measures — `kwa-t-Relation-RelationUpdateWithMeasure.htm`
+  - Controlling Relations Update — `kwbasics-t-Relation-Formula-RelationUpdateControl.htm`
+  - About Relations Update — `kwbasics-c-RelationsUpdate.htm`
+  - Editing Relations — `kwa-t-Relation-RelationEdition.htm`
+  - Connecting Relations at Assembly Level — `kwa-t-Relations-RelationsAtAssemblyLevelReconnect.htm`
+  - Relations: Other Operations — `kwa-c-Relation-OtherOperation.htm`
+  - Deleting an Input Parameter in a Relation — `kwa-c-Relation-ParameterInputInrelationDelete.htm`
+- **Working with Actions** — `kwa-m-actions-sb.htm`
+  - Creating an Action — `kwa-t-ActionFreatureUse.htm`
+  - Associating an Image with an Action — `kwa-t-ActionAssociateImage.htm`
+- **Creating and Managing Knowledge Patterns** — `kwa-m-KnowledgePatterns-sb.htm`
+  - About the Knowledge Pattern Feature — `kwa-c-KnowledgePatternObjectAbout.htm`
+  - About the Knowledge Pattern Editor — `kwa-c-KnowledgePatterns-PatternEditorAbout.htm`
+  - Creating a Knowledge Pattern — `kwa-m-PatternCreate-sb.htm`
+  - Other Information — `kwa-c-KnowledgePattern-OtherInfo.htm`
+- **Working with Lists** — `kwa-m-List-sb.htm`
+  - About Lists — `kwa-c-List-OnList.htm`
+  - Creating a List — `kwa-t-List-ListNew.htm`
+- **About Behavior of Modules** — `kwa-c-AboutBehaviorofModules.htm`
+- **Working with Python Scripts** — `kwa-m-Python-sb.htm`
+  - About EKL Libraries in Python — `kwa-c-EKLLibraryPython.htm`
+  - Creating Python Scripts — `kwa-t-PythonScripts.htm`
+- **Working with Resource Table Introspection** — `kwa-r-EKLTypes-ResourceTable.htm`
+- **Creating a Resource Table** — `kwa-t-ManageResource-ResourceTableNew.htm`
+- **Creating and Solving Sets of Equations** — `kwa-m-SetOfEquation-sb.htm`
+  - Solving a Set of Equations — `kwa-t-SetofEquation-Solve.htm`
+  - Solving a System of Three Equations in Three Variables — `kwa-t-SetOfEquation-SystemThreeEquationsAndVariableSolve.htm`
+  - About the Algorithms — `kwa-c-SetofEquation-ThreeEquationSystemSolve-BothMethods.htm`
+- **Creating a Visual Basic Action** — `kwa-t-VisualBasicAction.htm`
+- **Customizing Preferences** — `kwa-t-PrefCustomize.htm`
+- **Reference Information** — `kwa-m-reference-sb.htm`
+  - Engineering Rules Capture File-Based Design Import — `fbdi-r-prodsynthesis-kwa.htm`
+  - Equations Editor — `kwa-c-ui-DialogBox-SetofEquation-EquationEditor.htm`
+  - Quality Rules Management — `kwa-r-QualityRulesCollection.htm`
+
+### Engineering Templates (`MultiDisTempCaptUserMap`)
+
+- What's New: R2025x FD01, R2024x FD01
+- **Engineering Templates Basics** — `pkt-m-ba-sb.htm`
+  - Related Guides and Resources — `pkt-r-rg.htm`
+  - Engineering Templates Access to Content — `pkt-c-AccessToContent.htm`
+  - Action Bar — `pkt-r-ui-ActBar-PLMTemplate-Primary.htm`
+  - Engineering Templates Overview — `pkt-c-PLMTemplatesAbout.htm`
+  - About Search — `pkt-c-searchpredefined.htm`
+- **Creating an Engineering Template** — `pkt-m-PLMTemplate-PLMTemplateNew-sb.htm`
+  - Getting Started — `pkt-t-PLMTemplate-ListCommandAvailable-PLMTemplateNew.htm`
+  - Creating an Engineering Template Using the Duplicate Feature — `pkt-t-PLMTemplate-New.htm`
+  - Creating an Engineering Template Using the Replace Behavior — `pkt-t-PLMTemplate-Replate-New.htm`
+  - Creating an Engineering Template Containing Meta Inputs — `pkt-t-PLMTemplate-MetaInput-Instantiate2.htm`
+  - Creating an Engineering Template: Other Options — `pkt-t-PLMTemplate-New-Options.htm`
+  - Linking a 3D Thumbnail to an Engineering Template — `pkt-t-Template-Thumbnail.htm`
+- **Saving an Engineering Template in a Catalog** — `pkt-t-PLMTemplate-SaveinCatalog.htm`
+- **Using Engineering Templates** — `pkt-m-PLMTemplate-ListCommandAvailable-sb.htm`
+  - Adding a Reference to a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-ReferenceToTemplateDefinitionNew.htm`
+  - Adding a Representation to a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-SelectedComponentFromTemplateNew.htm`
+  - Removing a Selected Component from a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-SelectedComponentFromTemplateRemove.htm`
+  - Removing Selected Components from Components to Process — `pkt-t-PLMTemplate-ListCommandAvailable-SelectedComponentDuplicateRemove.htm`
+  - Adding Inputs to a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-InputToTemplateDefinitionNew.htm`
+  - Adding Meta Inputs to a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-MetaInputToTemplateDefinitionAdd.htm`
+  - Removing Selected Inputs from a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-SelectedInputFromTemplateDefinitionRemove.htm`
+  - Adding Parameters to a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-ParameterToTemplateDefinitionNew.htm`
+  - Removing Selected Parameters from a Template Definition — `pkt-t-PLMTemplate-ListCommandAvailable-SelectedParametersTemplateDefinitionRemove.htm`
+  - Adding and Removing Attributes — `pkt-t-PLMTemplate-ListCommandAvailable-AttributeTemplateDefNewAndRemove.htm`
+  - Editing a Comment — `pkt-t-PLMTemplate-ListCommandAvailable-EditComment.htm`
+  - Computing the Impacts — `pkt-t-PLMTemplateImpact-ListOfCOmmands-ImpactCompute.htm`
+  - About Relations Explorer Integration for Engineering Templates — `pkt-c-AssignEngTempChangeAction.htm`
+  - Modifying Engineering Templates under Change Action — `pkt-t-ViewRootRelation.htm`
+- **Customizing Preferences** — `pkt-t-PrefCustomize.htm`
+- **Administration: About Data Setup for Engineering Templates** — `pkt-c-PLM-PRM.htm`
+- **Engineering Knowledge Language** — `kwbasicspref-c-KnowledgeEnvironment.htm`
+
+### Get Started (`BktTutorialUserMap`)
+
+- **Introduction to Know-How Apps** — `bkt-c-CustomAppArchitecture.htm`
+- **Know-how Apps Access to Content** — `bkt-c-AccessToContent.htm`
+- **Creating an App Using the Know-how Apps Authoring Suite** — `bkt-c-KnowHowAppsAuthoringSuite.htm`
+- **About Search** — `bkt-c-searchpredefinedquery.htm`
+- **Procedure for Creating and Running a Custom App** — `bkt-r-ProcedureForanApp.htm`
+- **Creating a "Hello, World!" App** — `bkt-t-tc-HelloWorld.htm`
+
+### Know-how Apps Creation (`ApfUserMap`)
+
+- What's New: R2024x FD02, R2024x GA
+- **Know-how Apps Creation Basics** — `apf-m-ba-sb.htm`
+  - Related Guides and Resources — `apf-r-rg.htm`
+  - Manage Apps Section — `apf-r-ui-ActBar-ApplicativePortfolio-Primary.htm`
+  - About Knowledge Applications Architecture — `are-c-KnowledgewareApplicationArchitecture.htm`
+- **Creating Entities Participating to Packages** — `apf-m-ExpertUserApplication-PLMEntityNew-sb.htm`
+  - About Multi-Components and Multi-Apps — `apf-c-MultiComponentAbout.htm`
+  - Creating a Package — `apf-t-ExpertUserApplication-PLMEntityNew-ConfigurationNew.htm`
+  - Analyzing Conflicts — `apf-t-ConflictAnalysisCAA.htm`
+  - Creating an Application — `apf-t-ExpertUserApplication-PLMEntityNew-ApplicationNew.htm`
+  - Creating a Component — `apf-t-ExpertUserApplication-PLMEntityNew-ApplicativeComponentNew.htm`
+  - Creating Resources — `apf-t-ExpertUserApplication-PLMEntityNew-DataZipNew2.htm`
+  - Editing Resources — `apf-t-ExpertUserApplication-PLMEntityNew-DataZipEdition.htm`
+  - Creating a New Revision — `apf-t-NewRevision.htm`
+- **Creating Relations Between Entities** — `apf-m-ExpertUserApplication-PLMRelationNew-sb.htm`
+  - Creating a Link Between an Application and a Package — `apf-t-ExpertUserApplication-PLMRelationNew-AppConfUse.htm`
+  - Adding a Component to an Application — `apf-t-ExpertUserApplication-PLMRelationNew-ComponnentAppUse.htm`
+  - Adding a Component Dependency — `apf-t-CreatingPrerequisites.htm`
+  - Replacing Revisions — `apf-t-ReplacingRevisions.htm`
+- **Importing Files into a Resource Container** — `are-t-IconIntoZipImport.htm`
+- **Publishing, Deploying and Testing** — `apf-m-ExpertUserApplication-PublishDeployTest-sb.htm`
+  - NLS User Apps and Categories Creation — `apf-c-ADP-PublishDeployTest-NLSNew.htm`
+  - Checking Entities Using Quality Rules Reuse — `apf-t-ExpertCheckingConfiguration.htm`
+  - Associating a Package to a Collaborative Space — `apf-t-ConfigurationAssociate.htm`
+  - Deploying an App Package — `apf-t-ExpertUserApplication-PublishDeployTest-ApplicationDeploy.htm`
+  - Merging App Packages — `apf-t-MergeAppPackage.htm`
+  - About the Automatic Deployment — `apf-c-AutomaticDeployment.htm`
+- **Locking a Know-How Apps Component** — `apf-t-KCompLock.htm`
+
+### Know-how Apps Resources (`AreUserMap`)
+
+- What's New: R2024x FD02
+- **Know-how Apps Resources Basics** — `are-m-ba-sb.htm`
+  - Related Guides — `are-r-rg.htm`
+  - Manage Content Section — `are-r-ui-ActBar-Primary.htm`
+  - About Knowledge Applications Architecture — `are-c-KnowledgewareApplicationArchitecture.htm`
+- **Creating the Structure for Resources Folders** — `are-t-ResourceFolderStructureCreate.htm`
+- **Creating a Folder** — `are-t-FolderCreate.htm`
+- **Importing a Directory** — `are-t-DirectoryImport.htm`
+- **Importing Files** — `are-t-FilesImport.htm`
+- **Exporting an Item to a File Directory** — `are-t-ExportItem.htm`
+
+### Know-how Apps User Experience (`UidUserMap`)
+
+- What's New: R2026x GA
+- **Know-how Apps User Experience Basics** — `uid-m-ba-sb.htm`
+  - Related Guides and Resources — `uid-r-rg.htm`
+  - Action Bar — `uid-m-ui-ActBar-sb.htm`
+  - About the Know-how Apps User Interface App — `uid-c-ExpertUserDialogNew-InterfaceDesignApplication.htm`
+  - About Widgets — `uid-c-ExpertUserDialogNew-DialogNew-Widget.htm`
+- **Creating a Knowledgeware Dialog Box** — `uid-t-ExpertUserDialogNew-KnowledgeDialogNew.htm`
+- **Associating Actions to a Knowledge Dialog Box** — `uid-t-ExpertUserDialogNew-EventToKnowledgeBoxAssociate.htm`
+- **Searching for Dialog Components** — `uid-t-DialogSearch.htm`
+- **Associating a Dialog Box to a Type Instance** — `uid-t-ExpertUserDialogNew-BoxToTechObjectAssociate.htm`
+- **Using Dynamic Labels** — `uid-t-ExpertUser-UsingDynamicIcons.htm`
+- **Using the Resource Viewer** — `uid-t-ExpertUserApplication-UsingResourceViewer.htm`
+- **Reference Information** — `uid-m-fr-sb.htm`
+  - Frame — `uid-r-Reference-UserInterfaceDesign-Frame.htm`
+  - CheckButton — `uid-r-Reference-CheckButton.htm`
+  - FeatureChooser — `uid-r-Reference-UserInterfaceDesign-FeatureChooser.htm`
+  - FeatureSelector — `uid-r-Reference-UserInterfaceDesign-FeatureSelector.htm`
+  - Label — `uid-r-Reference-Label.htm`
+  - Parameter Editor — `uid-r-Reference-UserInterfaceDesign-ParameterEditor.htm`
+  - PushButton — `uid-r-Reference-PushButton.htm`
+  - RadioButton — `uid-r-Reference-RadioButton.htm`
+  - Separator — `uid-r-Reference-Separator.htm`
+  - TabContainer — `uid-r-Reference-TabContainer.htm`
+  - TabPage — `uid-r-Reference-tabpage.htm`
+  - Viewer2D — `uid-r-Reference-Viewer2D.htm`
+  - Viewer3D — `uid-r-Reference-Viewer3D.htm`
+  - ViewerARM — `uid-r-Reference-ResourceViewer.htm`
+
+### Know-how Apps Components (`BktUserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02
+- **Know-how Apps Components Basics** — `bkt-m-ba-sb.htm`
+  - Related Guides and Resources — `bkt-r-rg.htm`
+  - Know-how Apps Components Access to Content — `bkt-c-AccessToContent.htm`
+  - User Interface: Action Bar — `bkt-m-ui-ActBar-sb.htm`
+  - Know-how Apps Components Shortcuts — `bkt-r-ui-Shortcuts.htm`
+  - About Apps — `bkt-c-ADP-KnowledgewareApplication.htm`
+  - About Search — `bkt-c-searchpredefinedquery.htm`
+- **Creating Types** — `bkt-m-ADP-TechTypeNew-sb.htm`
+  - About Technological Types — `bkt-c-ADP-TechTypeNew-TechType.htm`
+  - Creating a Technological Type — `bkt-t-ADP-TechTypeCreate-TechTypeCreate.htm`
+  - Managing Attributes — `bkt-t-ADP-TechTypeNew-AddAttribute.htm`
+  - Editing Technological Types — `bkt-c-ADP-TechTypeNew-ManageEditTechType.htm`
+- **Working With Operations** — `bkt-m-ADP-OperationNew-sb.htm`
+  - About Operations — `bkt-c-ADP-OperationNew-Operation.htm`
+  - Assigning Operations to Types — `bkt-t-ADP-OperationNew-OperationInstantiate.htm`
+  - Defining the Data Flow — `bkt-t-ADP-OperationNew-DataFlowLinkVariable.htm`
+  - Searching for Operations and Variables — `bkt-t-Search.htm`
+- **Generating the Process** — `bkt-m-process-sb.htm`
+  - About the DPC Process Designer — `bkt-c-DPCProcessDesignAbout.htm`
+  - Using the Know-how Apps ComponentsProcess Designer — `bkt-t-DPCProcessDesignerTask.htm`
+  - Using the Link Manager — `bkt-t-LinkManagerNew.htm`
+  - About Types and Multi Processes — `bkt-c-ADP-TechTypeMultiProcesses.htm`
+- **Creating an App** — `bkt-m-ADP-WorkbenchNew-sb.htm`
+  - Creating the User App — `bkt-t-ADP-WorkbenchNew-UserWorkbench-New.htm`
+  - Creating a Section in the Action Bar — `bkt-t-ADP-WorkbenchNew-ToolbarNew.htm`
+  - Creating a Custom Command — `bkt-t-ADP-WorkbenchNew-CommandNew.htm`
+  - Creating a Separator — `bkt-t-WorkbenchNew-SeparatorCommand.htm`
+  - Creating a Commands Group — `bkt-t-ADP-WorkbenchNew-CommandsGroupCommand.htm`
+  - NLS User Apps and Categories Creation — `apf-c-ADP-PublishDeployTest-NLSNew.htm`
+- **Testing and Replaying the Process** — `bkt-m-ADP-ProcessTestReplay-sb.htm`
+  - Testing the Process — `bkt-t-ADP-TestReplay-TestProcess.htm`
+  - Exploiting the Messages Displayed When Executing Operations — `bkt-c-ADP-TestReplayProcess-OperationExecutionMessageExploit.htm`
+  - Managing Execution Errors — `bkt-c-ADP-TestReplay-ExecutionError.htm`
+- **Packaging an Application** — `bkt-t-packageapplication.htm`
+- **Deploying an App** — `bkt-t-deployapplication.htm`
+- **Monitoring Processes** — `bkt-m-UserApps-sb.htm`
+  - Working with User Apps — `bkt-t-UserApps.htm`
+  - About the Monitoring Window — `bkt-c-DPCWindowGettingStarted.htm`
+  - Using the Supervision Window — `bkt-t-EndUserWB-DPCSupervisionWindowUse.htm`
+  - Know-How Apps Background Process — `bkt-t-BackgroundProcessMonitoring.htm`
+  - Background Process Creation — `bkt-t-MonitorBackgroundProcess.htm`
+- **Working With Configured Resources** — `bkt-m-configuredresources-sb.htm`
+  - About Configured Resources — `bkt-c-configuredresources.htm`
+  - Functions Taking Resources in Input — `bkt-c-FunctionswithResources.htm`
+- **Techniques** — `bkt-m-Technique-sb.htm`
+  - Working with Binds — `bkt-c-tc-Technique-WorkWithBind.htm`
+  - Operations Sequences — `bkt-m-tc-OperationSequence-sb.htm`
+  - Creating Functions and Methods — `bkt-m-functions-sb.htm`
+  - Driving the Activation or Deactivation of Custom Commands — `bkt-t-CommandDeactivate.htm`
+- **Customizing Preferences** — `bkt-t-PrefCustomize.htm`
+- **Reference Information** — `bkt-m-ReferenceInformation-sb.htm`
+  - Know-how Apps Components File-based Design Import — `fbdi-r-prodsynthesis-bkt.htm`
+  - Operations — `bkt-m-Operation-sb.htm`
+- **Administration** — `bkt-m-ad-sb.htm`
+  - Prerequisites — `bkt-t-ExpertUser-Prerequisite.htm`
+  - About the App Cache Management — `bkt-c-cachemanagement.htm`
+  - Managing the Application Cache — `bkt-t-ADP-CacheHandle.htm`
+  - Deploying a Know-how Apps Package in a Session — `bkt-t-ad-deploy.htm`
+  - Creating a Resource Table — `bkt-t-ADP-ARMTableNew.htm`
+  - About Resource Tables — `bkt-c-ADP-ARMTable.htm`
+
+### Know-how Apps Logic (`KmlUserMap`)
+
+- What's New: R2024x FD02
+- **Know-how Apps Logic Basics** — `kml-m-ba-sb.htm`
+  - Related Guides and Resources — `kml-r-rg.htm`
+  - Know-how Apps Logic Section — `kml-r-ui-ActBar-ApplicativePortfolio-Primary.htm`
+  - About the Know-how Apps Logic — `kml-c-EU-KLM-Concepts.htm`
+  - Opening the KML Sample — `kml-t-EU-KLM-SampleOpen.htm`
+- **Creating a Library** — `kml-t-EU-KLM-LibraryCreate.htm`
+  - About Global Variables — `kml-c-EU-KLM-AboutGlobalDefinition.htm`
+  - Creating a Concept — `kml-t-EU-KLM-CreatingConcept.htm`
+  - Defining an Attribute — `kml-t-EU-KLM-DefiningAttribute.htm`
+  - Defining Concept Properties — `kml-t-EU-KLM-DefiningProperties.htm`
+  - Defining Children — `kml-t-EU-KLM-DefiningChildren.htm`
+  - Creating an Include — `kml-t-EU-KLM-CreatingInclude.htm`
+  - Defining Rules — `kml-t-EU-KLM-DefiningRules.htm`
+  - About Rules Definition — `kml-c-EU-KLM-AboutRulesDefinition.htm`
+  - About Path Definition — `kml-c-EU-KLM-AboutPathDefinition.htm`
+- **About the Know-how Apps Logic Engine** — `kml-c-EU-KLM-Engine.htm`
+  - About Enterprise EKL Action — `kml-c-EU-KLM-AboutEKL.htm`
+- **Publishing a Concept** — `kml-t-EU-KLM-LibraryPublish.htm`
+- **Customizing Concepts Display** — `kml-m-Conceptdisplay-sb.htm`
+  - Associating an Image to a Published Concept — `kml-t-EU-KLM-LibraryPublishAddImage2.htm`
+  - Associating Images, Icons, Comments and NLS Names to Concepts and Attributes — `kml-t-EU-KLM-LibraryPublishAddImage.htm`
+  - Associating a Text File or a URL with Concept Inputs — `kml-t-EU-KLM-AssociateText.htm`
+- **Referencing Resources** — `kml-m-ReferenceResource-sb.htm`
+  - Using Resource Management along with Knowledge Modeling Language — `kml-t-EU-KLM-ARMUsing.htm`
+  - About Reference Objects in EKL — `kml-c-EU-KLM-ReferenceObjectEKL.htm`
+
+### Knowledge Basics (`KwBasicsUserMap`)
+
+- What's New: R2024x FD02, R2024x FD01, R2024x GA
+- **Knowledge Basics** — `kwbasics-m-ba-sb.htm`
+  - Related Guides and Resources — `kwbasics-r-rg.htm`
+  - Offline Mode — `kwbasics-r-offline.htm`
+  - User Interface — `kwbasics-m-ui-sb.htm`
+- **Knowledge Features and Symbolic Interfaces in Modules** — `kwbasics-c-KnowledgeFeaturesModules.htm`
+- **Creating and Working with Parameters** — `kwbasics-m-Parameters-sb.htm`
+  - About the Parameters and Relations Panel — `kwbasics-c-ParametersRelationsPane.htm`
+  - About Parameters — `kwbasics-c-Parameter-OnParameter.htm`
+  - Creating Parameters — `kwbasics-m-Parameters-create-sb.htm`
+  - Creating a Set of Parameters — `kwbasics-t-Parameter-ParameterSetNew.htm`
+  - Copying/Pasting Parameters — `kwbasics-t-Parameter-ParameterCopyPaste.htm`
+  - Changing the Display Unit of a Parameter — `kwbasics-t-Parameter-ChangeDisplayUnit.htm`
+  - Creating an Associative Link Between Measures and Parameters — `kwbasics-t-Parameter-AssociativeLinkMeasureParameterNew.htm`
+  - Referring to External Parameters in a Formula — `kwbasics-t-Parameter-ExternalParameterInFormulaRefer.htm`
+  - Deactivating External Parameters — `kwbasics-t-Parameter-ExternalParameterDeactivate.htm`
+- **Working with Object Parameters** — `kwbasics-m-ObjectParameter-sb.htm`
+  - Inserting a New Object Parameter — `kwbasics-t-PLMParameterCreate.htm`
+  - Inserting an Existing Object Parameter — `kwbasics-t-PLMParameterInsert.htm`
+- **Managing Relations** — `kwbasics-m-Relations-sb.htm`
+  - About Relations Update — `kwbasics-c-RelationsUpdate.htm`
+  - Creating and Using a Law — `kwbasics-t-Relation-KnowledgeAdvisorLawNewUse.htm`
+  - Formulas — `kwbasics-m-Formulas-sb.htm`
+  - Design Tables — `kwbasics-m-DesignTables-sb.htm`
+  - Updating Parameters of CAD Models — `kwbasics-c-ParametricBridgeXCAD.htm`
+  - Controlling Relations Update — `kwbasics-t-Relation-Formula-RelationUpdateControl.htm`
+  - About Knowledgeware Relations and Linear Containers — `kwbasics-c-DesignTable-KnowledgeRelationLinearContainer.htm`
+  - Knowledgeware Features and Linear Containers: Special Cases — `kwbasics-c-DesignTable-KnowledgeFeatureLinearContainer.htm`
+- **About the Check Analysis Tool** — `kwbasics-c-CheckAnalysisTool.htm`
+- **Creating and Managing Product Tables** — `kwbasics-m-ProductTable-sb.htm`
+  - About Product Tables — `kwbasics-c-ProductTableAbout.htm`
+  - Creating a Product Table — `kwbasics-t-ProductTableNew.htm`
+  - Product Tables: Other Tasks — `kwbasics-t-ProductTableOther.htm`
+- **Instantiating an Engineering Template** — `kwbasics-m-EngTemplateInstantiate-sb.htm`
+  - Instantiating an Engineering Template from Session and from a Catalog — `kwbasics-t-EngTemplate-FromSearchFileSessionCatalog-Instantiate.htm`
+  - Instantiating an Engineering Template Containing Meta Inputs — `kwbasics-t-EngTemplate-Instantiate.htm`
+  - Instantiating an Engineering Template Using the Replace Option — `kwbasics-t-EngTemplate-Instantiate-Replace.htm`
+- **Instantiating KML Concepts and Templates** — `kwbasics-m-KMLTemplates-sb.htm`
+  - Instantiating a KML Concept — `kwbasics-t-KMLConcept-Instantiate.htm`
+  - Instantiating a KML Concept in Debug Mode — `kwbasics-t-KMLConcept-InstantiateDebug.htm`
+  - Instantiating a KML Template — `kwbasics-t-KMLConcept-Template.htm`
+- **Generating a Knowledge Report** — `kwbasics-m-ReportTemplates-sb.htm`
+  - Generating a Knowledge Report — `kwbasics-t-GeneratingReport.htm`
+  - Generating a Knowledge Report Using a Batch — `kwbasics-t-DefiningReportTemplate-Batch.htm`
+- **Searching for URLs** — `kwbasics-t-URLSearch.htm`
+- **Creating Knowledge Engineering Specifications** — `kwbasics-m-EngineeringSpecifications-sb.htm`
+  - About Knowledge Engineering Specifications — `kwbasics-c-EngineeringSpecification-OnEngineeringSpecification.htm`
+  - Creating a Knowledge Engineering Specification in a Product Context — `kwbasics-t-EngineeringSpecification-EngineeringSpecificationNew.htm`
+- **Knowledge Inspector** — `kwbasics-m-knowledgeinspector-sb.htm`
+  - Working with the What If Mode — `kwbasics-t-Inspector-WhatIf.htm`
+  - Working with the How To Mode — `kwbasics-t-KnowledgeInspectorUse.htm`
+- **About the Knowledge Monitor** — `kwbasics-c-KnowledgeMonitorAbout.htm`
+- **Using the Debugger** — `kwbasics-m-Debugger-sb.htm`
+  - About the Knowledgeware Debugger — `kwbasics-c-DebuggerAbout.htm`
+  - Launching the Knowledge Debugger — `kwbasics-t-DebuggerLaunch.htm`
+- **Know-How Apps Background Process** — `kwbasics-t-BackgroundProcessMonitoring.htm`
+- **Generating the Knowledgeware Index** — `kwbasics-t-KnowledgewareIndexNew.htm`
+- **About Script Security** — `kwbasics-c-ScriptSecurity.htm`
+- **Customizing Preferences** — `kwbasics-t-PrefCustomize.htm`
+- **About Data Setup for Knowledge Basics** — `kwbasics-c-PRM.htm`
+- **Reference Information** — `kwbasics-m-reference-sb.htm`
+  - Knowledge Basics File-based Design Import — `fbdi-r-prodsynthesis-kwbasics.htm`
+  - Quality Rules Management — `kwbasics-r-QualityRulesCollection.htm`
+  - V6 to V5 Downward Compatibility — `kwbasics-r-v6tov5.htm`
+
+### Mechanical Interface Templates Capture (`MitUserMap`)
+
+- What's New: R2026x GA
+- **Mechanical Interface Templates Capture Basics** — `mit-m-ba-sb.htm`
+  - Related Guides and Resources — `mit-r-rg.htm`
+  - Mechanical Interface Templates Capture Access to Content — `mit-c-AccessToContent.htm`
+  - User Interface: Action Bar — `mit-r-ui-ActBar-Interface-Primary.htm`
+  - Introducing Mechanical Interface Templates Capture: Basic Concepts — `mit-c-BasicConcepts.htm`
+  - Predefined Queries — `mit-c-PredefinedQueries.htm`
+- **Workflow** — `mit-m-Workflow-sb.htm`
+  - Creating Direct Connections — `mit-t-CreateDirectConnections.htm`
+  - Creating Indirect Connections — `mit-t-CreateIndirectConnections.htm`
+- **Working with a Mechanical Interface Representation** — `mit-t-CreateMIRep.htm`
+- **Creating a Mechanical Interface Template** — `mit-t-CreateTemplate.htm`
+- **Working with a Functional Surface Representation** — `mit-t-CreateFSRep.htm`
+- **Creating a Functional Surface Template** — `mit-t-CreateFSTemplate.htm`
+- **About Mechanical Interfaces Prediction in Assembly** — `mit-c-MIPredictionInAssembly.htm`
+- **Predicting Mechanical Interfaces in an Assembly** — `mit-t-MIPredictionAssembly.htm`
+- **Adding a Template to a Catalog** — `mit-t-Create-Catalog.htm`
+- **Displaying the Mechanical Interface Attributes** — `mit-t-DisplayAttributes.htm`
+- **Checking Compatibility of Two Instances** — `mit-t-CheckCompatibility.htm`
+- **Working with Indirect Connections** — `mit-m-IndirectConnections-sb.htm`
+  - Creating the Smart Component and its Skeleton — `mit-t-CreatingSmartComponent.htm`
+  - Instantiating the Template on the Skeleton — `mit-t-InstantiateTemplateOnSkeleton.htm`
+  - Connecting the Smart Component and the Skeleton — `mit-t-EngineeringConnection.htm`
+  - Creating an Engineering Template for the Smart Component — `mit-t-EngineeringTemplate.htm`
+- **Querying a Mechanical Interface** — `mit-t-Associativity-3DMasterQuery.htm`
+- **Reference Information: Offline Mode** — `mit-r-ui-OfflineMode.htm`
+- **Administration: About Data Setup for Mechanical Interface Templates Capture** — `mit-c-DataSetup.htm`
+
+### Quality Rules Capture (`KnowHowUserMap`)
+
+- What's New: R2025x FD01, R2024x FD02
+- **Quality Rules Capture Basics** — `knowhow-m-ba-sb.htm`
+  - Related Guides and Resources — `knowhow-r-rg.htm`
+  - Quality Rules Capture Access to Content — `knowhow-c-AccessToContent.htm`
+  - Action Bar — `knowhow-m-ui-ActBar-sb.htm`
+  - About Search — `knowhow-c-searchpredefined.htm`
+- **Tutorial: Creating and Using a Reusable Function** — `knowhow-m-tu-Basics-sb.htm`
+  - Creating a Reusable Function — `knowhow-t-tu-FunctionCreate.htm`
+  - Creating a Resource Table to Store the Reusable Function — `knowhow-t-tu-RTCreate.htm`
+  - Using the Reusable Function in an Action — `knowhow-t-tu-FunctionUse.htm`
+- **Working with Rule Sets, Checks and Rules** — `knowhow-m-PLMObject-sb.htm`
+  - Creating a Rule, a Check or a Rule Set — `knowhow-m-PLMObject-Create-sb.htm`
+  - Inserting New Objects (Rule Sets, Rules, and Checks) in a Rule Set — `knowhow-t-PLMObject-NewPLMObjectIntoPLMRuleSetInsert.htm`
+  - Inserting an Existing Rule and Check in a Rule Set — `knowhow-t-PLMObject-ExistingPLMObjectIntoPLMRuleSetInsert.htm`
+  - Adding Parameters to Checks — `knowhow-m-Parameters-sb.htm`
+  - Solving a Rule Set — `knowhow-m-RuleSetSolve-sb.htm`
+  - Deleting Objects under a Rule Set — `knowhow-c-PLMObject-PLMObjectUnderRuleSetDelete.htm`
+  - Associating a Rule Set to a Resource Table — `knowhow-t-PLMRuleSetAssociateRT.htm`
+  - Importing a Rule Set — `knowhow-t-RuleBase-ImportRuleBaseFromDatabaseAndAccessGeneratedReport.htm`
+  - Exporting Rule Sets to 3DXML — `knowhow-t-PLMRuleSetsExportIntegration.htm`
+  - Protecting the Scripts of Rules and Checks — `knowhow-t-ObjectsContentHide.htm`
+  - Launching a Check Correction — `knowhow-t-CheckCorrect.htm`
+  - Creating a Business Rule — `knowhow-t-BRCreate.htm`
+- **Working with Quality Rules Configuration** — `knowhow-m-qcc-sb.htm`
+  - Assessment Results — `knowhow-m-qcc-report-sb.htm`
+  - Creating a Filter — `knowhow-t-qcc-FilterCreate.htm`
+  - Inserting an Existing Filter — `knowhow-t-qcc-FilterInsert.htm`
+  - Creating a Precondition — `knowhow-t-qcc-PreConditionCreate.htm`
+  - Inserting an Existing Precondition — `knowhow-t-qcc-PreConditionInsert.htm`
+- **Working with Reusable Functions** — `knowhow-m-ReusableFunctions-sb.htm`
+  - About Know-how Libraries and Reusable Functions — `knowhow-c-ReusableFunctionsAbout.htm`
+  - Creating a Know-how Library — `knowhow-t-LibraryCreate.htm`
+  - Adding a Reusable Function to a Know-how Library — `knowhow-t-FunctionAdd.htm`
+  - Managing the Know-how Libraries — `knowhow-t-WorkingWithLibrabries.htm`
+  - Editing a Reusable Function — `knowhow-t-FunctionEdit.htm`
+  - Referencing a Reusable Function in a Resource Table — `knowhow-t-FunctionUse.htm`
+  - Adding a Description to a Reusable Function — `knowhow-t-FunctionDescriptionAdd.htm`
+- **Languages in Quality Rules Reuse and Quality Rules Capture** — `kwe-c-KnowledgeExpertLanguage.htm`
+- **Customizing Preferences** — `knowhow-t-PrefCustomize.htm`
+
+### Quality Rules Reuse (`KweUserMap`)
+
+- What's New: R2024x FD03, R2024x FD02
+- **Quality Rules Reuse Basics** — `kwe-m-ba-sb.htm`
+  - Related Guides and Resources — `kwe-r-rg.htm`
+  - Quality Rules Reuse Access to Content — `kwe-c-AccessToContent.htm`
+  - Quality Rules Reuse Section — `kwe-r-ui-ActBar-KnowledgeExpert-Primary.htm`
+- **Selecting the Working Modes** — `kwe-m-WorkingMode-sb.htm`
+  - About the Working Modes — `kwe-c-WorkingMode-ConcerningWorkingMode.htm`
+  - Selecting the Working Mode — `kwe-t-WorkingMode-WorkingModeInKnowledgeExpertSelect.htm`
+- **Managing Rule Bases** — `kwe-m-RulesBase-sb.htm`
+  - About Rule Bases — `kwe-c-RuleBase-OnRuleBase.htm`
+  - Activating and Deactivating a Rule Base — `kwe-t-RuleBase-ActivateDeactivateRuleBase.htm`
+  - Solving a Rule Base — `kwe-t-RuleBase-RuleBaseSolve.htm`
+  - Exporting a Rule Base — `kwe-t-RuleBase-RuleBaseExport.htm`
+- **Managing Rule Sets** — `kwe-m-RuleSet-sb.htm`
+  - Creating Rule Sets — `kwe-t-RuleSet-RuleSetInteractivelyNew.htm`
+  - Activating and Deactivating a Rule Set — `kwe-t-RuleSet-ActivateDeactivateRuleSet.htm`
+  - Displaying the Summary of Errors at the Rule Set Level — `kwe-t-RuleSet-SummaryErrorAtRuleSetLevelDisplay.htm`
+  - Solving Rule Sets Using a Batch — `kwe-t-RuleSet-Solving-Batch.htm`
+  - Solving a PLM Rule Set Based on a Selection of Objects — `knowhow-t-PLMObject-PLMRuleSetFromDatabaseSolve-selection.htm`
+  - Launching a PLM Rule Set Associated to a Resource Table — `knowhow-t-PLMRuleSetRT.htm`
+  - Running a PLM Rule Set on a Model — `knowhow-t-PLMRuleLaunch.htm`
+  - Associating a Rule Set to a Resource Table — `knowhow-t-PLMRuleSetAssociateRT.htm`
+- **Working with Expert Checks** — `kwe-m-ExpertCheck-sb.htm`
+  - About Expert Checks — `kwe-c-ExpertCheck-OnExpertCheck.htm`
+  - Creating an Expert Check — `kwe-t-ExpertCheck-ExpertCheckNewUsingKWELanguage.htm`
+  - Editing an Expert Check — `kwe-t-ExpertCheck-ExpertCheckEdit.htm`
+  - Adding a Parameter — `kwe-t-ParameterAdd.htm`
+  - Activating and Deactivating an Expert Check — `kwe-t-ExpertCheck-ExpertCheck-ActivateDeactivate.htm`
+  - Highlighting Invalid Features — `kwe-t-ExpertCheck-InvalidFeatureHighlight.htm`
+  - Launching an Expert Check Correction Method — `kwe-t-ExpertCheck-CheckCorrectionMethodStart.htm`
+- **Working with Expert Rules** — `kwe-m-ExpertRule-sb.htm`
+  - About Expert Rules — `kwe-c-ExpertRule-OnExpertRule.htm`
+  - Creating an Expert Rule — `kwe-t-ExpertRule-ExpertRuleNew.htm`
+  - Editing an Expert Rule — `kwe-t-ExpertRule-ExpertRuleEdit.htm`
+  - Activating and Deactivating an Expert Rule — `kwe-t-ExpertRule-ActivateDeactivate.htm`
+- **Working With Knowledge Reports** — `kwe-m-KnowledgeReport-sb.htm`
+  - Defining a Knowledge Report — `kwe-t-DefiningReportTemplate.htm`
+  - Managing Attributes — `kwe-t-KnowledgeReport-Attribute-Manage.htm`
+  - Creating a Filter Using an EKL Script — `kwe-t-KnowledgeReport-Filter-Create.htm`
+  - Selecting Parameters for a Knowledge Report — `kwe-t-KnowledgeReport-Parameter-Select.htm`
+- **Working with Catalogs** — `kwe-m-Catalogs-sb.htm`
+  - Storing a Rule Set in a Catalog — `knowhow-t-PLMObject-PLMRuleSetInCatalogStore.htm`
+  - Importing a Rule Set Stored in a Catalog — `knowhow-t-PLMObject-PLMRuleSetStoredInCatalogImport.htm`
+  - Solving a Rule Set in a Catalog — `knowhow-t-PLMObject-PLMRuleSetStoredInCatalogUse.htm`
+- **Working with Objects** — `kwe-m-Objects-sb.htm`
+  - Creating a Check — `knowhow-t-PLMObject-Check.htm`
+  - Creating a Check Without Input — `knowhow-t-PLMObject-CheckWithoutInput.htm`
+  - Creating a Rule — `knowhow-t-PLMObject-Rule.htm`
+  - Creating a Rule Set — `knowhow-t-PLMObject-ruleset.htm`
+  - Creating a Manual Check — `knowhow-t-PLMObject-ManualCheck.htm`
+- **Analyzing and Reporting** — `kwe-m-AnalysingReporting-sb.htm`
+  - Generating a Check Report — `kwe-t-ExpertCheck-CheckReportGenerate.htm`
+  - Accessing Check Information — `kwe-t-AccessEmbedDoc.htm`
+  - Associating a Style Sheet to a generated XML Report for Objects — `kwe-t-StyleSheetReportAssociate.htm`
+  - Creating Analysis Reports Justification — `kwe-c-JustificationsReports.htm`
+  - Creating an Annotation — `kwe-t-AnnotationCreate.htm`
+  - Creating a Snapshot — `kwe-t-SnapshotCreate.htm`
+  - Using a Manual Check — `kwe-t-ManualCheck.htm`
+- **Working with Quality Rules Configuration** — `kwe-m-QCC-sb.htm`
+  - Launching a Profile on a Model — `kwe-t-ExpertCheck-QCC-LaunchProfile.htm`
+  - Launching a Profile on a Model Using a Batch — `kwe-t-BatchRun.htm`
+  - Saving the Assessment Result — `kwe-t-QCC-SaveResult.htm`
+  - Opening the Assessment Result — `kwe-t-OpenResult.htm`
+- **Languages in Quality Rules Reuse and Quality Rules Capture** — `kwe-c-KnowledgeExpertLanguage.htm`
+- **Using B.I. Essentials in Quality Rules Reuse** — `kwe-t-BIEssentials.htm`
+- **Customizing Preferences** — `knowhow-t-PrefCustomize.htm`
+- **Quality Rules Reuse File-based Design Import** — `fbdi-r-prodsynthesis-kwe.htm`
+- **Quality Rules Reuse Database Design Import** — `dbdi-r-prodsynthesis-kwe.htm`
+- **Techniques: Procedure for Optimizing the Evaluation of Quality Rules Reuse Rule Bases** — `kwe-c-tc-Technique-OptimizeEvaluationKnowledgeExpertRuleBase.htm`
+- **Administration: Data Setup** — `kwe-m-ProjectResourceManagement-sb.htm`
+  - Report Template Definition — `pjr-r-reporttemplate-Resources.htm`
+  - QRC Profile Resources — `pjr-r-QCCResources.htm`
+  - Knowledge Default Resources — `pjr-c-KnowledgeDefaultResources.htm`
+
+## Multidiscipline Engineering
+
+
+### Accommodation Design (`AgtUserMap`)
+
+- What's New: R2026x GA, R2024x FD01, R2024x GA
+- **Accommodation Design Basics** — `agt-m-ba-sb.htm`
+  - Related Guides and Resources — `agt-r-rg.htm`
+  - Accommodation Design Access to Content — `agt-c-AccessToContent.htm`
+  - User Interface — `agt-m-ui-sb.htm`
+  - Customizing Preferences — `agt-t-cu-Preferences.htm`
+- **Working with Walls** — `agt-m-Walls-Manage-sb.htm`
+  - Creating a Wall — `agt-t-Wall-Create.htm`
+  - Creating Wall Panels — `agt-t-WallPanel-Create.htm`
+- **Creating a Compartment** — `agt-t-Compartment-Create.htm`
+- **Working with Ceilings** — `agt-m-Ceilings-Manage-sb.htm`
+  - Creating a Ceiling — `agt-t-Ceiling-Create.htm`
+  - Creating Ceiling Panels — `agt-t-CeilingPanel-Create.htm`
+- **Working with Coverings** — `agt-m-Coverings-Manage-sb.htm`
+  - Creating a Covering — `agt-t-Covering-Create.htm`
+  - Creating Covering Panels — `agt-t-CoveringPanel-Create.htm`
+- **Creating Sills** — `agt-m-Sills-sb.htm`
+  - Creating a Standard Sill — `agt-t-Sill-Standard-Create.htm`
+  - Creating a Sketch-Based Sill — `agt-t-Sill-Sketch-Create.htm`
+- **Creating a Connector** — `agt-t-Connector-Create.htm`
+- **Creating Cutouts** — `agt-t-Cutout-Create.htm`
+- **Splitting Features** — `agt-t-Split.htm`
+- **Working with Visu Assistant** — `srs-m-VisuAssistant-sb.htm`
+  - About Space Reference System Assistant — `srs-c-SRSVisuAssistant.htm`
+  - Working with Grid Visu Assistant — `srs-m-GridVisuAssistant-sb.htm`
+  - Working with Dynamic Visu Assistant — `das-m-DynamicVisuAssistant-sb.htm`
+- **Generating a Drawing** — `agt-t-Drawing-Generate.htm`
+- **Using B.I. Essentials in Accommodation Design** — `agt-t-BIEssentials.htm`
+- **Reference Information** — `agt-m-rf-sb.htm`
+  - Design Range Management — `agt-r-DesignRange.htm`
+  - Knowledge Packages — `agt-m-Knowledge-sb.htm`
+- **Administration: About Data Setup for Accommodation Design** — `agt-c-ad-DataSetup.htm`
+
+### Bent Part Design (`SmbUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **Bent Part Design Basics** — `smb-m-ba-sb.htm`
+  - Related Guides and Resources — `smb-r-rg.htm`
+  - Bent Part Design Access to Content — `smb-c-AccessToContent.htm`
+  - User Interface — `smb-m-ui-sb.htm`
+  - Predefined Queries — `smb-c-PredefinedQueries.htm`
+  - Multiple Selection Commands — `smb-r-ui-Multiselection.htm`
+  - Offline Mode — `smb-r-ui-Offline.htm`
+- **Drawing** — `smb-m-drawing-sb.htm`
+  - About Drawing Concepts — `smb-m-drawingconcept-sb.htm`
+  - Drawing Spheres and Cylinders — `lse-t-Shapes-Simple.htm`
+  - Drawing Lines and Arcs — `lse-t-Drawing-Draw.htm`
+  - Drawing Spline Curves — `lse-t-Drawing-SplineCurve.htm`
+  - Drawing Circles, Rectangles, Ellipses and Polygons — `lse-t-Drawing-Draw-Closed.htm`
+  - Drawing a Closed Profile on a Face — `smb-t-Drawing-ClosedProfile.htm`
+- **Creating 3D Shapes** — `smb-m-3D-Create-sb.htm`
+  - Creating a Reference Wall — `smb-m-3DShapeCreate-sb.htm`
+  - Creating Walls from Edges — `smb-t-WallOnEdge-WallOnEdgeCreate.htm`
+  - Creating Walls from Extrusions — `smb-t-WallFromExtrusion-Create.htm`
+  - Creating Bends from Flat — `smb-t-3DShapeCreate-BendFromFlat.htm`
+  - Creating Jogs — `smb-t-3DShapeCreate-Jogs.htm`
+  - Creating Cutouts — `smb-t-3DShapeModify-CutCreate.htm`
+  - Creating Chamfers and Corners — `smb-t-ChamfersCorners-Create.htm`
+- **Modifying 3D Shapes** — `smb-m-3DShapeModify-sb.htm`
+  - Modifying Faces — `smb-t-3DShapeModify-LateralFaces.htm`
+  - Modifying Walls — `smb-t-WallOnEdge-ModifyingAWallOnEdge.htm`
+  - Modifying Bends — `smb-t-WallOnEdge-ModifyingTheBend.htm`
+  - Modifying Edges — `smb-t-3DShapeModify-ModifyingAnEdge.htm`
+  - Modifying Curves and Surfaces — `smb-t-3DShapeModify-Move.htm`
+  - Changing the Part Thickness — `smb-t-changingthickness.htm`
+  - Editing Faces — `smb-t-3DShapeModify-Edit.htm`
+- **Mirroring Geometry** — `smb-t-3DShapeModify-Mirror.htm`
+- **Adding 3D Constraints and Equations** — `smb-m-Shape-Constraints-sb.htm`
+  - About 3D Constraints — `lse-c-Constraints.htm`
+  - Adding 3D Constraints — `lse-t-Constraints.htm`
+  - Creating Groups — `smb-t-GroupCreate.htm`
+  - Creating Equations — `lse-t-Constraints-Equation.htm`
+- **Checking Overlapping** — `smb-t-CheckingOverlapping.htm`
+- **Importing Geometry** — `smb-t-GeometryRecognize.htm`
+- **Saving as DXF** — `smb-t-DxfSave.htm`
+- **Integration with Drafting** — `smb-m-draftingintegration-sb.htm`
+  - Producing Drawings — `smb-t-Drafting.htm`
+  - Producing Drawings with Generative View Styles — `smb-t-DraftingGVS.htm`
+- **Using B.I. Essentials in Bent Part Design** — `smb-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `catsmb-r-DesignRange.htm`
+
+### Building 3D Design (`Be3dUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Building 3D Design Basics** — `be3d-m-ba-sb.htm`
+  - Related Guides and Resources — `be3d-r-rg.htm`
+  - Building 3D Design Access to Content — `be3d-c-AccessToContent.htm`
+  - User Interface — `be3d-m-UserInterface-sb.htm`
+  - Customizing Preferences — `be3d-t-CustomizingPreferences.htm`
+  - Building 3D Design Keyboard Shortcuts — `lbd-r-ui-KeyboardShortcuts.htm`
+  - Offline Mode — `be3d-r-ui-OfflineMode.htm`
+- **Prepare Section** — `be3d-m-PrepareSection-sb.htm`
+  - Managing Reference Documents and 2D Views — `civil-m-2DDocument-2DView-sb.htm`
+  - Creating a Wall Base Line — `civil-t-WallBaseLine.htm`
+  - Sketch from DWG — `lbd-t-Importing-DXF-DWG-Files.htm`
+- **Design Section** — `be3d-m-DesignSection-sb.htm`
+  - Levels — `civil-m-Levels-sb.htm`
+  - Working View — `be3d-m-WorkingView-sb.htm`
+  - Structural Grid and Grid Labels — `lbd-m-Structural-Grid-sb.htm`
+  - Managing Structural Parameters — `besp-t-RenamingStructuralMembers.htm`
+  - Walls — `be3d-m-Walls-sb.htm`
+  - Adding a Slab — `lbd-t-AddingSlab.htm`
+  - Creating Doors — `be3d-t-door.htm`
+  - Creating Windows — `be3d-t-windows.htm`
+  - Creating Openings — `civil-t-CreateOpening.htm`
+  - Creating Stairwells — `be3d-t-Stairwell-Create.htm`
+  - Creating Ramps — `be3d-t-CreatingRamp.htm`
+  - Creating Railings — `lbd-t-RailingsCreate.htm`
+  - Roofs — `be3d-m-Roofs-sb.htm`
+  - Creating Variable Curtain Walls — `lbd-t-Creating-VariableCurtainWalls.htm`
+  - Spaces — `civil-m-Spaces-sb.htm`
+  - Specifying Product Attributes — `be3d-m-AttributeSpecify-sb.htm`
+  - Tagging and Publishing Semantic Geometry Elements — `be3d-t-GeometryTagger.htm`
+  - Verifying BIM Completeness — `civil-t-BIMCompletenessCheck.htm`
+  - Finding Similar Elements — `civil-t-ProductAttributes-FindElements.htm`
+  - Using Customizable Rules for Feature Distribution — `civil-t-RuleBasedSelection.htm`
+  - Creating, Updating, and Using a Link Spreadsheet — `lbd-t-Creating-LinktoExcel.htm`
+- **Develop Section** — `be3d-m-DevelopSection-sb.htm`
+  - Distributing Features — `civil-t-DistributeFeatures.htm`
+  - Distributing Construction Elements and Managing Links — `civil-t-DistributeManager.htm`
+  - Splitting Geometry — `be3d-t-Geometry-Split.htm`
+  - Defining Specifications — `Be3d-t-ComponentbasedDesign-DefineSpec.htm`
+  - Publishing Features — `lbd-t-Publishing.htm`
+  - About Change Level of Development — `ceg-c-LevelDevChange.htm`
+  - Changing the Level of Development — `ceg-t-LevelDevChange.htm`
+  - Copy and Paste, Replace, and Power Copy — `lbd-m-CopyReplacePowerCopy-sb.htm`
+- **Volume section** — `be3d-m-VolumeSection-sb.htm`
+  - Working with Volume Assemble — `civil-t-Volumic.htm`
+  - Working with Find in Volume — `civil-t-VolumeFilter.htm`
+- **Diagnosing Computation Incidents** — `ceg-t-LevelDevChangeDiagnose.htm`
+- **Defining Object Types** — `ceg-m-ObjectTypeDefine-sb.htm`
+  - About Object Types — `civil-c-ObjectTypeDefine.htm`
+  - Creating an Object Type — `ceg-t-ObjectTypeCreate.htm`
+  - Assigning an Object Type to an Object — `ceg-t-ObjectTypeAssign.htm`
+  - Creating Object Type Families — `ceg-t-ObjectTypeFamily.htm`
+- **Component-based Design** — `ce3d-m-ComponentBasedDesign-sb.htm`
+  - Component based-Design Concepts — `ce3d-m-ComponentBasedDesignConcepts-sb.htm`
+  - About Capture Component Specification Options — `ce3d-c-CaptureComponentSpecificationOptions.htm`
+  - Defining Specification Features — `civil-t-CaptureComponentSpecification.htm`
+  - Defining Specification Patterns — `pattern-m-SpecPatterns-sb.htm`
+  - Specifying and Editing Inputs for Instantiation — `pattern-t-ContentSpecificationDefine.htm`
+  - Defining Input Patterns — `pattern-t-InputPatternsCreate.htm`
+  - Associating the Parameters of Specification Features with BIM Attributes — `ce3d-t-ComponentbasedDesign-UDFparameters.htm`
+  - Defining Specifications — `ce3d-t-ComponentbasedDesign-DefineSpec.htm`
+  - Customizing Specification Feature Naming and Numbering — `ce3d-t-ComponentBasedDesign-NamingAndNumbering.htm`
+  - Tagging and Publishing Semantic Geometry Elements — `civil-t-GeometryTagger.htm`
+  - Creating Label Sets — `ce3d-m-LabelSets-sb.htm`
+  - Splitting Geometry — `civil-t-Geometry-Split.htm`
+- **Working with Dynamic Visu Assistant** — `das-m-DynamicVisuAssistant-sb.htm`
+  - About Dynamic Visu Assistant — `das-c-DynamicVisuAssistant.htm`
+  - Managing Visualization Using Dynamic Visu Assistant — `das-t-DynamicVisuAssistant.htm`
+- **Creating Imports** — `besp-m-RebImportCreation-sb.htm`
+  - About the Import Creation Command — `gsd-c-ImportCreation.htm`
+  - Creating Imports — `gsd-t-ImportCreation.htm`
+  - Using a Bounding Box — `civil-t-BoundingBox.htm`
+- **Verifying BIM Completeness Using the Batch** — `civil-t-BIM-Batch.htm`
+- **Measuring a Point with Respect to a Reference** — `srs-t-Point-MeasureWithReference.htm`
+- **OSM Map Files** — `ceg-m-OSMFiles-sb.htm`
+  - About OSM Map Files — `lbd-c-OSM-About.htm`
+  - Importing an OSM File — `lbd-t-Importing-OSM.htm`
+- **Importing City Objects** — `lbd-t-CityConnection.htm`
+- **Design Sequence** — `be3d-m-DesignSequence-sb.htm`
+  - About Design Sequence — `civil-c-DesignSequence.htm`
+  - Creating a Design Sequence — `civil-t-DesignSequence.htm`
+- **Knowledge Package - AECBaseFunctions** — `civil-r-CATPackageAECBaseFunctions.htm`
+
+### Building and Civil Assemblies (`CegUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Building and Civil Assemblies Basics** — `ceg-m-ba-sb.htm`
+  - Related Guides and Resources — `ceg-r-rg.htm`
+  - Building and Civil Assemblies Access to Content — `ceg-c-AccessToContent.htm`
+  - User Interface — `ceg-m-ui-sb.htm`
+  - Predefined Queries — `ceg-c-PredefinedQueries.htm`
+  - Customizing Preferences — `catceg-t-cu-Settings.htm`
+  - Offline Mode — `catceg-r-ui-Offline.htm`
+- **Tutorials** — `ceg-m-Tutorials-sb.htm`
+  - Using Geolocation and B.I. Essentials — `geolocation-m-tu-BIEssentials-sb.htm`
+  - Modeling a Bridge — `ceg-m-tu-Bridge-sb.htm`
+- **Setting Up a Building and Civil Assemblies Session** — `ceg-m-Setup-sb.htm`
+  - Setting Up Procedure (BIM Manager) — `ceg-t-Setup-Procedure.htm`
+  - Starting a Building and Civil Assemblies Session — `ceg-t-Setup-SessionStart.htm`
+  - About Building and Civil Assemblies Process Overview — `ceg-c-Setup-CivilEng.htm`
+  - About Adding Customized Extensions — `ceg-c-ExtensionsAdd.htm`
+  - About Adding Specialized Types — `ceg-c-SpecializedTypesAdd.htm`
+- **Using B.I. Essentials** — `ceg-m-BI-Essentials-sb.htm`
+  - Defined by Type — `x3dbies-r-DefinedType.htm`
+  - BIM Completeness — `x3dbies-r-BIMCompleteness.htm`
+  - Design Limits — `x3dbies-r-DesignLimits.htm`
+  - Geolocation — `x3dbies-r-Geolocation.htm`
+- **Defining Object Types** — `ceg-m-ObjectTypeDefine-sb.htm`
+  - About Object Types — `civil-c-ObjectTypeDefine.htm`
+  - Creating an Object Type — `ceg-t-ObjectTypeCreate.htm`
+  - Assigning an Object Type to an Object — `ceg-t-ObjectTypeAssign.htm`
+  - Creating Object Type Families — `ceg-t-ObjectTypeFamily.htm`
+- **Creating Content** — `ceg-m-ContentCreate-sb.htm`
+  - Civil Engineering Content Concepts — `ceg-m-ContentCreateConcepts-sb.htm`
+  - Creating Objects with Building and Civil Types — `ceg-t-TypedObjects-Create.htm`
+  - Creating an Object from an Object Type — `ceg-t-FromObjectTypeContentCreate.htm`
+  - Creating a Skeleton Representation — `ceg-t-SkeletonRep.htm`
+  - Tagging and Publishing Semantic Geometry Elements — `civil-t-GeometryTagger.htm`
+  - Creating a Product Structure from an Excel File — `civil-t-StructureFromDocument-Creating.htm`
+- **Moving Components** — `asd-m-Move-sb.htm`
+  - About Moving Components — `asd-c-Move.htm`
+  - Moving Components with the Robot — `asd-t-Move-Robot.htm`
+  - Manipulating Components — `asd-t-Move-Manipulate.htm`
+  - Snapping Components — `asd-t-Move-Snap.htm`
+  - Smart Move — `asd-m-SmartMove-sb.htm`
+- **Component-based Design** — `ceg-m-ComponentBasedDesign-sb.htm`
+  - Component-based Design Concepts — `ceg-m-ComponentBasedDesignConcepts-sb.htm`
+  - Defining Components — `tg1-t-ad-DefToolingComponent.htm`
+  - Defining Specification Features — `civil-t-CaptureComponentSpecification.htm`
+  - Changing the Level of Development — `ceg-t-LevelDevChange.htm`
+  - Diagnosing Computation Incidents — `ceg-t-LevelDevChangeDiagnose.htm`
+  - Placing Components — `tg1-t-MultidisciplinePositioning.htm`
+  - Defining Technological Impacts of a Component on Its Environment — `tg1-t-ToolingImpacts.htm`
+  - Creating Technological Impacts on Representations — `tg1-t-ImpactedByComponents.htm`
+  - Deleting Technological Impacts — `ceg-t-DeleteImpacts.htm`
+- **Working with Find in Volume** — `civil-t-VolumeFilter.htm`
+- **Specifying Product Attributes** — `ceg-m-AttributesSpecify-sb.htm`
+  - Why Specify and Review BIM attributes? — `lbd-c-ProductAttributes-About.htm`
+  - About Construction Standards — `ceg-c-AttributesSpecify.htm`
+  - Adding and Editing BIM Attributes — `civil-t-AttributesSpecify-Set.htm`
+  - Finding Similar Elements — `civil-t-ProductAttributes-FindElements.htm`
+  - Copying BIM attribute Extensions — `lbd-t-ProductAttributes-Copying.htm`
+  - Analyzing BIM Attributes — `lbd-t-AnalyzingProductAttributes.htm`
+  - Creating, Updating, and Using a Link Spreadsheet — `lbd-t-Creating-LinktoExcel.htm`
+- **Using the BIM Manager Editor** — `civil-t-BIMManagerEditor.htm`
+- **Verifying BIM Completeness** — `civil-t-BIMCompletenessCheck.htm`
+- **Verifying BIM Completeness Using the Batch** — `civil-t-BIM-Batch.htm`
+- **Handling Geolocation** — `ceg-m-Geolocation-sb.htm`
+  - Geolocation Concepts — `geolocation-m-Concepts-sb.htm`
+  - Dynamically Determining a Geometrical Element's Position — `geolocation-t-CoordinatesDisplay.htm`
+  - Shifting the Origin — `geolocation-t-OriginShift.htm`
+  - Managing CRS for Geomaticians — `geolocation-m-CRSGeomaticiansManage-sb.htm`
+  - Manipulating Geolocated Products — `geolocation-t-Manipulator.htm`
+  - Positioning a Terrain — `geolocation-t-EditGeolocation.htm`
+  - Using Multiple CRS Within the Same Product Structure — `geolocation-t-MultipleCRS.htm`
+  - Converting Geolocation Coordinates in another Coordinate Reference System — `geolocation-t-ConvertCRS.htm`
+  - Using Geolocation and B.I. Essentials — `geolocation-t-UsingBIEssentials.htm`
+- **Working with Dynamic Visu Assistant** — `das-m-DynamicVisuAssistant-sb.htm`
+  - About Dynamic Visu Assistant — `das-c-DynamicVisuAssistant.htm`
+  - Managing Visualization Using Dynamic Visu Assistant — `das-t-DynamicVisuAssistant.htm`
+- **Measuring a Point with Respect to a Reference** — `srs-t-Point-MeasureWithReference.htm`
+- **Managing Documents** — `civil-t-2DDocument.htm`
+- **Comparing Two PLM Structures** — `ceg-t-StructuresCompare.htm`
+- **OSM Map Files** — `ceg-m-OSMFiles-sb.htm`
+  - About OSM Map Files — `lbd-c-OSM-About.htm`
+  - Importing an OSM File — `lbd-t-Importing-OSM.htm`
+- **Shadow Studies** — `ceg-m-ShadowStudies-sb.htm`
+  - About Shadow Studies — `lbd-c-About-ShadowStudies.htm`
+  - Performing a Cast Shadow Study — `lbd-t-ShadowStudies-Performing.htm`
+- **Importing and Inspecting Geoscience Data** — `civil-m-Boreholes-sb.htm`
+  - Importing and Displaying Geoscience Datasets — `civil-t-Alignment-Borehole.htm`
+  - Configuring the Display of Geoscience Data — `geonative-m-GeoscienceDataDisplay-Configure-sb.htm`
+  - Selecting and Opening a Geoscience Dataset — `geonative-t-GDSSelect.htm`
+  - Removing a Geoscience Dataset — `geonative-t-GDSRemove.htm`
+  - Hiding and Showing a Geoscience Dataset — `geonative-t-GDSShowHide.htm`
+  - Opening a GDS Revision — `geonative-t-GDSRevisionsReview.htm`
+- **Importing City Objects** — `lbd-t-CityConnection.htm`
+- **Managing Large Terrains** — `ceg-m-LargeTerrainFile-sb.htm`
+  - Importing Large Files — `civil-t-LargeTerrainFiles-Import.htm`
+  - Opening and Editing Large Clouds of Points — `civil-t-LargeTerrainFiles-OpenEdit.htm`
+  - Hiding Large Cloud of Points — `civil-t-LargePointCloud-Hide.htm`
+- **Using B.I. Essentials in Building and Civil Assemblies** — `ceg-t-BIEssentials.htm`
+- **Managing Element Distribution and Links** — `civil-m-OptimizeBCAssemblies-sb.htm`
+  - Distributing Construction Elements and Managing Links — `civil-t-DistributeManager.htm`
+  - Distributing Features — `civil-t-DistributeFeatures.htm`
+  - Using Customizable Rules for Feature Distribution — `civil-t-RuleBasedSelection.htm`
+- **Using the Stitching Tool** — `civil-t-StitchingTool.htm`
+- **Techniques** — `ceg-m-tc-ObjectTypesDesign-sb.htm`
+  - Procedure for Designing an Adaptive Object Type — `ceg-t-tc-AdaptiveObjectTypeDesign.htm`
+  - Procedure for Designing a Reference Object Type — `ceg-t-tc-ReferenceObjectTypeDesign.htm`
+- **Reference Information** — `ceg-m-rf-sb.htm`
+  - Design Range Management — `catceg-r-DesignRange.htm`
+  - Type Compatibility Rules — `catceg-r-rf-CompatiblityTypes.htm`
+  - Knowledge Package - AECBaseFunctions — `civil-r-CATPackageAECBaseFunctions.htm`
+- **Administration: Data Setup** — `ceg-m-admin-sb.htm`
+  - About Data Setup for Building and Civil Assemblies — `ceg-c-DataSetup.htm`
+  - Mapping IFC Entities onto 3DEXPERIENCE PLM Objects — `ifco-t-ad-CustomMapping.htm`
+
+### Building and Civil Structures Design (`BespUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01
+- **Building and Civil Structures Design Basics** — `besp-m-ba-sb.htm`
+  - Related Guides and Resources — `besp-r-rg.htm`
+  - Building and Civil Structures Design Access to Content — `besp-c-AccessToContent.htm`
+  - User Interface — `besp-m-IFWECompassUserExperience-sb.htm`
+  - Customizing Preferences — `besp-t-CustomizingPreferences.htm`
+  - Building and Civil Structures Design Keyboard Shortcuts — `lbd-r-ui-KeyboardShortcuts.htm`
+  - Offline Mode — `besp-r-ui-OfflineMode.htm`
+- **About Saving** — `lbd-c-about-saving.htm`
+- **Start a Building Project** — `lbd-m-Start-BuildingProject-sb.htm`
+  - About Starting a Building Project — `lbd-c-StartingBuildingProject.htm`
+  - Creating a New Building Project — `lbd-t-CreatingNewProject.htm`
+  - About Searching — `lbd-c-about-searching.htm`
+- **Create a Sketch** — `lbd-m-Create-Sketch-sb.htm`
+  - Why Create a Sketch? — `lbd-c-WhySketch.htm`
+  - Using Sketcher — `lbd-t-Sketcher-UsingiInApp.htm`
+  - Sketch from DWG — `lbd-t-Importing-DXF-DWG-Files.htm`
+- **Navigating and Viewing a Project** — `besp-m-NavigatingViewingProject-sb.htm`
+  - About Navigation and Viewing Commands — `lbd-c-About-NavigationCommands.htm`
+  - Displaying Analytical Representation — `besp-t-AnalyticalRepresentation.htm`
+  - Displaying Orphans — `besp-t-Orphan.htm`
+- **Managing Reference Documents and 2D Views** — `civil-m-2DDocument-2DView-sb.htm`
+  - Managing Reference Documents — `civil-t-ReferenceDocument.htm`
+  - Displaying 2D Document Views — `civil-t-2DDocumentView.htm`
+  - Converting 2D Document Views into 2D Layout Views — `civil-t-2DDocumentView-Convert.htm`
+  - Extracting Subelements from 2D Document Views — `civil-t-Geometry-Extract.htm`
+- **OSM Map Files** — `ceg-m-OSMFiles-sb.htm`
+  - About OSM Map Files — `lbd-c-OSM-About.htm`
+  - Importing an OSM File — `lbd-t-Importing-OSM.htm`
+- **Importing City Objects** — `lbd-t-CityConnection.htm`
+- **Updating the Building Model** — `lbd-m-Updating-sb.htm`
+  - About Updating — `lbd-c-Updating-About.htm`
+  - Updating — `lbd-t-Updating.htm`
+- **Deleting** — `lbd-t-Deleting.htm`
+- **Changing Units** — `lbd-t-ChangingUnits.htm`
+- **Levels** — `civil-m-Levels-sb.htm`
+  - About Levels — `civil-c-AboutLevels.htm`
+  - Creating Levels — `lbd-t-AddingLevels.htm`
+  - Creating Level Plane Surfaces — `be3d-t-CreatingLevelPlaneSurface.htm`
+- **Working View** — `be3d-m-WorkingView-sb.htm`
+  - About Working View — `be3d-c-WorkingView.htm`
+  - Creating Working Views — `be3d-t-CreatingWorkingView.htm`
+- **Structural Grid and Grid Labels** — `lbd-m-Structural-Grid-sb.htm`
+  - About Structural Grids — `lbd-c-Structural-Grid.htm`
+  - Creating a Reference Plane Grid — `lbd-t-ReferencePlaneGrid-Creating.htm`
+  - About Creating Grid from Table — `be3d-c-GridTable.htm`
+  - Adding Grid Labels — `lbd-t-Adding-Grid-Labels.htm`
+  - Creating Grid Outputs — `besp-t-Creating-GridOutputs.htm`
+  - Turning Pop-up Grid Labels On or Off — `lbd-t-PopupGridLabel.htm`
+  - Creating Labels on Wires — `lbd-t-GridLabelOnWire-Create.htm`
+- **Structural Members** — `besp-m-StructuralMembers-sb.htm`
+  - About Structural Members — `besp-c-StructuralMembers.htm`
+  - About Diagrids — `besp-c-About-Diagrids.htm`
+  - Tips and Tricks When Creating Structural Members — `besp-r-Tips-GridSegmentView.htm`
+  - Columns — `besp-m-Columns-sb.htm`
+  - Beams — `besp-m-Beams-sb.htm`
+  - Braces — `besp-m-Braces-sb.htm`
+  - Cast Connections — `besp-m-CastConnection-sb.htm`
+  - Steel Connections — `besp-m-SteelConnection-sb.htm`
+  - Creating a Bar Joist Pattern — `besp-t-JoistPattern-Creating.htm`
+  - Creating a Bar Joist — `besp-t-JoistSingle-Creating.htm`
+  - Creating Grid-Driven Plates — `besp-t-CreatingGridDrivenPlates.htm`
+  - Creating a Cast Corbel — `besp-t-Corbel-Creating.htm`
+  - Creating Plate User Pattern — `besp-t-PlateUserPattern-Create.htm`
+  - Creating a Plate between Grid Segments — `besp-t-PlateBetweenGridSegments.htm`
+  - Managing Structural Parameters — `besp-t-RenamingStructuralMembers.htm`
+- **Adding Steel Detailing Features** — `besp-m-SteelDetailing-sb.htm`
+  - Creating a Member Sketch — `besp-t-Create-MemberSketch.htm`
+  - Splitting a Steel Member — `besp-t-Create-MemberSplit.htm`
+  - Using a Cope Tool — `besp-t-Using-CopeTool.htm`
+  - Creating a Base Plate — `besp-t-Create-BasePlate.htm`
+  - Creating Stiffeners — `besp-t-Create-Stiffeners.htm`
+  - Creating a Member-Driven Plate — `besp-t-Create-MemberDrivenPlate.htm`
+  - Creating a Clip Angle — `besp-t-Create-ClipAngle.htm`
+  - Creating Holes — `besp-t-Create-Holes.htm`
+- **Footings, Piers, and Piles** — `besp-m-Footings-sb.htm`
+  - About Footings — `besp-c-About-Footings.htm`
+  - Creating an Isolated Footing — `besp-t-Adding-IsolatedFooting.htm`
+  - Adding a Strip Footing — `besp-t-Adding-StripFooting.htm`
+  - Adding a User Defined Footing — `besp-t-Adding-UserDefinedFooting.htm`
+  - About Piers — `besp-c-Piers.htm`
+  - About Piles — `besp-c-About-PileArrangements.htm`
+  - Creating a Pile Arrangement — `besp-t-PileArrangement.htm`
+- **Editing Members and Footings** — `besp-m-EditingMembers-sb.htm`
+  - About Editing Structural Members and Footings — `besp-c-StructuralMembers-AboutEditing.htm`
+  - Editing Members and Footings — `besp-t-StructuralMembers-EditingMultiples.htm`
+  - Editing Individual Piles — `besp-t-Editing-Piles.htm`
+- **Reinforcements** — `besp-m-Concrete3DStructures-sb.htm`
+  - Setting up a Reinforcement Session — `besp-m-RebarsSetup-sb.htm`
+  - Creating a Rebar Object — `reb-t-RebarObjectCreate.htm`
+  - About Object Types — `civil-c-ObjectTypeDefine.htm`
+  - Creating a Rebar Object Type — `reb-t-RebarObjectTypeCreate.htm`
+  - Creating Rebars — `reb-m-RebarsCreate-sb.htm`
+  - Creating Rebars by Group — `reb-m-RebarsByGroup-sb.htm`
+  - About Configuring the Rebar Position — `reb-c-BarConfigure.htm`
+  - Handling Bends — `reb-m-Bends-sb.htm`
+  - Handling Bar Extremities — `reb-m-Extremities-sb.htm`
+  - Performing Transformations — `reb-m-RebarTransformation-sb.htm`
+  - Adding Couplers on Rebars — `reb-t-CouplersOnRebars.htm`
+  - Running an Interference Analysis — `reb-m-Interference-sb.htm`
+  - Editing Rebars — `reb-m-RebarsEdit-sb.htm`
+  - Splitting Geometry — `civil-t-Geometry-Split.htm`
+  - Patterning — `besp-m-RebarPatterning-sb.htm`
+  - Partitioning Rebars — `besp-m-RebarPartition-sb.htm`
+  - Creating Reports — `reb-m-Reports-sb.htm`
+  - Defining Bar Marks — `reb-m-RebarMark-sb.htm`
+  - Working with Multi-Discipline Drafting — `besp-m-RebDrafting-sb.htm`
+  - Creating Label Sets — `besp-m-RebarLabelSets-sb.htm`
+  - Procedure for Designing a Reinforcing Bar Object Type — `reb-t-tc-DistributionObjectTypeDesign.htm`
+  - Measuring Inertia Data of Rebar Features — `reb-t-RebarInertia.htm`
+  - Measuring a Point with Respect to a Reference — `srs-t-Point-MeasureWithReference.htm`
+  - Creating Imports — `besp-m-RebImportCreation-sb.htm`
+  - Reference Information: Design Range Management — `catreb-r-DesignRange.htm`
+- **Walls and Slabs** — `besp-m-WallsSlabs-sb.htm`
+  - Walls — `be3d-m-Walls-sb.htm`
+  - Wall Thickness — `lbd-m-WallThickness-sb.htm`
+  - Adding a Slab — `lbd-t-AddingSlab.htm`
+- **Creating a Wall Base Line** — `civil-t-WallBaseLine.htm`
+- **Creating Openings** — `civil-t-CreateOpening.htm`
+- **Creating Stairwells** — `besp-t-Stairwell-Create.htm`
+- **Creating Ramps** — `besp-t-CreatingRamp.htm`
+- **Creating Railings** — `lbd-t-RailingsCreate.htm`
+- **Publishing Features** — `lbd-t-Publishing.htm`
+- **Defining Specifications** — `Be3d-t-ComponentbasedDesign-DefineSpec.htm`
+- **Change Level of Development** — `besp-m-ChangeLOD-sb.htm`
+  - About Change Level of Development — `ceg-c-LevelDevChange.htm`
+  - Changing the Level of Development — `ceg-t-LevelDevChange.htm`
+  - Diagnosing Computation Incidents — `ceg-t-LevelDevChangeDiagnose.htm`
+- **Summarizing Data - The Structure Estimator** — `besp-m-StructureEstimator-sb.htm`
+  - About the Structure Estimator — `besp-c-StructureEstimator-About.htm`
+  - Displaying the Structure Estimator — `besp-t-StructureEstimator-Displaying.htm`
+  - Structure Estimator Options — `besp-r-StructureEstimator.htm`
+- **Generating and Importing** — `besp-m-SDNF-Export-sb.htm`
+  - Generate 2D Views — `lbd-m-Generate2DViews-sb.htm`
+  - Exporting to SDNF — `besp-t-Exporting-SDNF.htm`
+  - SDNF Export Options — `besp-r-SDNF-Export-Options-db.htm`
+  - About Generating a Mesh Simulation Model for SIMULIA — `besp-c-SimulaGeneration-About.htm`
+  - Generating a Mesh Simulation Model — `besp-t-SimuliaExport.htm`
+- **BIM Attributes, Construction Classification Standards, and Attribute Spreadsheets** — `lbd-m-ProductAttributes-ConstructionStandards-sb.htm`
+  - Why Specify and Review BIM attributes? — `lbd-c-ProductAttributes-About.htm`
+  - About Construction Classification Standards — `lbd-c-AttributesSpecify.htm`
+  - Adding and Editing BIM Attributes — `civil-t-AttributesSpecify-Set.htm`
+  - Copying BIM attribute Extensions — `lbd-t-ProductAttributes-Copying.htm`
+  - Analyzing BIM Attributes — `lbd-t-AnalyzingProductAttributes.htm`
+  - Creating, Updating, and Using a Link Spreadsheet — `lbd-t-Creating-LinktoExcel.htm`
+- **Tagging and Publishing Semantic Geometry Elements** — `civil-t-GeometryTagger.htm`
+- **Verifying BIM Completeness** — `civil-t-BIMCompletenessCheck.htm`
+- **Working with Find in Volume** — `civil-t-VolumeFilter.htm`
+- **Working with Volume Assemble** — `civil-t-Volumic.htm`
+- **Finding Similar Elements** — `civil-t-ProductAttributes-FindElements.htm`
+- **Managing Element Distribution and Links** — `civil-m-OptimizeBCAssemblies-sb.htm`
+  - Distributing Construction Elements and Managing Links — `civil-t-DistributeManager.htm`
+  - Distributing Features — `civil-t-DistributeFeatures.htm`
+  - Using Customizable Rules for Feature Distribution — `civil-t-RuleBasedSelection.htm`
+- **Knowledge Package - AECBaseFunctions** — `civil-r-CATPackageAECBaseFunctions.htm`
+- **Administration: About Data Setup for Building and Civil Structures Design** — `besp-c-DataSetup.htm`
+
+### Buildings Space Planning (`LbdUserMap`)
+
+- What's New: R2025x GA, R2024x FD02, R2024x FD01
+- **Buildings Space Planning Basics** — `lbd-m-ba-sb.htm`
+  - Related Guides and Resources — `lbd-r-rg.htm`
+  - Buildings Space Planning Access to Content — `lbd-c-AccessToContent.htm`
+  - User Interface — `lbd-m-IFWECompassUserExperience-sb.htm`
+  - Customizing Preferences — `lbd-t-CustomizingPreferences.htm`
+  - Buildings Space Planning Keyboard Shortcuts — `lbd-r-ui-KeyboardShortcuts.htm`
+  - Offline Mode — `lbd-r-ui-OfflineMode.htm`
+- **About Saving** — `lbd-c-about-saving.htm`
+- **Create a Building Project** — `lbd-m-CreateBuildingProject-sb.htm`
+  - Workflow for a New Building Project — `lbd-c-NewProjectWorkflow.htm`
+  - Start a Building Project — `lbd-m-Start-BuildingProject-sb.htm`
+  - Create a Sketch — `lbd-m-Create-Sketch-sb.htm`
+  - Create a Mass — `lbd-m-Create-Mass-sb.htm`
+  - Creating Buildings from Parameters, Reference Planes, or a Spreadsheet — `lbd-t-Creating-Building.htm`
+- **Navigating and Viewing the Building Project** — `lbd-m-NavigationViewing-Commands-sb.htm`
+  - About Navigation and Viewing Commands — `lbd-c-About-NavigationCommands.htm`
+  - Using the View Selector — `lbd-t-ViewSelector.htm`
+  - Activating a Story — `lbd-t-Activating-Story.htm`
+  - Deactivating a Story — `lbd-t-Deactivating-Story.htm`
+  - Showing or Hiding the Building — `lbd-t-ShowHideBuilding.htm`
+  - Showing or Hiding Spaces — `lbd-t-ShowHide-Spaces.htm`
+  - Removing Exterior Walls — `lbd-t-ShowHide-Walls.htm`
+- **Adding Stories** — `lbd-m-Adding-Deleting-Stories-sb.htm`
+  - About Adding Stories — `lbd-c-About-AddingStories.htm`
+  - Adding One or More Stories — `lbd-t-Adding-MultipleStories.htm`
+  - Adding a Story Above — `lbd-t-Adding-StoryAbove.htm`
+  - Adding a Story Below — `lbd-t-Adding-StoryBelow.htm`
+  - Adding a Mezzanine — `lbd-t-Adding-Mezzanine.htm`
+- **Updating the Building Model** — `lbd-m-Updating-sb.htm`
+  - About Updating — `lbd-c-Updating-About.htm`
+  - Updating — `lbd-t-Updating.htm`
+- **Deleting** — `lbd-t-Deleting.htm`
+- **Changing Units** — `lbd-t-ChangingUnits.htm`
+- **Managing Large Projects** — `lbd-m-ManagingLargeProject-sb.htm`
+  - About Managing Large Projects — `lbd-c-About-Collaboration.htm`
+  - Creating a Site — `lbd-t-Creating-SiteTab.htm`
+  - Creating a Multi-Building Project Site — `lbd-t-Creating-MultiBldgSite.htm`
+  - Dividing a Large Project — `lbd-t-Dividing-LargeProject.htm`
+- **Copy and Paste, Replace, and Power Copy** — `lbd-m-CopyReplacePowerCopy-sb.htm`
+  - About Copy and Paste, Replace, and Power Copy — `lbd-c-About-CopyReplacePowerCopy.htm`
+  - Copying or Cutting Features — `lbd-t-Copying-Cutting-Features.htm`
+  - Replacing Features — `lbd-t-Replacing-Features.htm`
+- **Stairwells and Stairs** — `lbd-m-StairsStairwellShaftElevator-sb.htm`
+  - Adding a Stairwell — `lbd-t-adding-stairwell.htm`
+  - Adding a Stairwell Wall Gap — `lbd-t-WallGap-Stairwell.htm`
+  - Adding a Straight Stair — `lbd-t-Adding-Stairs.htm`
+  - Adding Circular Stairs — `lbd-t-CircularStairs.htm`
+  - Adding a Landing to Straight or Circular Stairs. — `lbd-t-Landing-Adding.htm`
+  - Removing a Landing from Straight or Circular Stairs — `lbd-t-Landing-Removing.htm`
+  - About Spiral Stairs — `lbd-c-About-SpiralStairs.htm`
+  - Adding Spiral Stairs — `lbd-t-SpiralStairs.htm`
+  - About Ramps — `lbd-c-AboutRamps.htm`
+  - Creating a Ramp — `lbd-t-Ramps-Creating.htm`
+- **Creating Railings** — `lbd-t-RailingsCreate.htm`
+- **Structural Grid and Grid Labels** — `lbd-m-Structural-Grid-sb.htm`
+  - About Structural Grids — `lbd-c-Structural-Grid.htm`
+  - Creating a Building Structural Grid — `lbd-t-Creating-Structural-Grid.htm`
+  - Selecting Reference Planes for a Building Grid: Example — `lbd-t-BuildingStructureExample.htm`
+  - Creating a Reference Plane Grid — `lbd-t-ReferencePlaneGrid-Creating.htm`
+  - Adding Grid Labels — `lbd-t-Adding-Grid-Labels.htm`
+  - Turning Pop-up Grid Labels On or Off — `lbd-t-PopupGridLabel.htm`
+  - Creating Labels on Wires — `lbd-t-GridLabelOnWire-Create.htm`
+- **Space, Shafts, and Elevators** — `lbd-m-Space-sb.htm`
+  - About Adding and Viewing Spaces — `lbd-c-about-adding-viewing-spaces.htm`
+  - Space Requirements — `lbd-m-Space-Requirements-sb.htm`
+  - What is the Space Browser? — `lbd-c-about-Space-Browser.htm`
+  - Displaying the Space Browser — `lbd-t-DisplayingSpaceBrowser.htm`
+  - Space Browser Options — `lbd-r-SpaceBrowserOptions-db.htm`
+  - Adding Space with the Space Browser — `lbd-t-using-Space-Browser.htm`
+  - Space Program — `lbd-m-Space-Program-sb.htm`
+  - Assigning Color to Spaces by Category — `lbd-t-UsingColorSpacesbyCategory.htm`
+  - Creating Space — `lbd-t-CreatingSpace.htm`
+  - Space Options — `lbd-r-SpaceOptions-db.htm`
+  - Creating a Shaft — `lbd-t-Creating-Shaft.htm`
+  - Shaft Options — `lbd-r-ShaftOptions-db.htm`
+  - Creating an Elevator Shaft — `lbd-t-Create-Elevator.htm`
+  - Rectangular Space, Shaft, or Elevator — `lbd-m-CreateEditRectangle-sb.htm`
+- **Slabs, Pits, and Walls** — `lbd-m-Slabs-Walls-sb.htm`
+  - Adding a Slab — `lbd-t-AddingSlab.htm`
+  - Slab Options — `lbd-r-slab-options-db.htm`
+  - About Slab Openings — `lbd-c-About-SlabOpenings.htm`
+  - Creating Slab Openings — `lbd-t-Creating-SlabOpenings.htm`
+  - Creating a Pit — `lbd-t-Creating-SlabPit.htm`
+  - Adding a Wall — `lbd-t-AddingWall.htm`
+  - Wall Options — `lbd-r-wall-options-db.htm`
+  - Wall Thickness — `lbd-m-WallThickness-sb.htm`
+  - Wall Extraction — `lbd-m-WallExtraction-sb.htm`
+  - Replacing Missing Walls — `lbd-t-WallsReplaceMissing.htm`
+- **Ceilings and Floorings** — `lbd-m-Ceilings-Coverings-sb.htm`
+  - About Ceilings — `lbd-c-Ceilings-About.htm`
+  - Creating a Ceiling — `lbd-t-Ceiling-Creating.htm`
+  - About Floorings — `lbd-c-Covering-About.htm`
+  - Create a Flooring — `lbd-t-Coverings-Creating.htm`
+- **Changing Mass Values for Individual Stories** — `lbd-m-Chng-MassValues-sb.htm`
+  - About Changing Slab Thickness and Story Height for Individual Stories — `lbd-c-About-Chng-StoryValues.htm`
+  - Changing Story Height — `lbd-t-Changing-StoryHeight.htm`
+  - Changing Slab Thickness — `lbd-t-Changing-SlabThickness.htm`
+- **Column Reservation** — `lbd-m-ColReservation-sb.htm`
+  - Creating Column Reservations — `lbd-t-Creating-ColReservations.htm`
+  - Column Reservation Options — `lbd-r-column-reservation-options-db.htm`
+- **Roofs** — `lbd-m-Roofs-sb.htm`
+  - About Roofs — `lbd-c-About-Roofs.htm`
+  - Creating a Flat Roof — `lbd-t-Creating-FlatRoof.htm`
+  - Flat Roof Options — `lbd-r-FlatRoof-Options-db.htm`
+  - Creating a Freeform Roof — `lbd-t-Creating-FreeFormRoof.htm`
+  - Freeform Roof Options — `lbd-r-FreeformRoof-Options-db.htm`
+- **Pitched Roof** — `lbd-m-PitchedRoof-sb.htm`
+  - Creating a Pitched Roof — `lbd-t-Creating-Pitched-Roof.htm`
+  - Pitched Roof Options — `lbd-r-PitchedRoof-Options-db.htm`
+  - Changing Pitch in a Pitched Roof — `lbd-t-Changing-FacePitch.htm`
+  - Changing Pitched Roof Overhang — `lbd-t-Changing-PitchedRoofOverhang.htm`
+  - Adding an Open Gable — `lbd-t-Adding-Gable.htm`
+  - Removing an Open Gable — `lbd-t-Removing-Gable.htm`
+- **Copy to Another Story** — `lbd-m-CopyToStory-sb.htm`
+  - About Copying Elements to Another Story — `lbd-c-About-CopyToStory.htm`
+  - Copying Elements to Another Story — `lbd-t-Copying-ToStory.htm`
+- **Openings** — `lbd-m-Openings-sb.htm`
+  - About Openings — `lbd-c-About-Openings.htm`
+  - Creating Openings — `lbd-t-Creating-Openings.htm`
+- **Curtain Walls and Panel Walls** — `lbd-m-CurtainWalls-sb.htm`
+  - About Curtain Walls — `lbd-c-About-CurtainWalls.htm`
+  - Creating Curtain Walls — `lbd-t-Creating-CurtainWall.htm`
+  - Deactivating Mullions — `lbd-t-Deactivating-Mullions.htm`
+  - Curtain Wall Options — `lbd-r-CurtainWall-Options-db.htm`
+  - About Panel Walls — `lbd-c-PanelWalls-About.htm`
+  - Creating a Panel Wall — `lbd-t-PanelWall-Creating.htm`
+  - Repositioning a Panel Wall Jig — `lbd-t-PanelWallJig-Repositioning.htm`
+  - Panel Definitions — `lbd-r-PanelDefinition.htm`
+  - Making a Panel Type as an Adaptive Building Component — `lbd-t-PanelType-AdaptiveBldgComponent.htm`
+  - About Variable Curtain Walls — `lbd-c-About-VariableCurtainWalls.htm`
+  - Creating Variable Curtain Walls — `lbd-t-Creating-VariableCurtainWalls.htm`
+  - Extracting Variable Curtain Wall Cells or Curves — `lbd-t-Extracting-VariableCurtainWall.htm`
+- **Renaming and Editing** — `lbd-m-Renaming-Editing-sb.htm`
+  - Renaming the Building and Stories — `lbd-t-renaming.htm`
+  - What Are Space Properties? — `lbd-c-About-SpaceProperties.htm`
+  - Editing Space Properties — `lbd-t-editing-space-properties.htm`
+- **Summarizing Data - Building Estimator and Door Window Schedule** — `lbd-m-BldgEstimator-sb.htm`
+  - About the Building Estimator — `lbd-c-About-BldgEstimator.htm`
+  - Displaying the Building Estimator — `lbd-t-Displaying-BldgEstimator.htm`
+  - Building Estimator Options — `lbd-r-BldgEstimator-Options.htm`
+  - Displaying a Door and Window Schedule — `lbd-t-DoorsWindowsSchedule.htm`
+  - Door and Window Schedule Options — `lbd-r-WindowDoorSchedule-Options.htm`
+- **Shadow Studies** — `lbd-m-ShadowStudies-sb.htm`
+  - About Shadow Studies — `lbd-c-About-ShadowStudies.htm`
+  - Performing a Cast Shadow Study — `lbd-t-ShadowStudies-Performing.htm`
+  - Generating Shadow Profiles — `lbd-t-shadow-profiles-generating.htm`
+  - Generating Shadow Duration Profiles — `lbd-t-Shadow-Duration-Profile-Generating.htm`
+  - Generating Solar Radiation Maps — `lbd-t-SolarRadiationMaps.htm`
+- **BIM Attributes, Construction Classification Standards, and Attribute Spreadsheets** — `lbd-m-ProductAttributes-ConstructionStandards-sb.htm`
+  - Why Specify and Review BIM attributes? — `lbd-c-ProductAttributes-About.htm`
+  - About Construction Classification Standards — `lbd-c-AttributesSpecify.htm`
+  - Adding and Editing Object Attributes — `lbd-t-Adding-ProdAttributes.htm`
+  - Copying BIM attribute Extensions — `lbd-t-ProductAttributes-Copying.htm`
+  - Analyzing BIM Attributes — `lbd-t-AnalyzingProductAttributes.htm`
+  - Creating, Updating, and Using a Link Spreadsheet — `lbd-t-Creating-LinktoExcel.htm`
+- **Finding Similar Elements** — `civil-t-ProductAttributes-FindElements.htm`
+- **Generating and Importing** — `lbd-m-ImportingExportingFiles-sb.htm`
+  - Generate 2D Views — `lbd-m-Generate2DViews-sb.htm`
+  - Generating 3D Elements from 2D Sketches — `lbd-m-2D-3D-sb.htm`
+  - Generate BIM Product Structure — `lbd-m-BIMExport-sb.htm`
+  - OSM Map Files — `lbd-m-OSM-sb.htm`
+  - Importing City Objects — `lbd-t-CityConnection.htm`
+- **Handling Geolocation** — `lbd-m-HandlingGeolocation-sb.htm`
+  - Geolocation Concepts — `geolocation-m-Concepts-sb.htm`
+  - Using Geolocation and B.I. Essentials — `geolocation-m-tu-BIEssentials-sb.htm`
+  - Adding a Geolocated Point — `geolocation-t-GeodeticPoint.htm`
+- **Content Library and Building Components** — `lbd-m-ContentLibrary-BldgComponents-sb.htm`
+  - About the Content Library — `lbd-c-ContentLibrary-About.htm`
+  - Importing Building Components — `lbd-t-ContentLibrary-Updating.htm`
+  - Inserting a Building Component — `lbd-t-BldgComponent-Inserting.htm`
+  - Adding Components by Points — `lbd-t-Adding-ComponentsByPoints.htm`
+  - Making an AEC Adaptive Building Component — `lbd-t-AECObject-Making.htm`
+- **Publishing Features** — `lbd-t-Publishing.htm`
+- **Inputs and Parameters for AEC Type** — `lbd-r-AECtype-InputsParameters.htm`
+- **Creating a Building Functional Set** — `lbd-t-Creating-BuildingFunctionalSet.htm`
+- **Relative Positioning of Building Components** — `lbd-t-RelativePositioning-BuildingComponents.htm`
+- **Using Multiple Edit** — `lbd-t-UsingMultipleEdit.htm`
+- **Reference Information** — `lbd-m-RefInfo-sb.htm`
+  - About Knowledgeware Integration — `lbd-c-KnowledgewareIntegration.htm`
+  - Knowledge Packages — `lbd-m-KnowledgePackage-sb.htm`
+
+### Buildings Structure (`BespDeprecatedUserMap`)
+
+
+### Civil Engineering 3D Design (`Ce3dUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Civil Engineering 3D Design Basics** — `ce3d-m-ba-sb.htm`
+  - Related Guides and Resources — `ce3d-r-rg.htm`
+  - Civil Engineering 3D Design Access to Content — `ce3d-c-AccessToContent.htm`
+  - User Interface — `ce3d-m-ui-sb.htm`
+  - Civil Engineering 3D Design Keyboard Shortcuts — `ce3d-r-ui-Shortcuts.htm`
+  - Predefined Queries — `ce3d-c-PredefinedQueries.htm`
+  - Customizing Preferences — `catce3d-t-cu-Settings.htm`
+- **Tutorial: Using Geolocation and B.I. Essentials** — `geolocation-m-tu-BIEssentials-sb.htm`
+  - Positioning a Terrain — `geolocation-t-tu-BIEssentials-PositionSet.htm`
+  - Assessing Geolocation Positioning within a Product Structure — `geolocation-t-tu-BIEssentials-PositionAssess.htm`
+  - Diagnosing Geolocation Issues and Fixing Them — `geolocation-t-tu-BIEssentials-PositionDiagnose.htm`
+  - Converting Geolocation Coordinates in Another Coordinate Reference System — `geolocation-t-tu-BIEssentials-CoordinatesConvert.htm`
+- **Handling Geolocation** — `Geolocation-m-sb.htm`
+  - Geolocation Concepts — `geolocation-m-Concepts-sb.htm`
+  - Managing CRS for Geomaticians — `geolocation-m-CRSGeomaticiansManage-sb.htm`
+  - Adding a Geolocated Point — `geolocation-t-GeodeticPoint.htm`
+  - Positioning a Terrain — `geolocation-t-EditGeolocation.htm`
+  - Manipulating Geolocated Products — `geolocation-t-Manipulator.htm`
+  - Shifting the Origin — `geolocation-t-OriginShift.htm`
+  - Converting Geolocation Coordinates in another Coordinate Reference System — `geolocation-t-ConvertCRS.htm`
+  - Dynamically Determining a Geometrical Element's Position — `geolocation-t-CoordinatesDisplay.htm`
+  - Displaying the Geolocated Position — `geolocation-t-Sketcher-PositionCoordinates.htm`
+- **Product Attributes, Construction Classification Standards, and Attributes Spreadsheet** — `ce3d-m-ProductAttributes-ConstructionStandards-sb.htm`
+  - Why Specify and Review BIM attributes? — `lbd-c-ProductAttributes-About.htm`
+  - About Construction Classification Standards — `lbd-c-AttributesSpecify.htm`
+  - Adding and Editing BIM Attributes — `civil-t-AttributesSpecify-Set.htm`
+  - Finding Similar Elements — `civil-t-ProductAttributes-FindElements.htm`
+  - Copying BIM attribute Extensions — `lbd-t-ProductAttributes-Copying.htm`
+  - Analyzing BIM Attributes — `lbd-t-AnalyzingProductAttributes.htm`
+  - Creating, Updating, and Using a Link Spreadsheet — `lbd-t-Creating-LinktoExcel.htm`
+- **Verifying BIM Completeness** — `civil-t-BIMCompletenessCheck.htm`
+- **Verifying BIM Completeness Using the Batch** — `civil-t-BIM-Batch.htm`
+- **About Object Types** — `civil-c-ObjectTypeDefine.htm`
+- **Alignment Design** — `ce3d-m-Alignment-sb.htm`
+  - Creating Alignments — `ce3d-m-AlignmentCreate-sb.htm`
+  - Creating Reports — `ce3d-m-Alignment-Reports-sb.htm`
+  - Managing Multiple Stationing — `ce3d-m-StationEquations-sb.htm`
+  - Displaying Multiple Views — `ce3d-t-Alignment-MultipleView.htm`
+  - Customizing the Background — `ce3d-t-Alignment-CustomizeBackground.htm`
+- **General Design** — `ce3d-m-GeneralDesign-sb.htm`
+  - Design Disciplines — `ce3d-r-DesignDisciplines.htm`
+  - About Current Civil Sets — `ce3d-c-CurrentCivilSet.htm`
+  - Creating a Platform Cross Section and Associated Object Types — `ce3d-t-PlatformDesign-TypicalCrossSection.htm`
+  - Creating Platform Subgrades — `ce3d-t-PlatformDesign-Subgrade.htm`
+  - Creating Platform Earthworks — `ce3d-t-PlatformDesign-PlatformPreliminaryDesign.htm`
+- **Road and Railway Design** — `ce3d-m-RoadDesign-sb.htm`
+  - Creating Road Surfaces — `ce3d-m-AlignmentSurface-sb.htm`
+  - Creating Railway Surfaces — `ce3d-m-RailwayDesign-sb.htm`
+  - Creating and Editing a Cross Section — `ce3d-m-RoadRailwayDesign-CrossSection-sb.htm`
+  - Creating Stretch Sets — `ce3d-t-TerrainModification.htm`
+  - Creating Linear Stretches — `ce3d-t-LinearStretch.htm`
+  - Creating a Cross Section Sweep — `ce3d-t-RoadRailwayDesign-LayerSubgrade.htm`
+  - Splitting a Cross Section Sweep — `ce3d-t-RoadRailwayDesign-CrossSectionSweep-Split.htm`
+  - Creating or Splitting a Road or Railway Earthwork — `ce3d-t-RoadRailwayDesign-RoadPreliminaryDesign.htm`
+  - Visualizing a Cross Section with 2D Annotations — `ce3d-t-RoadRailwayDesign-CrossSectionViewer.htm`
+  - Creating Road or Railway Corridors — `ce3d-t-RoadRailwayDesign-Corridor.htm`
+  - Creating Road and Railway Signage — `ce3d-t-RoadRailwayDesign-Signage.htm`
+- **Water Supply Design** — `ce3d-m-WaterDesign-sb.htm`
+  - Creating Vertical Alignments — `ce3d-t-Water-VerticalAlignment.htm`
+  - Creating Routing Elements — `ce3d-t-Water-3DAlignment.htm`
+  - Creating Axis Systems — `ce3d-t-Water-AxisSystems.htm`
+  - Creating 3D Equipment — `ce3d-t-Water-3DEquipment.htm`
+  - Visualizing the Water Design Footprint — `ce3d-t-Water-Footprint.htm`
+  - Creating a Water Cross Section — `ce3d-t-Water-CrossSection.htm`
+  - Creating Water Subgrades — `ce3d-t-Water-Subgrade.htm`
+  - Creating Piping PLM Features from the Water 3D Alignment — `ce3d-t-Water-Piping.htm`
+- **Bridge Design** — `ce3d-m-BridgeDesign-sb.htm`
+  - About the Bridge Design Assistant — `ce3d-c-BridgeDesignAssistant.htm`
+  - Creating the Bridge Layout Distribution — `ce3d-t-BridgeDesign-BridgeLayoutDistribution.htm`
+  - Defining or Editing the Bridge Layout — `ce3d-t-BridgeDesign-BridgeLayout.htm`
+  - Defining or Editing the Type and Object Types of Bridge Elements — `ce3d-t-BridgeDesign-TypeAndObjectTypesOfBridgeElements.htm`
+  - Generating the Bridge 3D Model — `ce3d-t-BridgeDesign-Bridge3DModel.htm`
+  - Editing the Bridge Locally — `ce3d-t-BridgeDesign-BridgeLocallyEdit.htm`
+  - Customizing the Display of the Bridge — `ce3d-t-BridgeDesign-DisplayCustomize.htm`
+  - Defining and Editing a Bridge with a Bridge Table — `ce3d-t-BridgeDesign-BridgeTable.htm`
+- **Component-based Design** — `ce3d-m-ComponentBasedDesign-sb.htm`
+  - Component based-Design Concepts — `ce3d-m-ComponentBasedDesignConcepts-sb.htm`
+  - About Capture Component Specification Options — `ce3d-c-CaptureComponentSpecificationOptions.htm`
+  - Defining Specification Features — `civil-t-CaptureComponentSpecification.htm`
+  - Defining Specification Patterns — `pattern-m-SpecPatterns-sb.htm`
+  - Specifying and Editing Inputs for Instantiation — `pattern-t-ContentSpecificationDefine.htm`
+  - Defining Input Patterns — `pattern-t-InputPatternsCreate.htm`
+  - Associating the Parameters of Specification Features with BIM Attributes — `ce3d-t-ComponentbasedDesign-UDFparameters.htm`
+  - Defining Specifications — `ce3d-t-ComponentbasedDesign-DefineSpec.htm`
+  - Customizing Specification Feature Naming and Numbering — `ce3d-t-ComponentBasedDesign-NamingAndNumbering.htm`
+  - Tagging and Publishing Semantic Geometry Elements — `civil-t-GeometryTagger.htm`
+  - Creating Label Sets — `ce3d-m-LabelSets-sb.htm`
+  - Splitting Geometry — `civil-t-Geometry-Split.htm`
+- **Creating Volume Features** — `ce3d-m-Volume-sb.htm`
+  - Working with Volume Assemble — `civil-t-Volumic.htm`
+  - Working with Find in Volume — `civil-t-VolumeFilter.htm`
+- **Publishing Features** — `lbd-t-Publishing.htm`
+- **Managing Polyhedral Entities** — `ce3d-m-PolyhedralEntities-sb.htm`
+  - Working with Polyhedral Entities in Civil Engineering 3D Design — `civil-t-PolyhedralEntities.htm`
+  - Extracting and Converting a Portion of a Large Point Cloud into a Polyhedral Feature — `civil-t-LargePointCloudExtract-PolyhedralMesh.htm`
+- **Working with Dynamic Visu Assistant** — `das-m-DynamicVisuAssistant-sb.htm`
+  - About Dynamic Visu Assistant — `das-c-DynamicVisuAssistant.htm`
+  - Managing Visualization Using Dynamic Visu Assistant — `das-t-DynamicVisuAssistant.htm`
+- **Measuring a Point with Respect to a Reference** — `srs-t-Point-MeasureWithReference.htm`
+- **Creating Imports** — `ce3d-m-ImportCreation-sb.htm`
+  - About the Import Creation Command — `gsd-c-ImportCreation.htm`
+  - Creating Imports — `gsd-t-ImportCreation.htm`
+  - Using a Bounding Box — `civil-t-BoundingBox.htm`
+  - Hiding Large Cloud of Points — `civil-t-LargePointCloud-Hide.htm`
+  - Extracting and Converting a Portion of a Large Point Cloud into a Regular Point Cloud — `civil-t-LargePointCloudExtract.htm`
+- **Managing Reference Documents and 2D Views** — `civil-m-2DDocument-2DView-sb.htm`
+  - Managing Reference Documents — `civil-t-ReferenceDocument.htm`
+  - Displaying 2D Document Views — `civil-t-2DDocumentView.htm`
+  - Converting 2D Document Views into 2D Layout Views — `civil-t-2DDocumentView-Convert.htm`
+  - Extracting Subelements from 2D Document Views — `civil-t-Geometry-Extract.htm`
+- **OSM Map Files** — `ce3d-m-OSMFiles-sb.htm`
+  - About OSM Map Files — `lbd-c-OSM-About.htm`
+  - Importing an OSM File — `lbd-t-Importing-OSM.htm`
+- **Importing City Objects** — `lbd-t-CityConnection.htm`
+- **Design Sequence** — `ce3d-m-DesignSequence-sb.htm`
+  - About Design Sequence — `civil-c-DesignSequence.htm`
+  - Creating a Design Sequence — `civil-t-DesignSequence.htm`
+- **Reference Information** — `ce3d-m-rf-sb.htm`
+  - Knowledge Packages — `ce3d-m-Knowledge-Package-sb.htm`
+  - Road Surface Laws — `ce3d-r-RoadSurfaceLaws.htm`
+  - Design Range Management — `catce3d-r-DesignRange.htm`
+- **About Data Setup for Civil Engineering 3D Design** — `ce3d-c-DataSetup.htm`
+- **Drawing** — `ce3d-m-drawing-sb.htm`
+  - Working with an Horizontal Alignment — `ce3d-m-Drawing-HorizontalAlignment-sb.htm`
+  - Working with a Vertical Alignment — `ce3d-m-Drawing-VerticalAlignment-sb.htm`
+  - Creating a Cross Section View — `ce3d-t-Drawing-CrossSectionView.htm`
+
+### Composites Braiding (`CpbUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **Composites Braiding Basics** — `cpb-m-ba-sb.htm`
+  - Related Guides and Resources — `cpb-r-rg.htm`
+  - Composites Braiding Access to Content — `cpb-c-AccessToContent.htm`
+  - Offline Mode — `cpb-r-Offline.htm`
+  - User Interface — `cpb-m-ui-sb.htm`
+  - Predefined Queries — `cpb-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `cpb-m-Concepts-sb.htm`
+  - About Composites Geometry — `cpe-c-CompositesGeometry.htm`
+  - About the Import/Export of External Data — `cpe-c-ImportExport.htm`
+  - About Plies in Composites Braiding — `cpb-c-BraidingConcepts.htm`
+  - About Rosette and Rosette Transfer Type — `cpe-c-RosetteTransfer.htm`
+  - About Laminates — `cpe-c-Laminate.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - About On the Fly Information — `cpe-c-CPESelection.htm`
+- **Defining the Composites Parameters** — `cpe-m-DefineParam-sb.htm`
+  - Adding a Domain to a Material — `cpe-t-AddBehavior.htm`
+  - Upgrading Models to Extended Laminate Data Representation — `cpe-t-XlaminateUpgrade.htm`
+  - About the Composites Parameters Dialog Box — `cpe-c-CompositesParametersToolbar.htm`
+  - Adding Materials — `cpe-t-CompositesParamMaterial.htm`
+  - Adding Orientations — `cpe-t-CompositesParamDirection.htm`
+  - Adding Rosettes — `cpe-t-CompositesParamRosette.htm`
+  - Adding Laminates — `cpe-t-CompositesParamLaminate.htm`
+  - Defining a Main Stacking Sequence — `cpe-t-CompositesParamMSS.htm`
+  - Adding Ramp Definitions — `cpe-t-CompositesParamRampDef.htm`
+  - Upgrading Models to Ramp Definition — `cpe-t-RampDefinitionUpgrade.htm`
+  - Adding Drop-off Definitions — `cpe-t-CompositesParamDropoffDef.htm`
+- **Import, Export, and Manage External Data** — `cpe-t-ImportExport.htm`
+- **Preparing for Import/Export of Files** — `cpe-t-PrepareImportExport.htm`
+- **Manage the Traceability of VPM Documents** — `cpe-t-ManageTraceability.htm`
+- **Creating Plies** — `cpb-m-Plies-sb.htm`
+  - Defining a Plies Group — `cpe-t-PliesGroup.htm`
+  - Creating Plies Manually — `cpe-t-ManualPly.htm`
+- **Flattening** — `cpb-m-Flattening-sb.htm`
+  - Creating a Producibility for Braiding — `cpb-t-ProducibilityBraiding.htm`
+  - Inspecting the Producibility — `cpe-t-InspectProducibility.htm`
+- **Managing Braiding Surface** — `cpb-m-BraidingSurface-sb.htm`
+  - About a Braiding Surface with Indentation — `cpb-c-BraidingSurface.htm`
+  - Generating a Braiding Surface — `cpb-t-BraidingSurface.htm`
+- **Using Shape Tools** — `cpb-m-ShapeTools-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Healing Geometry — `gsd-t-Operations-Healing.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+  - Creating a Contour — `cpe-t-Contour.htm`
+- **Reviewing** — `cpb-m-Analyze-sb.htm`
+  - Displaying Information on the Fly — `cpe-t-OnTheFly.htm`
+  - Using the Stacking Management — `cpe-m-StackingManagement-sb.htm`
+  - Creating Core Samples — `cpe-t-MultipleCoreSampling.htm`
+  - Editing Core Samples — `cpe-t-MultipleCoreSamplingEdit.htm`
+  - Previewing the Rosette — `cpe-t-PreviewRosette.htm`
+  - Displaying the Fiber Direction — `cpe-t-DisplayFiberDirection.htm`
+  - Performing a Numerical Analysis — `compositeinfra-t-NumericalAnalysis.htm`
+- **Reference Information** — `cpb-m-rf-sb.htm`
+  - Composites Braiding Composites Forming File-Based Design Import — `fbdi-r-mechanical-cpe.htm`
+  - Composites Braiding Composites Forming Database Design Import — `dbdi-r-mechanical-cpe.htm`
+
+### Composites Design (`CpeUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Composites Design Basics** — `cpe-m-ba-sb.htm`
+  - Related Guides and Resources — `cpe-r-rg.htm`
+  - Composites Design Access to Content — `cpe-c-AccessToContent.htm`
+  - Offline Mode — `cpe-r-Offline.htm`
+  - Customizing Preferences — `cpe-t-cu-Settings.htm`
+  - User Interface — `cpe-m-ui-sb.htm`
+  - Composites Design Shortcuts — `cpe-r-ui-Shortcuts.htm`
+  - Predefined Queries — `cpe-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `cpe-m-Concepts-sb.htm`
+  - About the Import/Export of External Data — `cpe-c-ImportExport.htm`
+  - About Composites Geometry — `cpe-c-CompositesGeometry.htm`
+  - About Power Copy and Composites Parameters — `cpe-c-PowerCopy.htm`
+  - About Draping Direction and Reference Surface Consistency — `cpe-c-DrapingDirRefSurf.htm`
+  - About Rosette and Rosette Transfer Type — `cpe-c-RosetteTransfer.htm`
+  - About Composites Fiber Modeling - General Information — `cpe-c-CFM.htm`
+  - About Composites Fiber Modeling - Double-Bias Materials — `cpe-c-CFMDoubleBias.htm`
+  - About On the Fly Information — `cpe-c-CPESelection.htm`
+  - About Generative View Styles for Composites Design — `cpe-c-CVSForComposites.htm`
+  - About Staggering Edition — `cpe-c-StaggeringEdition.htm`
+  - About Drop-Off — `cpe-c-Dropoff.htm`
+  - About Drop-Off Pattern — `cpe-c-DropOffPattern.htm`
+  - About Plies from Virtual Stacking — `cpe-c-PiesFromVS.htm`
+  - About Composites Design Import — `cpe-c-ImportExportDesign.htm`
+  - About Iso-Thickness Areas — `cpe-c-ITA.htm`
+  - About ITP Height — `cpe-c-ITPHeight.htm`
+  - About Laminates — `cpe-c-Laminate.htm`
+  - About Limit Contours and Limit Contour Groups — `cpe-c-LimitContour.htm`
+  - About Modified Stress Data — `cpe-c-ManageModifiedStressData.htm`
+  - About Material Excess — `cpe-c-MaterialExcess.htm`
+  - About Merging Plies — `cpe-c-MergePlies.htm`
+  - About Merging Stacking — `cpe-c-MergeStackings.htm`
+  - About Estimated Cut-Pieces — `cpe-c-EstimatedCutpieces.htm`
+  - About Flatten Body Categorization — `cpe-c-FlattenBodyCategorize.htm`
+  - About the Mirror Representation — `cpe-c-MirrorRep.htm`
+  - About Plies Creation from Slicing — `cpe-c-PliesFromSlicing.htm`
+  - About Skin Swapping — `cpe-c-SkinSwappingParam.htm`
+  - About Stagger Origin Points — `cpe-c-StaggerOrigin.htm`
+  - About Variable Core — `cpe-c-VariableCore.htm`
+- **Tutorial - Grid Approach** — `cpe-m-tu-Grid-sb.htm`
+  - Defining the Panel — `cpe-t-tu-Panel.htm`
+  - Creating the Grid — `cpe-t-tu-Grid.htm`
+  - Generating the Virtual Stacking — `cpe-t-tu-VS.htm`
+  - Creating Physical Plies from the Virtual Stacking — `cpe-t-tu-VSPlies.htm`
+  - Creating Multiple Core Samples — `cpe-t-tu-MCS.htm`
+  - Creating an Exploded View of Plies — `cpe-t-tu-PlyExploder.htm`
+  - Creating the Top Surface — `cpe-t-tu-Solid.htm`
+- **Import, Export, and Manage External Data** — `cpe-t-ImportExport.htm`
+- **Preparing for Import/Export of Files** — `cpe-t-PrepareImportExport.htm`
+- **Defining the Composites Parameters** — `cpe-m-DefineParam-sb.htm`
+  - Adding a Domain to a Material — `cpe-t-AddBehavior.htm`
+  - Upgrading Models to Extended Laminate Data Representation — `cpe-t-XlaminateUpgrade.htm`
+  - About the Composites Parameters Dialog Box — `cpe-c-CompositesParametersToolbar.htm`
+  - Adding Materials — `cpe-t-CompositesParamMaterial.htm`
+  - Adding Orientations — `cpe-t-CompositesParamDirection.htm`
+  - Adding Rosettes — `cpe-t-CompositesParamRosette.htm`
+  - Adding Laminates — `cpe-t-CompositesParamLaminate.htm`
+  - Defining a Main Stacking Sequence — `cpe-t-CompositesParamMSS.htm`
+  - Adding Ramp Definitions — `cpe-t-CompositesParamRampDef.htm`
+  - Upgrading Models to Ramp Definition — `cpe-t-RampDefinitionUpgrade.htm`
+  - Adding Drop-off Definitions — `cpe-t-CompositesParamDropoffDef.htm`
+- **Creating the Preliminary Design** — `cpe-m-PreliminaryDesign-sb.htm`
+  - Creating a Contour — `cpe-t-Contour.htm`
+  - Defining a Zones Group — `cpe-t-ZonesGroup.htm`
+  - Defining a Zone — `cpe-t-Zone.htm`
+  - Defining a Transition Zone — `cpe-t-TransitionZone.htm`
+  - Refining a Transition Zone — `cpe-t-RefineTransitionZone.htm`
+  - Importing a Laminate — `cpe-t-ImportLaminate.htm`
+  - Creating an ITP — `cpe-t-ITP.htm`
+  - Creating an ITP Height — `cpe-t-ITPHeight.htm`
+  - Running the Connection Generator — `cpe-t-ConnectionGenerator.htm`
+  - Analyzing Zones Bridges — `cpe-t-AnalyzeZonesBridges.htm`
+  - Creating a Stack-up File From Zones — `cpe-t-StackUpFileFromZone.htm`
+  - Creating a Stack-Up File from Core Samplings — `cpe-t-StackUpFileFromCoreSamples.htm`
+  - Creating a Solid or a Top Surface From Zones — `cpe-t-SolidFromZones.htm`
+  - Creating an Associative Solid From Zones — `cpe-t-AssociativeSolidFromZones.htm`
+  - Updating the Solid — `cpe-t-UpdateSolid.htm`
+  - Creating a Drop-Off — `cpe-t-Dropoff.htm`
+  - Slicing a Solid — `cpe-t-SliceSolid.htm`
+- **Creating Plies** — `cpe-m-Plies-sb.htm`
+  - Defining a Plies Group — `cpe-t-PliesGroup.htm`
+  - Creating Plies From Zones — `cpe-t-PliesFromZones.htm`
+  - Creating Plies from Slicing — `cpe-t-PliesFromSlicing.htm`
+  - Shuffling Sequences in a Plies Group — `cpe-t-SlicingShuffle.htm`
+  - Creating Plies Manually — `cpe-t-ManualPly.htm`
+  - Modifying Plies — `cpe-t-ModifyPly.htm`
+  - Moving Plies — `cpe-t-MovePly.htm`
+  - Creating a Core — `cpe-t-Core.htm`
+  - Creating a Ply Table — `cpe-t-StackUpFileFromPlies.htm`
+  - Importing a Ply Table — `cpe-t-ImportStackUpFile.htm`
+  - Limit Contours — `cpe-m-LimitContours-sb.htm`
+  - Creating Rounded Corners on Contours — `cpe-t-RoundedCorner.htm`
+  - Creating a Symmetric Plies Stacking — `cpe-t-SymmetricPliesStacking.htm`
+  - Creating/Deleting Symmetric Plies — `cpe-t-SymmetricPlies.htm`
+  - Merging Plies — `cpe-t-MergePlies.htm`
+  - Creating a No Drop-Off Area — `cpe-t-NoDropoffArea.htm`
+  - Creating Darts — `cpe-t-Darts.htm`
+  - Adding Material to Plies — `cpe-m-MaterialAddition-sb.htm`
+  - Merging Stackings — `cpe-t-MergeStackings.htm`
+  - Removing Ply Shells — `cpe-t-RemovePlyShell.htm`
+- **Creating Top Surfaces and Solids** — `cpe-m-TopSurfaceSolid-sb.htm`
+  - Creating or Editing Iso-Thickness Areas — `cpe-t-IsoThickArea.htm`
+  - Using the Iso-Thickness Junction Wizard — `cpe-t-JunctionLinesWizard.htm`
+  - Creating Iso-Thickness Junction Lines Manually — `cpe-t-JunctionLines.htm`
+  - Creating the Solid from Iso-thickness Areas — `cpe-t-SolidFromIsoThickArea.htm`
+  - Creating a Solid from Plies — `cpe-t-SolidFromPlies.htm`
+  - Taking Variable Cores into Account in Solids or Top Surfaces — `cpe-t-AddVariableCore.htm`
+  - Creating a Top Surface or a Solid from the Virtual Stackings — `cpe-t-TopSurfaceFromVS.htm`
+  - Creating Auto-Fillet — `cpe-m-AutoFillet-sb.htm`
+- **Exporting Content** — `cpe-m-Export-sb.htm`
+  - Exporting Ply Data — `cpe-t-ExportPlyData.htm`
+  - Exporting to XML — `cpe-t-ExportXML.htm`
+  - Creating a Ply Book in Drafting — `cpe-t-PlyBookDrafting.htm`
+  - Creating a Ply Book in 2D Layout for 3D Design — `cpe-t-PlyBookLO1.htm`
+- **Reviewing** — `cpe-m-Analyze-sb.htm`
+  - Displaying Information on the Fly — `cpe-t-OnTheFly.htm`
+  - Using the Stacking Management — `cpe-m-StackingManagement-sb.htm`
+  - Performing a Numerical Analysis — `compositeinfra-t-NumericalAnalysis.htm`
+  - Checking Contours — `cpe-t-CheckContours.htm`
+  - Creating Plies Sections — `cpe-t-PlyMapSection.htm`
+  - Retrieving the Properties of a Beam Section — `cpe-t-BeamSection.htm`
+  - Exploding Plies — `cpe-t-ExplodePlies.htm`
+  - Creating Core Samples — `cpe-t-MultipleCoreSampling.htm`
+  - Editing Core Samples — `cpe-t-MultipleCoreSamplingEdit.htm`
+  - Previewing the Rosette — `cpe-t-PreviewRosette.htm`
+  - Creating a Rosette Transfer Curve — `cpe-t-RosetteTransferCurve.htm`
+  - Manage the Traceability of VPM Documents — `cpe-t-ManageTraceability.htm`
+  - Reviewing the Synchronization Status — `cpe-t-SynchroStatus.htm`
+- **Splice Zones** — `cpe-m-SpliceZone-sb.htm`
+  - Creating a Butt Splice Zone — `cpe-t-ButtSpliceZone.htm`
+  - Creating a No Splice Zone — `cpe-t-NoSpliceZone.htm`
+  - Creating a Gap Offset on a Splice Zone — `cpe-t-GapOffset.htm`
+  - Creating Splice Plies — `cpe-t-MultiSplice.htm`
+  - Creating Splice Plies from Producibility — `cpe-t-MultiSpliceFromProducibility.htm`
+- **Creating Manufacturing Stacking** — `cpe-m-ManufProcess-sb.htm`
+  - Preparing for Synchronization — `cpe-t-PrepareForSynchro.htm`
+  - Creating a Manufacturing Stacking — `cpe-t-ManufStacking.htm`
+  - Synchronizing a Manufacturing Stacking — `cpe-t-SynchronizeManufStacking.htm`
+  - Swapping Skins — `cpe-m-SwappingSkins-sb.htm`
+  - Defining the EEOP or the MEOP — `cpe-t-EEOP.htm`
+  - Defining the Material Excess — `cpe-t-MaterialExcess.htm`
+  - Adding a Stagger Origin Point — `cpe-t-StaggerOrigin.htm`
+- **Producibility and Flattening** — `cpe-m-Flatten-sb.htm`
+  - Managing Producibilities — `cpe-m-Producibility-sb.htm`
+  - Flattening Plies — `cpe-t-FlattenPlies.htm`
+  - Categorizing Flatten Body Elements — `cpe-t-FlattenBodyCategories.htm`
+  - Transferring a Geometry from 2D to 3D — `cpe-t-TransferGeom.htm`
+  - Displaying the Fiber Direction — `cpe-t-DisplayFiberDirection.htm`
+  - Unfolding Entities — `cpe-t-UnfoldEntities.htm`
+- **Creating a Mirror Representation** — `cpe-m-Mirror-sb.htm`
+  - Creating a Mirror Representation — `cpe-t-MirrorRep.htm`
+  - Synchronizing a Mirror Representation — `cpe-t-SynchronizeMirror.htm`
+- **Preparing for Collaboration** — `cpe-m-Collaboration-sb.htm`
+  - Creating Additional Geometries — `cpe-t-AddGeometry.htm`
+  - Creating Stacking Texts — `cpe-t-StackingText.htm`
+  - Creating Stacking Texts on Plies — `cpe-t-StackingTextonPlies.htm`
+  - Generating the Pre-cured Assembly — `cpe-t-PreCuredAssembly.htm`
+  - Working in Collaborative Mode — `cpe-m-CollaborationMerge-sb.htm`
+- **Creating Plies with a Grid Approach** — `cpe-m-GridApproach-sb.htm`
+  - Defining the Panel — `cpe-t-Panel.htm`
+  - Defining the Grid — `cpe-t-Grid.htm`
+  - Color Map Laminate Grid Properties — `compositeinfra-t-GridColorsDefine.htm`
+  - Managing the Virtual Stacking — `cpe-m-VS-sb.htm`
+  - Managing Modified Stress Data — `cpe-t-ModifyStressData.htm`
+  - Generating the Plies from the Virtual Stacking — `cpe-t-PliesFromVS.htm`
+  - Checking Plies Groups for Coincident Edges — `cpe-t-CoincidentEdge.htm`
+  - Specifying a Ramp Definition — `cpe-t-RampDefinition.htm`
+  - Creating Ramp Supports — `cpe-t-EditRampSupport.htm`
+  - Creating Multi-Parallel Curves — `cpe-t-MultiParallel.htm`
+  - Swapping Edges — `cpe-t-SwapEdges.htm`
+  - Rerouting Plies — `cpe-t-ReroutePlies.htm`
+  - Creating a Local Drop-Off — `cpe-t-LocalDropoff.htm`
+  - Managing Drop-Off — `cpe-t-ManageDropoff.htm`
+  - Managing Angle Cuts — `cpe-m-Anglecut-sb.htm`
+  - Synchronizing Stacking and Virtual Stacking — `cpe-t-SynchroStackingAndVS.htm`
+  - Relimiting Plies from Panel Limits — `cpe-t-LimitPliesFromPanelLimits.htm`
+  - Importing the Design — `cpe-t-ImportDesign.htm`
+  - Exporting the Design — `cpe-t-ExportDesign.htm`
+  - Managing Grid Symmetry — `cpe-m-GridSymmetry-sb.htm`
+- **Using Composites Link** — `cpe-m-CompositesLink-sb.htm`
+  - About Composites Link — `cpe-c-CompositesLink.htm`
+  - About Composites Link Import Zones — `cpe-c-CCLImport.htm`
+  - About Composites Link Export Plies — `cpe-c-CCLExport.htm`
+  - About Files Created by Composites Link — `cpe-c-CCLLayupFile.htm`
+  - About Composites Link Batch Export — `cpe-c-CCLBatchExport.htm`
+  - Composites Link - Importing Zones — `cpe-t-CCLImportZones.htm`
+  - Composites Link - Importing Plies — `cpe-t-CCLImportPlies.htm`
+  - Composites Link - Exporting Plies — `cpe-t-CCLExport.htm`
+  - Composites Link - Exporting Files in Batch Mode — `cpe-t-CCLBatchExport.htm`
+- **Using Shape Tools** — `cpe-m-ShapeTools-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Healing Geometry — `gsd-t-Operations-Healing.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+  - Unfolding a Surface — `gsd-t-DevelopedShapes-Unfold.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Transferring Elements — `gsd-t-DevelopedShapes-Transfer.htm`
+- **Working with Drafting** — `cpe-m-Drafting-sb.htm`
+  - Creating a Drawing — `cpe-t-Drawing.htm`
+  - Creating Drawings with Generative View Styles — `cpe-t-DrawingWithGVS.htm`
+- **Linking an Annotation to Composites Design** — `cpe-t-LinkAnnotations.htm`
+- **Reference Information** — `cpe-m-rf-sb.htm`
+  - Composites Design, Composites Manufacturing Preparation, Composites Fiber Modeling Composites Forming File-Based Design Import — `fbdi-r-mechanical-cpe.htm`
+  - Composites Design, Composites Manufacturing Preparation, Composites Fiber Modeling Composites Forming Database Design Import — `dbdi-r-mechanical-cpe.htm`
+  - Knowledge Packages — `cpe-m-Knowledge-sb.htm`
+  - Quality Rules Management — `cpe-r-QualityRulesCollection.htm`
+
+### Composites Forming (`CcfUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **Composites Forming Basics** — `ccf-m-ba-sb.htm`
+  - Related Guides and Resources — `ccf-r-rg.htm`
+  - Composites Forming Access to Content — `ccf-c-AccessToContent.htm`
+  - Offline Mode — `ccf-r-Offline.htm`
+  - User Interface — `ccf-m-ui-sb.htm`
+  - Predefined Queries — `ccf-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `ccf-m-Concepts-sb.htm`
+  - About Laminates — `cpe-c-Laminate.htm`
+  - About On the Fly Information — `cpe-c-CPESelection.htm`
+  - About Rosette and Rosette Transfer Type — `cpe-c-RosetteTransfer.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - About the Forming Process — `ccf-c-Forming.htm`
+  - About Forming Simulation — `ccf-c-ProducibilityForForming.htm`
+- **Designing Plies** — `ccf-m-PliesDesign-sb.htm`
+  - Defining the Composites Parameters — `cpe-m-DefineParam-sb.htm`
+  - Defining a Plies Group — `cpe-t-PliesGroup.htm`
+  - Creating Plies Manually — `cpe-t-ManualPly.htm`
+- **Reviewing the Design** — `ccf-m-Review-sb.htm`
+  - Displaying Information on the Fly — `cpe-t-OnTheFly.htm`
+  - Using the Stacking Management — `cpe-m-StackingManagement-sb.htm`
+  - Checking Contours — `cpe-t-CheckContours.htm`
+  - Creating Core Samples — `cpe-t-MultipleCoreSampling.htm`
+  - Previewing the Rosette — `cpe-t-PreviewRosette.htm`
+  - Displaying the Fiber Direction — `cpe-t-DisplayFiberDirection.htm`
+  - Performing a Numerical Analysis — `compositeinfra-t-NumericalAnalysis.htm`
+- **Generating Producibility and Simulations** — `ccf-m-Poducibility-sb.htm`
+  - Running a Forming Simulation — `ccf-t-QuickSimulation.htm`
+  - Performing a Simulation at Inspection Points — `ccf-t-SimulationInspectionPoints.htm`
+  - Defining Forming Material Data — `ccf-t-FormingMaterialData.htm`
+- **Creating Geometry** — `ccf-m-Geometry-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Healing Geometry — `gsd-t-Operations-Healing.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Creating a Contour — `cpe-t-Contour.htm`
+- **Reference Information** — `ccf-m-rf-sb.htm`
+  - Composites Forming Database Design Import — `dbdi-r-mechanical-cpe.htm`
+  - Composites Forming File-Based Design Import — `fbdi-r-mechanical-cpe.htm`
+
+### Composites Insight (`CpiUserMap`)
+
+- What's New: 
+- **Composites Insight Basics** — `cpi-m-ba-sb.htm`
+  - Related Guides and Resources — `cpi-r-rg.htm`
+  - Composites Insight Access to Content — `cpi-c-AccessToContent.htm`
+  - User Interface — `cpi-r-ui-ActBar-Review-Primary.htm`
+  - Predefined Queries — `cpi-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `cpi-m-c-sb.htm`
+  - About On the Fly Information — `cpe-c-CPESelection.htm`
+  - About Rosette and Rosette Transfer Type — `cpe-c-RosetteTransfer.htm`
+  - About API and Composites Fiber Modeling Runtime — `cpi-c-API.htm`
+- **Reviewing the Composites Design** — `cpi-m-Review-sb.htm`
+  - Displaying Information on the Fly — `cpe-t-OnTheFly.htm`
+  - Using the Stacking Management — `cpe-m-StackingManagement-sb.htm`
+  - Creating Plies Sections — `cpe-t-PlyMapSection.htm`
+  - Creating Core Samples — `cpe-t-MultipleCoreSampling.htm`
+  - Previewing the Rosette — `cpe-t-PreviewRosette.htm`
+  - Displaying the Grid — `cpi-t-GridDisplay.htm`
+- **Reference Information** — `cpi-m-rf-sb.htm`
+  - Composites Insight Composites Forming File-Based Design Import — `fbdi-r-mechanical-cpe.htm`
+  - Composites Insight Composites Forming Database Design Import — `dbdi-r-mechanical-cpe.htm`
+
+### Composites Laser Projection (`CljUserMap`)
+
+- What's New: R2026x GA, R2025x GA, R2024x FD01, R2024x GA
+- **Composites Laser Projection Basics** — `clj-m-ba-sb.htm`
+  - Related Guides and Resources — `clj-r-rg.htm`
+  - Composites Laser Projection Access to Content — `clj-c-AccessToContent.htm`
+  - Customizing Preferences — `clj-t-cu-Settings.htm`
+  - User Interface: Action Bar — `clj-r-ui-ActBar-Analysis-Primary.htm`
+  - Predefined Queries — `clj-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `clj-c-LaserProjectionGenerate.htm`
+- **Creating a Laser Projector** — `clj-t-LaserProjector.htm`
+- **Managing Laser Projection Files** — `clj-m-LaserProjection-sb.htm`
+  - Creating a Laser Projection — `clj-t-LaserProjectionGenerate.htm`
+  - Reading Laser Projection Files — `clj-t-LaserProjectionRead.htm`
+- **Reference Information** — `clj-m-rf-sb.htm`
+  - Composites Laser Projection Composites Forming File-Based Design Import — `fbdi-r-mechanical-cpe.htm`
+  - Composites Laser Projection Composites Forming Database Design Import — `dbdi-r-mechanical-cpe.htm`
+
+### Concept Structure Engineering (`CatcseUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Concept Structure Engineering Basics** — `catcse-m-ba-sb.htm`
+  - Related Guides and Resources — `catcse-r-rg.htm`
+  - Concept Structure Engineering Access to Content — `catcse-c-AccessToContent.htm`
+  - Predefined Queries — `catcse-c-PredefinedQueries.htm`
+  - User Interface — `catcse-m-ui-sb.htm`
+  - Concept Structure Engineering Keyboard Shortcuts — `catcse-r-ui-Shortcuts.htm`
+  - Customizing Concept Structure Engineering — `catcse-t-cu-Settings.htm`
+  - Offline Mode — `catcse-r-ui-OfflineMode.htm`
+- **Tutorials** — `catcse-m-Tutorials-sb.htm`
+  - Performing a Basic Workflow — `catcse-t-tl-BasicWorkflow.htm`
+  - Editing a Stacking Situation — `catcse-t-tl-EditStackSituation.htm`
+- **Workflow** — `catcse-t-workflow.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Creating and Modifying Geometry** — `catcse-m-GeometryModeling-sb.htm`
+  - Creating and Modifying Sketches — `catcse-m-sketch-sb.htm`
+  - Creating and Modifying Points — `catcse-m-point-sb.htm`
+  - Creating and Modifying Concept Curves — `catcse-m-curve-sb.htm`
+  - Creating and Modifying Sections — `catcse-m-section-sb.htm`
+  - Creating and Modifying Concept Surfaces — `catcse-m-beam-sb.htm`
+  - Creating and Modifying Joints — `catcse-m-create-joint-sb.htm`
+  - Creating and Modifying Surfaces — `catcse-m-surface-sb.htm`
+  - Creating and Modifying Mappings — `catcse-m-mapping-sb.htm`
+  - Creating Holes and Trace Surfaces — `catcse-m-hole-trace-sb.htm`
+  - Creating and Modifying User Connections — `catcse-m-userconnections-sb.htm`
+  - Moving, Rotating, Resizing, and Duplicating Geometry — `catcse-t-move.htm`
+  - Mirroring Geometry — `catcse-t-mirror.htm`
+- **Creating and Assigning FE Properties** — `catcse-m-properties-sb.htm`
+  - About Properties — `catcse-c-properties.htm`
+  - About Managing Properties with Visual Scripting — `catcse-c-properties-visualscript.htm`
+  - Working with Materials — `catcse-m-material-sb.htm`
+  - Working with Layers — `catcse-m-layers-sb.htm`
+  - Working with Solids — `catcse-m-solids-sb.htm`
+  - Working with Layer Stackings — `catcse-m-stacking-sb.htm`
+  - Managing Stacking Situations — `catcse-m-manage-stackings-sb.htm`
+  - Working with Connections — `catcse-m-connection-sb.htm`
+  - Working with Bolts — `catcse-m-bolts-sb.htm`
+- **Working with Meshes and FEM Representations** — `catcse-m-mesh-FEM-sb.htm`
+  - About Result and Mesh Creation — `catcse-c-mesh-FEM.htm`
+  - Creating Multi-Layer Results and Meshes — `catcse-t-create-mesh.htm`
+  - Verifying Multi-Layer Results for Intersections — `catcse-t-CheckIntersections.htm`
+  - Creating Volume Results and Meshes — `catcse-t-create-mesh-volume.htm`
+  - Modifying Mesh Parameters — `catcse-t-modify-mesh.htm`
+  - Mirroring FEM Representations — `catcse-t-modify-MirrorFEM.htm`
+  - Managing Multiple FE Models — `catcse-t-modify-mesh-FEM.htm`
+  - Deleting FE Models — `catcse-t-delete-FEM.htm`
+- **Using Selection Filters** — `catcse-t-tools-selection.htm`
+- **Interoperability with other Apps** — `catcse-m-GenerativeShapeDesign-sb.htm`
+  - Manually Updating a 3D Shape — `gsd-t-Tools-ManualUpdate.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Polar Extremum Elements — `gsd-t-Wireframe-ExtremumPolar.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating an Axis — `gsd-t-Wireframe-Axis.htm`
+  - Creating Polylines — `gsd-t-Wireframe-Polyline.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Corners — `gsd-t-Wireframe-Corner.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Creating Conic Curves — `gsd-t-Wireframe-ConicCurve.htm`
+  - Creating Splines — `gsd-t-Wireframe-Spline.htm`
+  - Creating a Helix — `gsd-t-Wireframe-Helix.htm`
+  - Creating Spirals — `gsd-t-Wireframe-Spiral.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Creating 3D Curves — `fss-t-3DCurve-Associative.htm`
+  - Creating Contours — `gsd-t-Wireframe-Contour.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating a Curve from Equations — `gsd-t-Wireframe-CurveEquation.htm`
+  - Creating Laws — `gsd-t-Operations-Law.htm`
+  - Creating a Parameterized Curve — `gsd-t-ParameterizedCurve.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Combined Curves — `gsd-t-Wireframe-Combine.htm`
+  - Creating Reflect Lines — `gsd-t-Wireframe-ReflectLine.htm`
+  - Creating Silhouettes — `gsd-t-Wireframe-Silhouette.htm`
+  - About Intersections — `gsd-c-Wireframe-Intersection.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - About Parallel Curves — `gsd-c-Wireframe-ParallelCurve.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating a Rolling Offset — `gsd-t-Wireframe-RollingOffset.htm`
+  - Creating a 3D Curve Offset — `gsd-t-Wireframe-3DCurveOffset.htm`
+  - About Surface Extrapolation — `gsd-c-Operations-ExtrapolateSurface.htm`
+  - Extrapolating Geometry — `gsd-m-Extrapolate-sb.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+  - Creating the Nearest or the Farthest Entity of a Multiple Element — `gsd-t-Transformations-Near.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Revolved Surfaces — `gsd-t-Surfaces-Revolve.htm`
+  - Creating Spherical Surfaces — `gsd-t-Surfaces-Sphere.htm`
+  - Creating Cylindrical Surfaces — `gsd-t-Surfaces-Cylinder.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+  - About Swept Surfaces — `gsd-c-SweptSurface.htm`
+  - Creating Swept Surfaces — `gsd-m-SweptSurface-sb.htm`
+  - About the Offset Command — `gsd-c-Surface-Offset.htm`
+  - Creating Offset Surfaces — `gsd-t-Surface-Offset.htm`
+  - Creating Bitangent Shape Fillets — `gsd-t-Operations-BitangentFillet.htm`
+  - Creating Edge Fillets — `gsd-t-Operations-EdgeFillet.htm`
+  - About Parametric Record — `kwa-m-ParameterRecord-sb.htm`
+- **Reference Information: Knowledge Packages** — `catcse-m-KnowledgeTemplate-sb.htm`
+  - Concept Structure Property Types — `eklcatcse-r-CATCSEPropertySetTypes.htm`
+  - Concept Structure Property Functions — `eklcatcse-r-CATCSEPropertySetMethodsFunctions.htm`
+  - Concept Structure Property Methods — `eklcatcse-r-CATCSEPropertySetMethods.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+  - Advanced Mathematics Types — `eklkwa-r-CATKweAdvancedMathsTypes.htm`
+  - Advanced Mathematics Methods — `eklkwa-r-CATKweAdvancedMathsMethods.htm`
+  - BasicWireframePackage (no NLS) Types — `eklgsd-r-BasicWireframePackageTypes.htm`
+  - BasicWireframePackage (no NLS) Methods — `eklgsd-r-BasicWireframePackageMethods.htm`
+  - MechanicalModelerHide (no NLS) Types — `eklpdg-r-MechanicalModelerHideTypes.htm`
+  - 3D Shape Types — `eklpdg-r-MechanicalModelerTypes.htm`
+
+### Construction 3D Design (`CATCs3dUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01
+- **Construction 3D Design Basics** — `catcs3d-m-ba-sb.htm`
+  - Related Guides and Resources — `catcs3d-r-rg.htm`
+  - Construction 3D Design Access to Content — `catcs3d-c-AccessToContent.htm`
+  - Action Bar — `catcs3d-m-ui-Act-Bar-sb.htm`
+  - Shortcut Toolbars — `be3d-r-ui-ContextToolbars.htm`
+  - Offline Mode — `catcs3d-r-ui-Offline.htm`
+- **Introductory Concepts** — `catcs3d-m-Concepts-sb.htm`
+  - About Object Types — `civil-c-ObjectTypeDefine.htm`
+  - About Creating Grid from Table — `be3d-c-GridTable.htm`
+  - About Change Level of Development — `ceg-c-LevelDevChange.htm`
+- **Preparing the Model** — `catcs3d-m-Prepare-sb.htm`
+  - Managing Reference Documents — `civil-t-ReferenceDocument.htm`
+  - Displaying 2D Document Views — `civil-t-2DDocumentView.htm`
+  - Converting 2D Document Views into 2D Layout Views — `civil-t-2DDocumentView-Convert.htm`
+  - Extracting Subelements from 2D Document Views — `civil-t-Geometry-Extract.htm`
+  - Sketch from DWG — `lbd-t-Importing-DXF-DWG-Files.htm`
+  - Importing an OSM File — `lbd-t-Importing-OSM.htm`
+  - Importing City Objects — `lbd-t-CityConnection.htm`
+- **Designing Building Features** — `catcs3d-m-Design-sb.htm`
+  - Levels — `civil-m-Levels-sb.htm`
+  - Working View — `be3d-m-WorkingView-sb.htm`
+  - Creating a Reference Plane Grid — `lbd-t-ReferencePlaneGrid-Creating.htm`
+  - Adding Grid Labels — `lbd-t-Adding-Grid-Labels.htm`
+  - Creating Grid Outputs — `besp-t-Creating-GridOutputs.htm`
+  - Managing Structural Parameters — `besp-t-RenamingStructuralMembers.htm`
+  - Walls — `be3d-m-Walls-sb.htm`
+  - Adding a Slab — `lbd-t-AddingSlab.htm`
+  - Creating Openings — `civil-t-CreateOpening.htm`
+  - Roofs — `be3d-m-Roofs-sb.htm`
+  - Creating Stairwells — `be3d-t-Stairwell-Create.htm`
+  - Creating Ramps — `be3d-t-CreatingRamp.htm`
+  - Creating Railings — `lbd-t-RailingsCreate.htm`
+  - Creating Doors — `be3d-t-door.htm`
+  - Creating Windows — `be3d-t-windows.htm`
+  - Creating Variable Curtain Walls — `lbd-t-Creating-VariableCurtainWalls.htm`
+  - Creating a Wall Base Line — `civil-t-WallBaseLine.htm`
+  - Spaces — `civil-m-Spaces-sb.htm`
+  - Adding and Editing BIM Attributes — `civil-t-AttributesSpecify-Set.htm`
+  - Tagging and Publishing Semantic Geometry Elements — `be3d-t-GeometryTagger.htm`
+  - Verifying BIM Completeness — `civil-t-BIMCompletenessCheck.htm`
+  - Verifying BIM Completeness Using the Batch — `civil-t-BIM-Batch.htm`
+  - Finding Similar Elements — `civil-t-ProductAttributes-FindElements.htm`
+  - Copying BIM attribute Extensions — `lbd-t-ProductAttributes-Copying.htm`
+  - Using Customizable Rules for Feature Distribution — `civil-t-RuleBasedSelection.htm`
+  - Creating, Updating, and Using a Link Spreadsheet — `lbd-t-Creating-LinktoExcel.htm`
+  - Using the Stitching Tool — `civil-t-StitchingTool.htm`
+- **Creating Volume Features** — `catcs3d-m-Volume-sb.htm`
+  - Working with Volume Assemble — `civil-t-Volumic.htm`
+  - Working with Find in Volume — `civil-t-VolumeFilter.htm`
+- **Developing the Model** — `catcs3d-m-Develop-sb.htm`
+  - Distributing Features — `civil-t-DistributeFeatures.htm`
+  - Distributing Construction Elements and Managing Links — `civil-t-DistributeManager.htm`
+  - Splitting Geometry — `be3d-t-Geometry-Split.htm`
+  - Defining Specifications — `Be3d-t-ComponentbasedDesign-DefineSpec.htm`
+  - Defining Specification Features — `civil-t-CaptureComponentSpecification.htm`
+  - Publishing Features — `lbd-t-Publishing.htm`
+  - Changing the Level of Development — `ceg-t-LevelDevChange.htm`
+  - Diagnosing Computation Incidents — `ceg-t-LevelDevChangeDiagnose.htm`
+  - About Power Copy — `catcs3d-c-PowerCopy.htm`
+- **Design Sequence** — `be3d-m-DesignSequence-sb.htm`
+  - About Design Sequence — `civil-c-DesignSequence.htm`
+  - Creating a Design Sequence — `civil-t-DesignSequence.htm`
+- **Knowledge Package - AECBaseFunctions** — `civil-r-CATPackageAECBaseFunctions.htm`
+- **Reference: Design Range Management** — `catcs3d-r-DesignRange.htm`
+
+### Fastening (`FsrUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Fastening Basics** — `fsr-m-ba-sb.htm`
+  - Related Guides and Resources — `fsr-r-rg.htm`
+  - User Interface — `fsr-m-ui-sb.htm`
+  - Fastening Access to Content — `fsr-c-AccessToContent.htm`
+  - Predefined Queries — `fsr-c-PredefinedQueries.htm`
+  - Customizing Preferences — `fsr-t-cu-Preferences.htm`
+- **Creating Fastener References** — `fsr-m-Fasteners-sb.htm`
+  - Creating Spot Fastener References — `fsr-t-Fasteners-WithComponents.htm`
+  - Creating Bead Fastener References — `fsr-t-Fasteners-CreationBeadReference.htm`
+- **Creating Flexible Fasteners** — `fsr-m-PMRFlexible-sb.htm`
+  - About Flexible Fasteners — `fsr-c-PMRFlexible.htm`
+  - About Flexible Fasteners with Secondary Fasteners — `fsr-c-FastenersWithSecondary.htm`
+  - Creating Flexible Fastener References Using Standards Defined in Text Files — `fsr-t-PMRFlexibleCreate.htm`
+  - Creating Flexible Fastener References Using Standards Defined in Engineering Specifications — `fsr-t-PLMNEWFlexibleCreate.htm`
+  - About the Engineering Specifications Mode — `fsr-c-PLMNEWEngineeringMode.htm`
+  - About the Text Files Mode — `fsr-c-PLMNEWDatabaseMode.htm`
+  - Updating Flexible Fasteners — `fsr-t-PMRFlexibleUpdate.htm`
+  - Deprecated - Flexible Length Fasteners — `fsr-m-Flexible-sb.htm`
+- **Creating and Modifying Bundles** — `fsr-m-Bundles-sb.htm`
+  - About Bundles — `fsr-c-Bundles.htm`
+  - About Symmetrizing Bundles — `fsr-c-Transformations-AssemblySymBundle.htm`
+  - Collaborative Lifecycle Management of Bundles — `fsr-c-BundlesCollaborativeLifecycleManagement.htm`
+  - Creating Bundles — `fsr-t-CreateBundles.htm`
+  - Modifying Bundles — `fsr-t-BundlesModify.htm`
+  - Modifying the Stackings of Bundles by Using Autostacking — `fsr-t-BundlesModifyAutostacking.htm`
+  - Reordering Bundles — `fsr-t-BundlesMove.htm`
+  - About Stacking Computation — `fsr-c-Symmetry.htm`
+  - About Using AutoStacking For Bead Fasteners — `fsr-c-BeadFastAutostacking.htm`
+  - Specifying a Stacking Using Autostacking — `fsr-t-newInstantiateAutostacking.htm`
+  - Viewing the Stacking Content — `fsr-t-ViewingStacking.htm`
+- **Instantiating Fasteners** — `fsr-m-newInstantiate-sb.htm`
+  - About Smart Projection — `fsr-c-SmartProjection.htm`
+  - About Colored Stacking Parts — `fsr-c-ColoredStackingParts.htm`
+  - About Previewing the Location and Stacking of a Fastener — `fsr-c-IdentifyStacking.htm`
+  - About Previewing Fasteners Instances — `fsr-c-Preview.htm`
+  - About the Pointers Displayed While Instantiating Fasteners — `fsr-r-Cursors.htm`
+  - About Instantiating Spot Fasteners Using Matching Fastener Selection — `fsr-c-SecondaryFastenersMatching.htm`
+  - About Autostacking with Partially Drilled Parts — `fsr-c-AutostackingPredrilledParts.htm`
+  - Instantiating Bead Fasteners — `fsr-t-newInstantiateBead.htm`
+  - Instantiating Spot Fasteners — `fsr-t-newInstantiateSpot.htm`
+  - Viewing and Editing the Location of Spot Fasteners — `fsr-t-EditLocation.htm`
+  - Locating Consumed Geometries — `fsr-t-locategeom.htm`
+  - (Legacy) - Instantiating Flexible Fasteners — `fsr-t-newInstantiateFlexible.htm`
+- **Fasteners Specifications** — `fsr-m-Specifications-sb.htm`
+  - Defining Torques from Engineering Specifications — `fsr-t-TorqueEnginSpec.htm`
+  - Defining Torques from Custom Specifications — `fsr-t-TorqueCustomSpec.htm`
+  - Defining Drillings from Engineering Specifications — `fsr-t-DrillingEnginSpec.htm`
+  - Defining Drillings from Custom Specifications — `fsr-t-DrillingCustomSpec.htm`
+  - About Subflushes — `fsr-c-Subflush.htm`
+  - Defining Subflushes for Flexible Fasteners — `fsr-t-SpecifySubflush.htm`
+  - Defining Fastener Head Orientations — `fsr-t-FastenersSpecsHeadOr.htm`
+  - Optimizing Fastener Specifications — `fsr-t-FastenersSpecs.htm`
+  - Fastener Specifications Management Command: Shortcut Commands — `fsr-r-FastenersSpecs.htm`
+  - Fastener Specifications Command: Customizing the Table View — `fsr-t-FastenersSpecsTableConfig.htm`
+- **Creating Flexible Fasteners Using the Fastener Composition Assistant** — `fsr-m-assistant-sb.htm`
+  - Creating Flexible Fasteners Using the Fastener Composition Assistant — `fsr-t-createCompositionAssist.htm`
+  - Selecting Screws, Bolts, and Rivets Manually — `fsr-t-manualCompositionAssist.htm`
+  - Editing Flexible Fasteners Using the Fastener Composition Assistant — `fsr-t-editCompositionAssist.htm`
+  - About Previewing Components Using the Fastener Composition Assistant — `fsr-c-PreviewCompositionAssistant.htm`
+  - About Rivet-Type Fasteners — `fsr-c-RivetConfig.htm`
+- **Creating Symmetric Fasteners** — `fsr-t-Transformations-AssemblySymmetry.htm`
+- **About Spot Fastener Assembly with Secondary Instances** — `fsr-c-SecondaryFasteners.htm`
+- **Modifying Fasteners** — `fsr-m-ModifyFasteners-sb.htm`
+  - Repositioning Fasteners — `fsr-m-Position-sb.htm`
+  - Modifying Bead and Spot Fasteners — `fsr-t-newModifyFastener.htm`
+  - Legacy - Modifying Fasteners — `fsr-t-LiveFastening-Edition.htm`
+- **Selecting Fasteners** — `fsr-m-Selection-sb.htm`
+  - Selecting Fasteners Using Selection Wizard — `fsr-t-LiveFastening-Selection.htm`
+  - Selecting Fasteners Using a Bounding Box — `fsr-t-SelectionVolume.htm`
+  - Selection Criteria — `fsr-r-Select.htm`
+  - Selecting Parts to Select Fasteners — `fsr-t-selectpartsandfasteners.htm`
+  - Selecting Fasteners Using Shortcut Commands — `fsr-t-selectpartsfastenershortcut.htm`
+- **Legacy - Fastening Evolved Parts Using Fastener Stacking Assistant** — `fsr-t-LiveFastening-EditionPart.htm`
+- **Visualizing Fasteners** — `fsr-m-Visualization-sb.htm`
+  - Visualizing the K Vector and 3D Points — `fsr-t-VisualizationKVector.htm`
+  - Visualizing Technological and Axis Representations — `fsr-t-Visualization.htm`
+  - Visualizing Fasteners Using a Customized Representation — `fsr-t-VisualizationCustom.htm`
+- **Legacy - Instantiating Locator Patches** — `fsr-m-LocatorPatchInstantiate-sb.htm`
+  - Legacy - Selecting the Engineering Template — `fsr-t-LocatorPatch-InstantiationSelect.htm`
+  - Legacy - Locating the Engineering Template — `fsr-t-LocatorPatch-InstantiationLocate.htm`
+  - Legacy - Defining the Stacking — `fsr-t-LocatorPatch-InstantiationStacking.htm`
+- **Loading and Unloading Engineering Specifications** — `fsr-t-LoadEnginSpecCache.htm`
+- **About Exploring Fasteners Dependencies in Relations** — `fsr-c-Relations.htm`
+- **Creating Annotations** — `fsr-t-LiveFastening-Annotation.htm`
+- **Reviewing Fasteners** — `fsr-m-Report-sb.htm`
+  - About the Reports of Fasteners — `fsr-c-Report.htm`
+  - Generating a Short Report — `fsr-t-LiveFastening-Report.htm`
+  - Generating an Immersive Report — `fsr-t-LiveFastening-ImmersiveReport.htm`
+  - Creating a Rules Immersive Report — `fsr-t-RulesImmersiveReport.htm`
+  - Customizing Views Before Generating Reports — `fsr-t-CustomReport.htm`
+  - Generating, Organizing, and Saving Reports — `fsr-t-CustomReportExport.htm`
+  - Stacking Consistency — `fsr-m-Stackings-sb.htm`
+  - About Fastener Check Rules — `fsr-c-FastenerCheckRules.htm`
+  - Checking the Design Consistency by Running a Batch in CATUTIL — `fsr-t-CATUtilRules.htm`
+  - Checking the Rules Consistency — `fsr-t-Check.htm`
+  - Fastener Check Rules — `fsr-r-FastenerCheckRules.htm`
+- **Importing and Exporting Data** — `fsr-m-ImportExport-sb.htm`
+  - About the Import of Fasteners From a Neutral File — `fsr-c-Import.htm`
+  - Importing Data — `fsr-t-Live-Fastening-Import.htm`
+  - Exporting Data Using a Batch File — `fsr-t-CATUtilExport.htm`
+- **Working with Fastener Review** — `FastenerFinderResources-m-Analysis-sb.htm`
+  - Using B.I. Essentials in Fastener Review — `lfr-t-BIEssentials.htm`
+  - About Performing a Fastener Analysis — `lfr-c-FastenersAnalysisLaunch.htm`
+  - Performing a Fastener Analysis — `lfr-t-FastenersAnalysisLaunch.htm`
+  - Exploring Fastener Analysis Results — `lfr-t-FastenersAnalysisResultsManage.htm`
+  - Running a User-Defined Open Procedure — `lfr-t-UserDefinedOpen.htm`
+- **Working with Drafting** — `fsr-m-Drafting-sb.htm`
+  - About the Representation of 2D Spot Fasteners — `fsr-c-Drafting.htm`
+  - About Extracting 2D Curves From Bead Fasteners in Drawing Views — `fsr-c-DraftingUnifiedBeadFastener.htm`
+  - Setting Up Generative View Styles (GVS) to Extract Unified Bead Fasteners in Drawing Views — `fsr-t-DraftingUnifiedBead.htm`
+  - About Extracting Flexible Fasteners in Drawing Views — `fsr-c-DraftingFlexibleFastener.htm`
+  - About Extracting Spot Fasteners Symbols in Drawing Views — `generativeviewstyles-r-ad-FastenerDesignParams.htm`
+  - Extracting 3D Spot Fasteners in Drawing Views — `fsr-t-Drafting-Extract.htm`
+- **Using B.I. Essentials in Fastening** — `fsr-t-BIEssentials.htm`
+- **Unloading Objects** — `com-t-ObjectsUnload.htm`
+- **Creating Points** — `gsd-m-Points-sb.htm`
+  - Creating a Point Using Coordinates — `gsd-t-Wireframe-PointCoordinates.htm`
+  - Creating a Point on a Curve — `gsd-t-Wireframe-PointOnCurve.htm`
+  - Creating a Point on a Plane — `gsd-t-Wireframe-PointOnPlane.htm`
+  - Creating a Point on a Surface — `gsd-t-Wireframe-PointOnSurface.htm`
+  - Creating a Point Using the Center of a Circle/Sphere/Ellipse — `gsd-t-Wireframe-PointUsingCenter.htm`
+  - Creating a Point Tangent on a Curve — `gsd-t-Wireframe-PointTangentOnCurve.htm`
+  - Creating a Point Between Two Points — `gsd-t-Wireframe-PointBetweenTwoPoints.htm`
+  - Creating a Point Using the Center of Gravity — `gsd-t-Wireframe-PointUsingCenterOfGravity.htm`
+- **Creating Lines** — `gsd-m-Lines-sb.htm`
+  - Creating a Line Between Two Points — `gsd-t-Wireframe-LineBetweenPoints.htm`
+  - Creating a Line Using a Point and a Direction — `gsd-t-Wireframe-LinePointDirection.htm`
+  - Creating a Line Normal to a Curve — `gsd-t-Wireframe-LineNormalToCurve.htm`
+  - Creating a Line Tangent to a Curve — `gsd-t-Wireframe-LineTangentToCurve.htm`
+  - Creating a Line Normal to a Surface — `gsd-t-Wireframe-LineNormalToSurface.htm`
+  - Creating a Line at the Bisection of Two Lines — `gsd-t-Wireframe-LineBisection.htm`
+  - Creating a Line Up to an Element — `gsd-t-Wireframe-LineElement.htm`
+  - Creating a Series of Lines Using the Last Point — `gsd-t-Wireframe-LineSeries.htm`
+- **Defining an Axis System** — `gsd-t-Tools-AxisSystem.htm`
+- **Creating Planes** — `gsd-m-Planes-sb.htm`
+  - Creating a Plane Offset from Another Plane — `gsd-t-Wireframe-PlaneOffsetAnotherPlane.htm`
+  - Creating a Plane Parallel to a Plane and through a Point — `gsd-t-Wireframe-PlaneParallelPlaneThroughPoint.htm`
+  - Creating a Plane Normal to Another Plane — `gsd-t-Wireframe-PlaneNormalAnotherPlane.htm`
+  - Creating a Plane through Three Points — `gsd-t-Wireframe-PlaneThrough3Points.htm`
+  - Creating a Plane through Two Lines — `gsd-t-Wireframe-PlaneThrough2Lines.htm`
+  - Creating a Plane through a Point and a Line — `gsd-t-Wireframe-PlaneThrough1Point1Line.htm`
+  - Creating a Plane through a Planar Curve — `gsd-t-Wireframe-PlaneThroughPlanarCurve.htm`
+  - Creating a Plane Normal to a Curve — `gsd-t-Wireframe-PlaneNormalCurve.htm`
+  - Creating a Plane Tangent to a Surface — `gsd-t-Wireframe-PlaneTangentSurface.htm`
+  - Creating a Plane Using an Equation — `gsd-t-Wireframe-PlaneEquation.htm`
+  - Creating a Mean Plane through Points — `gsd-t-Wireframe-PlaneMeanThroughPoints.htm`
+  - Creating a Plane between Two Planes — `gsd-t-Wireframe-PlanePlaneBetween.htm`
+- **Administration** — `fsr-m-ad-sb.htm`
+  - Setting the Fastening App Environment — `fsr-t-SettingEnvironmentMode.htm`
+  - Setting up the Fastener Composition Assistant Environment — `fsr-m-componentassistant-sb.htm`
+  - Creating Specification Files for FlexibleReferenceCreationTool — `fsr-t-BatchFastenerReferencesFile.htm`
+  - Migrating Fasteners to Bundles — `fsr-m-Migrate-sb.htm`
+  - Legacy - Working with the Fastener Standard and Reference Fastener Type Files — `fsr-m-Standard-sb.htm`
+  - Preparing the Migration of Bead Fasteners to the Unified Typing Mode — `fsr-t-UnifiedTypingBead.htm`
+  - Preparing the Migration of Spot Fasteners to the Unified Typing Mode — `fsr-t-UnifiedTypingSpot.htm`
+  - Preparing the Migration of Fasteners Connections to the Unified Typing Mode — `fsr-t-UnifiedTypingEngCon.htm`
+  - Setting Up Torque Tables — `fsr-t-setuptorquetables.htm`
+  - Setting Up Torque Tables: Interpretation — `fsr-c-setuptorquetablesCustom.htm`
+  - Setting Up Head Orientation Tables — `fsr-t-setupheadorientationtables.htm`
+  - Drilling Tables — `fsr-m-drillingtables-sb.htm`
+  - About Data Setup for Fastening — `fsr-c-DataSetup.htm`
+  - About Changing Fastener Reference Naming Rules — `fsr-c-SetFastenerReferenceName.htm`
+  - Deploying Business Logic (BL) Scripts to Set Fastener Reference Naming Rules — `fsr-t-DeployBusinessLogics.htm`
+  - About Editability of Manufacturing Specifications — `fsr-c-DeployBusinessLogicsSpec.htm`
+  - Controlling Editability of Manufacturing Specifications Using Business Logic (BL) — `fsr-t-DeployBusinessLogicsSpec.htm`
+- **Reference Information** — `fsr-m-rf-sb.htm`
+  - Fastening File-based Design Import — `fbdi-r-shape-fsr.htm`
+  - Fastening Database Design Import — `dbdi-r-mechanical-fsr.htm`
+  - Knowledge Packages — `fsr-m-KnowledgePackages-sb.htm`
+- **Troubleshooting** — `fsr-m-Troubleshooting-sb.htm`
+  - Maturity: Issue with Automatic Mode — `fsr-tr-ComponentFamily.htm`
+  - Fastener Composition Assistant: No Components for Selection — `fsr-tr-ComponentSelection.htm`
+  - Fastener Composition Assistant: Cannot Create Rivets — `fsr-tr-Rivets.htm`
+
+### Flow Driven Generative Design (`CatGdfUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Flow Driven Generative Design Basics** — `gdf-m-ba-sb.htm`
+  - Related Guides and Resources — `gdf-r-rg.htm`
+  - Flow Driven Generative Design Access to Content — `gdf-c-AccessToContent.htm`
+  - Action Bar — `gdf-m-ui-sb.htm`
+  - Flow Driven Generative Design Keyboard Shortcuts — `gdf-r-ui-Shortcuts.htm`
+  - Predefined Queries — `gdf-c-PredefinedQueries.htm`
+- **Workflow** — `gdf-t-Workflow.htm`
+- **Creating Fluid Sets** — `gdf-m-FlowStudy-Fluidset-sb.htm`
+  - About Fluid Sets — `gdf-c-FlowStudy-Fluidset.htm`
+  - Creating Fluid Sets — `gdf-t-FlowStudy-Fluidset.htm`
+- **Flow Optimization** — `gdf-m-flowoptim-sb.htm`
+  - Creating a Flow Optimization — `gdf-t-FlowStudy-Flowoptim.htm`
+  - About the Design Space — `gdf-c-DesignSpace-About.htm`
+  - Using the Flow Optimization Assistant — `gdf-t-FlowStudy-Flowoptimassistant.htm`
+  - Defining the Model — `gdf-m-Model-sb.htm`
+  - Applying Conditions — `gdf-m-conditions-sb.htm`
+  - Validating the Setup — `gdf-t-Setup-Validate.htm`
+  - Optimizing the Setup — `gdf-m-Optimization-sb.htm`
+  - Generating and Validating the Concept Design — `gdf-m-Concept-sb.htm`
+- **Flow Analysis** — `gdf-m-flowanalysis-sb.htm`
+  - Performing a Flow Analysis — `gdf-t-FlowStudy-Flowanalysis.htm`
+  - Using the Flow Analysis Assistant — `gdf-t-FlowStudy-Flowanalysisassistant.htm`
+  - Specifying the Fluid Set — `gdf-t-FlowStudy-FluidsetSpecify-Analysis.htm`
+  - Validating the Setup — `gdf-t-Setup-Validate-Analysis.htm`
+  - About the Conditions — `gdf-c-conditions-Analysis.htm`
+  - Performing the Flow Analysis — `gdf-m-Analysis-sb.htm`
+- **Parametric Optimization From a Flow Analysis** — `gdf-m-ParamOptimizationAnalysis-sb.htm`
+  - Creating a Parametric Optimization on a Flow Analysis — `gdf-t-NewParamOptimAnalysis.htm`
+  - Performing an Optimization on a Flow Analysis Using the Parametric Optimization Assistant — `gdf-t-DesignExploration-ParamAnalysis.htm`
+  - Specifying the Fluid Set — `gdf-t-FlowStudy-FluidsetSpecify-Param.htm`
+  - About the Conditions — `gdf-c-Param-Conditions-3DPart.htm`
+  - Validating the Setup — `gdf-t-Setup-Validate-Param.htm`
+  - About the Analysis — `gdf-c-Param-Analysis-3DPart.htm`
+  - About the Setup — `gdf-m-Setup-sb.htm`
+  - Optimization — `gdf-m-Optimization-Param-sb.htm`
+- **Parametric Optimization From a 3D Part** — `gdf-m-ParamOptimization3DPart-sb.htm`
+  - Creating a New Parametric Optimization on a 3D Part — `gdf-t-NewParamOptim3DPart.htm`
+  - Performing an Optimization on a 3D Part Using the Parametric Optimization Assistant — `gdf-t-DesignExploration-Param3DPart.htm`
+  - About the Setup — `gdf-c-Param-Setup-3DPart.htm`
+  - About the Optimization — `gdf-c-Param-Optim-3DPart.htm`
+- **Filtering the Feature List in the Physics Manager** — `dsc-t-Workbench-FeatureManagerFilter.htm`
+- **Surface Creation** — `gdf-m-surfacedesign-sb.htm`
+  - Applying Design Zone Specifications — `gdf-t-SurfaceDesign-Applyspec.htm`
+  - Creating Multi-Sections Sketches — `sgd-t-SurfaceDesign-Multisectionsketch.htm`
+  - Creating a Pipe — `gdf-t-SurfaceDesign-Pipe.htm`
+  - Matching Surfaces — `gdf-t-SurfaceDesign-Match.htm`
+
+### Functional Generative Design (`GdeUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Terms of Use** — `gde-r-condition.htm`
+- **Functional Generative Design Basics** — `sgd-m-ba-sb.htm`
+  - Related Guides and Resources — `sgd-r-rg.htm`
+  - Functional Generative Design Access to Content — `sgd-c-AccessToContent.htm`
+  - Action Bar — `sgd-m-ui-sb.htm`
+  - Functional Generative Design Keyboard Shortcuts — `sgd-r-ui-Shortcuts.htm`
+  - Predefined Queries — `sgd-c-PredefinedQueries.htm`
+  - Customizing Preferences — `sgd-t-cu-Preferences.htm`
+- **Workflow** — `gde-t-Workflow.htm`
+- **About Design Explorations** — `sgd-c-DesignExplorations.htm`
+- **About Design Envelopes** — `sgd-c-DesignSpace.htm`
+- **About Concept Shapes** — `sgd-c-ConceptShape.htm`
+- **Physics Manager** — `dsc-m-FeatureManager-sb.htm`
+  - About the Physics Manager — `dsc-c-Workbench-FeatureManager.htm`
+  - Filtering the Feature List in the Physics Manager — `dsc-t-Workbench-FeatureManagerFilter.htm`
+- **Diagnostic Viewer** — `dsc-m-DiagnosticPanel-sb.htm`
+  - About the Diagnostic Viewer — `dsc-c-Workbench-DiagnosticPanel.htm`
+  - Viewing Diagnostic Information — `dsc-t-Workbench-DiagnosticPanel.htm`
+- **Topology Optimization** — `sgd-m-TopoOptimization-sb.htm`
+  - About Topology Optimization — `sgd-c-Optimization-Overview.htm`
+  - Getting Started — `sgd-m-GS-sb.htm`
+  - Partitioning the Design Envelope — `sgd-t-DesignSpace-Partition.htm`
+  - Creating Publications — `sgd-m-Publication-sb.htm`
+  - About the Optimization Strategy — `sgd-c-Targets.htm`
+  - Performing an Optimization Using the Topology Optimization Assistant — `sgd-t-DesignExploration-Topo.htm`
+  - Creating a New Topology Optimization — `sgd-t-NewTopoOptim.htm`
+  - Model — `sgd-m-DesignSpace-sb.htm`
+  - Optimization — `sgd-m-Optimization-sb.htm`
+  - Concept — `sgd-m-Concept-sb.htm`
+- **Analysis Case** — `sgd-m-AnalysisOptim-sb.htm`
+  - Creating a New Analysis Case — `sgd-t-NewAnalysisCase.htm`
+  - Performing an Optimization Using the Analysis Optimization Assistant — `sgd-t-DesignExploration-Analysis.htm`
+  - Model — `sgd-m-Model-Analysis-sb.htm`
+  - Physics — `sgd-m-AnalysisSetup-sb.htm`
+  - Analysis — `sgd-m-AnalysisAnalysis-sb.htm`
+  - Validation — `sgd-m-Validation-sb.htm`
+- **Shape Reconstruction** — `sgd-m-ParametricDesign-sb.htm`
+  - Extracting Frozen Regions — `sgd-t-Reconstruction-Frozen.htm`
+  - Creating Multi-Sections Sketches — `sgd-t-SurfaceDesign-Multisectionsketch.htm`
+  - Matching Surfaces — `sgd-t-ShapeReconstruction-Match.htm`
+  - Milling Reconstruction — `sgd-m-Milling-sb.htm`
+  - Drawing Geometry on the Support — `sgd-t-CastingDetailedDesign-Draw.htm`
+- **Creating Simulation Objects** — `sgd-t-MultipleSimulation.htm`
+- **Performing Trade Off Studies** — `sgd-t-DesignExploration-TradeOff.htm`
+- **Visualizing the Overhang Analysis** — `sgd-t-ShapeAnalysis-Draft.htm`
+- **About Restarting Optimizations** — `dsc-c-Optimization-Restart.htm`
+- **Material Behavior in Optimization** — `sgd-c-Material.htm`
+
+### Functional Shape Design (`FseUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **Functional Shape Design Basics** — `fse-m-ba-sb.htm`
+  - Related Guides and Resources — `fse-r-rg.htm`
+  - Functional Shape Design Access to Content — `fse-c-AccessToContent.htm`
+  - User Interface — `fse-m-ui-sb.htm`
+  - Predefined Queries — `fse-c-PredefinedQueries.htm`
+  - Offline Mode — `fse-r-ui-Offline.htm`
+- **About the Functional Shape Design App** — `fse-c-concepts.htm`
+- **Inserting Shape Functional Sets** — `fse-m-ShapeFunctionalSet-sb.htm`
+  - Inserting a Surfacic Functional Set — `fse-t-ShapeFunctionalSet-SurfacicFunctionalSet.htm`
+  - Inserting a Functional Set — `fse-t-ShapeFunctionalSet-FunctionalSet.htm`
+- **Creating Functions** — `fse-m-Function-sb.htm`
+  - Creating a Generic Function — `fse-t-Function-GenericFunction.htm`
+  - Working With Design Tables — `fse-t-Function-DesignTable.htm`
+  - Creating a Working Zone — `fse-t-Function-WorkingZone.htm`
+  - Creating a Bead Function — `fse-t-Function-BeadFunction.htm`
+  - Creating a Stamp Function — `fse-t-Function-StampFunction.htm`
+  - Creating a Diabolo Function — `fse-t-Function-DiaboloFunction.htm`
+  - Creating a Hole Function — `fse-t-Function-HoleFunction.htm`
+  - Creating a Contact Flange Function — `fse-t-Function-ContactFlangeFunction.htm`
+  - Creating a Dart Function — `fse-t-Function-DartFunction.htm`
+  - Creating a Dimple Function — `fse-t-Function-DimpleFunction.htm`
+  - Defining Functional Properties — `fse-t-FunctionalProperties.htm`
+  - Defining Priorities — `fse-t-Priority.htm`
+  - Displaying and Modifying the Parameters of a Feature Directly — `fse-t-Function-3DEdit.htm`
+  - Working on the Intermediate State of the Functional Structure — `fse-t-Function-SubResult.htm`
+  - Creating Radius Properties — `fse-t-Function-RadiusProperty.htm`
+  - Creating Draft Properties — `fse-t-Function-DraftProperty.htm`
+- **Creating Wireframe Elements** — `fse-m-Wireframe-sb.htm`
+  - About Lines — `gsd-c-Wireframe-Line.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating 2D Profiles — `fse-t-Wireframe-2DProfile.htm`
+- **Editing Functions** — `fse-m-Edit-sb.htm`
+  - About the Deactivate Command — `gsd-c-Edit-Deactivate.htm`
+  - Deactivating Elements — `gsd-t-Edit-Deactivate.htm`
+  - Upgrading Features — `gsd-t-Edit-Upgrade.htm`
+- **Knowledge Packages** — `fse-m-KnowledgePackages-sb.htm`
+  - FunctionalShapeDesignPackage (no NLS) Types — `eklfse-r-FunctionalShapeDesignPackageTypes.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+- **Administration: Data Setup** — `pjrfse-m-ad-PRM-sb.htm`
+  - Available Resources — `pjrfse-r-AvailableResources.htm`
+  - Creating a Resource Table — `pjr-t-PRM-SetupDataTableCreate.htm`
+  - Associating a Resource Table with a Collaborative Space — `pjr-t-PRM-SetupDataTablePOProjectAssociate.htm`
+
+### Hull Form Modeling (`CatHfmUserMap`)
+
+- What's New: R2026x GA, R2024x FD01, R2024x GA
+- **Hull Form Modeling Basics** — `hfm-m-ba-sb.htm`
+  - Related Guides and Resources — `hfm-r-rg.htm`
+  - Hull Form Modeling Access to Content — `hfm-c-AccessToContent.htm`
+  - User Interface: Action Bar — `hfm-m-ui-ActBar-sb.htm`
+  - Offline Mode — `hfm-r-ui-OfflineMode.htm`
+- **Working with Wireframes** — `hfm-m-Wireframe-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Connect Curves — `gsd-t-Wireframe-ConnectCurve.htm`
+  - Creating 3D Curves — `hfm-m-FSS-3DCurve-sb.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating Planar Sections — `hfm-m-DSE-PlanarSections-sb.htm`
+  - Discretizing Curves — `dse-t-DiscretizeCurve.htm`
+  - Creating Projections — `gsd-t-Wireframe-Projection.htm`
+  - Creating Silhouettes — `gsd-t-Wireframe-Silhouette.htm`
+  - Creating Intersections — `gsd-m-Wireframe-Intersection-sb.htm`
+  - Creating Parallel Curves — `gsd-m-Wireframe-ParallelCurve-sb.htm`
+  - Creating Curves from Scans — `hfm-m-DSE-CurveFromScan-sb.htm`
+  - Activating a Portion of a Cloud of Points — `dse-t-Activate.htm`
+  - Creating Plane Systems — `gsd-t-Tools-PlaneSystem.htm`
+  - Creating Planes Between Other Planes — `gsd-t-Wireframe-PlaneBetween.htm`
+- **Working with Surfaces** — `hfm-m-Surface-sb.htm`
+  - Creating Extruded Surfaces — `gsd-t-Surfaces-Extrude.htm`
+  - Creating Swept Surfaces — `gsd-m-SweptSurface-sb.htm`
+  - Creating Fill Surfaces — `gsd-m-FillCommand-sb.htm`
+  - Working with Multi-Sections Surfaces — `gsd-t-Surfaces-MultiSectionsSurface.htm`
+  - Creating Blended Surfaces — `gsd-t-Surfaces-Blend.htm`
+  - Creating a Patch from Points — `fss-t-SurfaceCreation-UnifiedPatch.htm`
+  - Creating a Patch from Patches — `icm-t-SurfaceCreation-PatchFromPatches.htm`
+  - Creating Net Surfaces — `hfm-m-FSS-NetSurface-sb.htm`
+- **Modifying Shapes** — `hfm-m-ModifyGeometry-sb.htm`
+  - Tessellating Objects — `hfm-m-STL-Tessellation-sb.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Smoothing Curves — `gsd-t-Operations-CurveSmooth.htm`
+  - Restoring a Surface or Curve — `gsd-t-Untrim-Surface.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Merging Clouds of Points — `dse-t-MergeClouds.htm`
+  - Extracting Data from a Cloud of Points — `dse-t-ExtractData.htm`
+  - Disassembling Data from a Cloud of Points — `dse-t-Disassemble.htm`
+  - Splitting Meshes or Clouds — `dse-t-Split.htm`
+  - Extracting Geometry — `gsd-m-Extract-sb.htm`
+  - Transforming Geometry — `gsd-m-Transformations-sb.htm`
+  - Creating Offset Surfaces — `hfm-m-GSD-OffsetSurface-sb.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Extrapolating Elements — `hfm-m-GSD-Extrapolate-sb.htm`
+  - Creating Edge Fillets — `gsd-m-EdgeFillets-sb.htm`
+  - Unfolding a Surface — `gsd-t-DevelopedShapes-Unfold.htm`
+  - Creating a Matching Constraint — `fss-m-MatchingConstraint-sb.htm`
+  - Using Converter Wizard — `hfm-m-FSS-ConverterWizard-sb.htm`
+  - Using Control Points — `fss-m-ControlPoints-sb.htm`
+  - Extending Shapes — `fss-m-ShapeExtension-sb.htm`
+  - Creating a Close Surface — `gsd-t-Volume-Close.htm`
+- **Analyzing Shapes** — `hfm-m-ReviewAndAnalysis-sb.htm`
+  - Connect Checker Analysis — `hfm-m-GSD-ConnectCheckerAnalysis-sb.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+  - Displaying Geometric Information — `hfm-m-GSD-GeometricInformation-sb.htm`
+  - Analyzing the Distance Between Elements — `fss-t-ShapeAnalysis-Distance.htm`
+  - Isophotes Mapping Analysis — `hfm-m-FSS-IsophotesMapping-sb.htm`
+  - Producing a Mirror Image Using Mirror Analysis — `fss-t-GenericTools-MirrorAnalysis.htm`
+  - Applying the Dress-Up Features on an Element — `fss-t-GenericTools-DressUpFeaturesModifyAndDisplay.htm`
+  - Analyzing Using Cutting Planes — `fss-t-ShapeAnalysis-CuttingPlanes.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Analyzing Using Parameterization — `gsd-t-Tools-Parameterization.htm`
+- **Declaring Weight on a Product** — `hfm-t-Hydrostatics-DeclareWeight.htm`
+- **Performing Hydrostatic Analysis** — `hfm-m-Hydrostatics-sb.htm`
+  - Hydrostatic Parameters of a Ship — `hfm-c-Hydrostatics-Parameters.htm`
+  - Computing Hydrostatic Parameters — `hfm-t-Hydrostatics-Analyze.htm`
+  - Viewing and Exporting the Hydrostatic Parameters — `hfm-t-Hydrostatics-View.htm`
+- **Generating the Section Area Curve** — `hfm-t-Hydrostatics-SectionAreaCurve.htm`
+- **Using B.I. Essentials in Hull Form Modeling** — `hfm-t-BIEssentials.htm`
+- **Reference Information** — `hfm-m-rf-sb.htm`
+  - Design Range Management — `hfm-r-DesignRange.htm`
+  - Polyhedral Geometry in Hull Form Modeling — `hfm-r-Polyhedral.htm`
+  - Dialog Boxes — `hfm-m-DialogBoxes-sb.htm`
+
+### Insulation Design (`InsUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Insulation Design Basics** — `ins-m-ba-sb.htm`
+  - Related Guides and Resources — `ins-r-rg.htm`
+  - Insulation Design Access to Content — `ins-c-AccessToContent.htm`
+  - User Interface — `ins-m-user-interface-sb.htm`
+  - Customizing Preferences — `ins-t-cu-Preferences.htm`
+- **About the Layer Model for Insulation Design** — `ins-c-LayerModel-overview.htm`
+- **Creating Insulation** — `ins-m-GenericInsulation-sb.htm`
+  - Creating Surface Insulation — `ins-t-GenericSurface-Insulation.htm`
+  - Creating Unified Linear Insulations — `ins-m-UnifiedLinearInsulation-Create-sb.htm`
+  - Creating Shaped Linear Insulations — `ins-m-ShapedLinearInsulation-Create-sb.htm`
+  - Publishing Insulations — `ins-m-InsulationPublish-sb.htm`
+  - Managing Insulation Layers — `ins-t-Insulation-Manage.htm`
+  - Creating Contours for Profile Insulation — `ins-t-GenericInsulation-ProfileContour.htm`
+  - Creating a Draught Stop — `ins-t-DraughtStop-Create.htm`
+- **Applying a Material** — `ins-t-Material-Apply.htm`
+- **Migrating Deprecated Insulations** — `ins-t-Insulation-Migrate.htm`
+- **Creating Cutouts** — `ins-t-Insulation-CutoutCreate.htm`
+- **Managing Insulation Extenders** — `ins-t-InsulationExtender-Manage.htm`
+- **Connecting Insulations** — `ins-t-StructureInsulation-Connect.htm`
+- **Using the Insulation Position Axis Command** — `ins-c-InsulationPosition.htm`
+- **Using the Insulation Sweep Surface Command** — `ins-c-InsulationSweep.htm`
+- **Using the Instantiate Insulation Template for Profile Command** — `ins-c-InstantiateInsulationTemplate.htm`
+- **Decomposing an Insulation Layer** — `ins-t-Insulation-Decompose.htm`
+- **Generating a Drawing** — `ins-t-DrawingGeneration.htm`
+- **Using B.I. Essentials in Insulation Design** — `ins-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `ins-r-DesignRange.htm`
+- **Administration: About Data Setup for Insulation Design** — `ins-c-ad-DataSetup.htm`
+
+### Layered Product Design (`CatLayUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Layered Product Design Basics** — `catlay-m-ba-sb.htm`
+  - Related Guides and Resources — `catlay-r-rg.htm`
+  - Layered Product Design Access to Content — `catlay-c-AccessToContent.htm`
+  - Offline Mode — `catlay-r-Offline.htm`
+  - User Interface — `catlay-m-ui-sb.htm`
+  - Customizing Preferences — `catlay-t-cu-Settings.htm`
+  - About Search — `catlay-c-PredefinedQueries.htm`
+- **Introductory Concepts** — `catlay-m-Concepts-sb.htm`
+  - About Activation and Deactivation — `catlay-c-Activation.htm`
+  - About Objects in Layered Product Design — `catlay-c-Objects.htm`
+  - About Mechanical Features in Layered Product Design — `catlay-c-MechanicalFeatures.htm`
+  - About Relimitation — `catlay-c-Relimitation.htm`
+  - About Stacking Visualization — `catlay-c-Visu.htm`
+  - About Optimized Mode — `catlay-c-WorkModes.htm`
+  - About Shortcut Toolbars from the Tree — `catlay-c-Tree.htm`
+  - About 3D Annotation Insight Web App — `catlay-c-3DAnnotationInsight.htm`
+  - About Generative View Style for Layered Product Design — `catlay-c-GVS.htm`
+  - About Output in Geometry Abstraction — `catlay-c-AbstractShape.htm`
+- **Specifying the Model** — `catlay-m-Model-sb.htm`
+  - Raw Material Definition — `catlay-r-RawMaterial.htm`
+  - Synchronize Raw Materials — `catlay-t-SyncRawMaterials.htm`
+  - Adding a Domain to a Material — `catlay-t-AddDomain.htm`
+  - Overriding Knowledge Attributes — `catlay-t-KweOverride.htm`
+  - Creating the Stacking — `catlay-t-StackingDefinition.htm`
+  - Creating a Layer Group — `catlay-t-LayerGroup.htm`
+  - Creating a Group Pattern — `catlay-t-GroupPattern.htm`
+  - Creating the Laminate — `catlay-t-Laminate.htm`
+  - Creating a Formulation — `catlay-t-Formulation.htm`
+  - Creating a Standard Layer — `catlay-t-Layer.htm`
+  - Creating an Elastic Layer — `catlay-t-ElasticLayer.htm`
+  - Creating a Liquid Layer — `catlay-t-LiquidLayer.htm`
+  - Creating a Relation Layer — `catlay-t-RelationLayer.htm`
+  - Creating an Embossing — `catlay-t-Emboss.htm`
+  - Creating an Extrusion — `catlay-t-Extrusion.htm`
+  - Creating a Mechanical Bond — `catlay-t-MechanicalBond.htm`
+  - Creating a Stitching Bond — `catlay-t-StitchingBond.htm`
+  - Creating a Density Layer — `catlay-t-GridDensityLayer.htm`
+  - Creating a Profile Layer by Planes — `catlay-t-ProfileLayer.htm`
+  - Creating a Profile Layer by Zones — `catlay-t-ProfileLayerByZones.htm`
+  - Creating a Sweep Layer — `catlay-t-LinearLayer.htm`
+  - Creating a Binding of Several Layers — `catlay-t-Binding.htm`
+- **Creating Transformations** — `catlay-m-Transformation-sb.htm`
+  - Creating a Mechanical Cut — `catlay-t-MechanicalCut.htm`
+  - Creating a Lossless Cut — `catlay-t-LossLessCut.htm`
+  - Creating a Strain Transformation — `catlay-t-StrainTransfo.htm`
+  - Applying an Initial Strain Ratio — `catlay-t-InitialStrainRatio.htm`
+  - Creating a Fold — `catlay-t-Fold.htm`
+  - Creating a Fold Transformation — `catlay-t-FoldFromLine.htm`
+  - Creating a Fold Line — `catlay-t-FoldLine.htm`
+  - Creating Fold Replications — `catlay-t-FoldReplication.htm`
+  - Creating Relimitations — `catlay-t-Relimitation.htm`
+  - Performing a Split Transformation — `catlay-t-Split.htm`
+  - Performing a Translation — `catlay-t-Translate.htm`
+  - Performing a Rotation — `catlay-t-Rotate.htm`
+- **Creating the Design** — `catlay-m-Design-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating an Axis — `gsd-t-Wireframe-Axis.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Patterning — `gsd-m-Patterning-sb.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+- **Reviewing** — `catlay-m-Review-sb.htm`
+  - About Smart View Computation Modes — `catlay-c-SmartView-ComputationOptions.htm`
+  - Disconnecting Review Tools — `catlay-t-ReviewTools.htm`
+  - Using the Stacking Management — `catlay-t-StackingManagement.htm`
+  - Displaying Information on the Fly — `catlay-t-OnTheFly.htm`
+  - Creating Core Samples — `catlay-t-CoreSample.htm`
+  - Performing a Numerical Analysis — `catlay-t-NumAnalysis.htm`
+  - Nesting Pieces — `catlay-t-Nesting.htm`
+  - Analyzing a Zone of a Nesting — `catlay-t-NestingAnalysis.htm`
+  - Checking the Design in Unfold View — `catlay-t-UnfoldView.htm`
+  - Displaying a Section of a Layer — `catlay-t-Section.htm`
+  - Defining a Layer Group Nesting — `catlay-t-LayersGroupNesting.htm`
+  - Checking the Design in Smart View — `catlay-t-SmartView.htm`
+  - Reviewing a Stacking Rolled over a Specific Shape — `catlay-t-RollingShape.htm`
+  - Reviewing the Binding Results — `catlay-t-BindingView.htm`
+- **Working with Collaboration** — `catlay-m-Collab-sb.htm`
+  - Creating a Geometry Abstraction — `catlay-t-AbstractShape.htm`
+  - Exporting the Stacking — `catlay-t-Export.htm`
+- **Knowledge Packages** — `catlay-m-Knowledge-sb.htm`
+  - Layered Product Design Functions — `eklcatlay-r-LayeredProductFunctions.htm`
+  - CATMLPKwePackage Methods — `eklcatlay-r-LayeredProductMethods.htm`
+  - CATMLPKwePackage (no NLS) Types — `eklcatlay-r-LayeredProductTypes.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+  - MechanicalModelerHide (no NLS) Types — `eklpdg-r-MechanicalModelerHideTypes.htm`
+  - 3D Shape Types — `eklpdg-r-MechanicalModelerTypes.htm`
+  - KnowledgeAdvisor Types — `eklkwa-r-KnowledgeAdvisorTypes.htm`
+  - KnowledgeAdvisor Methods — `eklkwa-r-KnowledgeAdvisorMethods.htm`
+
+### Multi-Discipline Drafting (`SdwUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Multi-Discipline Drafting Basics** — `sdw-m-ba-sb.htm`
+  - Related Guides and Resources — `sdw-r-rg.htm`
+  - Multi-Discipline Drafting Access to Content — `sdw-c-AccessToContent.htm`
+  - Action Bar — `sdw-m-ui-ActBar-sb.htm`
+  - Predefined Queries — `sdw-c-PredefinedQueries.htm`
+  - Customizing Preferences — `sdw-t-cu-Settings.htm`
+  - Drafting Offline Mode — `gdr-r-ui-OfflineMode.htm`
+- **Working with Properties Tool** — `sdw-m-Properties-sb.htm`
+  - About Properties — `sdw-c-Properties.htm`
+  - Exploring Properties — `sdw-t-Properties.htm`
+- **Working with Sheets** — `sdw-m-Sheets-sb.htm`
+  - About Sheets — `sdw-c-Sheets.htm`
+  - Creating Sheets — `sdw-t-CreateSheets.htm`
+- **Working with Views** — `sdw-m-Views-sb.htm`
+  - About Copying View as a Result — `sdw-c-CopyViewResult.htm`
+  - About Creating Multiviews — `sdw-c-Multiviews.htm`
+  - About View Looking Direction and View Orientation — `sdw-c-ViewDirectionOrientation.htm`
+  - Creating a 2D View — `sdw-t-Views-Create2DViews.htm`
+  - Creating Views from PLM Filters — `sdw-t-Views-CreateViewsFromFilters.htm`
+  - Creating a View Filter — `sdw-t-Views-CreateViewFilter.htm`
+  - Modifying a View Filter — `sdw-t-Views-ModifyViewFilter.htm`
+  - Creating a Filter for an Existing View — `sdw-t-Views-CreateContextFilters.htm`
+  - Creating Multiviews Using Panels — `sdw-t-Views-CreateMultiViewsUsingPanels.htm`
+  - Creating Multiviews Using Planes — `sdw-t-Views-CreateMultiViewsUsingPlanes.htm`
+  - Editing Views in 2D — `sdw-t-Views-Edit2DViews.htm`
+  - Locking a View — `gdr-t-ViewModification-ViewLock.htm`
+  - Working with Structural Views — `sdw-m-StructuralViews-sb.htm`
+  - Working with Alignment Views — `sdw-m-AlignmentViews-sb.htm`
+  - Creating Views using Automation — `sdw-t-Views-CreateViewsAutomation.htm`
+  - Copying a View — `sdw-t-Views-CreateViewCopy.htm`
+- **Working with View Rules** — `sdw-m-ViewRules-sb.htm`
+  - Working with View Update Rules — `sdw-m-ViewUpdateRules-sb.htm`
+  - Working with Annotation Rules — `sdw-m-AnnotationRules-sb.htm`
+  - Editing View Update Rules and Annotation Rules — `sdw-t-ViewRules-EditViewRules.htm`
+- **Loading a 3D Object** — `sdw-t-LoadingObjects.htm`
+- **Working with Annotations** — `sdw-m-Annotations-sb.htm`
+  - About Annotations — `sdw-c-Annotations.htm`
+  - About View Title — `sdw-c-ViewTitle.htm`
+  - Creating an Object Area Fill — `sdw-t-Annotation-ObjectAreaFill.htm`
+  - Creating an Elevation Annotation — `sdw-t-Annotation-Elevation.htm`
+  - Creating a Spot Elevation Annotation — `sdw-t-Annotation-Spot.htm`
+  - Creating a Fluidic Elevation Annotation — `sdw-t-Annotation-Fluidic.htm`
+  - Creating a Slope Annotation — `sdw-t-Annotation-Slope.htm`
+  - Creating a Coordinate Annotation — `sdw-t-Annotation-Coordinate.htm`
+  - Creating a Compass Annotation — `sdw-t-Annotation-Compass.htm`
+  - Working with Texts — `sdw-m-Texts-sb.htm`
+  - Creating a Parametric Annotation — `sdw-t-Annotation-Parametric.htm`
+  - Creating a Multi-Object Annotation — `sdw-t-Annotation-MultiObject.htm`
+  - Modifying a Multi-Object Annotation — `sdw-t-Annotation-ModifyMultiObject.htm`
+  - Creating a Grid — `sdw-t-Annotation-Grid.htm`
+  - Working with Tables — `sdw-m-Tables-sb.htm`
+  - Creating a View Title — `sdw-t-Annotation-ViewTitle.htm`
+  - Routing Action Links — `sdw-t-Annotation-RouteActionLinks.htm`
+  - Creating a Break or Continuous Annotation — `sdw-t-Annotation-BreakorCont.htm`
+- **Managing Template Links** — `sdw-t-ManageTemplateLink.htm`
+- **Working with Batches** — `sdw-m-Batches-sb.htm`
+  - About Batches — `sdw-c-Batches.htm`
+  - About Bend Data Table — `sdw-c-Batch-BendDataTable.htm`
+  - About Seam Data Table — `sdw-c-Batch-Seam-DataTable.htm`
+  - About Orientation Data Table — `sdw-c-Batch-OrientationDataTable.htm`
+  - About Feed and Cutting Tables — `sdw-c-Batch-FeedCuttingTable.htm`
+  - Creating a Pipe Spool Batch — `sdw-t-Batch-CreatePipeSpoolBatch.htm`
+  - Creating a Pipe Spool Assembly Batch — `sdw-t-Batch-PipeSpoolAssemblyBatch.htm`
+  - Creating a HVAC Spool Batch — `sdw-t-Batch-CreateHVACSpool.htm`
+  - Creating Drawings Using the Automation Process Batch — `sdw-t-Batch-AutomationProcessBatch.htm`
+  - Retrieving Generated Drawings — `sdw-t-Batch-Delmia-RetrieveDrawings.htm`
+- **Working with Civil Engineering** — `sdw-m-CivilEngineering-sb.htm`
+  - Creating Annotations for Horizontal Alignment — `sdw-m-HorizontalAlignmentAnnotations-sb.htm`
+  - Creating Annotations for Vertical Alignment — `sdw-m-VerticalAlignmentAnnotations-sb.htm`
+  - Generating Rebar Drawings — `sdw-m-RebarDrawing-sb.htm`
+  - Creating Rebar Tables — `reb-t-Drafting-RebarTable.htm`
+  - Creating an Alignment Table — `sdw-t-Civil-AlignmentTable.htm`
+  - Creating Annotations for Alignment Section View — `sdw-m-AlignmentSectionViewAnnotations-sb.htm`
+- **Reference Information** — `sdw-m-rf-sb.htm`
+  - Design Range Management — `CATsdw-r-DesignRange.htm`
+  - Polyhedral Geometry in Multi-Discipline Drafting — `sdw-r-Polyhedral.htm`
+  - Knowledge Packages — `sdw-m-KnowledgeTemplates-sb.htm`
+
+### Space Referential (`SrsUserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2024x FD01, R2024x GA
+- **Space Referential Basics** — `srs-m-ba-sb.htm`
+  - Related Guides and Resources — `srs-r-RelatedGuides.htm`
+  - Space Referential Access to Content — `srs-c-AccessToContent.htm`
+  - User Interface — `srs-m-ui-sb.htm`
+  - Predefined Queries — `srs-c-PredefinedQueries.htm`
+  - Customizing Preferences — `srs-t-cu-Preferences.htm`
+  - Offline Mode — `srs-r-ui-OfflineMode.htm`
+- **Setting up the Environment** — `srs-t-SetEnvforSRS.htm`
+- **Creating Reference Plane System** — `srs-m-CreateSRS-sb.htm`
+  - Creating Reference Plane System by Using .xml File — `srs-t-CreateSRS-UsingXML.htm`
+  - Creating Reference Plane System by Defining Parameters — `srs-t-CreateSRS-DefineParameters.htm`
+- **Upgrading Reference Plane System** — `srs-t-CreateSRS-Upgrade.htm`
+- **Modifying the Bounding Box** — `srs-m-EditProject-BoundingBox-sb.htm`
+  - About Bounding Box — `srs-c-BoundingBox.htm`
+  - Modifying the Bounding Box by Using the Robot — `srs-t-EditProject-EditusingRobot.htm`
+  - Modifying the Bounding Box by Changing Dimensions — `srs-t-EditProject-EditusingDimension.htm`
+- **Modifying Reference Planes** — `srs-m-EditSRS-EditPlanes-sb.htm`
+  - Modifying Offset — `srs-t-EditPlane-Offset.htm`
+  - Modifying Orientations — `srs-m-EditPlanes-Orientation-sb.htm`
+  - Defining Categories — `srs-m-EditPlanes-Category-sb.htm`
+  - Inserting and Deleting Planes Between Reference Planes — `srs-t-EditPlanes-InBetweenPlanes.htm`
+  - Deleting Reference Planes — `srs-t-EditPlanes-Delete.htm`
+  - Modifying GridSet — `srs-t-EditPlanes-EditGridSet.htm`
+- **Working with Table Editor** — `srs-m-TableEditor-sb.htm`
+  - About Table Editor — `srs-c-TableEditor-About.htm`
+  - Modifying Reference Planes — `srs-t-TableEditor-RefPlanes.htm`
+  - Creating Plane Groups — `srs-t-TableEditor-CreatePlaneGroup.htm`
+  - Modifying and Deleting Plane Groups — `srs-t-TableEditor-PlaneGroups.htm`
+- **Exporting Reference Plane System to XML** — `srs-t-ExportSRS.htm`
+- **Managing Publications** — `srs-t-Publication-Create.htm`
+- **Creating a Space Ref Point** — `srs-t-SpaceRefPoint.htm`
+- **Creating a Grid** — `srs-t-Create-3DGridSkeleton.htm`
+- **Setting up Reference Plane System in Data Setup** — `srs-t-SetSRSinDataSetup.htm`
+- **Working with Visu Assistant** — `srs-m-VisuAssistant-sb.htm`
+  - About Space Reference System Assistant — `srs-c-SRSVisuAssistant.htm`
+  - Working with Grid Visu Assistant — `srs-m-GridVisuAssistant-sb.htm`
+  - Working with Dynamic Visu Assistant — `das-m-DynamicVisuAssistant-sb.htm`
+  - Using Dynamic Color Assistant — `das-t-ColorAssistant.htm`
+- **About the New Dynamic Visualization Assistant** — `srs-c-newDVA.htm`
+- **Measuring a Point** — `srs-t-Assistant-MeasurePoint.htm`
+- **Measuring a Point with Respect to a Reference** — `srs-t-Point-MeasureWithReference.htm`
+- **Using 3D Session Grid in Sketcher** — `srs-t-Use3DSessionGridinSketcher.htm`
+- **Managing the Sketch Orientation** — `srs-t-ManageOrientation.htm`
+- **Creating Section using Reference Planes** — `srs-t-CreateSection.htm`
+- **Generating Drawing** — `srs-m-Drawing-sb.htm`
+  - Space Referential Parameters — `srs-r-ad-SpaceReferentialParams.htm`
+  - Creating a Front View — `srs-t-Viewgeneration-FrontView.htm`
+- **Reference Information** — `srs-m-rf-sb.htm`
+  - Design Range Management — `srs-r-DesignRange.htm`
+  - Knowledge Packages — `srs-m-KnowledgePackages-sb.htm`
+- **Administration: About Data Setup for Space Referential** — `srs-c-DataSetup.htm`
+
+### Space Allocation (`SplUserMap`)
+
+- What's New: R2025x FD03, R2025x FD01, R2024x FD01, R2024x GA
+- **Space Allocation Basics** — `spl-m-ba-sb.htm`
+  - Related Guides and Resources — `spl-r-rg.htm`
+  - Space Allocation Access to Content — `spl-c-AccessToContent.htm`
+  - User Interface — `spl-m-ui-sb.htm`
+  - Predefined Queries — `spl-c-PredefinedQueries.htm`
+  - Customizing Preferences — `spl-t-cu-Preferences.htm`
+  - Offline Mode — `spl-r-ui-OfflineMode.htm`
+- **Setting up the Environment** — `spl-t-SettingEnvironment.htm`
+- **Procedure for Creating Space References** — `spl-t-Workflow.htm`
+- **Working with Space Structures** — `spl-m-SpaceStructure-sb.htm`
+  - Standard Space Structure — `spl-m-SpaceStructure-Standard-sb.htm`
+  - Simplified Space Structure: Creating a Simplified Space Structure — `spl-t-LightSpaceModel-Create.htm`
+- **Creating Space Cells** — `spl-m-SpaceCells-Generate-sb.htm`
+  - Creating Space Cells Using Cutting Elements — `spl-m-SpaceCells-sb.htm`
+  - Creating Space Cells Using Sketches — `spl-t-Create-SketchSpaceCells.htm`
+  - Creating Space Cells Aligned Along a Curve — `spl-t-AlignmentSpaceStructure-Create.htm`
+- **Publishing Space Cells** — `spl-m-SpaceCells-Publish-sb.htm`
+  - Standard Space Structure — `spl-m-StandardSpaceStructure-Publish-sb.htm`
+  - Simplified Space Structure: Publishing Space Cells — `spl-t-SimplifiedSpaceStructure-Publish.htm`
+  - About the Space Hierarchy without Space Concept Node — `spl-c-SpaceHierarchy-New.htm`
+- **Working With Space References** — `spl-t-SpaceRefAttrib.htm`
+- **Synchronizing Space References** — `spl-t-Synchronize-Spaces.htm`
+- **Managing Space References** — `spl-m-ManagingSpaces-sb.htm`
+  - About Accessing Space Objects — `spl-c-Access-SpaceObjectFromDatabase.htm`
+  - Managing Extensions for Space References — `spl-m-ManagingExtensionsSpaceReferences-sb.htm`
+  - Specifying the Top and Bottom Faces of Design Space References — `spl-t-TopBottomSurfaces-Set.htm`
+  - Calculating the Floor Area of Spaces — `spl-t-Calculate-FloorArea.htm`
+  - Assigning Volume to Manually Created Space References — `spl-t-Assign-Volume.htm`
+  - Combining Spaces — `spl-t-SpaceReferences-Combine.htm`
+  - Using the Spreadsheet Editor for Space References — `spl-c-Spreadsheet.htm`
+- **Working with Visu Assistant** — `srs-m-VisuAssistant-sb.htm`
+  - About Space Reference System Assistant — `srs-c-SRSVisuAssistant.htm`
+  - Working with Grid Visu Assistant — `srs-m-GridVisuAssistant-sb.htm`
+  - Working with Dynamic Visu Assistant — `das-m-DynamicVisuAssistant-sb.htm`
+- **Drawing Generation** — `spl-m-DrawingGeneration-sb.htm`
+  - Space Allocation Parameters — `spl-r-ad-SpaceAllocationParams.htm`
+  - Generating Drawings of Space References — `spl-t-Drawing-SpaceObject.htm`
+- **Creating Warehouse Structures** — `spl-t-Create-WarehouseStructure.htm`
+- **About Using Reference Planes Browser** — `srs-c-ReferencePlaneBrowser-About.htm`
+- **Using B.I. Essentials in Space Allocation** — `spl-t-BIEssentials.htm`
+- **Reference Information** — `spl-m-rf-sb.htm`
+  - Design Range Management — `spl-r-DesignRange.htm`
+  - Polyhedral Geometry in Space Allocation — `spl-r-Polyhedral.htm`
+  - Integrating Knowledgeware with Space Objects — `spl-m-KnowledgewareIntegration-sb.htm`
+  - Knowledge Packages — `spl-m-KnowledgePackages-sb.htm`
+- **Administration: About Data Setup for Space Allocation** — `spl-c-ad-DataSetup.htm`
+
+### Sheet Metal Design (`SmdUserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Sheet Metal Design Basics** — `smd-m-ba-sb.htm`
+  - Related Guides and Resources — `smd-r-rg.htm`
+  - Sheet Metal Design Access to Content — `smd-c-AccessToContent.htm`
+  - User Interface — `smd-m-ui-sb.htm`
+  - About Search — `smd-c-PredefinedQueries.htm`
+  - Offline Mode — `smd-r-ui-Offline.htm`
+  - Customizing Preferences — `smd-t-cu-Preferences.htm`
+- **Workflow** — `smd-t-Workflow.htm`
+- **Managing the Default Parameters** — `smd-m-DefaultParam-sb.htm`
+  - About Bend Allowances — `smd-c-DefaultParam-BendAllowance.htm`
+  - About Editing the Sheet and Tool Parameters — `smd-r-SheetAndToolParamEdit.htm`
+  - Editing the Sheet Metal Parameters — `smd-t-SheetAndToolParamEdit.htm`
+- **Recognizing Features from an Existing 3D Shape** — `smd-m-FeatFromExist3DShapeRecognize-sb.htm`
+  - About Recognizing Features from an Existing 3D Shape — `smd-c-FeatFromExist3DShapeRecognize-Recognize.htm`
+  - Recognizing Features — `smd-t-FeatFromExist3DShapeRecognize.htm`
+- **Creating Walls** — `smd-m-Wall-sb.htm`
+  - Walls Concepts — `smd-m-Wall-Concepts-sb.htm`
+  - Creating Walls from a Sketch — `smd-t-Wall-FromSketch.htm`
+  - Creating Tangent Walls — `smd-t-Wall-TangentWall.htm`
+  - Creating Walls from Edges — `smd-t-Wall-FromEdge.htm`
+- **Extruding** — `smd-m-Extrusion-Extrude-sb.htm`
+  - About Extruding — `smd-c-Extrusion-Extrude.htm`
+  - Extruding — `smd-t-Extrusion-Extrude.htm`
+- **Creating Swept Walls** — `smd-m-SweptWall-sb.htm`
+  - Swept Walls Concepts — `smd-m-SweptWall-Concepts-sb.htm`
+  - Creating Flanges — `smd-t-Flange.htm`
+  - Creating Hems — `smd-t-Hem.htm`
+  - Creating Tear Drops — `smd-t-TearDrop.htm`
+  - Creating User Flanges — `smd-t-UserFlange.htm`
+- **Creating Rolled Walls** — `smd-m-RolledWall-sb.htm`
+  - Creating Canonic Hoppers — `smd-t-CanonicHopper.htm`
+  - Creating Hoppers — `smd-t-Hopper.htm`
+  - Creating Rolled Walls — `smd-t-Extrusion-RolledWall.htm`
+- **Creating Free Form Surfaces** — `smd-t-FreeFormSurfaceCreate.htm`
+- **Creating Bends on Walls** — `smd-m-BendsOnWalls-sb.htm`
+  - Bends on Walls Concepts — `smd-m-BendsOnWalls-Concepts-sb.htm`
+  - Creating Bends from Walls — `smd-t-BendsOnWalls-FromWall.htm`
+  - Creating Conical Bends — `smd-t-BendsOnWalls-ConicalBend.htm`
+  - Creating Bends from a Line — `smd-t-BendsOnWalls-FromLine.htm`
+  - Creating Jogs — `smd-t-Jog.htm`
+  - Folding Bends and Flanges — `smd-t-FoldBends.htm`
+  - Unfolding Bends and Flanges — `smd-t-UnfoldBends.htm`
+  - Aggregating Bodies — `smd-t-BodiesAggregate.htm`
+- **Mapping Elements** — `smd-t-MappingElements.htm`
+- **Unfolding** — `smd-m-Unfold-sb.htm`
+  - Folded/Unfolded View Access — `smd-t-FoldedUnfoldedViewAccess.htm`
+  - Concurrent Access — `smd-t-ConcurrentAccess.htm`
+  - Deactivating Views — `smd-t-ViewDeactivate.htm`
+- **Creating Holes** — `smd-m-Hole-Create-sb.htm`
+  - About the Creation of Cutouts — `smd-c-Cutout.htm`
+  - About Holes — `smd-c-Hole.htm`
+  - About Creating Threads and Taps — `smd-c-Refine-ThreadTap.htm`
+  - Creating Holes — `smd-t-Hole.htm`
+  - Creating Multiple Holes — `smd-t-MultiHole.htm`
+  - Creating Cutouts — `smd-t-Cutout.htm`
+  - Creating Circular Cutouts — `smd-t-Cutout-CircularCutout.htm`
+  - Creating Threads and Taps — `smd-t-Refine-ThreadTap.htm`
+- **Creating Local Corner Relieves** — `smd-t-LocalCornerRelief.htm`
+- **Creating Corners** — `smd-t-Corner.htm`
+- **Creating Chamfers** — `smd-m-Chamfer-Create-sb.htm`
+  - About the Creation of Chamfers — `smd-c-Chamfer.htm`
+  - Creating Chamfers — `smd-t-Chamfer.htm`
+- **Creating Closed Corners** — `smd-t-ClosedCorner.htm`
+- **Stamping** — `smd-m-Stamp-sb.htm`
+  - Creating Standard Stamping Features — `smd-m-Stamp-StandardStampFeat-sb.htm`
+  - Creating User-Defined Stamping Features — `smd-m-Stamp-UserDefinedStampFeat-sb.htm`
+- **Mirroring** — `smd-t-Mirror.htm`
+- **Patterning** — `smd-m-Pattern-sb.htm`
+  - About Patterning — `smd-c-PatterningAbout.htm`
+  - Creating Rectangular Patterns — `smd-t-RectangularPattern.htm`
+  - Creating Circular Patterns — `smd-t-CircularPattern.htm`
+  - Creating User-Defined Patterns — `smd-t-UserDefinedPattern.htm`
+- **Creating Isometries** — `smd-m-Isometries-sb.htm`
+  - Isometries — `smd-m-Isometries-Concepts-sb.htm`
+  - Creating Translations — `pdg-t-TransformationFeatures-Translation.htm`
+  - Creating Rotations — `pdg-t-TransformationFeatures-Rotation.htm`
+  - Transforming Elements from an Axis to Another — `pdg-t-TransformationFeatures-AxisToAxisElement.htm`
+  - Creating Symmetries — `pdg-t-TransformationFeatures-Symmetry.htm`
+- **Browsing the Sheet Metal Catalog** — `smd-t-SheetmetalCatalogBrowse.htm`
+- **Managing Imports** — `smd-m-Import-sb.htm`
+  - About the Import Creation Command — `gsd-c-ImportCreation.htm`
+  - Creating Imports — `gsd-t-ImportCreation.htm`
+- **Integration with Wireframe** — `smd-m-InteroperabilityWithWireframe-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+- **Integrating and Importing Parts** — `smd-t-PartDesignIntegration.htm`
+- **Managing an Order Process** — `smd-m-OrderProcess-sb.htm`
+  - About Order Processes — `smd-c-OrderProcess-About.htm`
+  - Generating Order Processes — `smd-t-OrderProcess-Create.htm`
+  - Extracting an Order Process in a Drawing View — `smd-t-OrderProcess-Extract.htm`
+- **Integration with Drafting** — `smd-m-IntegrationWithGenerativeDraft-sb.htm`
+  - Producing Drawings — `smd-t-DrawingsProduce.htm`
+  - Producing Drawings with Generative View Styles — `smd-t-DrawingsWithGVSProduce.htm`
+- **Checking Overlapping** — `smd-t-OverlappingCheck.htm`
+- **Saving as DXF** — `smd-t-DFXSave.htm`
+- **Designing in Context** — `smd-m-DesignInContext-sb.htm`
+  - Designing in Context — `smd-t-DesignInContext.htm`
+  - Modifying Designs — `smd-t-designmodify.htm`
+- **Generating Technological Results** — `smd-m-technologicalresults-sb.htm`
+  - Creating Technological Results — `pdg-t-TechnologicalResultGenerate-TechnologicalResult.htm`
+  - About Technological Results — `pdg-c-TechnologicalResultGenerate-TechnologicalResult.htm`
+- **Managing PowerCopies** — `smd-m-Powercopy-sb.htm`
+  - Creating Power Copy Features — `smd-t-PowerCopyFeat.htm`
+  - Instantiating Power Copy Features — `smd-t-PowerCopyFeatInstantiate.htm`
+- **Using Paste Special** — `smd-t-PasteSpecial.htm`
+- **Using B.I. Essentials in Sheet Metal Design** — `smd-t-BIEssentials.htm`
+- **Reference Information** — `smd-m-rf-sb.htm`
+  - Sheet Metal Design File-based Design Import — `fbdi-r-mechanical-smd.htm`
+  - Sheet Metal Design and Sheet Metal Production Database Design Import — `dbdi-r-mechanical-smd.htm`
+  - Design Range Management — `catsmd-r-DesignRange.htm`
+  - Sheet Metal Rules — `smd-t-InteroperabilityWithKnowledgeExpert-Rules.htm`
+- **Administration** — `smd-m-ad-sb.htm`
+  - About Standards — `smd-c-ad-StandardAdmin.htm`
+  - Administering Standards — `smd-t-ad-StandardAdmin.htm`
+  - Setting Standard Parameters — `smd-c-ad-SetStandardParam.htm`
+  - Managing Standards — `smd-m-DesignTables-sb.htm`
+  - About Data Setup for Sheet Metal Design — `smd-c-DataSetup.htm`
+
+### Steel Connection Design (`CATScdUserMap`)
+
+- What's New: R2026x GA, R2025x GA, R2024x FD01, R2024x GA
+- **Steel Connection Design Basics** — `catscd-m-ba-sb.htm`
+  - Related Guides and Resources — `catscd-r-rg.htm`
+  - Steel Connection Design Access to Content — `catscd-c-AccessToContent.htm`
+  - User Interface: Action Bar — `catscd-m-ui-ActBar-sb.htm`
+  - Predefined Queries — `catscd-c-PredefinedQueries.htm`
+  - Customizing Preferences — `catscd-t-cu-Preferences.htm`
+- **Workflow** — `catscd-t-Workflow.htm`
+- **Creating Members** — `catscd-m-Members-sb.htm`
+  - About Members — `catscd-c-Beams-About.htm`
+  - Creating a Member Using a Curve — `catscd-t-Member-Curve-Create.htm`
+  - Creating a Member Using Two Points — `catscd-t-Member-Points-Create.htm`
+- **Creating Connection Plate Components** — `catscd-m-Component-Plates-sb.htm`
+  - Creating a Rectangular Connection Plate — `catscd-t-Component-Plate-Create.htm`
+  - Creating an L-shaped Connection Plate — `catscd-t-Component-LPlate-Create.htm`
+- **Creating Connection Hole Components** — `catscd-m-Component-Holes-sb.htm`
+  - Creating a Rectangular Pattern of Holes — `catscd-t-Component-HoleRectangular-Create.htm`
+  - Creating a Circular Pattern of Holes — `catscd-t-Component-HoleCircular-Create.htm`
+  - Creating a Custom Pattern of Holes — `catscd-t-Component-HoleSingle-Create.htm`
+- **Creating a Connection Weld Component** — `catscd-t-Component-Weld-Create.htm`
+- **Creating Connection Assemblies** — `catscd-m-Assembly-Create-sb.htm`
+  - Creating a Regular Connection Assembly — `catscd-t-Assembly-Create.htm`
+  - Creating a Plate Connection Assembly — `catscd-t-Assembly-PlateConnection-Create.htm`
+  - Creating a Gusset Connection Assembly — `catscd-t-Assembly-GussetConnection-Create.htm`
+  - Positioning Components — `catscd-t-Assembly-PositionComponent.htm`
+  - Specifying Connected Elements — `catscd-t-Assembly-Relation.htm`
+  - Using Extremity Manager — `catscd-t-Assembly-DetailViewer.htm`
+- **Instantiating Connection Assemblies** — `catscd-m-Assembly-Instantiate-sb.htm`
+  - Instantiating a Regular Connection Assembly — `catscd-t-Assembly-Instantiate.htm`
+  - Instantiating a Plate Connection Assembly — `catscd-t-Assembly-PlateConnection-Instantiate.htm`
+  - Instantiating a Gusset Connection Assembly — `catscd-t-Assembly-GussetConnection-Instantiate.htm`
+- **Generating Fasteners** — `catscd-t-Fastener-FastenerGenerate.htm`
+- **Synchronizing Steel Connection PLM Objects with Steel Connection Features** — `catscd-t-PLMExposition-Synchronize.htm`
+- **Using B.I. Essentials in Steel Connection Design** — `catscd-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `catscd-r-DesignRange.htm`
+- **Administration: About Data Setup for Steel Connection Design** — `catscd-c-ad-DataSetup.htm`
+
+### Stiffened Structure Concept (`CATSscpUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Stiffened Structure Concept Basics** — `catsscp-m-ba-sb.htm`
+  - Related Guides and Resources — `catsscp-r-RelatedGuides.htm`
+  - Stiffened Structure Concept Access to Content — `catsscp-c-AccessToContent.htm`
+  - Predefined Queries — `catsscp-c-PredefinedQueries.htm`
+  - Customizing Preferences — `catsscp-t-cu-Preferences.htm`
+  - User Interface — `catsscp-m-ui-sb.htm`
+  - About the Import/Export of External Data — `catsscp-c-Traceability-ImportExportFeatures.htm`
+- **Tutorial: Creating Modular Design** — `catsscp-m-tl-Modules-sb.htm`
+  - Modular Design: Modules — `catsscp-c-Modules.htm`
+  - Creating Modular Designs — `catsscp-t-tl-Modules.htm`
+- **Working with 3D Shapes** — `catsscp-m-Geometry-sb.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Intersections — `catsscp-m-Intersections-sb.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating Contours — `gsd-t-Wireframe-Contour.htm`
+  - Fill Surfaces — `catsscp-m-FillSurfaces-sb.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Extracting Elements — `catsscp-m-Extract-sb.htm`
+  - Simplifying Surfaces — `gsd-t-Operations-SurfaceSimplification.htm`
+- **Managing Material Parameters and Materials** — `catsscp-m-MaterialParameterDefine-sb.htm`
+  - About Materials — `catsscp-c-Materials.htm`
+  - About Material Parameters — `catsscp-c-MaterialsParameters.htm`
+  - Creating Materials — `catsscp-t-CompositeMaterialCreate.htm`
+  - Accessing Materials — `applymaterials-t-AccessMaterial.htm`
+  - Managing Material Parameters — `catsscp-m-MaterialParameterManage-sb.htm`
+  - Applying Materials — `catsscp-m-ApplyMaterial-sb.htm`
+- **Managing Material Distribution Grids** — `catsscp-m-GridManage-sb.htm`
+  - About Material Distribution Definition — `catsscp-c-MaterialDistributionDefinition.htm`
+  - Creating a Laminate Distribution Grid — `catsscp-t-GridCreate.htm`
+  - Creating a Thickness Distribution Grid — `catsscp-t-MetallicGridCreate.htm`
+  - Creating a Grid Symmetry — `cpe-t-GridSymmetry.htm`
+  - Creating a Solid or a Top Surface from a Grid — `catsscp-t-SolidFromGrid.htm`
+- **Finite Element Models** — `catsscp-m-FEMRep-sb.htm`
+  - About Finite Element Models — `mpm-c-FemRep.htm`
+  - 1D Beam — `catsscp-m-1DBeam-sb.htm`
+  - Meshes — `catsscp-m-Meshes-sb.htm`
+  - Beam Sections — `catsscp-m-SectionBeam-sb.htm`
+  - Composite Shell Sections — `mpm-m-SectionCompositeShell-sb.htm`
+  - Shell Sections — `catsscp-m-ShellSection-sb.htm`
+- **Model Review** — `catsscp-m-model-review-sb.htm`
+  - Reviewing the Design — `catsscp-m-DesignReview-sb.htm`
+  - Reviewing Simulation Model — `catsscp-m-SimulationReview-sb.htm`
+  - Managing Producibility — `catsscp-m-Producibility-sb.htm`
+  - Ply Stack Plots — `catsscp-m-PlyStacksPlots-sb.htm`
+- **Creating Scenarios** — `catsscp-m-Scenarios-sb.htm`
+  - Output Requests — `catsscp-m-OutputRequest-sb.htm`
+  - Analysis Cases — `catsscp-m-AnalysisCases-sb.htm`
+  - Static Perturbation Steps — `mpm-m-Steps-StaticPerturbation-sb.htm`
+  - Buckle Steps — `mpm-m-Steps-Buckle-sb.htm`
+  - Groups — `catsscp-m-Groups-sb.htm`
+  - Couplings — `mpm-m-Coupling-sb.htm`
+  - Connectors — `mpm-m-GeneralConnectors-sb.htm`
+  - Fixed Displacement Restraints — `mpm-m-DispRestraint-sb.htm`
+  - Loads — `catsscp-m-Loads-sb.htm`
+- **Simulation** — `catsscp-m-Simulation-sb.htm`
+  - About Simulations — `dsc-c-SimAbout.htm`
+  - About Model, Scenario, and Results — `dsc-c-Model-Scenario-Result.htm`
+  - About Model and Scenario Checks — `mpe-c-ModelChecks.htm`
+  - Simulation Objects — `dsc-c-Workbench-SimObjects.htm`
+  - About Simulation Configuration — `dsc-c-Simulate.htm`
+  - About Locations for Running Simulations — `dsc-c-RunSimulation-Location.htm`
+  - About Simulation Licensing Schemes — `mpe-c-RunSimulation-License.htm`
+  - About Analysis Case Selection for Simulation Execution — `mpe-c-RunSimulation-AnalysisCases.htm`
+  - Applying Finite Element Models to Simulations — `mpm-c-FemRep-Apply.htm`
+  - Performing Model and Scenario Checks — `mpe-t-ModelChecks.htm`
+  - Running a Simulation from an App — `mpe-t-ExecuteSimulation.htm`
+- **Post-processing** — `catsscp-m-Plots-sb.htm`
+  - Results Query — `mpr-c-ModelProperties.htm`
+  - Querying the Model — `mpr-t-QueryMP.htm`
+  - Contour and Symbol Plots — `catsscp-m-ContourSymbolPlots-sb.htm`
+  - XY Plots — `catsscp-m-XYPlots-sb.htm`
+  - Sensors — `catsscp-m-Sensors-sb.htm`
+  - Ply Stack Plots — `mpe-m-PlyStackPlots-sb.htm`
+  - Envelope Data for Plots — `mpr-m-EnvelopePlots-sb.htm`
+  - Plot Sectioning — `mpr-m-ViewCuts-sb.htm`
+  - Model Plots — `catsscp-m-ModelPlot-sb.htm`
+- **Design Exploration** — `catsscp-m-DesignExploration-sb.htm`
+  - About Composite Design Exploration — `catsscp-c-CompositeDesignExploration.htm`
+  - Exposing Composite Design Variables — `catsscp-t-LaminateParametersExpose.htm`
+
+### Structural Generative Design (`SgdUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Terms of Use** — `sgd-r-condition.htm`
+- **Structural Generative Design Basics** — `sgd-m-ba-sb.htm`
+  - Related Guides and Resources — `sgd-r-rg.htm`
+  - Structural Generative Design Access to Content — `sgd-c-AccessToContent.htm`
+  - Action Bar — `sgd-m-ui-sb.htm`
+  - Structural Generative Design Keyboard Shortcuts — `sgd-r-ui-Shortcuts.htm`
+  - Predefined Queries — `sgd-c-PredefinedQueries.htm`
+  - Customizing Preferences — `sgd-t-cu-Preferences.htm`
+- **Workflow** — `sgd-t-Workflow.htm`
+- **About Design Explorations** — `sgd-c-DesignExplorations.htm`
+- **About Design Envelopes** — `sgd-c-DesignSpace.htm`
+- **About Design Optimization Methods** — `sgd-c-OptimizationMethods.htm`
+- **About Concept Shapes** — `sgd-c-ConceptShape.htm`
+- **Physics Manager** — `dsc-m-FeatureManager-sb.htm`
+  - About the Physics Manager — `dsc-c-Workbench-FeatureManager.htm`
+  - Filtering the Feature List in the Physics Manager — `dsc-t-Workbench-FeatureManagerFilter.htm`
+- **Diagnostic Viewer** — `dsc-m-DiagnosticPanel-sb.htm`
+  - About the Diagnostic Viewer — `dsc-c-Workbench-DiagnosticPanel.htm`
+  - Viewing Diagnostic Information — `dsc-t-Workbench-DiagnosticPanel.htm`
+- **Disconnecting Features** — `sgd-t-DetailedRefinement-Disconnect.htm`
+- **Topology Optimization** — `sgd-m-TopoOptimization-sb.htm`
+  - About Topology Optimization — `sgd-c-Optimization-Overview.htm`
+  - Getting Started — `sgd-m-GS-sb.htm`
+  - Partitioning the Design Envelope — `sgd-t-DesignSpace-Partition.htm`
+  - Creating Publications — `sgd-m-Publication-sb.htm`
+  - About the Optimization Strategy — `sgd-c-Targets.htm`
+  - Performing an Optimization Using the Topology Optimization Assistant — `sgd-t-DesignExploration-Topo.htm`
+  - Creating a New Topology Optimization — `sgd-t-NewTopoOptim.htm`
+  - Model — `sgd-m-DesignSpace-sb.htm`
+  - Optimization — `sgd-m-Optimization-sb.htm`
+  - Concept — `sgd-m-Concept-sb.htm`
+- **Shape Optimization** — `sgd-m-ShapeOptimization-sb.htm`
+  - Creating a New Shape Optimization — `sgd-t-NewShapeOptim.htm`
+  - Performing an Optimization Using the Shape Optimization Assistant — `sgd-t-DesignExploration-Shape.htm`
+  - Model — `sgd-m-ShapeOptimization-Model-sb.htm`
+  - Optimization — `sgd-m-Optimization-Shape-sb.htm`
+  - Concept — `sgd-m-Concept-Shape-sb.htm`
+- **Bead Optimization** — `sgd-m-BeadOptimization-sb.htm`
+  - Creating a New Bead Optimization — `sgd-t-NewBeadOptim.htm`
+  - Performing an Optimization Using the Bead Optimization Assistant — `sgd-t-DesignExploration-Bead.htm`
+  - Model — `sgd-m-BeadOptimization-Model-sb.htm`
+  - Optimization — `sgd-m-Optimization-Bead-sb.htm`
+  - Concept — `sgd-m-Concept-Bead-sb.htm`
+- **Parametric Shape Optimization** — `sgd-m-ParamShapeOptimization-sb.htm`
+  - About Parametric Shape Optimization — `sgd-c-ParametricShape.htm`
+  - Creating a New Parametric Shape Optimization — `sgd-t-NewParamShapeOptim.htm`
+  - Performing an Optimization Using the Parametric Shape Assistant — `sgd-t-DesignExploration-ShapeOptimParam.htm`
+  - Combining Parametric Shapes — `sgd-t-CombineFastGradient.htm`
+  - Model — `sgd-m-ParamShapeOptimization-Model-sb.htm`
+  - About Physics — `sgd-c-ParamShape-Physics.htm`
+  - About Validation — `sgd-c-ParamShape-Validation.htm`
+  - About Setup — `sgd-c-ParamShape-Setup.htm`
+  - Optimization — `sgd-m-Optimization-ParamShape-sb.htm`
+  - Concept — `sgd-m-Concept-ParamShape-sb.htm`
+- **Analysis Case** — `sgd-m-AnalysisOptim-sb.htm`
+  - Creating a New Analysis Case — `sgd-t-NewAnalysisCase.htm`
+  - Performing an Optimization Using the Analysis Optimization Assistant — `sgd-t-DesignExploration-Analysis.htm`
+  - Model — `sgd-m-Model-Analysis-sb.htm`
+  - Physics — `sgd-m-AnalysisSetup-sb.htm`
+  - Analysis — `sgd-m-AnalysisAnalysis-sb.htm`
+  - Validation — `sgd-m-Validation-sb.htm`
+- **Parametric Optimization on Analysis Case** — `sgd-m-ParamOptimization-sb.htm`
+  - About Parametric Optimization — `sgd-c-ParametricOptimization.htm`
+  - Creating a New Parametric Optimization on an Analysis Case — `sgd-t-NewParamOptim.htm`
+  - Performing an Optimization on an Analysis Case Using the Parametric Optimization Assistant — `sgd-t-DesignExploration-Param.htm`
+  - Model — `sgd-m-ParamOptimization-Param-sb.htm`
+  - About Physics — `sgd-c-Param-Physics.htm`
+  - About Analysis — `sgd-c-Param-Analysis.htm`
+  - Setup — `sgd-m-SetupParam-sb.htm`
+  - Optimization — `sgd-m-Optimization-Param-sb.htm`
+- **Parametric Optimization on a 3D Part** — `sgd-m-ParamOptimization3DPart-sb.htm`
+  - Creating a New Parametric Shape Optimization on a 3D Part — `sgd-t-NewParamOptimPart.htm`
+  - Performing an Optimization on a 3D Part Using the Parametric Optimization Assistant — `sgd-t-DesignExploration-Param3DPart.htm`
+  - About Optimization — `sgd-c-Param-3DPart.htm`
+  - About Setup — `sgd-c-Param-Setup3DPart.htm`
+- **Shape Reconstruction** — `sgd-m-ParametricDesign-sb.htm`
+  - Extracting Frozen Regions — `sgd-t-Reconstruction-Frozen.htm`
+  - Creating Multi-Sections Sketches — `sgd-t-SurfaceDesign-Multisectionsketch.htm`
+  - Matching Surfaces — `sgd-t-ShapeReconstruction-Match.htm`
+  - Milling Reconstruction — `sgd-m-Milling-sb.htm`
+  - Drawing Geometry on the Support — `sgd-t-CastingDetailedDesign-Draw.htm`
+- **Creating Simulation Objects** — `sgd-t-MultipleSimulation.htm`
+- **Performing Trade Off Studies** — `sgd-t-DesignExploration-TradeOff.htm`
+- **Visualizing the Overhang Analysis** — `sgd-t-ShapeAnalysis-Draft.htm`
+- **About Restarting Optimizations** — `dsc-c-Optimization-Restart.htm`
+- **Material Behavior in Optimization** — `sgd-c-Material.htm`
+
+### Structural Package Design (`CrtUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01, R2024x GA
+- **Structural Package Design Basics** — `crt-m-ba-sb.htm`
+  - Related Guides and Resources — `crt-r-rg.htm`
+  - Structural Package Design Access to Content — `crt-c-AccessToContent.htm`
+  - User Interface — `crt-m-ui-sb.htm`
+  - About Search — `crt-c-PredefinedQueries.htm`
+- **Defining Parameters** — `crt-t-Parameters.htm`
+- **Creating the Package** — `crt-m-Create-sb.htm`
+  - Creating a Panel — `crt-t-Create-Panel.htm`
+  - Creating an Extrusion — `crt-t-Create-Extrusion.htm`
+  - Creating Panels From Edges — `crt-m-PanelEdge-sb.htm`
+  - Creating Folds from a Line — `crt-t-Modify-FoldLine.htm`
+- **Folding and Unfolding Carton Shapes** — `crt-t-FoldUnfold.htm`
+- **Refining the Package** — `crt-m-Modify-sb.htm`
+  - Creating Cutouts — `crt-t-Modify-Cutout.htm`
+  - Creating Corners — `crt-t-Modify-Corner.htm`
+  - Creating Chamfers — `crt-t-Modify-Chamfer.htm`
+  - Removing Fold Faces — `crt-t-Modify-RemoveFold.htm`
+  - Gluing Faces — `crt-t-Modify-Glue.htm`
+  - Modifying Fold Angles — `crt-t-Modify-ManageFold.htm`
+- **Transforming the Package** — `crt-m-Transform-sb.htm`
+  - Creating Patterns — `crt-m-Transform-Pattern-sb.htm`
+  - Mirroring Geometry — `crt-t-Transform-Mirror.htm`
+  - Creating Translations — `crt-t-Transform-Translation.htm`
+  - Creating Rotations — `crt-t-Transform-Rotation.htm`
+  - Creating Symmetries — `crt-t-Transform-Symmetry.htm`
+  - Transforming Elements from an Axis to Another — `crt-t-Transform-AxisToAxis.htm`
+- **Creating a Sketch from a DXF File** — `crt-t-SketchFromDXF.htm`
+- **Creating Wireframe Geometry** — `crt-m-Wireframe-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Mapping Elements — `crt-t-MappingElements.htm`
+- **Materials** — `crt-c-Materials.htm`
+- **Producing Drawings** — `crt-t-DraftingIntegration.htm`
+- **Generating an Extraction** — `crt-t-Extraction.htm`
+- **Generating an Extraction Assembly** — `crt-t-ExtractionAssembly.htm`
+- **Checking Overlapping** — `crt-t-OverlappingCheck.htm`
+- **Optimizing the Number of Parts on a Cardboard Sheet** — `crt-t-Nesting.htm`
+- **Using Carton Templates** — `crt-t-ECMA.htm`
+- **Using B.I. Essentials in Structural Package Design** — `crt-t-BIEssentials.htm`
+- **Reference Information** — `crt-m-rf-sb.htm`
+  - Offline Mode — `crt-r-ui-Offline.htm`
+  - Design Range Management — `catcrt-r-DesignRange.htm`
+- **Administration** — `crt-m-ad-sb.htm`
+  - About Standards — `crt-c-ad-StandardAdmin.htm`
+  - Administering Standards — `crt-t-ad-StandardAdmin.htm`
+  - About Standard Parameters — `crt-c-ad-SetStandardParam.htm`
+  - About Nesting Standard Parameters — `crt-c-ad-NestingStandardParam.htm`
+  - About Data Setup for Structural Package Design — `crt-c-DataSetup.htm`
+
+### Structure Design (`SddUserMap`)
+
+- What's New: R2026x GA, R2025x GA, R2024x FD01, R2024x GA
+- **Structure Design Basics** — `sdd-m-ba-sb.htm`
+  - Related Guides and Resources — `sdd-r-rg.htm`
+  - Structure Design Access to Content — `sdd-c-AccessToContent.htm`
+  - User Interface — `sdd-m-ui-sb.htm`
+  - Predefined Queries — `sdd-c-PredefinedQueries.htm`
+  - Customizing Preferences — `sfd-t-cu-Preferences.htm`
+- **About Structure Design** — `sdd-c-AboutSDD.htm`
+- **Setting up the Environment** — `sfd-t-SetEnvForStructureApplication.htm`
+- **Using Common Geometry Reference** — `sdd-t-UseCommonGeometryRef.htm`
+- **Working with Visu Assistant** — `srs-m-VisuAssistant-sb.htm`
+  - About Space Reference System Assistant — `srs-c-SRSVisuAssistant.htm`
+  - Working with Grid Visu Assistant — `srs-m-GridVisuAssistant-sb.htm`
+  - Working with Dynamic Visu Assistant — `das-m-DynamicVisuAssistant-sb.htm`
+- **Using Structure Resources Manager** — `sfd-t-StructureResources-Manipulate.htm`
+- **Panels and Plates** — `sdd-m-PanelandPlate-sb.htm`
+  - About Panels and Plates — `sdd-c-PanelandPlate.htm`
+  - Creating Panels — `sdd-t-Panel-Create_new.htm`
+  - Creating a Plate — `sdd-t-Plate-Create.htm`
+- **Creating Parametric Plates** — `sfd-m-ParametricPanel-sb.htm`
+  - Creating Parametric Plates — `sfd-t-ParametricPlate-Create.htm`
+  - Creating Twisted Supports — `sfd-t-Parametric-Panel-TwistedSupport-Create.htm`
+- **Defining Parametric Panels** — `sfd-t-Parametric-Panel-Define.htm`
+- **Instantiating Parametric Panels** — `sfd-t-Parametric-Panel-Instantiate.htm`
+- **Creating Brackets** — `sfd-m-Brackets-sb.htm`
+  - About Creating Brackets — `sfd-c-Bracket-About.htm`
+  - Creating Brackets — `sfd-t-Brackets-Create.htm`
+- **Working with Stiffeners** — `sfd-m-Stiffener-sb.htm`
+  - Stiffener Concepts — `sfd-m-Stiffener-Concept-sb.htm`
+  - Creating a Stiffener — `sdd-t-Stiffener.htm`
+  - Creating Twisted Supports — `sfd-t-Stiffener-TwistedSupport-Create.htm`
+  - Creating a Stiffener on a Free Edge — `sdd-t-SFE-Create.htm`
+  - Converting Stiffeners — `sdd-t-Stiffener-Convert.htm`
+- **Creating Members** — `sdd-m-Beams-sb.htm`
+  - About Members — `sfd-c-Beams-About.htm`
+  - Creating a Member Using Point and Length — `sdd-t-Beams-PointandLength.htm`
+  - Creating a Member Using Point and Limit — `sdd-t-Beams-PointandLimit.htm`
+  - Creating a Member Using Two Points — `sdd-t-Beams-Points.htm`
+  - Creating a Member Using a Curve — `sdd-t-Beams-Curve.htm`
+  - Creating a Member Using Reference Supports — `sdd-t-Beams-ReferenceSupports.htm`
+  - Twisting a Member — `sdd-t-Beams-Twist.htm`
+  - Limiting a Member Extremity using Multiple Members — `sdd-t-Member-Trim.htm`
+- **Creating Structure Patterns from xFrame Objects** — `sdd-t-xFrame-StructurePattern-Create.htm`
+- **Using Advanced Copy** — `sfd-m-AdvancedCopy-sb.htm`
+  - About Advanced Copy — `sfd-c-AdvancedCopy.htm`
+  - Creating Advanced Copy — `sfd-t-AdvancedCopy.htm`
+- **Working with Openings** — `sfd-m-Opening-sb.htm`
+  - Creating Openings on Panel and Plate — `sdd-m-Opening-sb.htm`
+  - Creating Openings on Profile — `sfd-m-OpeningonProfile-sb.htm`
+  - About Modifying the Opening on Penetration Request — `sfd-c-Opening-PenetrationRequest.htm`
+- **Working with Slots** — `sdd-m-Slots-sb.htm`
+  - About Slots and Collars — `sdd-c-Slot-SlotCollar.htm`
+  - Creating Slots and Collars — `sdd-t-Slot-Create.htm`
+  - Editing and Deleting Slots — `sdd-t-Slot-Edit.htm`
+  - Creating Slot with Composite Profile — `sdd-t-Slot-CompositeProfile.htm`
+- **Working with End Cuts** — `sdd-m-Connections-sb.htm`
+  - Creating End Cuts — `sdd-t-Connections-EndCut.htm`
+  - Editing and Deleting End Cuts — `sdd-t-Connections-ModifyEndcut.htm`
+- **Working with Flanges** — `sfd-m-Flange-sb.htm`
+  - About Flange — `sfd-c-Flange.htm`
+  - Creating a Flange — `sfd-t-Flange-Create.htm`
+  - Creating a Corner Relief — `sfd-t-CornerRelief-Create.htm`
+- **Working with Scallops on Panels, Plates and Parametric Panels** — `sfd-m-Scallop-sb.htm`
+  - About Scallops — `sfd-c-Scallop-AboutScallop.htm`
+  - Creating Scallops — `sfd-t-Scallop-CreateScallop.htm`
+  - Creating Scallops on Profiles — `sfd-t-Scallop-CreateScallopOnProfile.htm`
+  - Managing Scallops — `sfd-t-Scallop-Manage.htm`
+- **Synchronization Manager** — `sdd-m-SyncManager-sb.htm`
+  - About Synchronization with Functional Design Objects — `sdd-c-SplitbyVolume-Synchro.htm`
+  - About Synchronization Using Batch Process — `sdd-c-SplitbyVolume-BatchSynchro.htm`
+  - About Split by Volume Process — `sfd-c-PB-AboutSplitbyVolumeProcess.htm`
+  - Synchronizing Physical Objects with Functional Design Objects — `sdd-t-SyncManager-Synchronize.htm`
+  - Running Synchronization Batch Using the Batch Monitor — `sdd-t-SyncManager-Batch.htm`
+- **Breaking Panels and Plates** — `sdd-t-PanelPlate-Break.htm`
+- **Breaking Profiles** — `sfd-t-SplittingObjects-BreakStiffener.htm`
+- **Seaming Panels** — `sdd-m-Seam-sb.htm`
+  - Creating Seams — `sfd-t-SplittingObjects-SeamPlate.htm`
+  - Creating Chamfers on Split Plates — `sdd-m-Chamfer-sb.htm`
+- **Creating Coping** — `sdd-t-Coping-Create.htm`
+- **Creating Plates from Split Plate Features** — `sdd-t-ExposeSplitPlate.htm`
+- **Managing Structure Fasteners** — `sdd-m-Fastener-sb.htm`
+  - Generating Structure Fasteners — `sdd-t-Fastener-Create.htm`
+  - Breaking Structure Fasteners — `sdd-t-Fastener-Break.htm`
+- **Applying Naming Rule** — `sdd-t-NamingRule.htm`
+- **Applying a Raw Material** — `sdd-t-Material-Apply.htm`
+- **Working with Links** — `sdd-m-Links-sb.htm`
+  - About Links — `sdd-c-Links.htm`
+  - Deleting Useless Links — `sdd-t-UselessLinks-Delete.htm`
+- **Managing Useless References** — `sdd-t-UselessReferences-Manage.htm`
+- **Setting Effectivity to Structural Objects** — `sdd-t-Define-Effectivity.htm`
+- **Managing Structural Attributes** — `sfd-m-ViewAttributes-sb.htm`
+  - About Structural Attributes — `sfd-c-ViewAttributes.htm`
+  - Viewing Structural Attributes — `sfd-t-ViewAttributes.htm`
+- **Working with Engineering Templates** — `sdd-m-EngineeringTemplates-sb.htm`
+  - Working with Engineering Template Using the Replace Option — `sdd-t-EngineeringTemplate-ReplaceSRS.htm`
+  - Using an Engineering Template Containing Meta Inputs — `sdd-t-EngineeringTemplate-MetaInputs.htm`
+- **Editing Objects** — `sfd-t-Edit.htm`
+- **Copying Properties** — `sfd-t-CopyProperties.htm`
+  - About Copying Properties — `sfd-c-CopyProperties.htm`
+- **Parent Child Relationship between Objects** — `sfd-c-ParentChild.htm`
+- **About Contextual Links** — `sdd-c-ContextualLinks-About.htm`
+- **Generating a Report** — `sfd-t-GeneratingReport.htm`
+- **Drawing Generation** — `sfd-m-ViewGeneration-sb.htm`
+  - About View Generation Modes — `sfd-c-ViewGeneration-About.htm`
+  - Creating a Front View — `sfd-t-ViewGeneration-FrontView.htm`
+  - Creating a Logical View — `sfd-t-ViewGeneration-Logical.htm`
+  - Generating Drawing using Batch Utility — `sfd-t-ViewGeneration-BatchDrawing.htm`
+  - Generating Drawings Using Structure Drafting Wizard — `sfd-t-ViewGeneration-DraftingWizard.htm`
+- **Reference Planes Browser** — `sdd-m-ReferencePlanesBrowser-sb.htm`
+  - About Accessing the Reference Plane Browser — `sfd-c-ReferencePlaneBrowser-AccessingBrowser.htm`
+  - About Using Reference Planes Browser — `srs-c-ReferencePlaneBrowser-About.htm`
+- **Generating Structure Design Objects from xFrame Objects** — `sdd-t-xFrameData-Convert.htm`
+- **Structure Design and CC&T (Construction, Cities, and Territories) Industry** — `sdd-m-CCTSupport-sb.htm`
+  - About Structure Design Support to CC&T (Construction, Cities, and Territories) Industry — `sdd-r-AECSupport.htm`
+  - Defining a Building & Civil Structure Object Type — `sdd-t-CCT-ObjectType-Define.htm`
+- **Performing Parametric Design Study on Structure Design Model** — `sfd-t-ParametricDesignStudy.htm`
+- **Importing and Exporting Structure Data in SDNF** — `sdd-m-SDNF-sb.htm`
+  - Exporting Structure Design Data to SDNF — `sdd-t-SDNF-Export.htm`
+  - Importing Structure Design Data from SDNF — `sdd-t-SDNF-Import.htm`
+- **Using B.I. Essentials in Structure Design** — `sdd-t-BIEssentials.htm`
+- **Reference Information** — `sdd-m-rf-sb.htm`
+  - Handles — `sfd-r-ui-Manipulator.htm`
+  - Design Range Management — `sdd-r-DesignRange.htm`
+  - Types Browser Dialog Box — `sfd-c-ui-DB-TypeBrowser.htm`
+  - Geometric Elements after Synchronization — `sdd-r-Synchronize_Edit.htm`
+  - Knowledge Packages — `sdd-m-Knowledge-sb.htm`
+  - Structure File-based Design Import — `sdd-m-FBDI-sb.htm`
+- **Administration** — `sdd-m-ad-sb.htm`
+  - About Data Setup for Structure Design — `sfd-c-DataSetup.htm`
+  - Managing Action Rules — `sfd-m-ActionRules-sb.htm`
+  - Defining the Report Format — `sfd-t-ad-DefiningReportFormat.htm`
+  - Managing Sections — `sfd-m-ad-Section-sb.htm`
+  - Managing Slots and Collars — `sfd-m-ad-Slot-sb.htm`
+  - Managing Endcuts — `sdd-m-ad-EndCut-sb.htm`
+  - Managing Openings — `sfd-m-ad-Opening-sb.htm`
+  - Managing Contours — `sfd-m-ad-Contour-sb.htm`
+  - Defining the Fastener Template — `sdd-t-ad-FastenerTemplate-Create.htm`
+  - Working with Drawing Production — `sdd-m-ad-DrawingProduction-sb.htm`
+
+### Structure Functional Design (`SfdUserMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD01, R2024x GA
+- **Structure Functional Design Basics** — `sfd-m-ba-sb.htm`
+  - Related Guides and Resources — `sfd-r-RelatedGuides.htm`
+  - Structure Functional Design Access to Content — `sfd-c-AccessToContent.htm`
+  - User Interface — `sfd-m-ui-sb.htm`
+  - Predefined Queries — `sfd-c-PredefinedQueries.htm`
+  - Customizing Preferences — `sfd-t-cu-Preferences.htm`
+- **Setting up the Environment** — `sfd-t-SetEnvForStructureApplication.htm`
+- **Workflow** — `sfd-t-workflow.htm`
+- **Working with Structure Systems** — `sfd-m-StructureSystem-sb.htm`
+  - Creating a Structure System — `sfd-t-StructureSystem-Create.htm`
+  - Adding a Reference Surface — `sfd-t-StructureSystem-AddSurface.htm`
+  - Synchronizing Project Data — `sfd-t-ProjectData-ReferencePlanes.htm`
+  - Synchronizing the Reference Surface — `sfd-t-ProjectData-ReferenceSurface.htm`
+  - Upgrading the Project Data — `sfd-t-ProjectData-Upgrade.htm`
+- **Creating Plane Systems and Grids** — `sfd-m-PlaneSystemGrid-sb.htm`
+  - Creating Plane Systems — `gsd-t-Tools-PlaneSystem.htm`
+  - Creating a Plane System Grid — `sfd-t-PlaneSystem-Grid.htm`
+  - Creating a Local 3D Session Grid — `sfd-t-3DSessionGrid-Create.htm`
+- **Working with Visu Assistant** — `srs-m-VisuAssistant-sb.htm`
+  - About Space Reference System Assistant — `srs-c-SRSVisuAssistant.htm`
+  - Working with Grid Visu Assistant — `srs-m-GridVisuAssistant-sb.htm`
+  - Working with Dynamic Visu Assistant — `das-m-DynamicVisuAssistant-sb.htm`
+- **Using Structure Resources Manager** — `sfd-t-StructureResources-Manipulate.htm`
+- **Creating Panels** — `sfd-m-Plate-sb.htm`
+  - Creating a Panel — `sfd-t-Plate-Plate.htm`
+  - Creating a Web Girder — `sfd-t-Plate-WebGirder.htm`
+  - Managing Multi-Intersections — `sfd-t-Plate-MngIntersect.htm`
+- **Creating Parametric Plates** — `sfd-m-ParametricPanel-sb.htm`
+  - Creating Parametric Plates — `sfd-t-ParametricPlate-Create.htm`
+  - Creating Twisted Supports — `sfd-t-Parametric-Panel-TwistedSupport-Create.htm`
+- **Defining Parametric Panels** — `sfd-t-Parametric-Panel-Define.htm`
+- **Instantiating Parametric Panels** — `sfd-t-Parametric-Panel-Instantiate.htm`
+- **Creating Brackets** — `sfd-m-Brackets-sb.htm`
+  - About Creating Brackets — `sfd-c-Bracket-About.htm`
+  - Creating Brackets — `sfd-t-Brackets-Create.htm`
+- **Working with Stiffeners** — `sfd-m-Stiffener-sb.htm`
+  - Stiffener Concepts — `sfd-m-Stiffener-Concept-sb.htm`
+  - Creating a Stiffener — `sfd-t-Stiffener-Create.htm`
+  - Creating Twisted Supports — `sfd-t-Stiffener-TwistedSupport-Create.htm`
+  - Creating a Stiffener on a Free Edge — `sfd-t-Stiffener-FreeEdgeStiffener-Create.htm`
+  - Converting a Stiffener — `sfd-t-Stiffener-Convert.htm`
+- **Creating Beams** — `sfd-m-Beams-sb.htm`
+  - About Beams — `sfd-c-Beams-About.htm`
+  - Creating a Beam Using Point and Length — `sfd-t-Beams-PointandLength.htm`
+  - Creating a Beam Using Point and Limit — `sfd-t-Beams-PointandLimit.htm`
+  - Creating a Beam Using Two Points — `sfd-t-Beams-PointtoPoint.htm`
+  - Creating a Beam Using a Curve — `sfd-t-Beams-Curve.htm`
+  - Creating a Beam Using Beams and a Plane — `sfd-t-Beams-BeamandPlane.htm`
+  - Creating a Beam Using Reference Planes — `sfd-t-Beams-ReferencePlanes.htm`
+- **Working with Openings** — `sfd-m-Opening-sb.htm`
+  - Creating Openings on Panel — `sfd-m-OpeningonPanel-sb.htm`
+  - Creating Openings on Profile — `sfd-m-OpeningonProfile-sb.htm`
+  - About Modifying the Opening on Penetration Request — `sfd-c-Opening-PenetrationRequest.htm`
+- **Managing Connections** — `sfd-m-Connections-sb.htm`
+  - About Connection Sets — `sfd-c-Connections-ConnectionSet.htm`
+  - About Slots and Collars — `sfd-c-Connection-Slot.htm`
+  - Creating End Cuts — `sfd-t-Connections-EndCutPlacing.htm`
+  - Editing and Deleting End Cuts — `sfd-t-Connections-EditDeleteEndCut.htm`
+  - Creating Slots and Collars — `sfd-t-Connections-SlotPlacing.htm`
+  - Creating Slot with Composite Profile — `sfd-t-Slot-CompositeProfile.htm`
+  - Editing and Deleting Slots — `sfd-t-Connections-EditDeleteSlot.htm`
+  - Creating User Connections — `sfd-t-Connections-UserConnection.htm`
+  - Working with Advanced Connections — `sfd-m-AdvancedConnection-sb.htm`
+- **Splitting Objects** — `sfd-m-SplittingObjects-sb.htm`
+  - About Organizing Seam and Break — `sfd-c-SplittingObjects-Organizing.htm`
+  - Creating Seams — `sfd-t-SplittingObjects-SeamPlate.htm`
+  - Breaking Panels — `sfd-t-SplittingObjects-BreakPlate.htm`
+  - Breaking Profiles — `sfd-t-SplittingObjects-BreakStiffener.htm`
+- **Creating Structure Patterns** — `sfd-t-StructurePattern-Create.htm`
+- **Working with Planning Break** — `sfd-m-PB-sb.htm`
+  - Planning Break Concepts — `sfd-m-PlanningBreak-Concept-sb.htm`
+  - Creating a Design Unit — `sfd-t-DesignUnit.htm`
+  - Initializing a Design Unit — `sfd-t-PB-InitiateDesignUnit.htm`
+  - Managing Planning Break Exceptions — `sfd-t-PB-ManageException.htm`
+  - Modifying the Planning Break — `sfd-t-PlanningBreak-Edit.htm`
+  - Computing a Report — `sfd-t-PB-ComputeReport.htm`
+- **Using Advanced Copy** — `sfd-m-AdvancedCopy-sb.htm`
+  - About Advanced Copy — `sfd-c-AdvancedCopy.htm`
+  - Creating Advanced Copy — `sfd-t-AdvancedCopy.htm`
+- **Performing Rule-based Copy** — `sfd-m-StructureRuleCopy-Manage-sb.htm`
+  - Creating a Symmetrical Copy — `sfd-t-RuleBasedCopy-Symmetry.htm`
+  - Copying Objects Along Reference Planes — `sfd-t-RuleBasedCopy-Translate.htm`
+- **Working with Flanges** — `sfd-m-Flange-sb.htm`
+  - About Flange — `sfd-c-Flange.htm`
+  - Creating a Flange — `sfd-t-Flange-Create.htm`
+  - Creating a Corner Relief — `sfd-t-CornerRelief-Create.htm`
+- **Working with Scallops on Parametric Panels** — `sfd-m-Scallop-sb.htm`
+  - About Scallops — `sfd-c-Scallop-AboutScallop.htm`
+  - Creating Scallops — `sfd-t-Scallop-CreateScallop.htm`
+  - Creating Scallops on Profiles — `sfd-t-Scallop-CreateScallopOnProfile.htm`
+  - Managing Scallops — `sfd-t-Scallop-Manage.htm`
+- **Managing Structural Attributes** — `sfd-m-ViewAttributes-sb.htm`
+  - About Structural Attributes — `sfd-c-ViewAttributes.htm`
+  - Viewing Structural Attributes — `sfd-t-ViewAttributes.htm`
+- **Using Power Copy** — `sfd-t-PowerCopy.htm`
+- **Editing Objects** — `sfd-t-Edit.htm`
+- **Copy and Paste Object** — `sfd-m-CopyPaste-sb.htm`
+  - Copying and Pasting in the Same Place — `sfd-t-CopyPaste-SamePlace.htm`
+  - Copying and Pasting by Changing Input — `sfd-t-CopyPaste-ChangeLocation.htm`
+- **Copying Properties** — `sfd-t-CopyProperties.htm`
+  - About Copying Properties — `sfd-c-CopyProperties.htm`
+- **Parent Child Relationship between Objects** — `sfd-c-ParentChild.htm`
+- **Generating a Report** — `sfd-t-GeneratingReport.htm`
+- **Computing Interferences between Structural Objects** — `sfd-t-Compute-Interference.htm`
+- **Creating a Concept Connection** — `sfd-t-ConceptConnection-Create.htm`
+- **Working with Concept Features** — `sfd-t-ConceptFeature.htm`
+- **Drawing Generation** — `sfd-m-ViewGeneration-sb.htm`
+  - About View Generation Modes — `sfd-c-ViewGeneration-About.htm`
+  - Creating a Front View — `sfd-t-ViewGeneration-FrontView.htm`
+  - Creating a Logical View — `sfd-t-ViewGeneration-Logical.htm`
+  - Creating a Shell Expansion View — `sfd-t-ViewGeneration-ShellExpansion.htm`
+  - Generating Drawing using Batch Utility — `sfd-t-ViewGeneration-BatchDrawing.htm`
+  - Generating Drawings Using Structure Drafting Wizard — `sfd-t-ViewGeneration-DraftingWizard.htm`
+- **Generating Volumes for Structure Functional Design Objects** — `sfd-t-VolumesforSFDObjects-Create.htm`
+- **Using Modules** — `sfd-t-DesignModules.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Using AI for Smart Design** — `sfd-t-SmartDesign.htm`
+- **Performing Parametric Design Study on Structure Functional Design Model** — `sfd-t-ParametricDesignStudy.htm`
+- **Reference Plane Browser** — `sfd-m-ReferencePlaneBrowser-sb.htm`
+  - About Accessing the Reference Plane Browser — `sfd-c-ReferencePlaneBrowser-AccessingBrowser.htm`
+  - About Using Reference Planes Browser — `srs-c-ReferencePlaneBrowser-About.htm`
+- **Using B.I. Essentials in Structure Functional Design** — `sfd-t-BIEssentials.htm`
+- **Reference Information** — `sfd-m-rf-sb.htm`
+  - Handles — `sfd-r-ui-Manipulator.htm`
+  - Design Range Management — `sfd-r-DesignRange.htm`
+  - Dialog Boxes — `sfd-m-ui-DB-sb.htm`
+  - Knowledge Packages — `sfd-m-Knowledge-sb.htm`
+- **Administration** — `sfd-m-ad-sb.htm`
+  - About Data Setup for Structure Functional Design — `sfd-c-DataSetup.htm`
+  - Managing Action Rules — `sfd-m-ActionRules-sb.htm`
+  - Defining the Report Format — `sfd-t-ad-DefiningReportFormat.htm`
+  - Managing Contours — `sfd-m-ad-Contour-sb.htm`
+  - Managing Endcuts — `sfd-m-ad-Endcuts-sb.htm`
+  - Managing Openings — `sfd-m-ad-Opening-sb.htm`
+  - Managing Sections — `sfd-m-ad-Section-sb.htm`
+  - Managing Slots and Collars — `sfd-m-ad-Slot-sb.htm`
+  - Working with Drawing Production — `sfd-m-ad-DrawingProduction-sb.htm`
+
+### Terrain Preparation (`TrnUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2024x FD03, R2024x FD01
+- **Terrain Preparation Basics** — `trn-m-ba-sb.htm`
+  - Related Guides and Resources — `trn-r-rg.htm`
+  - Terrain Preparation Access to Content — `trn-c-AccessToContent.htm`
+  - User Interface — `trn-m-ui-sb.htm`
+  - Basic Concepts — `trn-m-bc-sb.htm`
+  - Predefined Queries — `trn-c-PredefinedQueries.htm`
+  - Customizing Preferences — `cattrn-t-cu-Settings.htm`
+  - Offline Mode — `cattrn-r-ui-Offline.htm`
+- **Tutorials** — `trn-m-tu-sb.htm`
+  - Managing Selection Modes — `trn-t-tu-AppOptions.htm`
+  - Preparing a Terrain — `trn-m-tu-Basics-sb.htm`
+  - Using Geolocation and B.I. Essentials — `geolocation-m-tu-BIEssentials-sb.htm`
+- **Terrain Preparation Concepts** — `trn-c-Concept.htm`
+- **Handling Geolocation** — `Geolocation-m-sb.htm`
+  - Geolocation Concepts — `geolocation-m-Concepts-sb.htm`
+  - Managing CRS for Geomaticians — `geolocation-m-CRSGeomaticiansManage-sb.htm`
+  - Adding a Geolocated Point — `geolocation-t-GeodeticPoint.htm`
+  - Positioning a Terrain — `geolocation-t-EditGeolocation.htm`
+  - Manipulating Geolocated Products — `geolocation-t-Manipulator.htm`
+  - Shifting the Origin — `geolocation-t-OriginShift.htm`
+  - Converting Geolocation Coordinates in another Coordinate Reference System — `geolocation-t-ConvertCRS.htm`
+  - Dynamically Determining a Geometrical Element's Position — `geolocation-t-CoordinatesDisplay.htm`
+  - Displaying the Geolocated Position — `geolocation-t-Sketcher-PositionCoordinates.htm`
+- **Measuring a Point with Respect to a Reference** — `srs-t-Point-MeasureWithReference.htm`
+- **Working with Dynamic Visu Assistant** — `das-m-DynamicVisuAssistant-sb.htm`
+  - About Dynamic Visu Assistant — `das-c-DynamicVisuAssistant.htm`
+  - Managing Visualization Using Dynamic Visu Assistant — `das-t-DynamicVisuAssistant.htm`
+- **Importing and Exporting Terrains** — `trn-m-TerrainImport-sb.htm`
+  - About Format Files — `trn-c-TerrainImport.htm`
+  - About LIDAR format — `trn-c-lidar.htm`
+  - About Import Options — `dse-c-Import.htm`
+  - Importing a Terrain File — `trn-t-TerrainImport.htm`
+  - Importing a Geolocated Terrain — `trn-t-GeolocatedTerrainImport.htm`
+  - Exporting a Terrain File — `trn-t-TerrainExport.htm`
+- **Managing Large Terrains** — `trn-m-LargeTerrainFile-sb.htm`
+  - Importing Large Terrain Files — `civil-t-LargeTerrainFiles-Import.htm`
+  - Opening and Editing Large Clouds of Points — `civil-t-LargeTerrainFiles-OpenEdit.htm`
+  - Extracting and Converting a Portion of a Large Point Cloud into a Regular Point Cloud — `civil-t-LargePointCloudExtract.htm`
+  - Using a Bounding Box — `civil-t-BoundingBox.htm`
+  - Hiding Large Cloud of Points — `civil-t-LargePointCloud-Hide.htm`
+  - Generating Primitives on Large Clouds of Points — `trn-t-PrimitivesOnLargePointCloud.htm`
+- **Creating Terrains** — `trn-t-TerrainCreate.htm`
+- **Creating Geometry** — `trn-m-GeometryCreate-sb.htm`
+  - Adding Wireframe Elements — `trn-m-WireframeElemCreate-sb.htm`
+  - Adding Polylines — `trn-m-PolylinesAdd-sb.htm`
+  - Triangulating Surfaces — `dss-t-Tessellate.htm`
+- **Diagnosing Terrains** — `trn-m-TerrainDiagnose-sb.htm`
+  - Displaying Terrain Information — `trn-t-TerrainInformationRetrieve.htm`
+  - Performing a Deviation Analysis — `dse-t-DevAnalysis.htm`
+  - Performing Draft Analyses — `trn-m-DraftAnalysis-sb.htm`
+- **Preparing Meshes** — `dse-t-MeshPreparation.htm`
+- **Editing Terrains (Clouds or Meshes)** — `trn-m-TerrainEdit-sb.htm`
+  - Activating a Portion of a Cloud of Points — `dse-t-Activate.htm`
+  - Removing a Local Area — `dse-t-Remove.htm`
+  - Filtering a Cloud — `dse-t-Filter.htm`
+  - Decimating Terrain Meshes — `dse-t-Decimate.htm`
+  - Optimizing Meshes — `dse-t-Optimize.htm`
+  - Disassembling Terrains — `dse-t-Disassemble.htm`
+  - Extracting Data from a Cloud of Points — `dse-t-ExtractData.htm`
+- **Performing Operations on Terrains** — `trn-m-TerrainOperrationsPerform-sb.htm`
+  - Intersecting Terrains — `trn-t-TerrainIntersect.htm`
+  - Splitting Terrains — `trn-t-TerrainSplit.htm`
+  - Refining a Terrain — `trn-t-TerrainRefine.htm`
+  - Inserting Break Lines — `trn-t-TerrainBreakLinesInsert.htm`
+  - Morphing Terrains — `dss-t-MorphMesh.htm`
+  - Trimming Terrains — `dse-t-TrimSplitB.htm`
+  - Performing Boolean Operations — `dss-t-BooleanOperations.htm`
+  - Joining Terrains — `dse-t-MergeClouds.htm`
+- **Transforming Terrains** — `trn-r-TerrainTransform.htm`
+- **Dressing Up Terrains** — `trn-m-TerrainDressup-sb.htm`
+  - About Contour Maps — `trn-c-TerrainContourMap.htm`
+  - Creating Contour Maps — `trn-t-TerrainContourMapCreate.htm`
+  - Colorizing a Terrain — `trn-t-TerrainColorize.htm`
+  - Creating Image Mappings — `trn-m-ImageMapping-sb.htm`
+  - Analyzing Terrain Topography — `trn-t-TerrainTopography.htm`
+  - Generating Land Covers — `trn-t-LandCover.htm`
+- **Drawing** — `trn-m-Drawing-sb.htm`
+  - Creating Drawings from Contour Maps — `trn-t-Drawing-ContourMap.htm`
+  - Customizing GVS Parameters for Contour Maps — `trn-t-Drawing-GVSParameters-Customize.htm`
+- **Using B.I. Essentials in Terrain Preparation** — `trn-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `cattrn-r-DesignRange.htm`
+- **Administration: About Data Setup for Terrain Preparation** — `trn-c-DataSetup.htm`
+
+### Weld Design (`WdgUserMap`)
+
+- What's New: R2026x GA, R2025x FD01
+- **Weld Design Basics** — `wdg-m-ba-sb.htm`
+  - Related Guides and Resources — `wdg-r-rg.htm`
+  - Weld Design Access to Content — `wdg-c-AccessToContent.htm`
+  - User Interface — `wdg-m-ui-sb.htm`
+  - Basic Concepts — `wdg-c-ui.htm`
+  - Predefined Queries — `wdg-c-PredefinedQueries.htm`
+  - Customizing Preferences — `wdg-t-cu-Preferences.htm`
+- **Getting Started** — `wdg-m-tu-sb.htm`
+  - Creating a Fillet Weld — `wdg-t-tu-FilletWeld.htm`
+  - Creating a Weld Body — `wdg-t-tu-WeldBody.htm`
+  - Creating a V-Butt Weld — `wdg-t-tu-V-ButtWeld.htm`
+  - Generating a View in the Drafting App — `wdg-t-tu-GenerateView.htm`
+  - Applying a Material to the Welds — `wdg-t-tu-ApplyMaterial.htm`
+  - Generating a Report — `wdg-t-tu-GenerateReport.htm`
+- **Creating a Bundle of Welds** — `wdg-t-WeldBundle.htm`
+- **Creating a Weld Body** — `wdg-t-WeldBody.htm`
+- **Creating Welds** — `wdg-m-Welds-sb.htm`
+  - About Welds — `wdg-m-concepts-sb.htm`
+  - Creating a Fillet Weld — `wdg-t-Welds-Fillet.htm`
+  - Creating a V-Butt Weld — `wdg-t-Welds-VButt.htm`
+  - Creating a V-Butt Weld (Prepared Parts) — `wdg-t-Welds-VButtPrepared.htm`
+  - Bevel-Butt Welds — `wdg-m-BevelButtWelds-sb.htm`
+  - Creating a Square-Butt Weld — `wdg-t-Welds-SquareButt.htm`
+  - Creating a Square-Butt Weld (Prepared Parts) — `wdg-t-Welds-SquarePrepared.htm`
+  - Creating a Flare-Groove Weld — `wdg-t-Welds-FlareGroove.htm`
+  - Creating a User Weld — `wdg-t-Welds-User.htm`
+  - Creating a User Swept Weld — `wdg-t-Welds-Swept.htm`
+  - Creating a Dashed Weld — `wdg-t-Welds-Intermittent.htm`
+  - Creating Assembly Features — `wdg-t-AssemblyFeatures.htm`
+- **Derived Representations** — `asd-m-DerivedRep-sb.htm`
+  - About Derived Representations — `asd-c-DerivedRep.htm`
+  - Derived Representation Dialog Box — `asd-r-DerivedRepDialogBox.htm`
+  - Creating a Derived Representation — `asd-t-DerivedRepCreate.htm`
+  - Editing a Derived Representation — `asd-t-DerivedRepEdit.htm`
+- **Working with Drafting** — `wdg-m-Drafting-sb.htm`
+  - Weld Annotations — `wdg-r-Welds-DraftingAnnotations.htm`
+  - About Weld Lengths in Annotations — `wdg-c-Welds-AnnotationsLengths.htm`
+  - Weld Design Parameters — `generativeviewstyles-r-ad-WeldDesignParams.htm`
+  - Generating Welding Symbols on a Drawing — `wdg-t-Welds-Drafting.htm`
+- **Generating a Weld Report** — `wdg-t-WeldReport.htm`
+- **Unloading Objects** — `com-t-ObjectsUnload.htm`
+- **Administration** — `wdg-m-ad-sb.htm`
+  - About Data Setup for Weld Design — `wdg-c-DataSetup.htm`
+  - Setting Up Weld Resources — `wdg-t-SettingUpWeldResources.htm`
+  - Weld Design: Available Resources — `pjrwdg-r-WeldingResources.htm`
+- **Reference Information** — `wdg-m-rf-sb.htm`
+  - Weld Design File-based Design Import — `fbdi-r-mechanical-wdg.htm`
+  - Weld Design Database Design Import — `dbdi-r-mechanical-wdg.htm`
+  - Design Range Management — `wdg-r-DesignRange.htm`
+- **Troubleshooting** — `wdg-m-Troubleshooting-sb.htm`
+  - No Update of a 3D Part in a Derived Representation — `asd-tr-Replace3DPartDerivedRepresentation.htm`
+  - Icons Do Not Display Keep Link Statuses — `asd-tr-TreeDerivedRepresentation.htm`
+
+## Styling
+
+
+### 3D Rendering Preparation (`CATVipUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **3D Rendering Preparation Basics** — `vip-m-ba-sb.htm`
+  - Related Guides and Resources — `vip-r-rg.htm`
+  - 3D Rendering Preparation Access to Content — `vip-c-AccessToContent.htm`
+  - User Interface — `vip-m-ui-sb.htm`
+  - Predefined Queries — `vip-c-PredefinedQueries.htm`
+  - Offline Mode — `vip-r-ui-OfflineMode.htm`
+- **Essentials Section** — `vip-m-EssentialsSection-sb.htm`
+  - Creating a Surface with UV Parametrization — `gsd-t-DevelopedShapes-UnfoldUV.htm`
+  - About Geometry Extraction — `gsd-c-Extract.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+- **Refine Section** — `vip-m-RefineSection-sb.htm`
+  - About the Offset Command — `gsd-c-Surface-Offset.htm`
+  - Creating Offset Surfaces — `gsd-t-Surface-Offset.htm`
+  - Displaying the Orientation of Features — `gsd-t-DisplayOrientation.htm`
+  - Inverting the Orientation of Geometry — `gsd-t-Transformations-Invert.htm`
+
+### Creative Design Experience (`CATSpkUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Creative Design Experience Basics** — `catspk-m-ba-sb.htm`
+  - Related Guides and Resources — `catspk-r-rg.htm`
+  - Creative Design Experience Access to Content — `catspk-c-AccessToContent.htm`
+  - Creative Design Experience: Action Bar — `catspk-r-ActionBar.htm`
+  - Creative Design Experience Keyboard Shortcuts — `catspk-r-ui-Shortcuts.htm`
+  - Accessing the Mouse Menu — `catspk-t-mousemenu.htm`
+  - Offline Mode — `catspk-r-ui-Offline.htm`
+  - About Groups and Layers — `catspk-c-layers.htm`
+  - About Manipulating Objects Using Multiple Parameters — `catspk-c-multiparam-manipulator.htm`
+  - Options Bar — `catspk-t-OptionsBar.htm`
+  - Using Snapping — `catspk-m-Snapping-sb.htm`
+  - Working with the Copilot — `catspk-t-copilot.htm`
+  - Working with the Object, Modifiers, and Constraints Panels — `catspk-m-element-dialogbox-sb.htm`
+  - Predefined Queries — `catspk-c-PredefinedQueries.htm`
+  - Customizing Preferences — `catspk-t-cu-preferences.htm`
+- **Selecting Objects** — `catspk-t-select.htm`
+- **View Manipulation** — `catspk-m-viewmanipulation-sb.htm`
+  - About View Navigation Using the V-Nav Tool — `idx-c-navigation.htm`
+  - Manipulating the View Using the V-Nav Tool — `idx-t-Navigate.htm`
+- **Creating Elements** — `catspk-m-creation-sb.htm`
+  - Drawing Curves — `catspk-m-creation-draw-sb.htm`
+  - Creating Curve Primitives — `catspk-m-creation-drawcurvesprimitives-sb.htm`
+  - Tracing Blends — `catspk-t-creation-blend.htm`
+  - Creating Lineic Extrusions — `catspk-t-creation-lineicextrusion.htm`
+- **Creating Surfaces from Curves** — `catspk-m-modification-curve-sb.htm`
+  - Creating a Shape from Curves — `catspk-t-modification-shapefromcurve.htm`
+  - Extruding Curves — `catspk-t-modification-extrudecurve.htm`
+  - Creating Revolution Surfaces — `catspk-t-modification-revolve.htm`
+  - Creating Swept Surfaces — `catspk-t-modification-sweep.htm`
+  - Creating a Net Surface — `catspk-t-modification-netsurface.htm`
+- **Creating Surface Primitives** — `catspk-m-primitives-sb.htm`
+  - Creating Spheres — `catspk-m-primitive-sphere-sb.htm`
+  - Creating Patches — `catspk-m-primitive-patch-sb.htm`
+  - Creating Cylinders — `catspk-m-primitive-cylinder-sb.htm`
+  - Creating Boxes — `catspk-m-primitive-box-sb.htm`
+  - Creating Tori — `catspk-m-primitive-torus-sb.htm`
+  - Creating Advanced Shapes — `catspk-t-primitive-advanced.htm`
+- **Creating Transportation Primitives** — `catspk-m-transportation-sb.htm`
+  - Creating and Editing the Mini-Van Primitive — `catspk-t-primitive-transportation-minivan.htm`
+  - Creating and Editing the Sedan Primitive — `catspk-t-primitive-transportation-sedan.htm`
+- **Transforming Objects and Elements** — `catspk-m-manipulation-sb.htm`
+  - About the Transformation Ribbon — `catspk-c-manipulate-ribbon.htm`
+  - Moving Objects and Sketches — `catspk-t-manipulate-robotgesture.htm`
+  - Transforming Objects or Sketches — `catspk-t-manipulate-transform.htm`
+  - Modifying the Position of Vertices Using the NUV Mode — `catspk-t-manipulate-NUV.htm`
+  - Defining Manipulation Laws — `catspk-t-manipulate-law.htm`
+  - Aligning Vertices — `catspk-t-manipulate-align.htm`
+- **Working with Meshes** — `catspk-m-refine-sb.htm`
+  - Editing Meshes — `catspk-m-editmeshes-sb.htm`
+  - Modifying Meshes — `catspk-t-meshtools.htm`
+- **Working on Images** — `catspk-m-image-sb.htm`
+  - Importing Images Using Drag and Drop — `catspk-t-image-import.htm`
+  - Importing Images onto Planes — `catspk-t-image-box.htm`
+- **Compatibility** — `catspk-m-import-sb.htm`
+  - Importing Objects — `catspk-t-primitive-import.htm`
+  - Exporting Objects — `catspk-t-primitive-export.htm`
+  - Converting Features from Any App — `catspk-t-import.htm`
+  - Exposing Features between Creative Design Experience and Imagine & Shape or Natural Sketch Features — `catspk-t-expose.htm`
+- **Creative Design Experience: Sketching in Immersion** — `catspk-m-NavigatingWithHTC-sb.htm`
+  - Starting Creative Design Experience in VR — `catspk-t-ImmersiveReality.htm`
+  - General Controls Using the HTC&#169; Vive&#8482; Controllers — `catspk-c-GeneralCommandsForHTCViveControllers.htm`
+  - Navigation Controls Using the HTC&#169; Vive&#8482; Controllers — `catspk-c-NavigationCommandsForHTCViveControllers.htm`
+  - Using Shortcuts on the Dominant-Hand Using the HTC&#169; Vive&#8482; Controllers — `catspk-t-ShortcutsForDominantHandHTCViveControllers.htm`
+  - Defining Global Options Using the HTC&#169; Vive&#8482; Controllers — `catspk-t-GlobalOptionsForHTCViveControllers.htm`
+  - Manipulating Axis and Plane Using the HTC&#169; Vive&#8482; Controllers — `catspk-t-AxisAndPlanesManipulateForHTCViveControllers.htm`
+  - About Layers Using the HTC&#169; Vive&#8482; Controllers — `catspk-c-LayersForHTCViveControllers.htm`
+  - Drawing Curves Using the HTC&#169; Vive&#8482; Controllers — `catspk-m-DrawingCurvesWithHTC-sb.htm`
+  - Creating Surfaces Using the HTC&#169; Vive&#8482; Controllers — `catspk-m-CreatingSurfacesWithHTC-sb.htm`
+  - Displaying Properties and Modifiers Using the HTC&#169; Vive&#8482; Controllers — `catspk-m-PropertiesandModifiersWithHTC-sb.htm`
+  - Transforming Objects Using the HTC&#169; Vive&#8482; Controllers — `catspk-t-TransformCommandsForHTCViveControllers.htm`
+
+### FreeStyle Shape Design (`FssUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2025x GA, R2024x FD01, R2024x GA
+- **FreeStyle Shape Design Basics** — `fss-m-ba-sb.htm`
+  - Related Guides and Resources — `fss-r-rg.htm`
+  - FreeStyle Shape Design Access to Content — `fss-c-AccessToContent.htm`
+  - Predefined Queries — `fss-c-PredefinedQueries.htm`
+  - User Interface — `fss-m-ui-sb.htm`
+  - FreeStyle Shape Design Keyboard Shortcuts — `fss-r-ui-Shortcuts.htm`
+  - Customizing Preferences — `fss-t-cu-Preferences.htm`
+  - Offline Mode — `fss-r-ui-OfflineMode.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Creating Shapes** — `fss-m-ShapeCreation-sb.htm`
+  - Shape Creation: Basic Concepts — `fss-m-ShapeCreationConcepts-sb.htm`
+  - Creating Curves — `fss-m-CurveCreation-sb.htm`
+  - Creating Surfaces — `fss-m-SurfaceCreation-sb.htm`
+  - Creating Symmetry — `fss-m-SymmetryCreation-sb.htm`
+- **Modifying Shapes** — `fss-m-ShapeModification-sb.htm`
+  - Shape Modification: Basic Concepts — `fss-m-ShapeModificationConcepts-sb.htm`
+  - Deforming Shapes — `fss-m-ShapeDeformation-sb.htm`
+  - Joining Shapes — `fss-m-ShapeJoining-sb.htm`
+  - Extending Shapes — `fss-m-ShapeExtension-sb.htm`
+  - Using Control Points — `fss-m-ControlPoints-sb.htm`
+  - Moving and Rotating Shapes — `fss-t-Compass-Manipulate.htm`
+  - Editing and Keeping a Point — `fss-t-GenericTools-PointEditAndKeep.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+- **Operating on Shapes** — `fss-m-Operations-sb.htm`
+  - About Breaking Surfaces — `fss-c-Break-Surfaces.htm`
+  - Breaking and Restoring Shapes — `fss-m-Break-sb.htm`
+  - Fragmenting Shapes — `fss-m-Fragmenting-sb.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Concatenating Shapes — `fss-m-Concatenate-sb.htm`
+  - Approximating and Segmenting Procedural Surfaces — `fss-t-ShapeModification-ConverterWizard.htm`
+  - Copying Geometric Parameters — `fss-t-Operations-GeometricParametersCopy.htm`
+  - Manually Updating a 3D Shape — `gsd-t-Tools-ManualUpdate.htm`
+  - Working with FreeStyle Shape Design in an industrial environment — `fss-m-FreeStyleOptimizer-sb.htm`
+- **Analyzing Shapes** — `fss-m-ShapeAnalysis-sb.htm`
+  - Shape Analysis: Basic Concepts — `fss-m-ShapeAnalysisConcepts-sb.htm`
+  - Analyzing Connections Between Elements — `fss-m-ConnectCheckerAnalysis-sb.htm`
+  - Analyzing the Distance Between Elements — `fss-t-ShapeAnalysis-Distance.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+  - Analyzing Using Cutting Planes — `fss-t-ShapeAnalysis-CuttingPlanes.htm`
+  - Analyzing Using Reflection Lines — `fss-t-ShapeAnalysis-ReflectionLines.htm`
+  - Analyzing Using Inflection Lines — `fss-t-ShapeAnalysis-InflectionLines.htm`
+  - Analyzing Using Highlight Lines — `fss-t-ShapeAnalysis-HighlightLines.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Analyzing the Draft Angle — `gsd-t-ShapeAnalysis-DraftAngle.htm`
+  - Analyzing Using Environment Mapping — `fss-t-ShapeAnalysis-EnvironmentMapping.htm`
+  - Analyzing Using Isophotes — `fss-t-ShapeAnalysis-IsophotesMapping.htm`
+  - Manipulating Light Sources — `fss-t-ShapeAnalysis-LightSourceManipulation.htm`
+  - Applying the Dress-Up Features on an Element — `fss-t-GenericTools-DressUpFeaturesModifyAndDisplay.htm`
+  - Using Dress-Up Options — `gsd-t-VisualizationOptions-DressUpOptionsSet.htm`
+  - Displaying Geometric Information On Elements — `gsd-t-VisualizationOptions-GeometricInformationOnElementsDisplay.htm`
+  - Improving Shaded Display with Specialized Tesselation — `icm-t-ShapeAnalyses-SpecializedTesselation.htm`
+- **Viewing Shapes** — `fss-m-ShapeViewing-sb.htm`
+  - Performing a Soft Mirror Analysis — `fss-t-ShapeAnalysis-QuickMirrorAnalysis.htm`
+  - Producing a Mirror Image Using Soft Mirror — `fss-t-Symmetry-SoftMirror.htm`
+  - Displaying a 3D Shape Symmetrically — `fss-t-VisualizationOptions-3DShapeSymmetricallyDisplay.htm`
+  - Producing a Mirror Image Using Mirror Analysis — `fss-t-GenericTools-MirrorAnalysis.htm`
+  - Using the Stretch View Analysis Tool — `fss-t-ViewManipulation-StretchAnalyze.htm`
+  - Defining Views — `fss-t-ViewManipulation-ViewsDefine.htm`
+  - Manipulating Views — `fss-t-ViewManipulation-ViewsRotateZoom.htm`
+- **Managing Views** — `fss-m-Views-sb.htm`
+  - Managing Interactive Views — `fss-t-Views-InteractiveView.htm`
+  - Managing Conical Views — `fss-t-Views-ConicalView.htm`
+- **Managing the Robot and Axes** — `fss-m-ManagingCompass-sb.htm`
+  - Working with a 3D Support — `gsd-t-Tools-WorkOnSupport3D.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Creating Masks and Isolating Elements — `fss-m-ManagingCompass-Masks-sb.htm`
+- **Using Tools** — `fss-m-Dashboard-sb.htm`
+  - Tools: Basic Concepts — `fss-m-ToolsConcepts-sb.htm`
+  - Keeping the Initial Element — `fss-t-Dashboard-InitialElementKeep.htm`
+  - Inserting in a New Geometrical Set — `fss-t-Dashboard-NewGeometricalSetInsert.htm`
+  - Creating a Temporary Analysis — `fss-t-Dashboard-TemporaryAnalysis.htm`
+  - Using Parallel Command Sessions — `icm-t-Tools-ParallelCommands.htm`
+  - Using the Historical Graph — `gsd-t-Tools-HistoricalGraph.htm`
+  - Snapping — `fss-t-Dashboard-AutoDetection.htm`
+  - Setting the Handles Attenuation Factor — `fss-t-Dashboard-ManipulatorsAttenuationFactorSet.htm`
+  - Displaying Continuities On Elements — `fss-t-Dashboard-ContinuitiesOnElementsDisplay.htm`
+  - Displaying Contact Points On Elements — `fss-t-Dashboard-ContactPointsOnElementsDisplay.htm`
+  - Displaying Tensions On Elements — `fss-t-Dashboard-TensionsOnElementsDisplay.htm`
+  - Displaying U and V Orders on Elements — `fss-t-Dashboard-UAndVOrdersOnElementsDisplay.htm`
+  - Displaying Furtive Elements Temporarily — `fss-t-Dashboard-ControlPointsTemporarilyDisplay.htm`
+  - Quickly Selecting Geometry — `gsd-t-Tools-QuickSelect.htm`
+  - Working with the WYSIWYG Mode — `gsd-t-Analyze-WYSIWYGMode.htm`
+  - Working with Display Lists — `icm-t-Tools-DisplaySets.htm`
+- **Using FreeStyle Shape Design with Other Apps** — `fss-m-Interoperability-sb.htm`
+  - Interoperability with the Generative Shape Design App — `fss-m-GenerativeShapeDesign-sb.htm`
+  - Interoperability with the Part Design App — `fss-m-PartDesign-sb.htm`
+- **Reference Information** — `fss-m-rf-sb.htm`
+  - FreeStyle Shape Design File-based Design Import — `fbdi-r-shape-fss.htm`
+  - FreeStyle Shape Design Database Design Import — `dbdi-r-shape-fss.htm`
+  - Engineering Rules Capture File-Based Design Import — `fbdi-r-prodsynthesis-kwa.htm`
+  - Design Range Management — `fss-r-DesignRange.htm`
+  - Dialog Boxes — `fss-m-ui-DialogBoxes-sb.htm`
+  - Knowledge Packages — `fss-m-KnowledgeTemplate-sb.htm`
+
+### ICEM Design Experience (`IdxUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **ICEM Design Experience Basics** — `idx-m-ba-sb.htm`
+  - Related Guides and Resources — `idx-r-rg.htm`
+  - ICEM Design Experience Access to Content — `idx-c-AccessToContent.htm`
+  - Predefined Queries — `idx-c-PredefinedQueries.htm`
+  - User Interface — `idx-m-ui-sb.htm`
+  - ICEM Design Experience Keyboard Shortcuts — `idx-r-ui-Shortcuts.htm`
+  - Customizing Keyboard Shortcuts — `idx-t-KeyboardShortcuts.htm`
+  - Mouse Menus — `idx-r-rf-MouseMenu.htm`
+  - Crown Menus — `idx-r-rf-CrownMenu.htm`
+  - Customizing and Setting Up Crown Menus — `idx-t-cu-CrownMenus.htm`
+  - Customizing Preferences — `idx-t-cu-Preferences.htm`
+  - ICEM External I/O — `preferences-c-Compatibility-ICEM.htm`
+  - ICEM Design Experience Options Panel — `idx-c-cu-ClassADesignOptions.htm`
+- **Working with General Commands** — `idx-m-com-sb.htm`
+  - About Input Focus and Work Area — `idx-c-WorkAreaInputFocus.htm`
+  - About the Pallet — `idx-c-pallet.htm`
+  - About Approximation — `idx-c-approximation.htm`
+  - About Directions — `idx-c-ShapeMod-ProjectionDirections.htm`
+  - Selecting Geometry and Control Elements — `idx-m-com-selection-sb.htm`
+  - Using View Navigation — `idx-m-navigation-sb.htm`
+  - Transforming Geometry — `idx-m-transform-sb.htm`
+  - Using Display Modes — `idx-m-DisplayModes-sb.htm`
+  - Organizing Elements — `idx-m-Organize-sb.htm`
+  - Working with OmniPlanes — `idx-m-OmniPlane-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Working with Soft Parametrics — `idx-m-SoftParametrics-sb.htm`
+  - Working with Rework Features — `idx-m-rework-sb.htm`
+  - Handling Lost Inputs — `idx-t-MissingInput.htm`
+  - Avoiding Lost Inputs and Update Errors Caused by Changing the Inputs of a Parent Feature — `idx-m-AvoidMissingInput-sb.htm`
+  - Comparing Models — `idx-t-Compare.htm`
+  - Working with Variants — `idx-m-variants-sb.htm`
+- **Creating Shapes** — `idx-m-ShapeCreate-sb.htm`
+  - Creating Points — `idx-t-ShapeCreation-Point.htm`
+  - Creating Curves — `idx-m-ShapeCreate-OmniCurve-sb.htm`
+  - Creating Concatenate Curves — `idx-t-ShapeCreation-CurveConcatenate.htm`
+  - Creating Blend Curves — `idx-m-ShapeCreate-OmniCurveBlend-sb.htm`
+  - Creating a Fictive Edge — `qsr-t-FictiveEdge.htm`
+  - Creating Patches — `idx-m-ShapeCreate-OmniPatch-sb.htm`
+  - Creating Surfaces from Curves — `idx-m-ShapeCreateSurface-sb.htm`
+  - Creating Fillet and Blend Geometry — `idx-m-ShapeCreate-OmniFillet-sb.htm`
+- **Modifying Shapes** — `idx-m-ShapeMod-sb.htm`
+  - Sculpting Shapes Using Controls — `idx-m-Sculpt-Controls-sb.htm`
+  - Using Sculpting Tools — `idx-m-Sculpt-Toolbar-sb.htm`
+  - Displaying and Modifying Orders — `idx-t-ShapeMod-Controls-Order.htm`
+  - Cutting Objects — `idx-m-ShapeMod-OmniCut-sb.htm`
+  - Untrimming Objects — `idx-t-ShapeMod-Uncut.htm`
+  - Projecting Objects — `idx-t-ShapeMod-Project.htm`
+  - Intersecting Objects — `idx-t-ShapeMod-Intersect.htm`
+  - Matching Objects — `idx-m-ShapeMod-OmniMatch-sb.htm`
+  - Creating Symmetry — `idx-t-ShapeMod-Symmetry.htm`
+  - Manipulating Points Using Boundary Snapping — `idx-t-ShapeMod-BoundarySnap.htm`
+  - Creating and Manipulating Geometry Using Handle Snapping — `idx-t-ShapeMod-SnapRobotHandle.htm`
+- **Analyzing Shapes** — `idx-m-ShapeAnalyis-sb.htm`
+  - Analyzing Using Highlight — `idx-t-ShapeAnalysis-highlight.htm`
+  - Analyzing Using Sections — `idx-m-ShapeAnalysis-Sections-sb.htm`
+  - Analyzing Using Deviations — `idx-t-ShapeAnalysis-Deviation.htm`
+  - Analyzing Using Curvature — `idx-t-ShapeAnalysis-Curvature.htm`
+  - Defining Continuity Tolerances — `idx-m-ContinuityTolerances-sb.htm`
+- **Using Tools** — `idx-m-Tools-sb.htm`
+  - Tools: Basic Concepts — `idx-m-ToolsConcepts-sb.htm`
+  - Updating 3D Shapes — `idx-m-Update-sb.htm`
+  - Keeping the Initial Element — `fss-t-Dashboard-InitialElementKeep.htm`
+  - Creating Dynamic Section View — `pdg-t-DynamicSectionView.htm`
+  - Creating a Text Parallel to Screen — `fta-t-Texts-ParallelToScreen.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Deactivating Elements — `gsd-t-Edit-Deactivate.htm`
+  - Defining an Axis System — `gsd-t-Tools-AxisSystem.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Using Auxiliary Views with the Selection Table — `idx-t-Tools-AuxiliaryView.htm`
+  - Using DataExchangePLMBatch — `FormatExchange-t-PLMBatch.htm`
+- **Reference Information** — `idx-m-rf-sb.htm`
+  - ICEM Design Experience File-based Design Import — `fbdi-r-shape-idx.htm`
+  - ICEM Design Experience Database Design Import — `dbdi-r-shape-idx.htm`
+  - Design Range Management — `idx-r-DesignRange.htm`
+
+### ICEM Shape Design (`IcmUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2024x FD02, R2024x FD01, R2024x GA
+- **ICEM Shape Design Basics** — `icm-m-ba-sb.htm`
+  - Related Guides and Resources — `icm-r-rg.htm`
+  - ICEM Shape Design Access to Content — `icm-c-AccessToContent.htm`
+  - Predefined Queries — `icm-c-PredefinedQueries.htm`
+  - User Interface — `icm-m-ui-sb.htm`
+  - ICEM Shape Design Keyboard Shortcuts — `icm-r-ui-Shortcuts.htm`
+  - Customizing Preferences — `icm-t-cu-Preferences.htm`
+  - ICEM External I/O — `preferences-c-Compatibility-ICEM.htm`
+  - Offline Mode — `icm-r-ui-OfflineMode.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Creating Curves and Construction Geometry** — `icm-m-Curve-sb.htm`
+  - Curve and Construction Geometry: Basic Concepts — `icm-m-CurveConstConcepts-sb.htm`
+  - Creating Curves Using Control Points — `fss-m-3DCurve-sb.htm`
+  - Creating Isoparametric Curves on Surfaces — `gsd-t-CurveCreation-IsoparametricCurve.htm`
+  - Creating Project Curves — `icm-t-CurveCreation-Projection.htm`
+  - Creating Styling Corners — `icm-t-CurveCreation-StylingCorner.htm`
+  - Creating Blend Curves — `icm-t-CurveCreation-Blend.htm`
+  - Creating Offset Curves — `icm-t-CurveCreation-Offset.htm`
+  - Creating Split Curves — `icm-t-CurveCreation-SplitCurve.htm`
+  - Creating Intersection Curves — `icm-t-CurveCreation-Intersection.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Polar Extremum Elements — `gsd-t-Wireframe-ExtremumPolar.htm`
+  - Creating Extremum Elements — `gsd-t-Wireframe-Extremum.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Planes Between Other Planes — `gsd-t-Wireframe-PlaneBetween.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+  - Creating Conic Curves — `gsd-t-Wireframe-ConicCurve.htm`
+  - Creating Combined Curves — `gsd-t-Wireframe-Combine.htm`
+  - Creating Intersections — `gsd-t-Wireframe-Intersection.htm`
+  - Creating Parallel Curves — `gsd-t-Wireframe-ParallelCurve.htm`
+  - Creating a Spine — `gsd-t-Wireframe-Spine.htm`
+  - Creating Boundaries — `gsd-t-Operations-Boundary.htm`
+  - Extracting Elements — `gsd-t-Extract-Extract.htm`
+  - Extracting Sub-Elements — `gsd-t-Extract-MultipleExtract.htm`
+  - Creating Plane Systems — `gsd-t-Tools-PlaneSystem.htm`
+  - Working with a Support — `gsd-t-Tools-WorkOnSupport.htm`
+  - Working with a 3D Support — `gsd-t-Tools-WorkOnSupport3D.htm`
+- **Creating Surfaces** — `icm-m-Surface-sb.htm`
+  - Surface Creation: Basic Concepts — `icm-m-SurfaceConcepts-sb.htm`
+  - Creating a Patch from Points — `fss-t-SurfaceCreation-UnifiedPatch.htm`
+  - Creating a Surface on an Existing Surface — `fss-t-SurfaceCreation-GeometryExtraction.htm`
+  - Creating Surfaces of Revolution — `icm-t-SurfaceCreation-Revolution.htm`
+  - Creating Helical Surfaces — `icm-t-SurfaceCreation-Helix.htm`
+  - Creating a Patch from Curves — `icm-t-SurfaceCreation-PatchFromCurves.htm`
+  - Creating a Patch from Patches — `icm-t-SurfaceCreation-PatchFromPatches.htm`
+  - Creating Flanges — `icm-t-SurfaceCreation-Flange.htm`
+  - Creating Fillet Flanges — `icm-t-SurfaceCreation-FilletFlange.htm`
+  - Creating a Styling Fillet — `gsd-t-SurfaceCreation-StylingFillet.htm`
+  - Creating Advanced Fillets — `icm-t-SurfaceCreation-AdvancedFillet.htm`
+  - Creating Tri-Tangent Fillets — `icm-t-SurfaceCreation-TriTangentFillet.htm`
+  - Creating Corner Fillets — `icm-t-SurfaceCreation-CornerFillet.htm`
+  - Filling Surfaces — `icm-t-SurfaceCreation-Fill.htm`
+  - Creating Offset Surfaces — `icm-t-SurfaceCreation-Offset.htm`
+  - Creating Global Offset Surfaces — `icm-t-SurfaceCreation-GlobalOffset.htm`
+  - Creating Blend Surfaces — `icm-t-SurfaceCreation-Blend.htm`
+  - Creating Swept Surfaces — `icm-t-SurfaceCreation-Sweep.htm`
+  - Creating Tube Surfaces — `icm-t-SurfaceCreation-Tubing.htm`
+  - Creating Accelerated Surfaces — `icm-t-SurfaceCreation-Accelerated.htm`
+  - Adjusting Surfaces — `icm-t-SurfaceCreation-Adjust.htm`
+  - Overcrowning Surfaces — `icm-t-SurfaceCreation-Overcrowning.htm`
+  - Mapping Shapes — `icm-t-SurfaceCreation-ShapeMapping.htm`
+  - Modeling Shapes — `icm-t-SurfaceCreation-ShapeModeling.htm`
+  - Creating Gaps — `icm-t-SurfaceCreation-Gap.htm`
+  - Creating Loft Surfaces — `icm-t-SurfaceCreation-Loft.htm`
+- **Analyzing Shapes** — `icm-m-ShapeAnalysis-sb.htm`
+  - Shape Analysis: Basic Concepts — `icm-m-ShapeAnalysisConcepts-sb.htm`
+  - Analyzing Connections Between Elements — `fss-m-ConnectCheckerAnalysis-sb.htm`
+  - Analyzing Using Porcupine Curvature — `gsd-t-ShapeAnalysis-PorcupineCurvature.htm`
+  - Analyzing Using Iso-Curvature — `icm-t-ShapeAnalyses-IsoCurvature.htm`
+  - Analyzing Using Cutting Planes — `fss-t-ShapeAnalysis-CuttingPlanes.htm`
+  - Analyzing the Distance Between Elements — `fss-t-ShapeAnalysis-Distance.htm`
+  - Analyzing Using Surface-Surface Intersection — `icm-t-ShapeAnalyses-SSI.htm`
+  - Analyzing Using Reflection Lines — `fss-t-ShapeAnalysis-ReflectionLines.htm`
+  - Analyzing Using Inflection Lines — `fss-t-ShapeAnalysis-InflectionLines.htm`
+  - Analyzing Using Highlight Lines — `fss-t-ShapeAnalysis-HighlightLines.htm`
+  - Analyzing Using Highlights — `icm-t-ShapeAnalyses-Highlight.htm`
+  - Analyzing Surface Curvature — `gsd-t-ShapeAnalysis-SurfacicCurvature.htm`
+  - Analyzing Using a Split Curve — `icm-t-ShapeAnalyses-Split.htm`
+  - Producing a Mirror Image Using Mirror Analysis — `fss-t-GenericTools-MirrorAnalysis.htm`
+  - Analyzing Using Single Light Band Mapping — `icm-t-ShapeAnalyses-SingleLightBandMapping.htm`
+  - Analyzing Using Environment Mapping — `fss-t-ShapeAnalysis-EnvironmentMapping.htm`
+  - Analyzing Flat Regions — `icm-t-ShapeAnalysis-FlatRegion.htm`
+  - Performing a Head Impact Analysis — `icm-t-ShapeAnalysis-HeadImpact.htm`
+  - Performing a Leveling Analysis — `icm-t-ShapeAnalysis-Leveling.htm`
+  - Performing a Gap Analysis — `icm-t-ShapeAnalysis-Gap.htm`
+  - Performing a Surface Check — `icm-t-ShapeAnalysis-SurfaceChecker.htm`
+  - Performing a Curve Check — `icm-t-ShapeAnalysis-CurveChecker.htm`
+  - Manipulating Light Sources — `icm-t-ShapeAnalyses-LightManager.htm`
+  - Performing a Soft Mirror Analysis — `fss-t-ShapeAnalysis-QuickMirrorAnalysis.htm`
+  - Improving Shaded Display with Specialized Tesselation — `icm-t-ShapeAnalyses-SpecializedTesselation.htm`
+- **Modifying Shapes** — `icm-m-Modification-sb.htm`
+  - Shape Modification: Basic Concepts — `icm-m-ShapeMod-sb.htm`
+  - Using Control Points — `fss-m-ControlPoints-sb.htm`
+  - Modeling Features — `icm-t-ShapeMod-FeatureModeling.htm`
+  - Creating a Matching Constraint — `fss-m-MatchingConstraint-sb.htm`
+  - Multi-Side Matching — `fss-t-ShapeModification-MultiSideMatch.htm`
+  - Refitting Surfaces and Curves — `icm-t-ShapeMod-Refit.htm`
+  - Inverting Curves and Surfaces — `icm-t-ShapeMod-Invert.htm`
+  - Changing the local order — `icm-t-ShapeMod-ChangeOrder.htm`
+  - Smoothing curves and surfaces — `icm-t-ShapeMod-Smooth.htm`
+  - Extrapolating Curves and Surfaces (ICEM Shape Design command) — `icm-t-ShapeMod-Extrapolate.htm`
+  - Extrapolating Curves — `fss-t-Extrapolate-Curve.htm`
+  - Extrapolating Surfaces — `fss-t-Extrapolate-Surface.htm`
+  - Editing and Keeping a Point — `fss-t-GenericTools-PointEditAndKeep.htm`
+  - Joining Curves or Surfaces — `gsd-t-Operations-Join.htm`
+  - Breaking and Restoring Shapes — `fss-m-Break-sb.htm`
+  - Transforming Geometry — `gsd-m-Transformations-sb.htm`
+  - Creating Symmetry Using Control Points — `fss-t-ControlPoints-Symmetrize.htm`
+  - Fragmenting Shapes — `fss-m-Fragmenting-sb.htm`
+  - Disassembling Shapes — `gsd-t-Disassemble-Curves.htm`
+  - Approximating and Segmenting Procedural Curves — `fss-t-ConverterWizard-Curves.htm`
+  - Converting Curves — `icm-t-ShapeManagement-ConversionCurve.htm`
+  - Converting Surfaces — `icm-t-ShapeManagement-ConversionSurface.htm`
+  - Moving Geometry — `icm-t-ShapeManagement-Move.htm`
+  - Splitting Geometry — `gsd-t-Operations-Split.htm`
+  - Trimming Geometry — `gsd-t-Operations-Trim.htm`
+  - Splitting and Trimming Geometry (common options) — `gsd-t-Operations-SplitTrim.htm`
+- **Viewing Shapes** — `icm-m-ShapeViewing-sb.htm`
+  - Defining Views — `fss-t-ViewManipulation-ViewsDefine.htm`
+  - Using the Stretch View Analysis Tool — `fss-t-ViewManipulation-StretchAnalyze.htm`
+- **Using Tools** — `icm-m-Tools-sb.htm`
+  - Tools: Basic Concepts — `icm-m-ToolsConcepts-sb.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+  - Keeping the Initial Element — `fss-t-Dashboard-InitialElementKeep.htm`
+  - Managing Geometrical Sets — `gsd-t-GeometricalFeatureSets-GeometricalSet.htm`
+  - Creating a Temporary Analysis — `fss-t-Dashboard-TemporaryAnalysis.htm`
+  - Using Parallel Command Sessions — `icm-t-Tools-ParallelCommands.htm`
+  - Applying the Dress-Up Features on an Element — `fss-t-GenericTools-DressUpFeaturesModifyAndDisplay.htm`
+  - Displaying Geometric Information On Elements — `gsd-t-VisualizationOptions-GeometricInformationOnElementsDisplay.htm`
+  - Using the Historical Graph — `gsd-t-Tools-HistoricalGraph.htm`
+  - Displaying a 3D Shape Symmetrically — `fss-t-VisualizationOptions-3DShapeSymmetricallyDisplay.htm`
+  - Snapping — `fss-t-Dashboard-AutoDetection.htm`
+  - Setting the Handles Attenuation Factor — `fss-t-Dashboard-ManipulatorsAttenuationFactorSet.htm`
+  - Displaying Continuities On Elements — `fss-t-Dashboard-ContinuitiesOnElementsDisplay.htm`
+  - Displaying Contact Points On Elements — `fss-t-Dashboard-ContactPointsOnElementsDisplay.htm`
+  - Displaying Tensions On Elements — `fss-t-Dashboard-TensionsOnElementsDisplay.htm`
+  - Displaying U and V Orders on Elements — `fss-t-Dashboard-UAndVOrdersOnElementsDisplay.htm`
+  - Displaying Furtive Elements Temporarily — `fss-t-Dashboard-ControlPointsTemporarilyDisplay.htm`
+  - Working with the WYSIWYG Mode — `gsd-t-Analyze-WYSIWYGMode.htm`
+  - Working with Display Lists — `icm-t-Tools-DisplaySets.htm`
+  - Scanning a 3D Shape and Defining In Work Objects — `gsd-t-Tools-Scan.htm`
+  - Quickly Selecting Geometry — `gsd-t-Tools-QuickSelect.htm`
+  - Using Chain Selection — `icm-t-ChainSelection.htm`
+  - Manually Updating a 3D Shape — `gsd-t-Tools-ManualUpdate.htm`
+  - Using DataExchangePLMBatch — `FormatExchange-t-PLMBatch.htm`
+- **About Approximation** — `icm-c-Approximation.htm`
+- **Reference Information** — `icm-m-rf-sb.htm`
+  - ICEM Shape Design File-based Design Import — `fbdi-r-shape-icm.htm`
+  - ICEM Shape Design Database Design Import — `dbdi-r-shape-icm.htm`
+  - Engineering Rules Capture File-Based Design Import — `fbdi-r-prodsynthesis-kwa.htm`
+  - Design Range Management — `icm-r-DesignRange.htm`
+  - Dialog Boxes — `icm-m-ui-DialogBoxes-sb.htm`
+
+### Imagine & Shape (`ImaUserMap`)
+
+- What's New: R2026x GA, R2025x GA, R2024x FD01, R2024x GA
+- **Imagine and Shape Basics** — `ima-m-ba-sb.htm`
+  - Related Guides and Resources — `ima-r-rg.htm`
+  - Imagine &amp; Shape Access to Content — `ima-c-AccessToContent.htm`
+  - Action Bar — `ima-m-ui-sb.htm`
+  - Imagine & Shape Keyboard Shortcuts — `ima-r-ui-Shortcuts.htm`
+  - Predefined Queries — `ima-c-PredefinedQueries.htm`
+  - Customizing Preferences — `ima-t-cu-Preferences.htm`
+  - Offline Mode — `ima-r-ui-Offline.htm`
+- **Basic Concepts** — `ima-r-ui-InterfaceConcepts.htm`
+- **Tutorial** — `ima-m-Tutorial-sb.htm`
+  - Creating the Main Shape of the Chair — `ima-t-Tutorial-ChairShape.htm`
+  - Creating the Leg of the Chair — `ima-t-Tutorial-ChairLeg.htm`
+  - Creating the Foot of the Chair — `ima-t-Tutorial-ChairFoot.htm`
+- **Sketching a Curve** — `ima-t-Primitive-Curve.htm`
+- **Creating Primitives** — `ima-m-Primitive-sb.htm`
+  - Creating Closed Primitives — `ima-m-ClosedPrimitive-sb.htm`
+  - Creating Open Primitives — `ima-m-OpenPrimitive-sb.htm`
+  - Creating Advanced Primitives — `ima-t-Primitive-Advanced.htm`
+- **Drawing a Mesh** — `ima-t-Primitive-MeshDraw.htm`
+- **Creating Stripped Surfaces** — `ima-t-Creation-DrawingStrip.htm`
+- **Creating Tubular Surfaces** — `ima-t-Creation-DrawingTube.htm`
+- **Importing and Exporting Meshes** — `ima-m-ImportExport-sb.htm`
+  - Importing a Mesh — `ima-t-Primitive-Import.htm`
+  - Exporting a Mesh — `ima-t-Primitive-Export.htm`
+- **Creating a Net Surface** — `ima-t-Primitive-NetSurface.htm`
+- **Mapping a Picture onto a Subdivision Surface** — `ima-t-DetailModeling.htm`
+- **Viewing** — `ima-m-View-sb.htm`
+  - Managing the Visualization and the Selection of Elements — `ima-t-ViewMode.htm`
+  - Basic Viewing Commands — `exp3dbasics-r-BasicViewingCommands.htm`
+- **Modifying and Deforming Surfaces** — `ima-m-ModifyDeformSurfaces-sb.htm`
+  - Modifying and Deforming Surfaces Using the Tools Palette — `ima-m-ModifyDeformSurfacesToolsPalette-sb.htm`
+  - Smoothing the Base Mesh — `ima-t-ModifyDeformSurfaces-Smooth.htm`
+  - Morphing Meshes — `ima-t-ModifyDeformSurfaces-Morphing.htm`
+  - Harmonizing Base Meshes — `ima-t-ModifyDeformSurfaces-Harmonize.htm`
+  - Dimensioning Subdivision Surfaces — `ima-m-Dimension-sb.htm`
+  - Drafting a Subdivision Surface — `ima-t-ModifyDeformSurfaces-SubdivisionDraft.htm`
+  - Fitting a Subdivision Surface on Another Support — `ima-t-ModifyDeformSurfaces-Fit.htm`
+  - Selecting Multiple Surfaces — `ima-t-ModifyDeformSurfaces-MultiSelection.htm`
+  - Creating a Matching Constraint — `ima-t-ModifyDeformSurfaces-ConstraintMatch.htm`
+- **Modifying and Deforming Curves** — `ima-m-ModifyDeformCurves-sb.htm`
+  - Refining a Curve — `ima-t-ModifyDeformCurves-Refine.htm`
+  - Manipulating a Curve — `ima-t-ModifyDeformCurves-Manipulate.htm`
+  - Smoothing a Curve — `ima-t-ModifyDeformCurves-Smooth.htm`
+  - Defining a Fillet — `ima-t-ModifyDeformCurves-Fillet.htm`
+  - Erasing a Part of the Curve — `ima-t-ModifyDeformCurves-Erase.htm`
+  - Sketching a Curve on a Surface — `ima-t-ModifyDeformCurves-OnSurface.htm`
+  - Keeping the Curve on a Plane — `ima-t-ModifyDeformCurves-Planarity.htm`
+  - Switching to the View Plane — `ima-t-ModifyDeformCurves-PlaneView.htm`
+  - Defining the Curve Characteristics — `ima-t-ModifyDeformCurves-Characteristics.htm`
+  - Defining the Working Area — `ima-t-ModifyDeformCurves-WorkingArea.htm`
+  - Accessing Transformation Commands — `ima-m-Transformation-sb.htm`
+- **Styling Surfaces** — `ima-m-StylingSurfaces-sb.htm`
+  - About the Slider — `ima-c-StylingSurfaces.htm`
+  - Modifying the Mesh — `ima-t-StylingSurfaces-MeshTools.htm`
+  - Merging Subdivision Surfaces — `ima-t-StylingSurfaces-Merge.htm`
+  - Extruding Faces and Edges — `ima-m-StylingSurfaces-Extrude-sb.htm`
+  - Cutting Faces — `ima-t-StylingSurfaces-Cut.htm`
+  - Subdividing Faces — `ima-t-StylingSurfaces-Subdivide.htm`
+  - Creating a Bevel — `ima-t-StylingSurfaces-Bevel.htm`
+  - Erasing Faces and Edges — `ima-m-Erase-sb.htm`
+  - Inverting the Normal of a Subdivision Surface — `ima-t-StylingSurfaces-Invert.htm`
+  - Cutting a Subdivision Surface by a Plane — `ima-t-StylingSurfaces-CutByPlane.htm`
+  - Extracting or Cutting a Subdivision Surface — `ima-t-StylingSurfaces-CutByEdge.htm`
+- **Creating Wireframe Elements** — `ima-m-WireframeElements-sb.htm`
+  - Creating Points — `gsd-m-Points-sb.htm`
+  - Creating Lines — `gsd-m-Lines-sb.htm`
+  - Creating Planes — `gsd-m-Planes-sb.htm`
+  - Creating Circles — `gsd-m-Circles-sb.htm`
+- **Performing Operations on Surfaces** — `ima-m-Operations-sb.htm`
+  - Associating Elements — `ima-t-Operations-Associate.htm`
+  - Creating Geometric Elements from Surface Elements — `ima-t-Operations-GeometryFromMesh.htm`
+  - Defining Working Zones — `ima-t-Operations-WorkingZone.htm`
+  - Defining the Color of Elements — `ima-t-Operations-ColorZone.htm`
+  - Performing a Symmetry — `ima-m-Symmetry-sb.htm`
+  - Defining Symmetric Zones — `ima-t-Operations-SymmetricZones.htm`
+  - Defining a Symmetry Using a Plane — `ima-t-Operations-SymmetricPlane.htm`
+  - Managing Character Lines — `ima-t-Operations-CharacterLines.htm`
+  - Managing Subdivision Instances — `ima-t-Operations-InstancesCreation.htm`
+- **Using B.I. Essentials in Imagine & Shape** — `ima-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `catima-r-DesignRange.htm`
+
+### Live Rendering (`LreUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01, R2024x GA
+- **Live Rendering Basics** — `lre-m-ba-sb.htm`
+  - Related Guides and Resources — `lre-r-rg.htm`
+  - Live Rendering Access to Content — `lre-c-AccessToContent.htm`
+  - Customizing Preferences — `lre-t-cu-Preferences.htm`
+  - User Interface — `lre-m-ui-sb.htm`
+  - Predefined Queries — `lre-c-PredefinedQueries.htm`
+- **Managing Materials** — `lre-m-Material-sb.htm`
+  - Material Concepts — `lre-m-MaterialConcepts-sb.htm`
+  - Importing a Material Library — `lre-t-MatLibraryBriefcase.htm`
+  - Importing 3xf Files — `lre-t-Mat3dxfImport.htm`
+  - Creating and Applying a Material — `lre-t-Material-Create.htm`
+  - Creating a Material from an AxF File — `lre-t-Material-AxF.htm`
+  - Creating a Material from a Substance File — `lre-t-Substance-CreateMatFromSubstance.htm`
+  - Picking and Applying a Material — `lre-t-Material-Pick.htm`
+  - Duplicating a Material — `lre-t-Material-DuplicateApply.htm`
+  - Removing a Material — `lre-t-Material-Remove.htm`
+- **Modifying Materials Appearances** — `lre-m-RenderingProp-sb.htm`
+  - 3DS PBR Material Type — `lre-m-PBRMaterial-sb.htm`
+  - Materials with Textures — `lre-m-2DTextureProp-sb.htm`
+  - Legacy Materials — `lre-m-OtherMaterials-sb.htm`
+  - Using the Color Chooser — `lre-t-ColorChooser.htm`
+- **Importing Props** — `lre-t-PropsImport.htm`
+- **Managing Ambiences** — `lre-m-Background-sb.htm`
+  - About Ambiences — `lre-c-Ambience-Legacy.htm`
+  - About the Ambience and Properties Panels — `lre-c-Ambience.htm`
+  - Creating an Ambience — `lre-t-Environment.htm`
+  - Editing an HDRi or Color Ambience — `lre-t-Ambience-Edit.htm`
+  - Editing a Sun and Sky Ambience — `lre-t-Ambience-SunSky-Edit.htm`
+  - Managing Advanced Lights — `lre-t-Ambience-AdvancedLights.htm`
+  - Inserting an Ambience as a Reference — `lre-t-Ambience-Insert.htm`
+  - Importing an Ambience — `lre-t-Ambience-Import.htm`
+- **Rendering** — `lre-m-Render-sb.htm`
+  - Rendering Concepts — `lre-m-RenderConcepts-sb.htm`
+  - Background Rendering — `lre-m-BackgroundRendering-sb.htm`
+  - Rendering Objects — `lre-t-ObjectRender.htm`
+  - Managing the Network Computation — `lre-t-ComputationManage.htm`
+- **Light Sources** — `lre-m-LightsSources-sb.htm`
+  - Light Sources Concepts — `lre-m-LightConcepts-sb.htm`
+  - Creating and Editing a Light Source — `lre-t-LightsSources-LightSource.htm`
+- **Cameras** — `lre-m-Cam-sb.htm`
+  - About Cameras — `lre-c-Cam.htm`
+  - About the Camera Panels — `lre-c-ViewOptions.htm`
+  - Creating a Camera — `lre-t-CameraAngleChoose.htm`
+  - Generating 360-degree Videos and Images — `lre-t-Camera360.htm`
+  - Tuning Cameras — `lre-t-CamParamAdjust.htm`
+  - Using the Viewpoint Manipulator — `lre-t-ViewAngle.htm`
+- **Decals** — `lre-m-Decals-sb.htm`
+  - About Decals — `lre-c-Decals.htm`
+  - Creating and Applying Decals — `lre-t-DecalsCreateApply.htm`
+  - Applying Decals — `lre-t-DecalsApply.htm`
+  - Modifying Decals — `lre-t-DecalsModify.htm`
+  - Reordering Decals — `lre-t-DecalsReorder.htm`
+  - Using the 3D Manipulator for Decals — `lre-t-DecalManipulator.htm`
+- **Animations** — `lre-m-Animations-sb.htm`
+  - About Animations Parameters — `lre-c-Animations-Parameters.htm`
+  - Creating Animations — `lre-t-Animation.htm`
+- **Rotating with the Turntable** — `lre-m-Turntable-sb.htm`
+  - Turntable — `lre-r-Turntable.htm`
+  - Rotating with the Turntable — `lre-t-Turntable.htm`
+- **Saving or Exporting an Image** — `lre-t-Save.htm`
+- **Export of Rendering Data to 3DXML** — `lre-c-3DXML.htm`
+- **Evaluating the Performance** — `lre-t-PerformanceMeter.htm`
+- **Using Help Commands** — `lre-t-HelpCommands.htm`
+- **Stickers** — `lre-m-Stickers-sb.htm`
+  - About Stickers — `lre-c-Stickers.htm`
+  - Modifying Stickers — `lre-t-StickersModify.htm`
+  - Reordering Stickers — `lre-t-StickersReorder.htm`
+- **About Standard Environments** — `lre-c-Environments-StandardEnvironment.htm`
+- **Reference Information** — `lre-m-rf-sb.htm`
+  - Live Rendering File-based Design Import — `fbdi-r-infra-lre.htm`
+  - Live Rendering Database Design Import — `dbdi-r-infra-lre.htm`
+  - Design Range Management — `lre-r-DesignRange.htm`
+  - Offline Mode — `lre-r-Offline.htm`
+  - Live Rendering in Editability Mode — `lre-r-CommandsInEditabilityMode.htm`
+
+### Mechanical Surface Refinement (`SrfUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2024x FD01, R2024x GA
+- **Mechanical Surface Refinement Basics** — `srf-m-ba-sb.htm`
+  - Related Guides and Resources — `srf-r-rg.htm`
+  - Mechanical Surface Refinement Access to Content — `srf-c-AccessToContent.htm`
+  - Predefined Queries — `srf-c-PredefinedQueries.htm`
+  - User Interface — `srf-m-ui-sb.htm`
+  - Mechanical Surface Refinement Keyboard Shortcuts — `srf-r-ui-Shortcuts.htm`
+  - Customizing Preferences — `srf-t-cu-Preferences.htm`
+  - ICEM External I/O — `preferences-c-Compatibility-ICEM.htm`
+  - Offline Mode — `srf-r-ui-OfflineMode.htm`
+- **Working with Modules** — `gsd-m-Modules-sb.htm`
+  - About Modules — `gsd-c-Modules.htm`
+  - Managing Modules — `gsd-t-Modules-ModuleStructureManager.htm`
+  - Creating Modules — `gsd-t-Modules-Module.htm`
+  - Creating Alternative Modules — `gsd-t-CreateAlternateModules.htm`
+  - Grouping and Ungrouping Modules — `gsd-t-Modules-GroupingModules.htm`
+  - Reordering Modules — `gsd-t-Modules-ReorderChildren.htm`
+  - Creating Input Interfaces — `gsd-t-Modules-SymbolicInput.htm`
+  - Creating Output Interfaces — `gsd-t-Modules-SymbolicOutput.htm`
+  - Saving a Module in a Library — `gsd-t-Modules-SaveUserFeatureInLibrary.htm`
+  - Saving a Module in a Catalog — `gsd-t-Modules-SaveUserFeatureInCatalog.htm`
+  - Instantiating a Module from a Selection — `gsd-t-Modules-InstantiateFromSelection.htm`
+- **Features** — `srf-m-Feature-sb.htm`
+  - Features: Basic Concepts — `srf-m-FeatureConcepts-sb.htm`
+  - Creating Curves Using Control Points — `fss-m-3DCurve-sb.htm`
+  - Creating Blend Curves — `icm-t-CurveCreation-Blend.htm`
+  - Converting Curves — `icm-t-ShapeManagement-ConversionCurve.htm`
+  - Creating a Patch from Curves — `icm-t-SurfaceCreation-PatchFromCurves.htm`
+  - Creating a Patch from Patches — `icm-t-SurfaceCreation-PatchFromPatches.htm`
+  - Converting Surfaces — `icm-t-ShapeManagement-ConversionSurface.htm`
+  - Creating Blend Surfaces — `icm-t-SurfaceCreation-Blend.htm`
+  - Creating Flanges — `icm-t-SurfaceCreation-Flange.htm`
+  - Creating a Styling Fillet — `gsd-t-SurfaceCreation-StylingFillet.htm`
+  - Extrapolating Curves and Surfaces (ICEM Shape Design command) — `icm-t-ShapeMod-Extrapolate.htm`
+  - Modeling Features — `icm-t-ShapeMod-FeatureModeling.htm`
+  - Using Control Points — `fss-m-ControlPoints-sb.htm`
+  - Creating a Matching Constraint — `fss-m-MatchingConstraint-sb.htm`
+- **Advanced Analysis** — `srf-m-AdvancedAnalysis-sb.htm`
+  - About the Free Form Analysis Node in the Tree — `fss-c-ShapeAnalysis-AnalysisTreeNode.htm`
+  - About Multiple Mapping Analyses — `fss-c-MultipleMappingAnalyses.htm`
+  - About Highlights — `icm-c-ShapeAnalysis-Highlight.htm`
+  - Analyzing Using Highlights — `icm-t-ShapeAnalyses-Highlight.htm`
+  - Analyzing Using Cutting Planes — `fss-t-ShapeAnalysis-CuttingPlanes.htm`
+  - Improving Shaded Display with Specialized Tesselation — `icm-t-ShapeAnalyses-SpecializedTesselation.htm`
+  - Analyzing Using Iso-Curvature — `icm-t-ShapeAnalyses-IsoCurvature.htm`
+  - Applying the Dress-Up Features on an Element — `fss-t-GenericTools-DressUpFeaturesModifyAndDisplay.htm`
+- **Using Tools** — `srf-m-Tools-sb.htm`
+  - Tools: Basic Concepts — `srf-m-ToolsConcepts-sb.htm`
+  - Creating Datum Elements — `gsd-t-Tools-Datum.htm`
+  - Keeping the Initial Element — `fss-t-Dashboard-InitialElementKeep.htm`
+  - Inserting in a New Geometrical Set — `fss-t-Dashboard-NewGeometricalSetInsert.htm`
+  - Creating a Temporary Analysis — `fss-t-Dashboard-TemporaryAnalysis.htm`
+  - Using Parallel Command Sessions — `icm-t-Tools-ParallelCommands.htm`
+  - Displaying Geometric Information On Elements — `gsd-t-VisualizationOptions-GeometricInformationOnElementsDisplay.htm`
+  - Using the Historical Graph — `gsd-t-Tools-HistoricalGraph.htm`
+  - Displaying a 3D Shape Symmetrically — `fss-t-VisualizationOptions-3DShapeSymmetricallyDisplay.htm`
+  - Snapping — `fss-t-Dashboard-AutoDetection.htm`
+  - Setting the Handles Attenuation Factor — `fss-t-Dashboard-ManipulatorsAttenuationFactorSet.htm`
+  - Displaying Continuities On Elements — `fss-t-Dashboard-ContinuitiesOnElementsDisplay.htm`
+  - Displaying Contact Points On Elements — `fss-t-Dashboard-ContactPointsOnElementsDisplay.htm`
+  - Displaying Tensions On Elements — `fss-t-Dashboard-TensionsOnElementsDisplay.htm`
+  - Displaying U and V Orders on Elements — `fss-t-Dashboard-UAndVOrdersOnElementsDisplay.htm`
+  - Displaying Furtive Elements Temporarily — `fss-t-Dashboard-ControlPointsTemporarilyDisplay.htm`
+  - Working with the WYSIWYG Mode — `gsd-t-Analyze-WYSIWYGMode.htm`
+  - Working with Display Lists — `icm-t-Tools-DisplaySets.htm`
+  - Scanning a 3D Shape and Defining In Work Objects — `gsd-t-Tools-Scan.htm`
+  - Quickly Selecting Geometry — `gsd-t-Tools-QuickSelect.htm`
+  - Using Chain Selection — `icm-t-ChainSelection.htm`
+  - Using DataExchangePLMBatch — `FormatExchange-t-PLMBatch.htm`
+- **Manually Updating a 3D Shape** — `gsd-t-Tools-ManualUpdate.htm`
+- **Reference Information** — `srf-m-rf-sb.htm`
+  - Mechanical Surface Refinement File-based Design Import — `fbdi-r-shape-srf.htm`
+  - Mechanical Surface Refinement Database Design Import — `dbdi-r-shape-srf.htm`
+  - Engineering Rules Capture File-Based Design Import — `fbdi-r-prodsynthesis-kwa.htm`
+  - Design Range Management — `srf-r-DesignRange.htm`
+  - Dialog Boxes — `srf-m-ui-DialogBoxes-sb.htm`
+
+### Natural Sketch (`NtsUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **Natural Sketch Basics** — `nts-m-ba-sb.htm`
+  - Related Guides and Resources — `nts-r-rg.htm`
+  - Natural Sketch Access to Content — `nts-c-AccessToContent.htm`
+  - User Interface: Action Bar — `nts-m-ui-sb.htm`
+  - Setting Up your Work Environment — `nts-t-SetUp.htm`
+  - Predefined Queries — `nts-c-PredefinedQueries.htm`
+  - Natural Sketch Options — `nts-c-ui-Options.htm`
+  - Customizing Preferences — `nts-t-cu-Preferences.htm`
+  - Offline Mode — `nts-r-ui-Offline.htm`
+- **Managing Layers** — `nts-m-Layers-sb.htm`
+  - About Layers — `nts-c-Layers.htm`
+  - Organizing your Drawing Using Layers — `nts-t-Layers.htm`
+- **Managing Planes and Viewpoints** — `nts-m-PlaneManage-sb.htm`
+  - Defining the Drawing Plane — `nts-t-PlaneManageDrawingPlaneSelect.htm`
+  - Manipulating the Viewpoint — `nts-t-PlaneManage-DrawingPlaneManipulate.htm`
+- **Sketching** — `nts-m-Sketch-sb.htm`
+  - Sketching — `nts-t-Sketch-Sketch.htm`
+  - Sketching Primitives — `nts-t-Sketch-Primitives.htm`
+- **Tracing** — `nts-m-Trace-sb.htm`
+  - Tracing — `nts-t-Trace.htm`
+  - Tracing Over — `nts-t-Trace-TraceOver.htm`
+  - Blending Curves — `nts-t-Trace-CurveBlend.htm`
+  - Tracing Primitives — `nts-t-Trace-Primitives.htm`
+  - Extrapolating Curves — `nts-t-Trace-Extrapolate.htm`
+  - Modifying Points on Curves — `nts-t-Trace-PointModify.htm`
+  - Modifying Control Points — `nts-t-Trace-ControlPoints.htm`
+  - Splitting Curves — `nts-t-Trace-Split.htm`
+  - Generating Clean Surfaces — `nts-t-Trace-AutoClean.htm`
+  - Converting Imported Curves and Edges — `nts-t-Trace-CurveConvert.htm`
+- **Modifying the Color of Curves** — `nts-t-Color.htm`
+- **Managing the Opacity and the Thickness** — `nts-t-PropertiesManage.htm`
+- **Erasing** — `nts-m-Erase-sb.htm`
+  - Erasing Curves — `nts-t-Erase-ErasePixel.htm`
+  - Deleting Objects — `images-t-Erase-EraseCurve.htm`
+- **Transforming Objects** — `nts-m-CurveModify-sb.htm`
+  - Transforming Objects — `images-t-CurveModify-CurveTransform.htm`
+  - Duplicating Objects — `images-t-CurveModify-Duplicate.htm`
+  - Creating a Lineic Extrusion — `nts-t-CurveModify-LineicExtrusion.htm`
+  - Creating Symmetrical Objects — `images-t-CurveModify-SymmetricalCurvesCreate.htm`
+- **Working On Images** — `nts-m-ImportImages-sb.htm`
+  - Importing Images as a Support — `images-t-Image-Support.htm`
+  - Importing Images onto Planes — `images-t-Image-Plane.htm`
+  - Editing Images — `images-t-Image-Edition.htm`
+  - Erasing an Image — `nts-t-Image-EraseImage.htm`
+  - Cutting an Image — `nts-t-Image-Split.htm`
+  - Creating Rough Curves From an Image — `nts-t-Image-Rough.htm`
+  - Setting Up a Perspective — `images-t-CameraMatching.htm`
+- **Natural Sketch VR: Sketching in Immersion Using the HTC© Vive™ Device** — `nts-m-NavigatingWithHTC-sb.htm`
+  - Natural Sketch VR: Sketching in Immersion Using the HTC© Vive™ Device — `nts-t-ImmersionWithHTCVive.htm`
+  - General Controls for the HTC&#169; Vive&#8482; Controller — `nts-c-GeneralCommandsForHTCViveControllers.htm`
+  - Navigation Controls for the HTC&#169; Vive&#8482; Controllers — `nts-c-NavigationCommandsForHTCViveControllers.htm`
+  - Sketch Mode Controls for the HTC&#169; Vive&#8482; Controllers — `nts-c-SketchModeForHTCViveControllers.htm`
+  - Trace Mode Controls for the HTC&#169; Vive&#8482; Controllers — `nts-c-TraceModeForHTCViveControllers.htm`
+  - Transform Mode Controls for the HTC&#169; Vive&#8482; Controllers — `nts-c-TransformModeForHTCViveControllers.htm`
+  - Dressing Mode Controls for the HTC&#169; Vive&#8482; Controllers — `nts-c-DressingModeForHTCViveControllers.htm`
+  - Surface Mode Controls for the HTC&#169; Vive&#8482; Controllers — `nts-c-SurfaceModeForHTCViveControllers.htm`
+  - Drawing Mode for the HTC© Vive™ Controllers — `nts-c-DrawingModeForHTCViveControllers.htm`
+  - Color Palette for the HTC&#169; Vive&#8482; Controllers — `nts-c-ColorPaletteForHTCViveControllers.htm`
+  - Thickness and Opacity for the HTC&#169; Vive&#8482; Controllers — `nts-c-OpacityThicknessForHTCViveControllers.htm`
+- **Using B.I. Essentials in Natural Sketch** — `nts-t-BIEssentials.htm`
+- **Reference Information: Design Range Management** — `catnts-r-DesignRange.htm`
+
+### Product Perception Experience (`PpxUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Workflows** — `ppx-t-Workflow.htm`
+- **Tutorial: Getting Started with Variants** — `ppx-m-tl-GettingStartedWithVariants-sb.htm`
+  - Inserting a Product in the Experience — `ppx-t-tl-InsertingProductInExperience.htm`
+  - Customizing Preferences — `ppx-t-tl-CustomizingPreferences.htm`
+  - Creating Fender Variants — `ppx-t-tl-CreatingFenderVariants.htm`
+  - Creating Mirror Variants on a New Product Variant Line — `ppx-t-tl-CreatingMirrorVariantsOnANewProductVariantLine.htm`
+  - Creating Viewpoint Variants — `ppx-t-tl-CreatingViewpointVariants.htm`
+  - Creating Material Variants — `ppx-t-tl-CreatingMaterialVariants.htm`
+- **Product Perception Experience Basics** — `ppx-m-ba-sb.htm`
+  - Related Guides and Resources — `ppx-r-rg.htm`
+  - Product Perception Experience Access to Content — `ppx-c-AccessToContent.htm`
+  - Predefined Queries — `ppx-c-PredefinedQueries.htm`
+  - User Interface — `ppx-m-ui-sb.htm`
+  - Product Perception Experience Keyboard Shortcuts — `ppx-r-ui-Shortcuts.htm`
+  - Customizing Preferences — `ppx-t-cu-Preferences.htm`
+  - Offline Mode — `ppx-r-ui-Offline.htm`
+  - About Undo and Redo Operations — `ppx-c-UndoRedo.htm`
+- **Inserting a Product in the Experience** — `ppx-t-ProductInsert.htm`
+- **Checking for New Data** — `ppx-t-NewDataCheck.htm`
+- **Managing Actors and Animations** — `ppx-m-ActorsManage-sb.htm`
+  - Positioning an Actor with a Picking Point — `ppx-t-PositionActorWithPickingPoint.htm`
+  - Defining a Pivot Axis for an Actor — `ppx-t-AxisSystemRedefine.htm`
+  - Defining Animation Parameters for Humans, Kinematics, or Simulations — `ppx-t-AnimationsParametersConfigure.htm`
+  - Adding Behaviors to Actors — `ppx-t-BehaviorsAdd.htm`
+  - Isolating Actors — `ppx-t-ActorsIsolate.htm`
+  - Using a Clipping Box — `ppx-t-ClippingBoxCreate.htm`
+  - Creating Markers — `ppx-t-MarkersCreate.htm`
+- **Manipulating Views** — `ppx-m-ViewsManipulate-sb.htm`
+  - About View Navigation Using the V-Nav Tool — `idx-c-navigation.htm`
+  - Manipulating the View Using the V-Nav Tool — `idx-t-Navigate.htm`
+- **Working with Humans** — `ppx-m-Human-sb.htm`
+  - About Humans — `ppx-c-Human.htm`
+  - Creating Humans — `ppx-t-Human.htm`
+  - Inserting Humans — `ppx-t-Human-Insert.htm`
+  - Editing Humans — `ppx-t-Human-Edit.htm`
+- **Working with Materials** — `ppx-m-Material-sb.htm`
+  - About Materials — `ppx-c-Material.htm`
+  - Creating Materials — `ppx-t-Material.htm`
+  - Inserting Materials — `ppx-t-Material-Insert.htm`
+  - Editing Materials — `ppx-t-Material-Edit.htm`
+- **Managing Ambience Environments** — `ppx-m-Environment-sb.htm`
+  - About Ambience Environments — `ppx-c-Environment.htm`
+  - Inserting Ambience Environments — `ppx-t-Environment-Insert.htm`
+  - Activating Ambience Environments — `ppx-t-Environment-Activate.htm`
+  - Editing Ambience Environments — `ppx-t-Environment-Edit.htm`
+- **Working with Simulations** — `ppx-m-Simulation-sb.htm`
+  - About Physics Simulations — `ppx-c-Simulation.htm`
+  - Inserting Physics Simulations — `ppx-t-Simulation-Insert.htm`
+  - Editing Physics Simulation Properties — `ppx-t-Simulation-Edit.htm`
+  - Inserting Manufacturing Simulations — `ppx-t-ManufacturingSimulation-Insert.htm`
+- **Managing 3D HTML Display Actors** — `ppx-m-3DHTMLDisplayManage-sb.htm`
+  - Creating 3D HTML Display Actors — `ppx-t-3DHTMLDisplay-Create.htm`
+  - Configuring an HTML Page to Trigger Variants from a 3D HTML Display Actor — `ppx-t-3DHTMLDisplay-HTMLPage-Configure.htm`
+- **Creating Variants** — `ppx-m-VariantsCreate-sb.htm`
+  - About Variants — `ppx-c-Variants.htm`
+  - Creating Variant Lines and Variants — `ppx-uapanel-t-VariantsCreate.htm`
+  - Creating a Product Variant — `ppx-t-VariantsCreate-Product.htm`
+  - Creating a Position Variant — `ppx-t-VariantsCreate-Position.htm`
+  - Creating a Material Variant — `ppx-t-VariantsCreate-Materials.htm`
+  - Creating Human Variants — `ppx-t-VariantsCreate-Human.htm`
+  - Creating a Human Animation Variant — `ppx-t-VariantsCreate-HumanAnimation.htm`
+  - Creating a Physics Simulation Variant — `ppx-t-VariantsCreate-PhysicsSimulation.htm`
+  - Creating a Viewpoint Variant — `ppx-t-VariantsCreate-Viewpoint.htm`
+  - Creating a Viewpoint Variant Based on Seat Buck Alignment — `ppx-t-VariantsCreate-ViewpointBasedOnSeatBuckAlignment.htm`
+  - Creating an Environment Variant — `ppx-t-VariantsCreate-Environment.htm`
+  - Creating a Stage — `ppx-t-VariantsCreate-Stage.htm`
+  - Creating Variants from a Product Table — `ppx-t-VariantsCreate-FromProductTable.htm`
+  - Creating Stage Variants from Product Configurations — `ppx-m-VariantCreate-FromProductConfigurations-sb.htm`
+- **Validating Variants and Managing Favorites** — `ppx-t-VariantsValidateAndFavoritesManage.htm`
+- **Comparing Variants** — `ppx-t-Compare.htm`
+- **Configuring the Presentation Mode** — `ppx-m-PresentationModeConfigure-sb.htm`
+  - Hiding User Interface Items for Play — `ppx-t-StuffAtPlayHide.htm`
+  - Setting Triggers to Activate Variants in Presentation Mode — `ppx-t-TriggerObjectsDefine.htm`
+  - Customizing the Transition Between Variants — `ppx-t-TransitionBetweenVariantsCustomize.htm`
+- **Using the Presentation Mode** — `ppx-m-PresentationModeUse-sb.htm`
+  - Playing the Experience in Desktop Mode — `ppx-t-ExperiencePlay.htm`
+  - Using the Turntable Controller — `ppx-uapanel-t-TurntableControllerUse.htm`
+  - Playing the Experience in XR Mode — `ppx-t-ImmersiveVirtuality.htm`
+- **Exporting an Image to 3DSwym** — `ppx-t-ExportImageTo3DSwym.htm`
+- **Batch Rendering from Variants** — `ppx-m-ImagesOrVideosGenerate-sb.htm`
+  - About the Names of Generated Folders and Files — `ppx-c-ImagesOrVideosGenerationAbout.htm`
+  - Batch Rendering Images, Videos, or Slideshows from Variants — `ppx-t-ImagesOrVideosGenerate.htm`
+  - Batch Rendering STLR Files from Variants — `ppx-t-BatchRenderSTLRFile.htm`
+
+### Rendering Scene Design (`RtrUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01, R2024x GA
+- **Rendering Scene Design Basics** — `rtr-m-ba-sb.htm`
+  - Related Guides and Resources — `rtr-r-rg.htm`
+  - Rendering Scene Design Access to Content — `rtr-c-AccessToContent.htm`
+  - Customizing Preferences — `rtr-t-cu-Preferences.htm`
+  - User Interface — `rtr-m-ui-sb.htm`
+  - Predefined Queries — `rtr-c-PredefinedQueries.htm`
+- **Managing Materials** — `lre-m-Material-sb.htm`
+  - Material Concepts — `lre-m-MaterialConcepts-sb.htm`
+  - Importing 3xf Files — `lre-t-Mat3dxfImport.htm`
+  - Creating and Applying a Material — `lre-t-Material-Create.htm`
+  - Creating a Material from an AxF File — `lre-t-Material-AxF.htm`
+  - Creating a Material from a Substance File — `lre-t-Substance-CreateMatFromSubstance.htm`
+  - Picking and Applying a Material — `lre-t-Material-Pick.htm`
+  - Duplicating a Material — `lre-t-Material-DuplicateApply.htm`
+  - Removing a Material — `lre-t-Material-Remove.htm`
+- **Modifying Materials Appearances** — `lre-m-RenderingProp-sb.htm`
+  - 3DS PBR Material Type — `lre-m-PBRMaterial-sb.htm`
+  - Materials with Textures — `lre-m-2DTextureProp-sb.htm`
+  - Legacy Materials — `lre-m-OtherMaterials-sb.htm`
+  - Using the Color Chooser — `lre-t-ColorChooser.htm`
+- **Creating a Rendering Scene** — `rtr-t-RenderingScene.htm`
+- **Managing Ambiences** — `lre-m-Background-sb.htm`
+  - About Ambiences — `lre-c-Ambience-Legacy.htm`
+  - About the Ambience and Properties Panels — `lre-c-Ambience.htm`
+  - Creating an Ambience — `lre-t-Environment.htm`
+  - Editing an HDRi or Color Ambience — `lre-t-Ambience-Edit.htm`
+  - Editing a Sun and Sky Ambience — `lre-t-Ambience-SunSky-Edit.htm`
+  - Managing Advanced Lights — `lre-t-Ambience-AdvancedLights.htm`
+  - Inserting an Ambience as a Reference — `lre-t-Ambience-Insert.htm`
+- **Light Sources** — `lre-m-LightsSources-sb.htm`
+  - Light Sources Concepts — `lre-m-LightConcepts-sb.htm`
+  - Creating and Editing a Light Source — `lre-t-LightsSources-LightSource.htm`
+- **Cameras** — `lre-m-Cam-sb.htm`
+  - About Cameras — `lre-c-Cam.htm`
+  - About the Camera Panels — `lre-c-ViewOptions.htm`
+  - Creating a Camera — `lre-t-CameraAngleChoose.htm`
+  - Generating 360-degree Videos and Images — `lre-t-Camera360.htm`
+  - Tuning Cameras — `lre-t-CamParamAdjust.htm`
+  - Editing the View Angle — `lre-t-ObjectView-ViewAngleEdit.htm`
+- **Decals** — `lre-m-Decals-sb.htm`
+  - About Decals — `lre-c-Decals.htm`
+  - Creating and Applying Decals — `lre-t-DecalsCreateApply.htm`
+  - Applying Decals — `lre-t-DecalsApply.htm`
+  - Modifying Decals — `lre-t-DecalsModify.htm`
+  - Reordering Decals — `lre-t-DecalsReorder.htm`
+  - Using the 3D Manipulator for Decals — `lre-t-DecalManipulator.htm`
+- **Animations** — `lre-m-Animations-sb.htm`
+  - About Animations Parameters — `lre-c-Animations-Parameters.htm`
+  - Creating Animations — `lre-t-Animation.htm`
+- **Rotating with the Turntable** — `lre-m-Turntable-sb.htm`
+  - Turntable — `lre-r-Turntable.htm`
+  - Rotating with the Turntable — `lre-t-Turntable.htm`
+- **Rendering Tools** — `rtr-m-PhotoStudio-sb.htm`
+  - Rendering a Scene — `ph1-t-SceneRender.htm`
+  - Defining the View Angle — `ph1-t-RenderingAreaDefine.htm`
+  - Saving or Exporting an Image — `lre-t-Save.htm`
+- **Export of Rendering Data to 3DXML** — `lre-c-3DXML.htm`
+- **Stickers** — `lre-m-Stickers-sb.htm`
+  - About Stickers — `lre-c-Stickers.htm`
+  - Modifying Stickers — `lre-t-StickersModify.htm`
+  - Reordering Stickers — `lre-t-StickersReorder.htm`
+- **About Standard Environments** — `lre-c-Environments-StandardEnvironment.htm`
+- **Knowledge Packages** — `rtr-m-KnowledgePackages-sb.htm`
+  - RenderingPackage (no NLS) Types — `eklrtr-r-RenderingPackageTypes.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+- **Using B.I. Essentials in Rendering Scene Design** — `rtr-t-BIEssentials.htm`
+- **Reference Information** — `rtr-m-Rf-sb.htm`
+  - Rendering Scene Design File-based Design Import — `fbdi-r-infra-rtr.htm`
+  - Rendering Scene Design Database Design Import — `dbdi-r-infra-rtr.htm`
+  - Design Range Management — `rtr-r-DesignRange.htm`
+  - Offline Mode — `rtr-r-Offline.htm`
+  - Rendering Scene Design in Editability Mode — `rtr-r-CommandsInEditabilityMode.htm`
+
+### Sketch Tracer (`FskUserMap`)
+
+- What's New: R2026x GA, R2024x FD01
+- **Sketch Tracer Basics** — `fsk-m-ba-sb.htm`
+  - Related Guides and Resources — `fsk-r-rg.htm`
+  - Sketch Tracer Access to Content — `fsk-c-AccessToContent.htm`
+  - User Interface: Action Bar — `fsk-m-ui-sb.htm`
+  - Predefined Queries — `fsk-c-PredefinedQueries.htm`
+  - Offline Mode — `fsk-r-ui-Offline.htm`
+- **Importing Images as a Support** — `images-t-Image-Support.htm`
+- **Deleting Images** — `images-t-Erase-EraseCurve.htm`
+- **Transforming Images** — `images-m-CurveModify-sb.htm`
+  - Transforming Images — `images-t-CurveModify-CurveTransform.htm`
+  - Duplicating Images — `images-t-CurveModify-Duplicate.htm`
+  - Creating Symmetrical Images — `images-t-CurveModify-SymmetricalCurvesCreate.htm`
+- **Working on Images** — `images-m-ImportImages-sb.htm`
+  - Importing Images onto Planes — `images-t-Image-Plane.htm`
+  - Editing Images — `images-t-Image-Edition.htm`
+- **Setting Up a Perspective** — `images-t-CameraMatching.htm`
+- **Managing Views** — `fsk-m-ManageView-sb.htm`
+  - Managing Interactive Views — `fsk-t-ManageView-InteractiveView.htm`
+  - Managing Conical Views — `fsk-t-ManageView-ConicalView.htm`
+- **Using B.I. Essentials in Sketch Tracer** — `fsk-t-BIEssentials.htm`
+- **Reference Information** — `fsk-m-rf-sb.htm`
+  - Sketch Tracer File-based Design Import — `fbdi-r-shape-fsk.htm`
+  - Sketch Tracer Database Design Import — `dbdi-r-shape-fsk.htm`
+  - Design Range Management — `catfsk-r-DesignRange.htm`
+
+### Validation Rendering (`CATLrxUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD01
+- **Validation Rendering Basics** — `catlrx-m-ba-sb.htm`
+  - Related Guides and Resources — `catlrx-r-rg.htm`
+  - Validation Rendering Access to Content — `catlrx-c-AccessToContent.htm`
+  - Customizing Preferences — `catlrx-t-cu-Preferences.htm`
+  - User Interface — `catlrx-m-ui-sb.htm`
+  - Predefined Queries — `catlrx-c-PredefinedQueries.htm`
+- **Managing Your Scene** — `catlrx-t-DesignManager.htm`
+- **Editing Object Properties** — `catlrx-t-ObjectProperties-Edit.htm`
+- **Managing Materials** — `lre-m-Material-sb.htm`
+  - Material Concepts — `lre-m-MaterialConcepts-sb.htm`
+  - Importing a Material Library — `lre-t-MatLibraryBriefcase.htm`
+  - Importing 3xf Files — `lre-t-Mat3dxfImport.htm`
+  - Creating and Applying a Material — `lre-t-Material-Create.htm`
+  - Creating a Material from an AxF File — `lre-t-Material-AxF.htm`
+  - Creating a Material from a Substance File — `lre-t-Substance-CreateMatFromSubstance.htm`
+  - Picking and Applying a Material — `lre-t-Material-Pick.htm`
+  - Duplicating a Material — `lre-t-Material-DuplicateApply.htm`
+  - Removing a Material — `lre-t-Material-Remove.htm`
+- **Modifying Materials Appearances** — `lre-m-RenderingProp-sb.htm`
+  - Mesh Light Material Type — `lre-m-MeshLightMaterial-sb.htm`
+  - 3DS PBR Material Type — `lre-m-PBRMaterial-sb.htm`
+  - Materials with Textures — `lre-m-2DTextureProp-sb.htm`
+  - Legacy Materials — `lre-m-OtherMaterials-sb.htm`
+  - Using the Color Chooser — `lre-t-ColorChooser.htm`
+- **Importing Props** — `lre-t-PropsImport.htm`
+- **Rendering** — `catlrx-m-Rendering-sb.htm`
+  - Rendering Concepts — `lre-m-RenderConcepts-sb.htm`
+  - Background Rendering — `lre-m-BackgroundRendering-sb.htm`
+  - Rendering Objects — `lre-t-ObjectRender.htm`
+  - Analyzing Batch Images — `catlrx-t-BatchAnalyze.htm`
+  - Managing the Network Computation — `lre-t-ComputationManage.htm`
+- **Managing Ambiences** — `catlrx-m-Ambiences-sb.htm`
+  - About Ambiences — `lre-c-Ambience-Legacy.htm`
+  - About the Ambience and Properties Panels — `lre-c-Ambience.htm`
+  - Creating an Ambience — `catlrx-t-Ambience-LibraryPanel.htm`
+  - Editing an HDRi or Color Ambience — `catlrx-t-PLMAmbience-Edit-New.htm`
+  - Editing a Sun and Sky Ambience — `catlrx-t-SunSkyPLMAmbience-Edit-New.htm`
+  - Managing Advanced Lights — `lre-t-Ambience-AdvancedLights.htm`
+  - Inserting an Ambience as a Reference — `lre-t-Ambience-Insert.htm`
+  - Importing an Ambience — `lre-t-Ambience-Import.htm`
+- **Light Sources** — `lre-m-LightsSources-sb.htm`
+  - Light Sources Concepts — `lre-m-LightConcepts-sb.htm`
+  - Creating and Editing a Light Source — `lre-t-LightsSources-LightSource.htm`
+- **Cameras** — `lre-m-Cam-sb.htm`
+  - About Cameras — `lre-c-Cam.htm`
+  - About the Camera Panels — `lre-c-ViewOptions.htm`
+  - Creating a Camera — `lre-t-CameraAngleChoose.htm`
+  - Generating 360-degree Videos and Images — `lre-t-Camera360.htm`
+  - Tuning Cameras — `lre-t-CamParamAdjust.htm`
+  - Using the Viewpoint Manipulator — `lre-t-ViewAngle.htm`
+- **Decals** — `lre-m-Decals-sb.htm`
+  - About Decals — `lre-c-Decals.htm`
+  - Creating and Applying Decals — `lre-t-DecalsCreateApply.htm`
+  - Applying Decals — `lre-t-DecalsApply.htm`
+  - Modifying Decals — `lre-t-DecalsModify.htm`
+  - Reordering Decals — `lre-t-DecalsReorder.htm`
+  - Using the 3D Manipulator for Decals — `lre-t-DecalManipulator.htm`
+- **Animations** — `lre-m-Animations-sb.htm`
+  - About Animations Parameters — `lre-c-Animations-Parameters.htm`
+  - Creating Animations — `lre-t-Animation.htm`
+- **Saving or Exporting an Image** — `lre-t-Save.htm`
+- **Export of Rendering Data to 3DXML** — `lre-c-3DXML.htm`
+- **Evaluating the Performance** — `lre-t-PerformanceMeter.htm`
+- **Using Help Commands** — `lre-t-HelpCommands.htm`
+- **Reference Information** — `catlrx-m-rf-sb.htm`
+  - Validation Rendering File-based Design Import — `fbdi-r-infra-catlrx.htm`
+  - Validation Rendering Database Design Import — `dbdi-r-infra-catlrx.htm`
+  - Offline Mode — `catlrx-r-Offline.htm`
+  - Design Range Management — `catlrx-r-DesignRange.htm`
+  - Validation Rendering in Editability Mode — `catlrx-r-CommandsInEditabilityMode.htm`
+
+### XR Manager (`CATXrmUserMap`)
+
+- What's New: R2026x GA
+- **Basic Concepts** — `catxrm-c-Concepts.htm`
+- **Workflow** — `catxrm-t-Workflow.htm`
+- **XR Manager Basics** — `catxrm-m-ba-sb.htm`
+  - Related Guides and Resources — `catxrm-r-rg.htm`
+  - XR Manager Access to Content — `catxrm-c-AccessToContent.htm`
+  - User Interface: Action Bar — `catxrm-r-ui-ActBar.htm`
+  - Offline Mode — `catxrm-r-ui-Offline.htm`
+- **Loading and Positioning a Visualization Model** — `catxrm-t-VisualizationModelLoadAndPosition.htm`
+- **Defining the Tracking Model** — `catxrm-t-TrackingModelDefine.htm`
+- **Defining the Initialization Viewpoint Position** — `catxrm-t-InitializationViewpointDefine.htm`
+- **Defining the Video Source and Tracking Settings** — `catxrm-t-VideoSourceDefine.htm`
+- **Running the Tracking Session** — `catxrm-t-TrackingSessionRun.htm`
+
+### xShape Design (`CatXsdUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **xShape Design Basics** — `swxxfwi-m-ba-sb.htm`
+  - Related Guides and Resources — `swxxfwi-r-rg.htm`
+  - xShape Design Access to Content — `swxxfwi-c-AccessToContent.htm`
+  - User Interface — `SwxCom-m-UI-sb.htm`
+  - Design Manager Tree — `SwxCom-m-DesignTree-sb.htm`
+  - Action Bar — `swxxfwi-m-action-bar-sb.htm`
+  - Design Range — `SwxCom-c-DesignRangeManagement.htm`
+  - xShape Design Keyboard Shortcuts — `catxsd-r-ui-Shortcuts.htm`
+  - Using Mouse, Trackpad, and Touch Devices — `SwxCom-m-Mouse-Trackpad-Touch-sb.htm`
+  - Subdivision Work Area Shortcuts — `swxxfwi-r-freeform-keybd-shortcuts.htm`
+  - Using the R Key for Reselection and Robot Orientation — `swxxfwi-t-R-Key-Workflow.htm`
+  - Predefined Queries — `swxxfwi-c-PredefinedQueries.htm`
+  - Customizing Preferences — `catxsd-t-cu-Settings.htm`
+  - App Management — `SwxCom-r-App-Mgmt.htm`
+- **Working with 3DSpace and Other Apps** — `catxsd-m-WorkingWithApps-sb.htm`
+  - Working with 3DSpace — `SwxCom-t-Workflow-3DSpace.htm`
+  - Working with Content from 3DSpace and 3DDrive — `SwxCom-t-Workflow-Workingwith3DSpace_3DDrive.htm`
+  - Opening Content Using Drag and Drop — `SwxCom-t-Workflow_DragDrop.htm`
+  - Converting SOLIDWORKS Files — `SwxCom-m-DerivedOutput-Converter-sb.htm`
+  - Design in the Context of Your HomeByMe Project — `SwxCom-c-Tools-Insert-HBMProj-About.htm`
+- **Standard Area** — `SwxCom-m-Assembly-Components-sb.htm`
+  - Searching for Commands — `SwxCom-t-Standard-CommandSearch.htm`
+  - Creating a Component — `SwxCom-t-Essentials-Component-New.htm`
+  - Opening and Closing Components — `SwxCom-t-Essentials-Component-Open-Close.htm`
+  - Opening Your Recent Components — `SwxCom-t-Essentials-Component-Open-From.htm`
+  - Importing Geometry — `SwxCom-t-Essentials-ImportFile.htm`
+  - Saving Components — `SwxCom-t-Essentials-Component-Save.htm`
+  - Bookmarking Components — `SwxCom-m-Standard-Bookmark-sb.htm`
+  - Exporting Geometry — `SwxCom-t-Essentials-ExportFile.htm`
+  - Reloading Components — `SwxCom-t-Essentials-Reloading.htm`
+  - Refreshing Components — `SwxCom-t-Essentials-Update.htm`
+  - Solving Components — `SwxCom-t-Essentials-Solve.htm`
+  - Switching Apps — `SwxCom-t-Essentials-SwitchApp.htm`
+  - Specifying Preferences — `SwxCom-t-Prefererences-Widget.htm`
+  - Checking the System Status — `SwxCom-t-Essentials-SysHealthStatus.htm`
+  - Changing the System GPU — `SwxCom-t-Essentials-SysStatusGPU.htm`
+  - User Assistance Panel — `SwxCom-c-Essentials-Help-UA-Panel.htm`
+  - Learning Assistant Panel — `SwxCom-c-Essentials-LearnAssist-Panel.htm`
+- **Sketch Section** — `SwxCom-m-Sketch-sb.htm`
+  - Working in Sketches — `SwxCom-t-Sketch-WorkBasics.htm`
+  - Creating Features from Sketch Mode — `SwxCom-t-Workflow-SketchExtrude.htm`
+  - Sketching with Freehand Gestures — `SwxCom-t-Sketch-Freehand.htm`
+  - Using Copy and Paste on Sketches — `SwxCom-t-using-copy-paste-sketch.htm`
+  - Sketching Lines — `SwxCom-t-Sketch-Line.htm`
+  - Sketching Rectangles — `SwxCom-m-Sketch-Rectangle-sb.htm`
+  - Sketching Arcs — `SwxCom-t-Sketch-Arc.htm`
+  - Sketching Circles — `SwxCom-t-Sketch-Circle.htm`
+  - Sketching Ellipse — `SwxCom-m-Sketch-Ellipse-sb.htm`
+  - Sketching a Polygon — `SwxCom-t-Sketch-Polygon.htm`
+  - Sketching Spline — `SwxCom-m-Sketch-Spline-sb.htm`
+  - Sketching Slots — `SwxCom-m-Sketch-Slot-sb.htm`
+  - Creating Text — `SwxCom-t-Sketch-Text.htm`
+  - Sketching Points — `SwxCom-t-Sketch-Point.htm`
+  - Dimensioning Sketches — `SwxCom-t-Sketch-Dimensions.htm`
+  - Filleting Sketch Entities — `SwxCom-t-Sketch-FilletEntities.htm`
+  - Splitting Sketch Entities — `SwxCom-t-Sketch-SplitEntities-new.htm`
+  - Trimming and Extending Sketch Entities — `SwxCom-t-Sketch-TrimEntities1.htm`
+  - Creating Sketch Offsets — `SwxCom-t-Sketch-Offset.htm`
+  - Sketch Patterns — `SwxCom-m-Sketch-Pattern-sb.htm`
+  - Transform Sketch Entities — `SwxCom-t-Sketch-TransformEntities.htm`
+  - Mirroring Sketch Entities — `SwxCom-t-Sketch-MirrorEntities.htm`
+  - Converting External Geometries and Sketches — `SwxCom-t-Sketch-ConvertExternalEntities.htm`
+  - Inserting a Sketch — `SwxCom-t-Sketch-Insert-Sketch.htm`
+  - Selecting Midpoints — `SwxCom-t-Sketch-Midpoints.htm`
+  - Snapping — `SwxCom-c-Sketch-Snapping.htm`
+  - Inferencing — `SwxCom-c-Sketch-Inferencing.htm`
+  - Interchangeable Curves — `SwxCom-t-Sketch-Interchangeable-Curves.htm`
+  - Design Assistance for Sketch — `SwxCom-m-SketchHelper-sb.htm`
+  - Sketch Constraints — `SwxCom-m-Sketch-Constraints-sb.htm`
+  - Sketch Objects — `SwxCom-m-Sketch-Object-sb.htm`
+  - Boolean Sketch Objects — `SwxCom-m-Sketch-ObjBool-sb.htm`
+  - Sketch Analysis — `SwxCom-m-Sketch-Diagnostics-sb.htm`
+- **Subdivision** — `swxxfwi-m-freeform-sb.htm`
+  - 3D Subdivision — `swxxfwi-m-3d-freeform-sb.htm`
+  - 2D Subdivision — `swxxfwi-m-2d-freeform-sb.htm`
+  - Creating Subdivision Objects with Subdivision Primitives — `catxsd-m-ExtrudeSubdivisions-sb.htm`
+  - Creating Net Surfaces — `catxsd-t-NetSurface-Create.htm`
+  - Extruding a Subdivision Edge or Face — `swxxfwi-m-Extrude-sb.htm`
+  - Inserting Loops on Subdivision Objects — `swxxfwi-t-freeform-inserting-loops.htm`
+  - Subdividing a Subdivision Face — `swxxfwi-t-freeform-subdivide-faces.htm`
+  - Creasing and Uncreasing Mesh Objects — `swxxfwi-t-freeform-crease-edges.htm`
+  - Align and Quick Align Points on the Subdivision Mesh — `swxxfwi-t-freeform-align-mesh-points.htm`
+  - Filling Subdivision Holes — `swxxfwi-t-freeform-fill-edges.htm`
+  - Cutting a Subdivision Object Using a Plane — `swxxfwi-t-freeform-cut-plane.htm`
+  - Creating Bevels — `catxsd-t-Bevel-Create.htm`
+  - Merging Subdivision Surfaces — `catxsd-t-Subdivision-Merge.htm`
+  - Linking Geometric Elements to Subdivision Surfaces — `catxsd-t-Subdivision-Link.htm`
+  - Deleting Faces and Loops on Subdivision Objects — `swxxfwi-t-freeform-delete-faces-loops.htm`
+  - Defining Draft Angles on Subdivision Surfaces — `catxsd-t-Subdivision-Draft.htm`
+  - Reversing the Normal of Subdivision Faces — `catxsd-t-Normal-Invert.htm`
+  - Creating an Arc Bend — `swxxfwi-t-freeform-arc-blend.htm`
+  - Scaling Subdivisions by Specifying a Distance — `swxxfwi-t-freeform-scale.htm`
+  - Translate or Scale Subdivision Objects — `swxxfwi-t-freeform-falloff.htm`
+  - Reflecting Subdivision — `swxxfwi-t-freeform-reflect-subdivision.htm`
+  - Using Symmetry to Create Subdivision Objects — `swxxfwi-t-freeform-symmetry.htm`
+  - Enabling Working Zone — `swxxfwi-t-working-zone.htm`
+  - Using Copy and Paste on Subdivision Features — `swxxfwi-t-using-copy-paste-subdivision.htm`
+  - Working with Soft Selection — `swxxfwi-t-soft-selection.htm`
+- **Features** — `catxsd-m-Features-sb.htm`
+  - Reference Plane — `SwxCom-t-Feature-Reference-plane-basics.htm`
+  - Reference Axis — `SwxCom-t-Feature-Reference-axis-basics.htm`
+  - Reference Point — `SwxCom-t-Feature-Reference-point-basics.htm`
+  - Axis System — `SwxCom-m-Feature-CoordinateSystem-sb.htm`
+  - Fillets — `SwxCom-t-Feature-Fillets.htm`
+  - Chamfer — `SwxCom-t-Feature-Chamfer-basics.htm`
+  - Design Assistance for Selection — `SwxCom-t-Feature-SmartEdge-Fillets-Chamfer.htm`
+  - Loft and Loft Cut — `SwxCom-t-Feature-Loft.htm`
+  - Wrap — `SwxCom-m-Features-Wrap-sb.htm`
+  - Creating Shells — `SwxCom-t-Feature-Shell.htm`
+  - Thicken — `SwxCom-t-Feature-Thicken-face-body.htm`
+  - Splitting Bodies or Faces — `SwxCom-t-Feature-Split-body-face.htm`
+  - Combining Bodies — `SwxCom-t-Feature-Combine-basics.htm`
+  - Move Body — `SwxCom-t-Feature-Move-Body.htm`
+  - Scale Body — `SwxCom-t-Feature-Scale-Basics.htm`
+  - Inserting an Existing Geometry — `SwxCom-t-Feature-Insert-Geometry.htm`
+  - Creating a Loft Surface — `SwxCom-t-Surface-Loft.htm`
+  - Knitting and Unknitting Faces or Bodies — `SwxCom-t-Surface-Knitting-Faces-Bodies.htm`
+  - Trimming a Surface — `SwxCom-t-Surface-Trim.htm`
+  - Offsetting a Face or Body — `SwxCom-t-Surface-Offset-Face-Body.htm`
+  - Extending a Surface — `SwxCom-t-Surface-Extend.htm`
+  - Creating a Ruled Surface — `SwxCom-t-Surface-Ruled-Surface.htm`
+  - Creating Bodies from Features — `SwxCom-t-DesignTree-MakeBody.htm`
+- **Assembly** — `catxsd-m-Assembly-sb.htm`
+  - Making Subassemblies Flexible — `SwxCom-t-Assembly-flexible-subassembly.htm`
+  - Working with External References — `SwxCom-m-Assembly-external-reference-sb.htm`
+  - Inserting New Components — `SwxCom-t-Assembly-Component-InsertNew.htm`
+  - Inserting Existing Components — `SwxCom-t-Assembly-Component-Existing.htm`
+  - Component Patterns — `SwxCom-m-Assembly-Patterns-sb.htm`
+  - About Make Component — `SwxCom-c-Assembly-Component-Make.htm`
+  - Making Components from Bodies — `SwxCom-t-Assembly-Component-Make.htm`
+  - Replacing Components — `SwxCom-t-Assembly-Component-Replace.htm`
+  - Symmetry — `SwxCom-t-Assembly-Mates-Symmetry.htm`
+  - Mates — `SwxCom-m-Assemblies-Mates-sb.htm`
+  - Copy with Mates — `SwxCom-t-Assembly-Mates-Copy-Component.htm`
+  - Creating Mirror Instances of a Component — `SwxCom-t-Assembly-Component-Mirror.htm`
+  - Interference Detection — `SwxCom-t-Assembly-InterferenceCheck.htm`
+  - Clearance Check — `SwxCom-t-Assembly-ClearanceCheck.htm`
+  - Session Information — `SwxCom-m-Assembly-SessionInfo-sb.htm`
+  - Hole Alignment — `SwxCom-t-Assembly-HoleAlignment.htm`
+  - Converting Sketch Objects to Components — `SwxCom-t-Assembly-Sketch-to-Components.htm`
+- **Tools Section** — `SwxCom-m-Tools-sb.htm`
+  - Inserting and Converting Pictures — `SwxCom-m-Tools-PicturesInsertConvert-sb.htm`
+  - Working with Materials — `SwxCom-t-Tools-Materials.htm`
+  - Using Colors — `SwxCom-t-Tools-Colors.htm`
+  - Measure — `SwxCom-t-Tools-MeasureEntities.htm`
+  - Weight Properties — `SwxCom-t-Tools-MassProps.htm`
+  - Design For Manufacturing — `SwxCom-m-Tools-DFM-sb.htm`
+  - Mesh Inspection — `swxxfwi-t-tools-mesh-inspection.htm`
+  - About Draft Analysis — `SwxCom-c-Tools-DraftAnalysis.htm`
+  - Performing Draft Analysis — `SwxCom-t-Tools-DraftAnalysis.htm`
+  - Thickness Analysis — `SwxCom-t-Tools-ThicknessAnalysis.htm`
+  - Adding Zebra Stripes to Components — `SwxCom-t-Tools-ZebraStripes.htm`
+  - Working with Parameters — `SwxCom-t-Tools-UserParameters.htm`
+  - Inserting an Ordered Geometrical Set — `SwxCom-t-Tools-OrderedGeometricalSet.htm`
+  - Updating the Content Library — `SwxCom-t-Tools-UpdateLib.htm`
+  - Environments — `SwxCom-m-Tools-Environments-sb.htm`
+  - Inserting a HomeByMe Project — `SwxCom-t-Tools-Insert-HBMProj-Importing.htm`
+  - Sharing — `SwxCom-m-Tools-Share-sb.htm`
+  - Printing 3D Models — `SwxCom-t-Tools-3D-Printing.htm`
+  - Fab Connect — `SwxCom-t-Tools-FabLabConnect.htm`
+- **Lifecycle Section** — `SwxCom-m-Lifecycle-sb.htm`
+  - Component Information — `SwxCom-t-Lifecycle-Properties-Component.htm`
+  - Revisions — `SwxCom-r-Lifecycle-History.htm`
+  - Creating New Revisions and Branches — `SwxCom-t-Lifecycle-ExploreVersions.htm`
+  - Changing Maturity — `SwxCom-t-Lifecycle-Maturity.htm`
+  - Locking and Unlocking Components — `SwxCom-m-LifeCycle-LockUnlock-sb.htm`
+- **Marketplace Section** — `SwxCom-m-3dexperiencemarketplace-sb.htm`
+  - Sending Your Models to 3DEXPERIENCE Marketplace Make — `SwxCom-t-Market-Make-SendContent.htm`
+  - Accessing 3D Components from PartSupply — `SwxCom-t-Market-Part-Supply.htm`
+- **View Section** — `SwxCom-m-Views-sb.htm`
+  - Immersive Virtuality — `SwxCom-m-View-ImmersiveVirtuality-sb.htm`
+  - Zoom, Pan, Rotate, Reframe — `SwxCom-t-View-ZoomPanRot.htm`
+  - Changing Views — `SwxCom-t-View-Isometric.htm`
+  - View Filters — `SwxCom-t-View-Filter-View.htm`
+  - Customizing the View Modes — `SwxCom-t-View-ViewSettings.htm`
+  - Managing the Visualization Quality — `SwxCom-t-View-VisualQualityManager.htm`
+  - Creating a Section View — `SwxCom-t-Tools-Section-View.htm`
+  - Creating a Volumetric Section View — `SwxCom-t-Tools-Section-VolumetricView.htm`
+  - Tablet or Mobile Device Option — `SwxCom-t-View-Touch-Mode.htm`
+  - Enabling and Disabling Breadcrumbs — `SwxCom-t-View-Breadcrumbs.htm`
+  - Viewing a Model Normal To — `SwxCom-t-View-Normal-To.htm`
+  - Ambience Options — `SwxCom-r-View-Ambience-Options.htm`
+  - Shading and Edges Options — `SwxCom-r-View-shading-Edges-Options.htm`
+  - Default Appearance Options — `SwxCom-r-View-default-appearance-Options.htm`
+- **Reference Information: Design Range Management** — `catxsd-r-DesignRange.htm`
+
+## Systems Architecture
+
+
+### Failure Modes Effects Analysis (`FmeUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01
+- **Failure Modes Effects Analysis Basics** — `fme-m-ba-sb.htm`
+  - Related Guides and Resources — `fme-r-rg.htm`
+  - Failure Modes Effects Analysis Access to Content — `fme-c-AccessToContent.htm`
+  - User Interface — `fme-m-ui-sb.htm`
+  - Failure Modes Effects Analysis Keyboard Shortcuts — `fme-r-ui-Shortcuts.htm`
+  - Objects You Can Drag into Failure Modes Effects Analysis — `fme-r-WidgetsInteractions.htm`
+  - Customizing Preferences — `fme-t-cu-Preferences.htm`
+- **Workflow for Setting up the Environment for Public API to Customize Analyses** — `fme-t-WorkflowsForPublicAPI.htm`
+- **Introductory Concepts** — `fme-m-intro-sb.htm`
+  - About Failure Modes and Effects Analysis (FMEA) — `fme-c-FMEAs.htm`
+  - About Failure Modes and Fallible References — `fme-c-AboutFailureModes.htm`
+  - About Causality Relationships — `fme-c-AboutCausalityRelationships.htm`
+  - About Principle — `fme-c-AboutPrinciple.htm`
+  - About Analysis Context — `fme-c-AboutContext.htm`
+- **Managing Structures** — `fme-m-SystemArchitectureManage-sb.htm`
+  - About the Structure Tree — `fme-c-ArchitectureTree.htm`
+  - About Dangling Objects — `fme-c-DanglingObjects.htm`
+  - Opening Structures — `fme-t-AnalysisStart.htm`
+- **Managing Fallible References** — `fme-m-FallibleReferences-sb.htm`
+  - About Fallible Reference Editor — `fme-c-FallibleEditor.htm`
+  - Creating Fallible References — `fme-t-FallibleReferencesCreate.htm`
+  - Creating Failure Modes from the Fallible Reference Editor — `fme-t-FMCreateInFallibleReference.htm`
+  - Associating Failure Modes with Elements — `fme-t-FailureModesGenerate.htm`
+  - Upgrading Fallible References — `fme-t-FallibleReferenceUpdate.htm`
+- **Defining Templates** — `fme-m-LeaderAdministration-sb.htm`
+  - About Templates — `fme-c-Templates.htm`
+  - About Generation of Failure Modes — `fme-c-GenerationFMTemplate.htm`
+  - About Customized Displays of Tables — `fme-c-CustomTemplateDefinition.htm`
+  - About Customization of Analyses with Scripts — `fme-c-CustomByModules.htm`
+  - Creating Templates — `fme-t-TemplateCreate.htm`
+  - Editing a Template — `fme-t-TemplateEdit.htm`
+  - Opening a Template — `fme-t-TemplateOpen.htm`
+  - Creating Categories of Roles in Templates — `fme-t-Templates-CategoriesCreation.htm`
+- **Creating and Managing Analyses** — `fme-m-AnalyzesManage-sb.htm`
+  - About Analyses and Tables — `fme-c-Tables.htm`
+  - About Features Available in Analyses — `fme-c-AvailableRulesInTemplates.htm`
+  - Associating Analyses with a Structure — `fme-m-AssociatingAnalyzesToStructure-sb.htm`
+  - Replacing a Template — `fme-t-TemplateReplace.htm`
+  - Generating Failure Modes — `fme-t-FailureModesGenerateFromTemplate.htm`
+  - Refreshing Computed Attributes — `fme-t-ManualRefresh.htm`
+  - Rerunning the Initialization Script — `fme-t-InitializationRerun.htm`
+- **Managing Generic and Referencing Analyses** — `fme-m-ReferenceTablesManage-sb.htm`
+  - About Generic and Referencing Analyses — `fme-c-ReferenceTable.htm`
+  - Defining Generic Analyses — `fme-m-ReferenceTablesDefine-sb.htm`
+  - Associating Generic Analyses with Referencing Analyses — `fme-t-ReferenceTableAssociate.htm`
+  - Replacing the Template of a Generic Table — `fme-t-TemplateReplaceForReference.htm`
+- **Customizing the Display of Tables** — `fme-m-TableCustomization-sb.htm`
+  - About Row Groupings and Cell Merges — `fme-c-GroupingAndMerge.htm`
+  - Grouping Columns — `fme-t-GroupingAndMerge.htm`
+  - Filtering the Structure Tree Using Tags — `fme-t-6WTagsStructureTreeFiltering.htm`
+  - Filtering a Table Using Tags — `fme-t-6WTagsFiltering.htm`
+- **Identifying Characteristics** — `fme-m-KeyAspectsManage-sb.htm`
+  - About Critical Items and Key Characteristics — `fme-c-AboutKCsCIs.htm`
+  - Marking as Critical Item — `fme-t-CIMark.htm`
+  - Marking as Key Characteristic — `fme-t-KCMark.htm`
+  - Removing Critical Item — `fme-t-CIUnmark.htm`
+  - Removing Key Characteristic — `fme-t-KCUnmark.htm`
+- **Editing a Causality Relationship** — `fme-m-CausalityRelationship-sb.htm`
+  - Creating Causality Relationships — `fme-t-CausalityRelationshipCreation.htm`
+  - Analyzing Failures — `fme-m-FailuresAnalyze-sb.htm`
+  - Mitigating Risks — `fme-m-RisksAnalyze-sb.htm`
+  - Optimizing the Structure — `fme-m-SystemOptimization-sb.htm`
+- **Managing Propagation** — `fme-m-PropagationManagement-sb.htm`
+  - About Horizontal Propagation of Failures — `fme-c-HorizontalPropagation.htm`
+  - About Vertical Propagation of Failures — `fme-c-AboutPropagations.htm`
+  - Propagating Failure Modes — `fme-t-EffectsHigherLevelDefine.htm`
+  - Displaying a Propagation Tree — `fme-t-PropagationTreeDisplay.htm`
+  - Working with Correlation Tables — `fme-m-CorrelationTables-sb.htm`
+- **Reusing Causality Relationships** — `fme-m-ReuseCRs-sb.htm`
+  - About Baseline and Referencing Analyses — `fme-c-AboutBaselineCR.htm`
+  - Marking Causality Relationships as Baselines — `fme-t-BaselineCRMark.htm`
+  - Reusing Baseline Causality Relationships — `fme-t-BaselineCRsInsert.htm`
+  - Navigating to and from the Baseline Causality Relationships — `fme-t-BaselineCRsNavigate.htm`
+  - Upgrading Analyses — `fme-t-GenericAnalysisUpgrade.htm`
+  - Comparing Analyses and Applying Changes — `fme-t-CRComparison.htm`
+  - Creating Tasks, Issues, or Change Requests — `fme-t-BaselineTasksCreate.htm`
+- **Enriching Tables** — `fme-m-AnnotatingTables-sb.htm`
+  - About Logical Groups — `fme-c-LogicalGroups.htm`
+  - Managing Logical Groups — `fme-t-GroupsManage.htm`
+  - Adding Threads of Comments — `fme-t-CommentAdd.htm`
+  - Managing Comments — `fme-t-CommentsManage.htm`
+  - Managing Characterizations — `fme-t-CharacterizationManage.htm`
+- **Displaying a Consolidated View** — `fme-t-ConcatCausalityRelationships.htm`
+- **Working in 3D** — `fme-m-3DFMEA-WorkingIn3D-sb.htm`
+  - Creating an Analysis in the 3D View — `fme-t-3DFMEA-FMEACreate.htm`
+  - Working with Manufacturing Requirements — `fme-m-3DFMEA-ManufacturingReq-sb.htm`
+  - Working with Causality Relationships Though the Wizard — `fme-m-3DFMEA-DefiningCRs-sb.htm`
+  - Working with Characteristics — `fme-m-3DFMEA-WorkingWithMarks-sb.htm`
+  - Filtering and Colorizing — `fme-m-3DFMEA-6WTags-sb.htm`
+- **Working with the Exploration View** — `fme-m-ExplorationWindow-sb.htm`
+  - About the Exploration View — `fme-c-AboutExplorationView.htm`
+  - Visualizing Analyzes in the Exploration View — `fme-t-ExporationViewOpen.htm`
+- **Displaying Risk Analysis Matrices** — `fme-m-RiskMatrix-sb.htm`
+  - About Risk Analysis Matrices — `fme-c-RiskAnalysis.htm`
+  - Displaying Risk Matrices — `fme-t-MatrixDisplay.htm`
+- **Opening Similar Analyses** — `fme-m-SimilarSearchOpen-sb.htm`
+  - About the Search and Open Similar Panel — `fme-c-AboutOpenSimilar.htm`
+  - Opening Similar Analyses — `fme-t-OpenSimilarAnalyses.htm`
+- **Importing and Exporting Analyses** — `fme-m-ImportExport-sb.htm`
+  - Exporting to Excel — `fme-m-ImportExport-Excel-sb.htm`
+  - Importing and Exporting XML — `fme-m-ImportExport-XML-sb.htm`
+- **Managing Lifecycle** — `fme-m-LifecycleManage-sb.htm`
+  - About the Lifecycle of Objects — `fme-c-ObjectLifecycle.htm`
+  - About Lifecycle Management — `fme-c-AboutLifecycle.htm`
+  - About Route Management of RAMS Objects — `fme-c-AboutReviewingAnalyses.htm`
+  - Subscribing to Revisions and Promotions — `fme-t-FMEASubscriptions.htm`
+  - Rerouting Analyses — `fme-t-FMEALifecycle.htm`
+  - Loading Analyses on a Revised Structure — `fme-t-SemiAutomatedRevisions.htm`
+  - Comparing Tables — `fme-t-CompareTables.htm`
+- **About Locking Elements** — `fme-c-ElementLocking.htm`
+- **Managing Configuration** — `fme-m-FilterWithConfiguration-sb.htm`
+  - About Managing Configuration — `fme-c-AboutManagingConfiguration.htm`
+  - Filtering Structure — `fme-t-ConfigurationFiltering.htm`
+- **Working with Testability Analysis** — `fme-m-TestabilityAnalysis-sb.htm`
+  - About Testability Analysis — `fme-c-TestabilityAnalysis.htm`
+  - Filtering Causality Relationships — `fme-t-Testability-FilterAmbiguities.htm`
+  - Linking Fault Isolation Procedures and Symptoms — `fme-t-FaultIsolationProceduresDefinition.htm`
+  - Applying an Effectivity to Symptoms — `fme-t-SymptomsEffectivity.htm`
+- **Exporting Snapshots of Analysis** — `fme-m-ExportingImages-sb.htm`
+  - About Snapshots — `fme-c-AboutSnapshots.htm`
+  - About Reports of Analyses — `fme-c-SnapshotsReports.htm`
+  - Exporting Snapshots — `fme-t-ExportAnalysis.htm`
+- **Customizing Operations with Scripting API** — `fme-m-ScriptingAPIs-sb.htm`
+  - About Script Creation — `fme-c-ScriptCreation.htm`
+  - Interfaces — `fme-m-API-Interfaces-sb.htm`
+  - Proxy Types — `fme-r-ScriptingAPIs-Proxy.htm`
+  - Creation API — `fme-r-ScriptingAPIs-CreationAPI.htm`
+  - Deletion API — `fme-r-ScriptingAPIs-DeletionAPI.htm`
+  - Failure Modes Effects Analysis API — `fme-r-ScriptingAPIs-FMEAAPI.htm`
+  - Causality Relationship API — `fme-r-ScriptingAPIs-CRAPI.htm`
+  - Model API — `fme-r-ScriptingAPIs-RAMSAPI.htm`
+  - Navigation API — `fme-r-ScriptingAPIs-NavigationAPI.htm`
+  - Editability API — `fme-r-ScriptingAPIs-EditabilityAPI.htm`
+- **About Relationships Between RAMS Objects** — `safetyinfra-c-RAMSRelations.htm`
+- **Managing Object Changes Using Work Under** — `fme-t-ManagingObjectChanges.htm`
+- **About Data Model Specialization** — `fme-c-DataModelCustomization.htm`
+- **Reference Information** — `fme-m-rf-sb.htm`
+  - Supported Functionality — `fme-r-SupportedFunctionality.htm`
+  - RAMS XML Schema Definition — `safetyinfra-r-RAMS-XSD.htm`
+- **Administration** — `fme-m-ad-sb.htm`
+  - Templates — `fme-m-TemplatesContent-sb.htm`
+  - Object Naming and Types — `safetyinfra-c-BusinessLogic.htm`
+  - Labels Configuration — `fme-r-Admin-LabelsConfiguration.htm`
+  - Defining Time-Out Value — `fmeinstall-t-TimeOut.htm`
+  - Attributes on Occurrences — `fme-r-Admin-OccurrencesAttributes.htm`
+  - Custom Attributes for RAMS Types — `fmeadmin-c-CustomAttributes.htm`
+
+### Fault Tree Analysis (`FttUserMap`)
+
+- What's New: R2025x FD01, R2024x FD01
+- **Fault Tree Analysis Basics** — `ftt-m-ba-sb.htm`
+  - Related Guides and Resources — `ftt-r-rg.htm`
+  - Fault Tree Analysis Access to Content — `ftt-c-AccessToContent.htm`
+  - User Interface — `ftt-m-ui-sb.htm`
+  - Customizing Preferences — `ftt-t-cu-Preferences.htm`
+- **Managing a System Architecture** — `ftt-m-SystemArchitectureManage-sb.htm`
+  - About the System Architecture Tree — `ftt-c-ArchitectureTree.htm`
+  - Opening a System Architecture — `ftt-t-AnalysisStart.htm`
+  - Creating a Failure Mode — `ftt-t-FailureModeCreate.htm`
+- **Defining a Fault Tree** — `ftt-m-FaultTreeDefine-sb.htm`
+  - About Fault Trees — `ftt-c-FaultTreeElement.htm`
+  - About Components of Fault Trees — `ftt-c-FaultTreeComponents.htm`
+  - About Event Display — `ftt-c-AboutEventDisplay.htm`
+  - Defining a Fault Tree Analysis — `ftt-t-FaultTreeCreate.htm`
+  - Working with a Dependent System Fault (DSF) — `ftt-t-DSFWork.htm`
+- **Managing Formulas and Reliability Sources** — `ftt-m-ReliabilitySourceWidget-sb.htm`
+  - Creating a Reliability Source — `ftt-t-ReliabilitySourceCreateEdit.htm`
+  - Creating a Formula — `ftt-t-FormulasCreateEdit.htm`
+  - Adding a Formula to a Failure Mode — `ftt-t-ReliabilitySourcesWidgetAccessing.htm`
+  - Reorganizing Formulas and Reliability Sources — `ftt-t-ReliabilitySourcesFormulasModify.htm`
+- **Computing a Fault Tree** — `ftt-m-FaultTreeCompute-sb.htm`
+  - Defining Computation Preferences — `ftt-t-ExecutionSetupDefine.htm`
+  - Creating an Assessment — `ftt-t-AssessmentResultAnalyze.htm`
+  - Computing an Assessment — `ftt-t-Compute.htm`
+  - Analyzing a Fault Tree with Cutsets — `ftt-m-CutsetWidget-sb.htm`
+- **Importing and Exporting Fault Trees** — `ftt-m-ImportExportFaultTrees-sb.htm`
+  - Importing and Exporting 3DXML — `ftt-t-FaultTree3DXMLImportExport.htm`
+  - Importing and Exporting XML — `ftt-m-ImportExport-XML-sb.htm`
+- **About Relationships Between RAMS Objects** — `safetyinfra-c-RAMSRelations.htm`
+- **About Route Management of Fault Tree Elements** — `ftt-c-AboutReviewingFaultTrees.htm`
+- **Reference Information: RAMS XML Schema Definition** — `safetyinfra-r-RAMS-XSD.htm`
+- **Administration: Object Naming and Types** — `safetyinfra-c-BusinessLogic.htm`
+
+### Functional & Logical Design (`FleUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x GA, R2024x FD04, R2024x FD02, R2024x FD01, R2024x GA
+- **Functional &amp; Logical Design Basics** — `fle-m-ba-sb.htm`
+  - Related Guides and Resources — `fle-r-rg.htm`
+  - Functional &amp; Logical Design Access to Content — `fle-c-AccessToContent.htm`
+  - User Interface — `fle-m-ui-sb.htm`
+  - Customizing Preferences — `fle-t-cu-Preferences.htm`
+  - Predefined Queries — `fle-c-PredefinedQueries.htm`
+- **Managing RFLP Systems** — `fle-m-WorkbenchConcepts-sb.htm`
+  - About RFLP — `fle-c-RFLPWorkbenches.htm`
+  - About Exploration from a Project — `fle-c-ProjectAbout.htm`
+  - Opening Requirements, Functions and Logical Components in RFLP — `fle-t-WorkbenchEnter.htm`
+  - Managing Loaded or Not Loaded Representations — `fle-t-Management-Representations.htm`
+  - Unloading Objects — `com-t-ObjectsUnload.htm`
+  - Refreshing the Model in Session — `systemsinfravpe-t-RefreshSession.htm`
+  - Refreshing All Objects in a Model — `systemsinfravpe-t-GlobalRefreshSession.htm`
+- **Defining Functions and Logical Components** — `fle-m-FL-sb.htm`
+  - About Functional and Logical Systems — `fle-c-FL-About.htm`
+  - About Electrical Logical Systems — `fle-c-FL-L-Electrical.htm`
+  - Inserting a Reference — `fle-m-FL-Insertion-sb.htm`
+  - Replacing a Reference — `fle-m-FL-Replace-sb.htm`
+  - Performing Drag and Drop — `fle-t-DragDrop.htm`
+  - Grouping or Ungrouping Instances in a New Reference — `fle-t-FL-GroupUngroupInstances.htm`
+  - Editing Parameters of Requirements, Functions and Logical Components — `fle-t-FL-ParameterEdit.htm`
+  - Assigning a Picture to a 2D Representation — `fle-t-FL-PictureAssign.htm`
+  - Adding a New or Existing Logical 3D Representation — `fle-t-3DRepForLogicalComponent.htm`
+  - Importing and Exporting Functional and Logical Data — `fle-m-FL-DataImportExport-sb.htm`
+  - Updating Functions and Logical Components — `sbi-t-Update.htm`
+  - Deleting — `fle-m-FL-Deletion-sb.htm`
+- **Connecting Functions and Logical Components** — `fle-m-FLConnections-sb.htm`
+  - About Interfaces, Ports and Flow Associations — `fle-c-FL-Ports-About.htm`
+  - Customizing Connection Display — `fle-m-FL-Connection-Display-sb.htm`
+  - Connecting Functions or Logical Components with Interfaces — `fle-m-PLMInterface-sb.htm`
+  - Working with Connections — `fle-m-FL-Connection-sb.htm`
+  - Connecting Functions with Flow Associations — `fle-m-FL-Function-sb.htm`
+  - Connecting Logical Components with Ports — `fle-m-FL-Logical-sb.htm`
+  - Connecting Through Multiplexers and Demultiplexers — `fle-m-FL-MuxDemux-sb.htm`
+- **Defining Traceability with Implement Relations** — `fle-m-Implement-sb.htm`
+  - About Implement Relations — `fle-c-ImplementRelationsAbout.htm`
+  - About RFLP Linked Objects — `fle-c-RelationsNavigateAbout.htm`
+  - Showing RFLP Linked Objects — `fle-t-RelationsNavigate.htm`
+  - Creating Implement Relations — `fle-t-ImplementRelations.htm`
+  - Editing Implement Relations — `fle-t-ImplementRelationsEdit.htm`
+  - Deleting an Implement Relation — `fle-t-ImplementRelationsDelete.htm`
+  - Rerouting Implement Relations — `fle-t-Implement-Reroute.htm`
+  - Using the Traceability Matrix — `fle-m-Implement-Traceability-sb.htm`
+- **Working with Flow Matrix** — `fle-m-FL-FlowMatrix-sb.htm`
+  - About Flow Matrix — `fle-c-FL-FlowMatrix.htm`
+  - Generating Flow Matrix — `fle-t-FL-FlowMatrixManage.htm`
+  - Exporting Flow Matrix — `fle-t-FL-FlowMatrixExport.htm`
+- **Editing in a Spreadsheet** — `InfraSpreadsheet-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About the Floating Spreadsheet — `InfraSpreadsheet-c-FloatingSpreadSheet.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+  - Exporting a Spreadsheet — `InfraSpreadsheet-t-SpreadSheetExport.htm`
+- **About the Flow and System Type Design** — `fle-c-FlowSystemTypeEditor.htm`
+- **Editing RFLP Properties** — `fle-m-Properties-sb.htm`
+  - Accessing RFLP Properties — `fle-t-RFLPProperties-Access.htm`
+  - Customizing Graphical Properties — `fle-t-FL-2DGraphPropertiesCusto.htm`
+  - Copying and Pasting 2D Graphic Properties — `fle-t-Management-2DGraphicpropertiesCopyPaste.htm`
+- **Working with Requirements** — `rci-m-FLE-Requirements-sb.htm`
+  - About Requirements in Functional & Logical Design — `rci-c-FLE-About.htm`
+  - Working with the Requirement 2D Graph — `rci-t-2DGraphWorkWith.htm`
+  - Creating a Requirement Structure — `rci-m-FLE-RequirementStructureCreate-sb.htm`
+  - Editing Requirement Objects — `rci-m-FLE-RequirementEdit-sb.htm`
+- **Working with Electrical Systems Design and Piping & Tubing Systems Design** — `fle-t-ElePle.htm`
+- **Working with Physical Systems** — `fle-t-Physical.htm`
+- **Working with Views** — `Fle-m-Views-sb.htm`
+  - Opening in a New RFLP Tab — `fle-t-NewRFLPEditorOpen.htm`
+  - Displaying Multiple Views — `diagramfle-t-MultipleViewsDisplay.htm`
+  - Duplicating Views — `diagramfle-t-ViewDuplicate.htm`
+  - Using a Grid — `fleinfra-t-Grid.htm`
+  - Capturing Snapshots — `fle-m-Snapshots-sb.htm`
+  - Tree — `fle-m-Tree-sb.htm`
+  - Updating Views — `diagramfle-m-ViewsUpdate-sb.htm`
+  - Main View — `fle-m-MainView-sb.htm`
+  - Diagram View — `diagramfle-m-sb.htm`
+  - Sequence Diagram View — `diagramfle-m-SequenceDiagramManage-sb.htm`
+  - Allocation View — `diagramfle-m-AllocationView-sb.htm`
+- **Navigating the Levels of Definition** — `fle-m-LevelOfDefinitionManage-sb.htm`
+  - About Object Levels Definition — `fle-c-ObjectLevelDefinition.htm`
+  - Navigating Object Definition Levels — `fle-t-ObjectLevelsDefinition-Navigate.htm`
+- **Comparing RFLP Objects** — `fle-m-Comparison-sb.htm`
+  - Comparing Requirement, Functional or Logical Structures — `vsm-t-SessionData-StructureCompare.htm`
+  - Comparing a Product Structure with Its Associated EBOM — `vsm-t-SessionData-EbomCompare.htm`
+- **Working with Live Validation** — `fle-m-FL-LiveValidation-sb.htm`
+  - About Design Review on RFL Objects — `fle-c-LiveValidation.htm`
+  - About 2D Graphical Knowledge Rules in Design Review — `fle-c-LiveValidationKnowledge.htm`
+- **Managing Configuration** — `fle-m-Configuration-sb.htm`
+  - About Configuration in Functional & Logical Design — `fle-c-Configuration.htm`
+  - Inserting Existing Product Configuration — `fle-t-FL-L-ExistingProductConfigurationInsert.htm`
+- **Managing Revisions** — `fle-m-Revision-sb.htm`
+  - Revision Management — `fle-r-RevisionManagement.htm`
+  - Managing Revisions — `fle-t-VersionManage.htm`
+- **About Object Maturity State** — `fle-c-ObjectsMaturityStates.htm`
+- **Working with Effectivity** — `fle-m-Effectivity-sb.htm`
+  - Assigning Evolution Effectivity — `fle-t-EvolutionVariantAssign.htm`
+  - Assigning Variant Effectivity — `fle-t-VariantEffectivityAssign.htm`
+- **Controlling Editability for RFLP Objects** — `fle-m-Editability-sb.htm`
+  - About Editability (Edition and Read-only Modes) — `fleinfra-c-cu-Editability.htm`
+  - Managing Components and Children Editability — `fle-t-Editability-Manage.htm`
+- **Working with Publications** — `vpe-m-Publication-sb.htm`
+  - About Publications — `vpe-c-Publication.htm`
+  - Creating a Publication — `vpe-t-PublicationCreate.htm`
+  - Editing Publication Properties to Modify the Pointed Element — `vpe-t-PublicationEdit.htm`
+  - Renaming a Publication — `vpe-t-PublicationRename.htm`
+  - Importing Publications — `vpe-t-PublicationImport.htm`
+  - Exporting Publications — `vpe-t-PublicationExport.htm`
+  - Selecting a Publication Using a Selection Filter — `vpe-t-PublicationFilterSelect.htm`
+  - Optimizing the Publication Network — `vpe-t-OptimizePublicationNetwork.htm`
+- **Creating Routes** — `fle-m-route-sb.htm`
+  - About Routes — `route-c-route.htm`
+  - About Routes For Functional or Logical Objects — `fle-c-RouteForFLObjects.htm`
+  - Creating Routes — `route-t-RouteCreate.htm`
+  - Creating Tasks — `route-t-Task-Create.htm`
+- **Working with 3DMessaging** — `vpe-c-3DMessaging.htm`
+- **Managing Behaviors in Functions and Logical Components** — `sbi-m-sb.htm`
+  - About Behaviors — `sbi-c-Behaviors.htm`
+  - About Composite Dymola Behaviors — `sbi-c-ModelicaBehaviorRepresentation-About.htm`
+  - Creating a Function or Logical Component with a Behavior — `sbi-t-Behaviors-ComponentCreate.htm`
+  - Creating Composite Dymola Behaviors — `sbi-t-Behaviors-CompositeDymolaBehavior-Create.htm`
+  - Inserting a Behavior in an Existing Function or Logical Component — `sbi-t-Behaviors-ComponentInsert.htm`
+  - Creating and Editing Behavior Tags — `sbi-t-BehaviorTagEdit.htm`
+  - Working with Dymola Behaviors and Context Behaviors — `sbi-m-StateLogicDynamicBehavior-sb.htm`
+  - Working with FMI Behaviors — `sbi-m-FMUBehavior-sb.htm`
+  - Deleting a Behavior — `sbi-t-Delete.htm`
+- **Mapping of Physical and Logical Models** — `sbi-m-LPModelsMapping-sb.htm`
+  - About Mapping of Logical and Physical Models — `sbi-c-LPModelsMapping-About.htm`
+  - Creating and Removing Logical-Physical Links — `sbi-t-LPModelsMapping-CreateLink.htm`
+  - Editing Logical-Physical Links — `sbi-t-LPModelsMapping-EditBasicLink.htm`
+  - Detecting and Handling Physical Clashes — `sbi-t-LPModelsMapping-Clash.htm`
+- **Performing a Virtual Execution** — `sveforfle-m-sb.htm`
+  - About Virtual Execution — `sveforfle-c-About.htm`
+  - Working with the Signal Monitor — `sveforfle-t-IOMonitorWorkWith.htm`
+  - Working with the Messages Reporting Window — `sveforfle-t-MessagesReportingWindowWorkWith.htm`
+  - Defining a Virtual Execution — `sveforfle-m-VirtualExecution-Definition-sb.htm`
+  - Running a Virtual Execution — `sveforfle-m-VirtualExecution-Run-sb.htm`
+  - Analyzing Virtual Execution Results — `sveforfle-m-VirtualExecution-Analysis-sb.htm`
+- **Using B.I. Essentials in Functional & Logical Design** — `fle-t-BIEssentials.htm`
+- **Administration: About Data Setup for Functional & Logical Design** — `fle-c-PRM.htm`
+- **Reference Information** — `fle-m-Reference-sb.htm`
+  - Virtual Execution Windows — `sveforfle-m-ui-sb.htm`
+  - Dymosim Integrators — `svecommon-c-DymosimIntegrators.htm`
+  - Compilers — `svecommon-c-Compilers.htm`
+  - Knowledge Functions, Methods and Types for RFLP Entities — `fle-m-knowledge-sb.htm`
+  - Knowledge Packages — `fle-m-knowledgePackages-sb.htm`
+
+### Preliminary Risk Assessment (`PraUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01
+- **Preliminary Risk Assessment Basics** — `fme-m-ba-sb.htm`
+  - Related Guides and Resources — `pra-r-rg.htm`
+  - Preliminary Risk Assessment Access to Content — `fme-c-AccessToContent.htm`
+  - User Interface — `fme-m-ui-sb.htm`
+  - Preliminary Risk Assessment Keyboard Shortcuts — `fme-r-ui-Shortcuts.htm`
+  - Objects You Can Drag into Preliminary Risk Assessment — `fme-r-WidgetsInteractions.htm`
+  - Customizing Preferences — `fme-t-cu-Preferences.htm`
+- **Workflow for Setting up the Environment for Public API to Customize Analyses** — `fme-t-WorkflowsForPublicAPI.htm`
+- **Introductory Concepts** — `fme-m-intro-sb.htm`
+  - About Preliminary Risk Assessment (PRA) — `pra-c-PRAs.htm`
+  - About Failure Modes and Fallible References — `fme-c-AboutFailureModes.htm`
+  - About Causality Relationships — `fme-c-AboutCausalityRelationships.htm`
+  - About Principle — `pra-c-AboutPrinciple.htm`
+  - About Analysis Context — `fme-c-AboutContext.htm`
+- **Managing Structures** — `fme-m-SystemArchitectureManage-sb.htm`
+  - About the Structure Tree — `fme-c-ArchitectureTree.htm`
+  - About Dangling Objects — `fme-c-DanglingObjects.htm`
+  - Opening Environments — `pra-t-AnalysisStart.htm`
+- **Managing Fallible References** — `fme-m-FallibleReferences-sb.htm`
+  - About Fallible Reference Editor — `fme-c-FallibleEditor.htm`
+  - Creating Fallible References — `fme-t-FallibleReferencesCreate.htm`
+  - Creating Failure Modes from the Fallible Reference Editor — `fme-t-FMCreateInFallibleReference.htm`
+  - Creating a Hazardous Event — `pra-t-HazardousEventCreate.htm`
+  - Associating Failure Modes with Elements — `fme-t-FailureModesGenerate.htm`
+  - Upgrading Fallible References — `fme-t-FallibleReferenceUpdate.htm`
+- **Defining Templates** — `fme-m-LeaderAdministration-sb.htm`
+  - About Templates — `fme-c-Templates.htm`
+  - About Generation of Failure Modes — `fme-c-GenerationFMTemplate.htm`
+  - About Customized Displays of Tables — `fme-c-CustomTemplateDefinition.htm`
+  - About Customization of Analyses with Scripts — `fme-c-CustomByModules.htm`
+  - Creating Templates — `fme-t-TemplateCreate.htm`
+  - Editing a Template — `fme-t-TemplateEdit.htm`
+  - Opening a Template — `fme-t-TemplateOpen.htm`
+  - Creating Categories of Roles in Templates — `fme-t-Templates-CategoriesCreation.htm`
+- **Creating and Managing Analyses** — `fme-m-AnalyzesManage-sb.htm`
+  - About Analyses and Tables — `fme-c-Tables.htm`
+  - About Features Available in Analyses — `fme-c-AvailableRulesInTemplates.htm`
+  - Associating Analyses with a Structure — `fme-m-AssociatingAnalyzesToStructure-sb.htm`
+  - Replacing a Template — `fme-t-TemplateReplace.htm`
+  - Generating Failure Modes — `fme-t-FailureModesGenerateFromTemplate.htm`
+  - Refreshing Computed Attributes — `fme-t-ManualRefresh.htm`
+  - Rerunning the Initialization Script — `fme-t-InitializationRerun.htm`
+- **Managing Generic and Referencing Analyses** — `fme-m-ReferenceTablesManage-sb.htm`
+  - About Generic and Referencing Analyses — `fme-c-ReferenceTable.htm`
+  - Defining Generic Analyses — `fme-m-ReferenceTablesDefine-sb.htm`
+  - Associating Generic Analyses with Referencing Analyses — `fme-t-ReferenceTableAssociate.htm`
+  - Replacing the Template of a Generic Table — `fme-t-TemplateReplaceForReference.htm`
+- **Customizing the Display of Tables** — `fme-m-TableCustomization-sb.htm`
+  - About Row Groupings and Cell Merges — `fme-c-GroupingAndMerge.htm`
+  - Grouping Columns — `fme-t-GroupingAndMerge.htm`
+  - Filtering the Structure Tree Using Tags — `fme-t-6WTagsStructureTreeFiltering.htm`
+  - Filtering a Table Using Tags — `fme-t-6WTagsFiltering.htm`
+- **Identifying Characteristics** — `fme-m-KeyAspectsManage-sb.htm`
+  - About Critical Items and Key Characteristics — `fme-c-AboutKCsCIs.htm`
+  - Marking as Critical Item — `fme-t-CIMark.htm`
+  - Marking as Key Characteristic — `fme-t-KCMark.htm`
+  - Removing Critical Item — `fme-t-CIUnmark.htm`
+  - Removing Key Characteristic — `fme-t-KCUnmark.htm`
+- **Editing a Causality Relationship** — `pra-m-CausalityRelationship-sb.htm`
+  - Creating or Selecting a Function — `fme-t-FunctionCreateSelect.htm`
+  - Adding Requirements — `fme-t-RequirementsAdd.htm`
+  - Creating or Selecting a Failure Mode — `fme-t-FailureModeEdit.htm`
+  - Identifying Hazardous Event — `pra-t-EventIdentify.htm`
+  - Determining ASIL and Safety Goals — `pra-m-ASILSafetyGoalsDetermine-sb.htm`
+- **Displaying a Propagation Tree** — `fme-t-PropagationTreeDisplay.htm`
+- **Reusing Causality Relationships** — `fme-m-ReuseCRs-sb.htm`
+  - About Baseline and Referencing Analyses — `fme-c-AboutBaselineCR.htm`
+  - Marking Causality Relationships as Baselines — `fme-t-BaselineCRMark.htm`
+  - Reusing Baseline Causality Relationships — `fme-t-BaselineCRsInsert.htm`
+  - Navigating to and from the Baseline Causality Relationships — `fme-t-BaselineCRsNavigate.htm`
+  - Upgrading Analyses — `fme-t-GenericAnalysisUpgrade.htm`
+  - Comparing Analyses and Applying Changes — `fme-t-CRComparison.htm`
+  - Creating Tasks, Issues, or Change Requests — `fme-t-BaselineTasksCreate.htm`
+- **Enriching Tables** — `fme-m-AnnotatingTables-sb.htm`
+  - About Logical Groups — `fme-c-LogicalGroups.htm`
+  - Managing Logical Groups — `fme-t-GroupsManage.htm`
+  - Adding Threads of Comments — `fme-t-CommentAdd.htm`
+  - Managing Comments — `fme-t-CommentsManage.htm`
+  - Managing Characterizations — `fme-t-CharacterizationManage.htm`
+- **Displaying a Consolidated View** — `fme-t-ConcatCausalityRelationships.htm`
+- **Working with the Exploration View** — `fme-m-ExplorationWindow-sb.htm`
+  - About the Exploration View — `fme-c-AboutExplorationView.htm`
+  - Visualizing Analyzes in the Exploration View — `fme-t-ExporationViewOpen.htm`
+- **Displaying Risk Analysis Matrices** — `fme-m-RiskMatrix-sb.htm`
+  - About Risk Analysis Matrices — `fme-c-RiskAnalysis.htm`
+  - Displaying Risk Matrices — `fme-t-MatrixDisplay.htm`
+- **Opening Similar Analyses** — `fme-m-SimilarSearchOpen-sb.htm`
+  - About the Search and Open Similar Panel — `fme-c-AboutOpenSimilar.htm`
+  - Opening Similar Analyses — `fme-t-OpenSimilarAnalyses.htm`
+- **Importing and Exporting Analyses** — `fme-m-ImportExport-sb.htm`
+  - Exporting to Excel — `fme-m-ImportExport-Excel-sb.htm`
+  - Importing and Exporting XML — `fme-m-ImportExport-XML-sb.htm`
+- **Managing Lifecycle** — `fme-m-LifecycleManage-sb.htm`
+  - About the Lifecycle of Objects — `fme-c-ObjectLifecycle.htm`
+  - About Lifecycle Management — `fme-c-AboutLifecycle.htm`
+  - About Route Management of RAMS Objects — `fme-c-AboutReviewingAnalyses.htm`
+  - Subscribing to Revisions and Promotions — `fme-t-FMEASubscriptions.htm`
+  - Rerouting Analyses — `fme-t-FMEALifecycle.htm`
+  - Loading Analyses on a Revised Structure — `fme-t-SemiAutomatedRevisions.htm`
+  - Comparing Tables — `fme-t-CompareTables.htm`
+- **About Locking Elements** — `fme-c-ElementLocking.htm`
+- **Managing Configuration** — `fme-m-FilterWithConfiguration-sb.htm`
+  - About Managing Configuration — `fme-c-AboutManagingConfiguration.htm`
+  - Filtering Structure — `fme-t-ConfigurationFiltering.htm`
+- **Exporting Snapshots of Analysis** — `fme-m-ExportingImages-sb.htm`
+  - About Snapshots — `fme-c-AboutSnapshots.htm`
+  - About Reports of Analyses — `fme-c-SnapshotsReports.htm`
+  - Exporting Snapshots — `fme-t-ExportAnalysis.htm`
+- **Customizing Operations with Scripting API** — `fme-m-ScriptingAPIs-sb.htm`
+  - About Script Creation — `fme-c-ScriptCreation.htm`
+  - Interfaces — `fme-m-API-Interfaces-sb.htm`
+  - Proxy Types — `fme-r-ScriptingAPIs-Proxy.htm`
+  - Creation API — `fme-r-ScriptingAPIs-CreationAPI.htm`
+  - Deletion API — `fme-r-ScriptingAPIs-DeletionAPI.htm`
+  - Failure Modes Effects Analysis API — `fme-r-ScriptingAPIs-FMEAAPI.htm`
+  - Causality Relationship API — `fme-r-ScriptingAPIs-CRAPI.htm`
+  - Model API — `fme-r-ScriptingAPIs-RAMSAPI.htm`
+  - Navigation API — `fme-r-ScriptingAPIs-NavigationAPI.htm`
+  - Editability API — `fme-r-ScriptingAPIs-EditabilityAPI.htm`
+- **About Relationships Between RAMS Objects** — `safetyinfra-c-RAMSRelations.htm`
+- **Managing Object Changes Using Work Under** — `fme-t-ManagingObjectChanges.htm`
+- **About Data Model Specialization** — `fme-c-DataModelCustomization.htm`
+- **Reference Information** — `pra-m-rf-sb.htm`
+  - Supported Functionality — `fme-r-SupportedFunctionality.htm`
+  - ASIL Determination — `pra-r-ASILDetermination.htm`
+  - RAMS XML Schema Definition — `safetyinfra-r-RAMS-XSD.htm`
+- **Administration** — `fme-m-ad-sb.htm`
+  - Templates — `fme-m-TemplatesContent-sb.htm`
+  - Object Naming and Types — `safetyinfra-c-BusinessLogic.htm`
+  - Labels Configuration — `fme-r-Admin-LabelsConfiguration.htm`
+  - Defining Time-Out Value — `fmeinstall-t-TimeOut.htm`
+  - Attributes on Occurrences — `fme-r-Admin-OccurrencesAttributes.htm`
+  - Custom Attributes for RAMS Types — `fmeadmin-c-CustomAttributes.htm`
+
+### Symbol Design (`SymbUserMap`)
+
+- What's New: R2026x GA
+- **Symbol Design Basics** — `symb-m-ba-sb.htm`
+  - Related Guides and Resources — `symb-r-ReleatedGuides.htm`
+  - Symbol Design Access to Content — `symb-c-AccessToContent.htm`
+  - User Interface — `symb-m-ui-sb.htm`
+  - Customizing Preferences — `symb-t-cu-Preferences.htm`
+- **Managing a Symbol with Symbol Design** — `symb-m-Edition-sb.htm`
+  - Accessing Symbol Design — `symb-t-LiveSymbolEditorAccess.htm`
+  - Creating a Catalog — `gdr3dmaster-t-2DComponents-2DComponentInCatalog.htm`
+  - Adding a Symbol to a Symbol Representation — `symb-t-SymbolRefAdd.htm`
+  - Inserting a 2D Component in a Symbol — `symb-t-2DComponentAdd.htm`
+  - Reversing or Mirror Geometry — `symb-t-SymbolReverseMirror.htm`
+  - Defining a Symbol Stretching Properties — `symb-t-StretchPropertiesDefine.htm`
+  - Creating/Deleting a Connection Point or a Port — `diagramfle-t-ConnectionPointAndPortCreate.htm`
+  - Editing/Mapping Connection Point and Port — `diagramfle-t-PortinDiagram.htm`
+  - Creating a Frame Symbol with a Titleblock — `symb-t-FrameCreate.htm`
+- **Working with 2D Geometry** — `symb-m-WorkingGeometry-sb.htm`
+  - Creating a Line — `symb-t-LineCreate.htm`
+  - Creating a Polyline — `symb-t-PolylineCreate.htm`
+  - Trimming a Line — `symb-t-LineTrim.htm`
+  - Creating a Rectangle — `symb-t-RectangleCreate.htm`
+  - Creating a Circle — `symb-t-CircleCreate.htm`
+  - Creating an Ellipse — `symb-t-EllipseCreate.htm`
+  - Modifying Geometry — `symb-t-GeometryModify.htm`
+- **Working with Drafting Commands** — `symb-m-Drafting-sb.htm`
+  - About Annotations, Text Properties, Text Templates and Arrows — `symb-c-AnnotationTableArrow.htm`
+  - About Sketching Assistant — `symb-c-SketchingAssistant.htm`
+  - Creating Texts — `gdr3dmaster-t-Annotations-TextFree.htm`
+  - Creating Arrows — `gdr3dmaster-t-DressUp-Arrow.htm`
+  - Creating Tables — `gdr3dmaster-t-Annotations-TableCreate.htm`
+  - Copying Table Content — `gdr3dmaster-t-TableCopy.htm`
+  - Managing Text Mobility and Edition — `symb-t-TextMobilityManage.htm`
+  - Inserting a Picture — `symb-t-PictureInsert.htm`
+
+### Systems 3D Allocation (`CATSsaUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x GA, R2024x FD03, R2024x FD01
+- **Systems 3D Allocation Basics** — `catssa-m-ba-sb.htm`
+  - Related Guides and Resources — `catssa-r-rg.htm`
+  - Action Bar — `catssa-m-ui-ActBar-sb.htm`
+  - Visualization Preferences — `catssrinfra-r-ui-ConstraintVisualizationPreferences.htm`
+  - Visualization Options — `catssrinfra-r-ui-VisualizationOptions.htm`
+  - Customizing Preferences — `catssa-t-cu-Preferences.htm`
+- **Data Information Panel** — `catssrinfra-catssrinfra-m-DataInfoPanel-sb.htm`
+  - About Data Information Panel — `catssrinfra-c-DataInformationPanel.htm`
+  - Object Selection — `catssrinfra-c-DataInfoPanel-ObjectSelection.htm`
+  - Allocated System Components Section — `catssrinfra-c-DataInfoPanel-AllocatedSystemComponents.htm`
+  - Allocated System Interfaces Section — `catssrinfra-c-DataInfoPanel-AllocatedSystemInterfaces.htm`
+  - Associated Route Section — `catssrinfra-c-DataInfoPanel-AssociatedRoute.htm`
+  - Associated Signal Section — `catssrinfra-c-DataInfoPanel-AssociatedSignal.htm`
+  - Branch Ends Section — `catssrinfra-c-DataInfoPanel-BranchEnds.htm`
+  - Derivation Volume Used Section — `catssrinfra-c-DataInfoPanel-DerivationVolumesUsed.htm`
+  - Category Section — `catssrinfra-c-DataInfoPanel-Category.htm`
+  - End Components Section — `catssrinfra-c-DataInfoPanel-EndComponents.htm`
+  - End Volumes Section — `catssrinfra-c-DataInfoPanel-EndVolumes.htm`
+  - Identification Section — `catssrinfra-c-DataInfoPanel-Identification.htm`
+  - Integration Volume Used Section — `catssrinfra-c-DataInfoPanel-IntegrationVolumesUsed.htm`
+  - Length Section — `catssrinfra-c-DataInfoPanel-Length.htm`
+  - Pathway Branches Section — `catssrinfra-c-DataInfoPanel-PathwayBranches.htm`
+  - Pathway Section — `catssrinfra-c-DataInfoPanel-Pathway.htm`
+  - Pathway Segments Section — `catssrinfra-c-DataInfoPanel-PathwaySegments.htm`
+  - Pathway Segment Used Section — `catssrinfra-c-DataInfoPanel-PathwaySegmentsUsed.htm`
+  - Routing Rules Section — `catssrinfra-c-DataInfoPanel-RoutingRules.htm`
+  - Route Status Section — `catssrinfra-c-DataInfoPanel-RouteStatus.htm`
+  - Segment Section — `catssrinfra-c-DataInfoPanel-Segment.htm`
+  - Shape Section — `catssrinfra-c-DataInfoPanel-Shape.htm`
+  - Pathway Connection Points Section — `catssrinfra-c-DataInfoPanel-PathwayConnectionPoint.htm`
+  - Version Information Section — `catssrinfra-c-DataInfoPanel-VersionSection.htm`
+  - Object Properties in the Data Information Panel — `catssrinfra-r-PropertiesInDataInfoPanel.htm`
+- **Creating and Editing Allocations** — `catssa-m-AllocationManage-sb.htm`
+  - About Allocation Assistant Panel — `catssa-c-AllocationAssistant.htm`
+  - Managing Allocation between System and Component Volume — `catssrinfra-t-AllocationManage.htm`
+- **Routing Signals** — `catssa-m-SignalRoute-sb.htm`
+  - About Nodes — `catssa-c-EditRoute-Nodes.htm`
+  - About Signal Routing — `catssrinfra-c-SignalRouting.htm`
+  - Editing Constraints — `catssa-t-SignalRoute-ConstraintsManage.htm`
+  - Routing Rules — `catssrinfra-r-RoutingRules.htm`
+  - Routing Signals — `catssrinfra-t-SignalsRoute.htm`
+  - Copying Routes — `catssrinfra-t-SignalRoutingAssistantCopy.htm`
+  - Simulating Signals Routing — `catssrinfra-t-SignalRoutingAssistantSimulate.htm`
+  - Exporting Signal Routing Information — `catssrinfra-t-SignalRoutingAssistantReport.htm`
+  - Signal Routing Assistant Dialog Box — `catssrinfra-r-SignalRoutingAssistant.htm`
+- **Using the Spreadsheet** — `catssrinfra-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About the Floating Spreadsheet — `InfraSpreadsheet-c-FloatingSpreadSheet.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - About Managing CAM Components in Spreadsheet — `CATSsrSpreadsheet-r-ComponentsManage.htm`
+- **Reference Information: Knowledge Packages** — `catssa-m-ReferenceInformation-sb.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+  - Systems Space Allocation Functions — `eklcatssa-r-SystemsSpaceAllocationFunctionFunctions.htm`
+  - Systems Space Allocation Methods — `eklcatssa-r-SystemsSpaceAllocationMethods.htm`
+  - Systems Space Allocation Types — `eklcatssa-r-SystemsSpaceAllocationTypes.htm`
+- **Administration** — `catssa-m-ad-sb.htm`
+  - About Data Setup for Systems 3D Allocation — `catssa-c-DataSetup.htm`
+  - Technological Tables — `catssrinfra-r-SystemsArchitectureTables.htm`
+
+### Systems Space Reservation (`CATSsrUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x GA, R2024x FD03, R2024x FD01
+- **Systems Space Reservation Basics** — `catssr-m-ba-sb.htm`
+  - Related Guides and Resources — `catssr-r-rg.htm`
+  - User Interface — `catssr-m-ui-Interface-sb.htm`
+  - Visualization Options — `catssrinfra-r-ui-VisualizationOptions.htm`
+  - Customizing Preferences — `catssr-t-cu-Preferences.htm`
+- **Data Information Panel** — `catssrinfra-catssrinfra-m-DataInfoPanel-sb.htm`
+  - About Data Information Panel — `catssrinfra-c-DataInformationPanel.htm`
+  - Object Selection — `catssrinfra-c-DataInfoPanel-ObjectSelection.htm`
+  - Allocated System Components Section — `catssrinfra-c-DataInfoPanel-AllocatedSystemComponents.htm`
+  - Allocated System Interfaces Section — `catssrinfra-c-DataInfoPanel-AllocatedSystemInterfaces.htm`
+  - Associated Route Section — `catssrinfra-c-DataInfoPanel-AssociatedRoute.htm`
+  - Associated Signal Section — `catssrinfra-c-DataInfoPanel-AssociatedSignal.htm`
+  - Branch Ends Section — `catssrinfra-c-DataInfoPanel-BranchEnds.htm`
+  - Derivation Volume Used Section — `catssrinfra-c-DataInfoPanel-DerivationVolumesUsed.htm`
+  - Category Section — `catssrinfra-c-DataInfoPanel-Category.htm`
+  - End Components Section — `catssrinfra-c-DataInfoPanel-EndComponents.htm`
+  - End Volumes Section — `catssrinfra-c-DataInfoPanel-EndVolumes.htm`
+  - Identification Section — `catssrinfra-c-DataInfoPanel-Identification.htm`
+  - Integration Volume Used Section — `catssrinfra-c-DataInfoPanel-IntegrationVolumesUsed.htm`
+  - Length Section — `catssrinfra-c-DataInfoPanel-Length.htm`
+  - Pathway Branches Section — `catssrinfra-c-DataInfoPanel-PathwayBranches.htm`
+  - Pathway Section — `catssrinfra-c-DataInfoPanel-Pathway.htm`
+  - Pathway Segments Section — `catssrinfra-c-DataInfoPanel-PathwaySegments.htm`
+  - Pathway Segment Used Section — `catssrinfra-c-DataInfoPanel-PathwaySegmentsUsed.htm`
+  - Routing Rules Section — `catssrinfra-c-DataInfoPanel-RoutingRules.htm`
+  - Route Status Section — `catssrinfra-c-DataInfoPanel-RouteStatus.htm`
+  - Segment Section — `catssrinfra-c-DataInfoPanel-Segment.htm`
+  - Shape Section — `catssrinfra-c-DataInfoPanel-Shape.htm`
+  - Pathway Connection Points Section — `catssrinfra-c-DataInfoPanel-PathwayConnectionPoint.htm`
+  - Version Information Section — `catssrinfra-c-DataInfoPanel-VersionSection.htm`
+  - Object Properties in the Data Information Panel — `catssrinfra-r-PropertiesInDataInfoPanel.htm`
+- **Working with Volumes** — `catssr-m-Volumes-sb.htm`
+  - About Volumes — `catssr-c-Volumes.htm`
+  - Volume Placement Modes — `catssr-r-PlacementTools.htm`
+  - Creating Volumes — `catssr-t-VolumesCreate.htm`
+  - Insert an Existing Volume — `catssr-t-ExistingVolumeInsert.htm`
+  - Moving Volumes — `catssr-t-VolumeMove.htm`
+- **Managing Shapes** — `catssr-m-ShapesManage-sb.htm`
+  - About Shapes — `catssr-c-Shapes.htm`
+  - Defining a Shape — `catssr-t-ShapeDefine.htm`
+- **Creating Pathway Connection Points** — `catssr-m-PathwayConnectionPointManage-sb.htm`
+  - About Pathway Connection Points — `catssr-c-PathwayConnectionPoint.htm`
+  - Creating Connection Points for Pathways — `catssr-t-ConnectionPointCreate.htm`
+- **Working with Pathway Branches** — `catssr-m-PathwayBranches-sb.htm`
+  - Managing Pathway Branches — `catssr-m-PathwayBranchManage-sb.htm`
+  - Editing Pathway Branches — `catssr-m-EditRoute-sb.htm`
+  - Managing Branch Points — `catssr-m-BranchPoint-sb.htm`
+- **Managing Networks** — `catssr-m-ManageNetworks-sb.htm`
+  - Duplicating and Mirroring a Pathway Branch — `catssr-t-PathwayBranch-Duplicate.htm`
+  - Manipulating a Pathway Branch — `catssr-t-PathwayBranch-Manipulate.htm`
+  - Merging Pathway Branches — `catssr-t-ManageNetwork-MergePathway.htm`
+  - Splitting a Pathway Branch — `catssr-t-ManageNetwork-SplitPathway.htm`
+  - Network Assistant — `catssr-m-NetworkAssitant-sb.htm`
+- **Using the Spreadsheet** — `catssrinfra-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - About the Floating Spreadsheet — `InfraSpreadsheet-c-FloatingSpreadSheet.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - About Managing CAM Components in Spreadsheet — `CATSsrSpreadsheet-r-ComponentsManage.htm`
+- **Reference Information: Knowledge Packages** — `catssr-m-ReferenceInformation-sb.htm`
+  - Standard Types — `eklkwa-r-StandardTypes.htm`
+  - Systems Space Reservation Types — `eklcatssr-r-SystemsSpaceReservationTypes.htm`
+  - Systems Space Reservation Functions Functions — `eklcatssr-r-SystemsSpaceReservationFunctionFunctions.htm`
+  - Systems Space Reservation Methods — `eklcatssr-r-SystemsSpaceReservationMethods.htm`
+  - 3D Route Parametric Modeler Type Types — `eklebm-r-3DRouteParametricModelerTypeTypes.htm`
+  - 3D Route Parametric Modeler Type Methods — `eklebm-r-3DRouteParametricModelerTypeMethods.htm`
+- **Administration** — `catssr-m-ad-sb.htm`
+  - About Data Setup for Systems Space Reservation — `catssr-c-DataSetup.htm`
+  - Technological Tables — `catssrinfra-r-SystemsArchitectureTables.htm`
+
+### Systems Architecture Design (`SadUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x GA, R2024x FD02
+- **Systems Architecture Design Basics** — `fle-m-ba-sb.htm`
+  - Related Guides and Resources — `fle-r-rg.htm`
+  - Systems Architecture Design Access to Content — `fle-c-AccessToContent.htm`
+  - User Interface — `fle-m-ui-sb.htm`
+  - Customizing Preferences — `fle-t-cu-Preferences.htm`
+  - Predefined Queries — `fle-c-PredefinedQueries.htm`
+- **Managing RFLP Systems** — `fle-m-WorkbenchConcepts-sb.htm`
+  - About RFLP — `fle-c-RFLPWorkbenches.htm`
+  - About Exploration from a Project — `fle-c-ProjectAbout.htm`
+  - Opening Requirements, Functions and Logical Components in RFLP — `fle-t-WorkbenchEnter.htm`
+  - Managing Loaded or Not Loaded Representations — `fle-t-Management-Representations.htm`
+  - Unloading Objects — `com-t-ObjectsUnload.htm`
+  - Refreshing the Model in Session — `systemsinfravpe-t-RefreshSession.htm`
+  - Refreshing All Objects in a Model — `systemsinfravpe-t-GlobalRefreshSession.htm`
+- **Defining Functions and Logical Components** — `fle-m-FL-sb.htm`
+  - About Functional and Logical Systems — `fle-c-FL-About.htm`
+  - About Electrical Logical Systems — `fle-c-FL-L-Electrical.htm`
+  - Inserting a Reference — `fle-m-FL-Insertion-sb.htm`
+  - Replacing a Reference — `fle-m-FL-Replace-sb.htm`
+  - Performing Drag and Drop — `fle-t-DragDrop.htm`
+  - Grouping or Ungrouping Instances in a New Reference — `fle-t-FL-GroupUngroupInstances.htm`
+  - Editing Parameters of Requirements, Functions and Logical Components — `fle-t-FL-ParameterEdit.htm`
+  - Assigning a Picture to a 2D Representation — `fle-t-FL-PictureAssign.htm`
+  - Adding a New or Existing Logical 3D Representation — `fle-t-3DRepForLogicalComponent.htm`
+  - Importing and Exporting Functional and Logical Data — `fle-m-FL-DataImportExport-sb.htm`
+  - Updating Functions and Logical Components — `sbi-t-Update.htm`
+  - Deleting — `fle-m-FL-Deletion-sb.htm`
+- **Connecting Functions and Logical Components** — `fle-m-FLConnections-sb.htm`
+  - About Interfaces, Ports and Flow Associations — `fle-c-FL-Ports-About.htm`
+  - Customizing Connection Display — `fle-m-FL-Connection-Display-sb.htm`
+  - Connecting Functions or Logical Components with Interfaces — `fle-m-PLMInterface-sb.htm`
+  - Working with Connections — `fle-m-FL-Connection-sb.htm`
+  - Connecting Functions with Flow Associations — `fle-m-FL-Function-sb.htm`
+  - Connecting Logical Components with Ports — `fle-m-FL-Logical-sb.htm`
+  - Connecting Through Multiplexers and Demultiplexers — `fle-m-FL-MuxDemux-sb.htm`
+- **Defining Traceability with Implement Relations** — `fle-m-Implement-sb.htm`
+  - About Implement Relations — `fle-c-ImplementRelationsAbout.htm`
+  - About RFLP Linked Objects — `fle-c-RelationsNavigateAbout.htm`
+  - Showing RFLP Linked Objects — `fle-t-RelationsNavigate.htm`
+  - Creating Implement Relations — `fle-t-ImplementRelations.htm`
+  - Editing Implement Relations — `fle-t-ImplementRelationsEdit.htm`
+  - Deleting an Implement Relation — `fle-t-ImplementRelationsDelete.htm`
+  - Rerouting Implement Relations — `fle-t-Implement-Reroute.htm`
+  - Using the Traceability Matrix — `fle-m-Implement-Traceability-sb.htm`
+- **Working with Flow Matrix** — `fle-m-FL-FlowMatrix-sb.htm`
+  - About Flow Matrix — `fle-c-FL-FlowMatrix.htm`
+  - Generating Flow Matrix — `fle-t-FL-FlowMatrixManage.htm`
+  - Exporting Flow Matrix — `fle-t-FL-FlowMatrixExport.htm`
+- **Editing in a Spreadsheet** — `InfraSpreadsheet-m-Spreadsheet-sb.htm`
+  - About the Spreadsheet — `InfraSpreadsheet-c-SpreadSheet.htm`
+  - Displaying a Model in the Spreadsheet — `InfraSpreadsheet-t-SpreadSheetDisplay.htm`
+  - Creating an Object in the Spreadsheet — `InfraSpreadsheet-t-ObjectCreate.htm`
+  - Editing Properties in the Spreadsheet — `InfraSpreadsheet-t-PropertiesEdit.htm`
+  - Exporting a Spreadsheet — `InfraSpreadsheet-t-SpreadSheetExport.htm`
+- **About the Flow and System Type Design** — `fle-c-FlowSystemTypeEditor.htm`
+- **Editing RFLP Properties** — `fle-m-Properties-sb.htm`
+  - Accessing RFLP Properties — `fle-t-RFLPProperties-Access.htm`
+  - Customizing Graphical Properties — `fle-t-FL-2DGraphPropertiesCusto.htm`
+  - Copying and Pasting 2D Graphic Properties — `fle-t-Management-2DGraphicpropertiesCopyPaste.htm`
+- **Working with Requirements** — `rci-m-FLE-Requirements-sb.htm`
+  - About Requirements in Systems Architecture Design — `rci-c-FLE-About.htm`
+  - Working with the Requirement 2D Graph — `rci-t-2DGraphWorkWith.htm`
+  - Creating a Requirement Structure — `rci-m-FLE-RequirementStructureCreate-sb.htm`
+  - Editing Requirement Objects — `rci-m-FLE-RequirementEdit-sb.htm`
+- **Working with Electrical Systems Design and Piping & Tubing Systems Design** — `fle-t-ElePle.htm`
+- **Working with Physical Systems** — `fle-t-Physical.htm`
+- **Working with Views** — `Fle-m-Views-sb.htm`
+  - Opening in a New RFLP Tab — `fle-t-NewRFLPEditorOpen.htm`
+  - Displaying Multiple Views — `diagramfle-t-MultipleViewsDisplay.htm`
+  - Duplicating Views — `diagramfle-t-ViewDuplicate.htm`
+  - Using a Grid — `fleinfra-t-Grid.htm`
+  - Capturing Snapshots — `fle-m-Snapshots-sb.htm`
+  - Tree — `fle-m-Tree-sb.htm`
+  - Updating Views — `diagramfle-m-ViewsUpdate-sb.htm`
+  - Main View — `fle-m-MainView-sb.htm`
+  - Diagram View — `diagramfle-m-sb.htm`
+  - Sequence Diagram View — `diagramfle-m-SequenceDiagramManage-sb.htm`
+  - State Machine Diagram — `diagramfle-m-StateMachineDiagramManage-sb.htm`
+  - Use Case Diagram View — `diagramfle-m-UseCaseDiagramManage-sb.htm`
+  - Context Diagram — `diagramfle-m-ContextDiagramManage-sb.htm`
+  - Allocation View — `diagramfle-m-AllocationView-sb.htm`
+- **Comparing RFLP Objects** — `fle-m-Comparison-sb.htm`
+  - Comparing Structures — `vsm-t-SessionData-StructureCompare.htm`
+  - Comparing a Product Structure with Its Associated EBOM — `vsm-t-SessionData-EbomCompare.htm`
+- **Working with Live Validation** — `fle-m-FL-LiveValidation-sb.htm`
+  - About Design Review on RFL Objects — `fle-c-LiveValidation.htm`
+  - About 2D Graphical Knowledge Rules in Design Review — `fle-c-LiveValidationKnowledge.htm`
+- **Managing Configuration** — `fle-m-Configuration-sb.htm`
+  - About Configuration in Systems Architecture Design — `fle-c-Configuration.htm`
+  - Inserting Existing Product Configuration — `fle-t-FL-L-ExistingProductConfigurationInsert.htm`
+- **Managing Revisions** — `fle-m-Revision-sb.htm`
+  - Revision Management — `fle-r-RevisionManagement.htm`
+  - Managing Revisions — `fle-t-VersionManage.htm`
+- **Controlling Editability for RFLP Objects** — `fle-m-Editability-sb.htm`
+  - About Editability (Edition and Read-only Modes) — `fleinfra-c-cu-Editability.htm`
+  - Managing Components and Children Editability — `fle-t-Editability-Manage.htm`
+- **Working with Publications** — `vpe-m-Publication-sb.htm`
+  - About Publications — `vpe-c-Publication.htm`
+  - Creating a Publication — `vpe-t-PublicationCreate.htm`
+  - Editing Publication Properties to Modify the Pointed Element — `vpe-t-PublicationEdit.htm`
+  - Renaming a Publication — `vpe-t-PublicationRename.htm`
+  - Importing Publications — `vpe-t-PublicationImport.htm`
+  - Exporting Publications — `vpe-t-PublicationExport.htm`
+  - Selecting a Publication Using a Selection Filter — `vpe-t-PublicationFilterSelect.htm`
+  - Optimizing the Publication Network — `vpe-t-OptimizePublicationNetwork.htm`
+- **Working with 3DMessaging** — `vpe-c-3DMessaging.htm`
+- **Using B.I. Essentials in Systems Architecture Design** — `fle-t-BIEssentials.htm`
+- **Administration: About Data Setup for Systems Architecture Design** — `fle-c-PRM.htm`
+- **Reference Information** — `fle-m-Reference-sb.htm`
+  - Knowledge Functions, Methods and Types for RFLP Entities — `fle-m-knowledge-sb.htm`
+  - Knowledge Packages — `fle-m-knowledgePackages-sb.htm`
+
+### Systems Structure Design (`CATSaxUserMap`)
+
+- What's New: R2026x GA, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Systems Structure Design Basics** — `catsax-m-ba-sb.htm`
+  - Related Guides and Resources — `catsax-r-RelatedGuides.htm`
+  - Objects You Can Drop into Systems Structure Design — `catsax-r-WidgetsInteractions.htm`
+  - Navigation in Multiple Widgets — `catsax-c-WidgetNav.htm`
+  - About Credentials — `catsax-c-Credentials.htm`
+  - User Interface — `catsax-m-ui-sb.htm`
+  - Customizing Preferences — `catsax-t-cu-Preferences.htm`
+- **Tree** — `catsax-m-tree-sb.htm`
+  - The Tree — `catsax-c-Tree-Customization.htm`
+  - Creating Tree Profiles — `catsax-t-TreeProfileAdd.htm`
+  - Reordering the Tree — `catsax-t-TreeReorder.htm`
+  - Expanding Tree Levels — `catsax-t-TreeExpand.htm`
+- **Defining Functions and Logical Components** — `catsax-m-FLDefine-sb.htm`
+  - About the Restoration of the Last Session — `catsax-c-LastSessionRestoration.htm`
+  - Inserting a New Reference — `catsax-t-NewReferenceInsert.htm`
+  - Inserting an Existing Reference — `catsax-t-ExistingReferenceInsert.htm`
+  - Deleting Objects in System Architecture Design — `catsax-t-FL-Deletion.htm`
+  - Unloading Root Objects — `catsax-t-FL-Unload.htm`
+  - Creating a Filter — `catsax-t-FilterCreate.htm`
+  - Customizing the Displayed Name — `catsax-t-Name-Customize.htm`
+- **Using Systems Structure Design with Other Apps** — `catsax-m-OtherApps-sb.htm`
+  - Opening Products with Other Apps — `catsax-t-OpenProduct.htm`
+  - Opening Requirements with Requirements Structure Editor — `catsax-t-OpenRequirements.htm`
+  - Opening Functional and Logical Objects — `catsax-t-FunctionalLogicalObjectsOpen.htm`
+- **Replacing a Reference** — `catsax-m-FL-Replace-sb.htm`
+  - Replacing Objects by Latest Revision — `catsax-t-ReplaceByLatestRevision.htm`
+  - Replacing by Revision — `catsax-t-ReplaceByRevision.htm`
+  - Replacing by an Existing Object — `catsax-t-ReplaceByExisting.htm`
+- **Routes** — `catsax-m-route-sb.htm`
+  - About Routes — `route-c-route.htm`
+  - About Routes For Functional or Logical Objects — `catsax-c-RouteForFLObjects.htm`
+  - Creating Routes — `route-t-RouteCreate.htm`
+  - Creating Tasks — `route-t-Task-Create.htm`
+- **Working with Documents and Attachments** — `catsax-m-Documents-sb.htm`
+  - Managing Documents — `catsax-t-DocumentsManage.htm`
+  - Specification Documents — `shared-r-Specifications.htm`
+  - Managing Attachments — `catsax-t-AttachmentManage.htm`
+- **Comparing Structures** — `vsm-t-SessionData-StructureCompare.htm`
+- **Connecting Functions or Logical Components with Interfaces** — `catsax-t-InterfaceCreate.htm`
+- **Managing FL Systems** — `catsax-m-Views-sb.htm`
+  - Working in the Tree Graph View — `catsax-c-TreeGraphView.htm`
+  - Organizing Layout — `catsax-t-ObjectsLayoutManage.htm`
+  - Refreshing All Objects in Session — `catsax-t-GlobalRefreshSession.htm`
+- **Working in Grid View** — `catsax-m-GridView-sb.htm`
+  - About Objects Display in Grid View — `catsax-c-GridView.htm`
+  - Creating a Custom Grid View — `catsax-t-GridViewProfile.htm`
+  - Updating Objects Attributes — `catsax-t-MassUpdate.htm`
+  - Generating Output — `catsax-t-OutputGeneration.htm`
+- **Defining Traceability with Implement Relations** — `catsax-m-Implement-sb.htm`
+  - Showing FL Linked Objects — `catsax-t-RelationsReview.htm`
+  - Creating Implement Relations — `catsax-t-ImplementRelationsCreate.htm`
+  - Managing Implement Relations with the Traceability Matrix — `catsax-t-ImplementRelations-MatrixEditor.htm`
+- **Accessing FL Properties** — `catsax-t-Properties-Access.htm`
+- **Working with Enterprise IP Schema Specialization** — `catsax-c-WorkwithDMS.htm`
+
+## Systems Integration
+
+
+### Report Generation (`CATRgwUserMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Report Generation Basics** — `CATRgw-m-ba-sb.htm`
+  - Related Guides and Resources — `CATRgw-r-RelatedGuides.htm`
+  - Report Generation Access to Content — `CATRgw-c-AccessToContent.htm`
+  - User Interface — `CATRgw-m-ui-sb.htm`
+  - Customizing Preferences — `CATRgw-t-cu-Preferences.htm`
+  - Filtering Reports or Output Formats Lists — `CATRgw-t-Reports-FilterList.htm`
+- **Introductory Concepts** — `CATRgw-m-basicconcepts-sb.htm`
+  - Report Definition and Generation — `CATRgw-c-ReportDefinition.htm`
+  - About Reports — `CATRgw-c-AboutReports.htm`
+  - About Output Formats — `CATRgw-c-AboutOutputFormats.htm`
+- **Getting Started** — `CATRgw-m-gs-sb.htm`
+  - Creating an Output Format — `CATRgw-t-gs-OutputFormatCreate.htm`
+  - Creating and Generating a Report — `CATRgw-t-gs-ReportCreate.htm`
+- **Managing Report Output Formats** — `CATRgw-m-OutputFormats-sb.htm`
+  - Adding Output Formats — `CATRgw-t-OutputFormats-Create.htm`
+  - Attaching Files to Output Formats — `CATRgw-t-OutputFormats-Attach.htm`
+  - Downloading Output Format Files — `CATRgw-t-OutputFormats-Download.htm`
+  - Importing Output Format Files — `CATRgw-t-OutputFormat-ImportingFiles.htm`
+  - Substituting Fields in Output Formats — `CATRgw-t-OutputFormat-SetFieldInsert.htm`
+- **Adding Reports** — `CATRgw-m-ReportAdd-sb.htm`
+  - About the Report Wizard — `CATRgw-c-Reports-FieldsDescription.htm`
+  - Adding Existing Reports or New Reports — `CATRgw-t-Reports-AddReportAllCases.htm`
+  - Adding Reports in Widget — `CATRgw-t-Reports-AddInSession.htm`
+- **Generating Reports** — `CATRgw-m-ReportGenerate-sb.htm`
+  - About Generation Notification — `CATRgw-c-AboutNotification.htm`
+  - Generating Report Files — `CATRgw-t-Reports-Generate.htm`
+  - Generating Report Files with Track Changes — `CATRgw-t-Reports-GenerateWithTrackChanges.htm`
+  - Visualizing Jobs — `CATRgw-t-Reports-JobsMonitoring.htm`
+  - Post-Editing — `CATRgw-t-Reports-Postedit.htm`
+- **Modifying a Report** — `CATRgw-t-Reports-Modify.htm`
+- **Updating Generated Report Files** — `CATRgw-t-Reports-DocumentUpgrade.htm`
+- **Visualizing Generated Report Files** — `CATRgw-t-Reports-GenerationVisualize.htm`
+  - Downloading Current Report — `CATRgw-t-Reports-GenerationVisualize.htm`
+  - Downloading Old Reports — `CATRgw-t-Reports-GenerationVisualize.htm`
+- **Reference Information** — `CATRgw-m-rf-sb.htm`
+  - Supported Features — `CATRgnW-m-SupportedFunctionality-sb.htm`
+  - Rules for Naming and Search — `CATRgw-r-NamingSearchRules.htm`
+  - Chart Styles for Tables — `CATRgnW-r-TableStylesCharts.htm`
+  - Output Formats — `CATRgw-m-Correspondences-sb.htm`
+  - Predefined Substitution Fields — `CATRgw-r-PredefinedFields.htm`
+
+### Report Template Design (`CATRtwUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Report Template Design Basics** — `CATRtw-m-ba-sb.htm`
+  - Related Guides and Resources — `CATRtw-r-RelatedGuides.htm`
+  - Report Template Design Access to Content — `CATRtw-c-AccessToContent.htm`
+  - User Interface — `CATRtw-m-ui-sb.htm`
+  - Customizing Preferences — `CATRtw-t-cu-Preferences.htm`
+  - Filtering the Templates List — `CATRtw-t-Templates-FilterList.htm`
+- **Introductory Concepts: Report Definition and Generation** — `CATRtw-c-ReportDefinition.htm`
+- **Getting Started** — `CATRtw-m-gs-sb.htm`
+  - Creating a Template — `CATRtw-t-gs-TemplateCreate.htm`
+  - Editing a Template — `CATRtw-t-gs-TemplateEdit.htm`
+  - Previewing a Report — `CATRtw-t-gs-TemplatePreview.htm`
+- **Managing Report Templates** — `CATRtw-m-Templates-sb.htm`
+  - Adding Templates — `CATRtw-t-Templates-Create.htm`
+  - Importing and Exporting Templates — `CATRtw-m-TemplatesImportExport-sb.htm`
+  - Opening Templates — `CATRtw-t-Templates-Open.htm`
+  - Configuring Types — `CATRtw-m-Templates-InputTypesConfiguration-sb.htm`
+- **Editing Report Templates** — `CATRtw-m-TemplateEditing-sb.htm`
+  - About Template Creation — `CATRtw-c-Templates-AboutCreation.htm`
+  - About Basic Operations — `CATRtw-c-AboutBasicOperations.htm`
+  - Adding Parameters to Templates — `CATRtw-t-Templates-ParametersAdd.htm`
+  - Inserting Structure Elements — `CATRtw-m-StructureElementInsert-sb.htm`
+  - Inserting Data — `CATRtw-m-DataInsert-sb.htm`
+  - Defining and Modifying Properties — `CATRtw-m-PropertiesDefinition-sb.htm`
+  - Using OTScript Code in Templates — `CATRtw-m-OTScriptCodeUse-sb.htm`
+  - Filtering Template Elements — `CATRtw-m-ElementsFiltering-sb.htm`
+  - Previewing Reports — `CATRtw-t-Templates-Preview.htm`
+- **Working with Common Data Access Methods** — `CATRtw-m-ProvidedMethods-sb.htm`
+  - Working with Generic Attributes and Attribute Displays — `CATRtw-r-AttributesDisplayMethods.htm`
+  - Working with Filters — `CATRtw-r-FilteringMethods.htm`
+  - Working with Change Impacts — `CATRtw-r-ChangeActionsMethods.htm`
+  - Working with Effectivity — `CATRtw-r-EffectivityMethods.htm`
+  - Working with Comments — `CATRtw-r-SocialCommentsMethods.htm`
+  - Working with Change Request — `CATRtw-r-ChangeRequestMethods.htm`
+  - Working with Investigation Request — `CATRtw-r-InvestigationRequestsMethods.htm`
+- **Recommendations** — `CATRtw-m-Improvements-sb.htm`
+  - About Elements Naming — `CATRtw-c-Recommendation-VariableNaming.htm`
+  - About the Creation of Shortcut Methods — `CATRtw-c-ShortcutMethods.htm`
+  - About the Sortings of Loops — `CATRtw-c-Shortcuts.htm`
+- **Coding in OTScript** — `CATRtw-m-OTScriptLanguage-sb.htm`
+  - OTScript Language — `CATRtw-m-OTScript-Language-sb.htm`
+  - Managing OTScript Methods — `CATRtw-m-OTScript-OwnMethods-sb.htm`
+- **Workflow** — `CATRtw-m-Workflow-sb.htm`
+  - About Workflow Overview — `CATRtw-c-method-WorkflowOverview.htm`
+  - Workflow for Electrical Systems Design Data — `eleforCATRtw-m-Electrical-sb.htm`
+  - Workflow for Piping & Tubing Systems Design Data — `pleforCATRtw-m-Piping-sb.htm`
+  - Workflow for HVAC Systems Design Data — `hleforCATRtw-m-hvac-sb.htm`
+  - Workflow for Systems Experience Data — `sevforCATRtw-m-Experience-sb.htm`
+  - Workflow for RAMS Data — `fmeforCATRtw-t-workflow-Snapshots.htm`
+  - Workflow for a Traceability Coverage Matrix — `traforCATRtw-t-workflow-CoverageMatrix.htm`
+  - Workflow to Retrieve Logical Data — `fleforCATRtw-t-workflow-LogicalComponents.htm`
+  - Workflow to Retrieve Behavior Experience Data — `semforCATRtw-t-workflow-BehaviorExperienceData.htm`
+- **Reference Information** — `CATRtw-m-rf-sb.htm`
+  - Supported Features — `CATRgnW-m-SupportedFunctionality-sb.htm`
+  - Rules for Naming — `CATRtw-r-NamingSearchRules.htm`
+  - Data, Structure Elements, and Instructions — `CATRtw-m-DataStructureInstructions-sb.htm`
+  - Chart Styles for Tables — `CATRgnW-r-TableStylesCharts.htm`
+
+### Systems Experience Player (`PevUserMap`)
+
+- What's New: R2024x GA
+- **Systems Experience Player Basics** — `sev-m-ba-sb.htm`
+  - Related Guides and Resources — `sev-r-rg.htm`
+  - Systems Experience Player Access to Content — `sev-c-AccessToContent.htm`
+  - User Interface — `sev-m-ui-sb.htm`
+  - Customizing Preferences — `smv-t-cu-Preferences.htm`
+- **Introductory Concepts** — `sev-m-c-sb.htm`
+  - About Types and Connections — `sev-c-TypesConnections.htm`
+  - About System Experience Models and Instances — `sev-c-AboutModels.htm`
+- **Navigating Models and Links** — `smv-m-Navigate-sb.htm`
+  - Customizing the Tree Display — `smv-t-TreeRootChange.htm`
+  - Navigating with Baskets and My Objects — `smv-t-SubtreeOpen.htm`
+  - Synchronizing Multiple Instances of Systems Experience Player — `smv-t-MultiWidgetSynchronize.htm`
+  - Accessing the 3DEXPERIENCE Platform from Systems Experience Player — `smv-t-3DXPlatformAccess.htm`
+- **Comparing Elements in a Diff** — `smv-t-DiffCompare.htm`
+- **About Scenario Documents** — `sev-c-ScenarioDocuments.htm`
+- **Editing 2D Panels** — `sev-m-2DPanelsEdit-sb.htm`
+  - About 2D Panel Rules and SVG Elements — `sev-c-2DPanelRules.htm`
+  - Creating a 2D Panel — `sev-t-AnimationCreate.htm`
+  - Editing Animation Rules — `sev-t-AnimationRulesCreate.htm`
+  - Editing Event Rules — `sev-t-EventRulesCreate.htm`
+  - Importing and Exporting 2D Panels — `sev-t-2DPanel-ImportExport.htm`
+- **Executing a System Experience** — `sev-t-SystemExperienceBuild.htm`
+- **Running an Experience** — `sev-m-ExperienceRun-sb.htm`
+  - About Executions — `sev-c-AboutExecutions.htm`
+  - About Experience Tree — `sev-c-ExperienceTree.htm`
+  - Managing Probes in the Assembly View — `sev-t-probesManage.htm`
+  - Displaying a 2D Panel — `sev-t-2DPanelLaunch.htm`
+  - Forcing and Tracing Values — `sev-m-ForceTrace-sb.htm`
+  - Accessing an Execution Report — `sev-t-ReportAccess.htm`
+- **Managing OPC UA Information Panel** — `sev-m-OPCUA-OPCUAManage-sb.htm`
+  - About OPC UA and OPC UA Information Panel — `sev-c-OPCUA-OPCUAInformation.htm`
+  - Connecting as Client — `sev-t-OPCUA-AsClientRun.htm`
+  - Starting a Server — `sev-t-OPCUA-AsServerRun.htm`
+- **Administration** — `smv-m-ad-sb.htm`
+  - Administrator Preferences — `smv-m-ad-Preferences-sb.htm`
+  - Properties Configuration — `smv-c-ad-PropertiesAttributesCusto.htm`
+  - Connector Configuration — `smv-m-ad-Connector-sb.htm`
+- **Reference Information: Connectors and Supported Formats** — `smv-m-Ref-Connector-sb.htm`
+  - Main Connectors for Systems Experience Player — `smv-c-SEVPEVConnectors.htm`
+  - About Connectors — `smv-r-Connectors.htm`
+  - 3DEXPERIENCE Connectors — `smv-m-Ref-Connector-3DEXPERIENCE-sb.htm`
+  - Adobe Acrobat — `smv-r-Connectors-Default-Acrobat.htm`
+  - ATLASSIAN Jira — `smv-r-Connectors-XSR2-JIRA.htm`
+  - C and C++ Code — `smv-r-Connectors-Default-CandHSourceCode.htm`
+  - Dassault Systèmes Connectors — `smv-m-Ref-Connector-DassaultSystemes-sb.htm`
+  - Functional Mock-Up Interface (FMI) — `smv-r-Connectors-XSR2-FMU.htm`
+  - HTML Source Code — `smv-r-Connectors-Default-HTLMSourceCode.htm`
+  - IBM Connectors — `smv-m-Ref-Connector-IBM-sb.htm`
+  - Jama Connect — `smv-r-Connectors-JamaConnect.htm`
+  - JSON Source Code — `smv-r-Connectors-Default-JSON.htm`
+  - MathWorks: Simulink — `smv-r-Connectors-XSR3-MatLabSimulink.htm`
+  - Microsoft Office Connectors — `smv-m-Ref-Connector-MicrosoftOffice-sb.htm`
+  - PLCopen — `smv-r-Connectors-Default-PLCOpen.htm`
+  - PTC: Integrity Modeler — `smv-r-Connectors-XSR3-PTCIntegrityModeler.htm`
+  - ReqIF (Requirements Interchange Format) — `smv-r-Connectors-XSR1-Reqif.htm`
+  - SGI-based Connectors — `smv-m-SGIBasedConnectors-sb.htm`
+  - Text File — `smv-r-Connectors-Default-Text.htm`
+  - UNICOM: System Architect — `smv-r-Connectors-XSR3-SystemArchitect.htm`
+  - Web Graphics — `smv-r-Connectors-Default-WebPage.htm`
+  - XML Source Code — `smv-r-Connectors-Default-XMLSourceCode.htm`
+
+### Systems Experience Validation (`SevUserMap`)
+
+- What's New: R2024x GA
+- **Systems Experience Validation Basics** — `sev-m-ba-sb.htm`
+  - Related Guides and Resources — `sev-r-rg.htm`
+  - Systems Experience Validation Access to Content — `sev-c-AccessToContent.htm`
+  - User Interface — `sev-m-ui-sb.htm`
+  - Customizing Preferences — `smv-t-cu-Preferences.htm`
+- **Introductory Concepts** — `sev-m-c-sb.htm`
+  - About Types and Connections — `sev-c-TypesConnections.htm`
+  - About System Experience Models and Instances — `sev-c-AboutModels.htm`
+- **Navigating Models and Links** — `smv-m-Navigate-sb.htm`
+  - Customizing the Tree Display — `smv-t-TreeRootChange.htm`
+  - Navigating with Baskets and My Objects — `smv-t-SubtreeOpen.htm`
+  - Synchronizing Multiple Instances of Systems Experience Validation — `smv-t-MultiWidgetSynchronize.htm`
+  - Accessing the 3DEXPERIENCE Platform from Systems Experience Validation — `smv-t-3DXPlatformAccess.htm`
+- **Comparing Elements in a Diff** — `smv-t-DiffCompare.htm`
+- **Authoring a System Experience** — `sev-t-SystemExperienceEdit.htm`
+- **About Scenario Documents** — `sev-c-ScenarioDocuments.htm`
+- **Editing 2D Panels** — `sev-m-2DPanelsEdit-sb.htm`
+  - About 2D Panel Rules and SVG Elements — `sev-c-2DPanelRules.htm`
+  - Creating a 2D Panel — `sev-t-AnimationCreate.htm`
+  - Editing Animation Rules — `sev-t-AnimationRulesCreate.htm`
+  - Editing Event Rules — `sev-t-EventRulesCreate.htm`
+  - Importing and Exporting 2D Panels — `sev-t-2DPanel-ImportExport.htm`
+- **Building and Executing a System Experience** — `sev-t-SystemExperienceBuild.htm`
+- **Running an Experience** — `sev-m-ExperienceRun-sb.htm`
+  - About Executions — `sev-c-AboutExecutions.htm`
+  - About Experience Tree — `sev-c-ExperienceTree.htm`
+  - Managing Probes in the Assembly View — `sev-t-probesManage.htm`
+  - Displaying a 2D Panel — `sev-t-2DPanelLaunch.htm`
+  - Forcing and Tracing Values — `sev-m-ForceTrace-sb.htm`
+  - Accessing an Execution Report — `sev-t-ReportAccess.htm`
+- **Managing OPC UA Information Panel** — `sev-m-OPCUA-OPCUAManage-sb.htm`
+  - About OPC UA and OPC UA Information Panel — `sev-c-OPCUA-OPCUAInformation.htm`
+  - Defining Port Parameters — `sev-t-OPCUA-PortParametersDefine.htm`
+  - Defining OPC UA Servers — `sev-t-OPCUA-ServersDefine.htm`
+  - Connecting as Client — `sev-t-OPCUA-AsClientRun.htm`
+  - Starting a Server — `sev-t-OPCUA-AsServerRun.htm`
+- **About Report Generation with Systems Experience Data** — `sev-c-DataNavigationRGD.htm`
+- **Administration** — `smv-m-ad-sb.htm`
+  - Administrator Preferences — `smv-m-ad-Preferences-sb.htm`
+  - Properties Configuration — `smv-c-ad-PropertiesAttributesCusto.htm`
+  - Connector Configuration — `smv-m-ad-Connector-sb.htm`
+- **Reference Information: Connectors and Supported Formats** — `smv-m-Ref-Connector-sb.htm`
+  - Main Connectors for Systems Experience Validation — `smv-c-SEVPEVConnectors.htm`
+  - About Connectors — `smv-r-Connectors.htm`
+  - 3DEXPERIENCE Connectors — `smv-m-Ref-Connector-3DEXPERIENCE-sb.htm`
+  - Adobe Acrobat — `smv-r-Connectors-Default-Acrobat.htm`
+  - ATLASSIAN Jira — `smv-r-Connectors-XSR2-JIRA.htm`
+  - C and C++ Code — `smv-r-Connectors-Default-CandHSourceCode.htm`
+  - Dassault Systèmes Connectors — `smv-m-Ref-Connector-DassaultSystemes-sb.htm`
+  - Functional Mock-Up Interface (FMI) — `smv-r-Connectors-XSR2-FMU.htm`
+  - HTML Source Code — `smv-r-Connectors-Default-HTLMSourceCode.htm`
+  - IBM Connectors — `smv-m-Ref-Connector-IBM-sb.htm`
+  - Jama Connect — `smv-r-Connectors-JamaConnect.htm`
+  - JSON Source Code — `smv-r-Connectors-Default-JSON.htm`
+  - MathWorks: Simulink — `smv-r-Connectors-XSR3-MatLabSimulink.htm`
+  - Microsoft Office Connectors — `smv-m-Ref-Connector-MicrosoftOffice-sb.htm`
+  - PLCopen — `smv-r-Connectors-Default-PLCOpen.htm`
+  - PTC: Integrity Modeler — `smv-r-Connectors-XSR3-PTCIntegrityModeler.htm`
+  - ReqIF (Requirements Interchange Format) — `smv-r-Connectors-XSR1-Reqif.htm`
+  - SGI-based Connectors — `smv-m-SGIBasedConnectors-sb.htm`
+  - Text File — `smv-r-Connectors-Default-Text.htm`
+  - UNICOM: System Architect — `smv-r-Connectors-XSR3-SystemArchitect.htm`
+  - Web Graphics — `smv-r-Connectors-Default-WebPage.htm`
+  - XML Source Code — `smv-r-Connectors-Default-XMLSourceCode.htm`
+
+### Systems Intelligence (`CATTriUserMap`)
+
+- What's New: R2025x FD01
+- **Systems Intelligence Basics** — `cattri-m-basics-sb.htm`
+  - Related Guides and Resources — `cattri-r-rg.htm`
+  - Systems Intelligence Keyboard Shortcuts — `cattri-r-ui-Shortcuts.htm`
+  - Systems Traceability Access to Content — `cattri-c-AccessToContent.htm`
+  - User Interface — `cattri-m-ui-sb.htm`
+- **Getting Started** — `cattri-m-GettingStarted-sb.htm`
+  - Configuring the Platform — `cattri-t-ConfigurePlatform.htm`
+  - Getting Started with Systems Intelligence — `cattri-c-GettingStartedAbout.htm`
+  - About Ingested Objects and Their Impacts — `cattri-c-IngestedObjectImpacts.htm`
+- **Monitoring Traceability Metrics** — `cattri-m-MonitorTraceabilityMetrics-sb.htm`
+  - Selecting Scopes — `cattri-t-SelectingScopes.htm`
+  - Monitoring the Overview — `cattri-t-ViewingOverview.htm`
+  - Viewing the Coverage — `cattri-t-Coverage.htm`
+  - Viewing the Elements to Cover — `cattri-t-ToCover.htm`
+  - Exploring the Evolution — `cattri-t-Evolution.htm`
+
+### Systems Synthesis (`CatTrlUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01
+- **Systems Synthesis Basics** — `catrl-m-ba-sb.htm`
+  - Related Guides and Resources — `cattrl-r-rg.htm`
+  - User Interface — `smv-m-ui-sb.htm`
+  - Systems Traceability Keyboard Shortcuts — `smv-r-ui-Shortcuts.htm`
+  - Customizing Preferences — `smv-t-cu-Preferences.htm`
+- **Navigating Models and Links** — `smv-m-Navigate-sb.htm`
+  - Customizing the Tree Display — `smv-t-TreeRootChange.htm`
+  - Customizing Navigation with a Semantic Browser — `smv-t-SemanticBrowserCreate.htm`
+  - Retrieving Scope Where an Object Is Used — `tra-t-ScopeUsage.htm`
+  - Navigating with Context — `smv-t-ContextNavigate.htm`
+  - Navigating with Baskets and My Objects — `smv-t-SubtreeOpen.htm`
+  - Synchronizing Multiple Instances of — `smv-t-MultiWidgetSynchronize.htm`
+  - Downloading or Uploading Files — `smv-t-ExternalDocument.htm`
+  - Accessing the 3DEXPERIENCE Platform from Systems Synthesis — `smv-t-3DXPlatformAccess.htm`
+- **Searching For Objects** — `smv-m-Search-sb.htm`
+  - Searching For a 3DEXPERIENCE Object in the Database — `smv-t-Search3DEXPERIENCE.htm`
+  - Searching For a 3DEXPERIENCE Object in a Repository — `smv-t-SearchRepository.htm`
+  - Searching For or In a DOORS Model — `smv-t-SearchDoors.htm`
+  - Searching in a MagicDraw Project — `smv-t-SearchMagicDraw.htm`
+  - Searching in a ReqIf Model — `smv-t-SearchReqIf.htm`
+  - Searching in a Scope — `tra-t-Search.htm`
+- **Computing Traceability** — `tra-m-TraceabilityCompute-sb.htm`
+  - About Traceability Computation — `tra-c-TraceabilityAnalysis.htm`
+  - Computing Traceability — `tra-t-TraceabilityCompute.htm`
+  - Refreshing Traceability — `tra-t-TraceabilityRefresh.htm`
+- **Analyzing Traceability** — `tra-m-TraceabilityAnalyze-sb.htm`
+  - About Scope and Traceability Links — `tra-c-Scope.htm`
+  - Analyzing Traceability in Tables — `tra-t-TablesAnalyze.htm`
+  - Entering the Coverage View — `tra-t-CoverageGraphicalView.htm`
+  - Analyzing Coverage in the Graphical View — `tra-t-TraceabilityAnalyze.htm`
+  - Analyzing Coverage in a Matrix — `tra-t-CoverageMatrixView.htm`
+  - Analyzing Errors — `tra-t-ErrorAnalyze.htm`
+  - Analyzing Links from an .rqtfimage File — `tra-t-ReqtifyLinkSet.htm`
+  - Emphasizing Links — `tra-t-EmphasizeLink.htm`
+  - Filtering Traceability — `tra-t-ConfigurationFilterApply.htm`
+- **Comparing Elements and Links** — `smv-m-Compare-sb.htm`
+  - Comparing Links Between Two Link Sets — `smv-t-ScopeLinksCompare.htm`
+  - Comparing Elements in a Diff — `smv-t-DiffCompare.htm`
+  - Comparing Traceability Models with Snapshots — `smv-t-SnapshotCompare.htm`
+- **Reviewing Documents** — `smv-m-Review-sb.htm`
+  - About Annotations and Reviews — `smv-c-ReviewAnnotation.htm`
+  - Managing Reviews — `smv-t-Review.htm`
+  - Adding and Editing Annotations — `smv-t-Annotation.htm`
+  - Creating an Issue on an Annotation — `smv-t-AnnotationIssueCreate.htm`
+- **Exporting Traceability** — `smv-m-ExcelExport-sb.htm`
+  - About Excel Export: Supported Formats — `smv-r-ExcelExport.htm`
+  - Exporting Link Sets, Reviews and Reqtify Objects to Excel — `smv-t-ExcelExport.htm`
+  - Exporting to ReqIFz — `smv-t-ReqIfExport.htm`
+- **Administrator Preferences** — `smv-m-ad-Preferences-sb.htm`
+  - Customizing Administrator Preferences — `smv-t-ad-AdminPreferences.htm`
+  - Excel Export Preference — `smv-c-ad-ExcelExportConfiguration.htm`
+  - Review Preference — `smv-c-ad-ReviewTypeCusto.htm`
+  - Tabular View Preference — `smv-c-ad-ReqSpecTypeCusto.htm`
+  - MagicDraw and NoMagic Teamwork Cloud - Link Preference — `smv-c-ad-NoMagicTWCPreference.htm`
+  - NoMagic - MagicDraw Search Preference — `smv-c-ad-NoMagicMagicDrawSearchPreference.htm`
+  - Display Text Preference — `smv-c-ad-TreeNamesCusto.htm`
+- **Reference Information: Connectors and Supported Formats** — `smv-m-Ref-Connector-sb.htm`
+  - About Connectors — `smv-r-Connectors.htm`
+  - 3DEXPERIENCE Connectors — `smv-m-Ref-Connector-3DEXPERIENCE-sb.htm`
+  - Adobe Acrobat — `smv-r-Connectors-Default-Acrobat.htm`
+  - ATLASSIAN Jira — `smv-r-Connectors-XSR2-JIRA.htm`
+  - C and C++ Code — `smv-r-Connectors-Default-CandHSourceCode.htm`
+  - Dassault Systèmes Connectors — `smv-m-Ref-Connector-DassaultSystemes-sb.htm`
+  - Functional Mock-Up Interface (FMI) — `smv-r-Connectors-XSR2-FMU.htm`
+  - HTML Source Code — `smv-r-Connectors-Default-HTLMSourceCode.htm`
+  - IBM Connectors — `smv-m-Ref-Connector-IBM-sb.htm`
+  - Jama Connect — `smv-r-Connectors-JamaConnect.htm`
+  - JSON Source Code — `smv-r-Connectors-Default-JSON.htm`
+  - MathWorks: Simulink — `smv-r-Connectors-XSR3-MatLabSimulink.htm`
+  - Microsoft Office Connectors — `smv-m-Ref-Connector-MicrosoftOffice-sb.htm`
+  - PLCopen — `smv-r-Connectors-Default-PLCOpen.htm`
+  - PTC: Integrity Modeler — `smv-r-Connectors-XSR3-PTCIntegrityModeler.htm`
+  - ReqIF (Requirements Interchange Format) — `smv-r-Connectors-XSR1-Reqif.htm`
+  - SGI-based Connectors — `smv-m-SGIBasedConnectors-sb.htm`
+  - Text File — `smv-r-Connectors-Default-Text.htm`
+  - UNICOM: System Architect — `smv-r-Connectors-XSR3-SystemArchitect.htm`
+  - Web Graphics — `smv-r-Connectors-Default-WebPage.htm`
+  - XML Source Code — `smv-r-Connectors-Default-XMLSourceCode.htm`
+
+### Systems Traceability (`TraUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Systems Traceability Basics** — `tra-m-ba-sb.htm`
+  - Related Guides and Resources — `tra-r-rg.htm`
+  - Systems Traceability Access to Content — `tra-c-AccessToContent.htm`
+  - User Interface — `smv-m-ui-sb.htm`
+  - Systems Traceability Keyboard Shortcuts — `smv-r-ui-Shortcuts.htm`
+  - Objects You Can Drag into Systems Traceability — `tra-r-WidgetsInteractions.htm`
+  - Customizing Preferences — `smv-t-cu-Preferences.htm`
+- **Tutorials** — `tra-m-tl-Tutorials-sb.htm`
+  - Creating and Managing Scopes — `tra-m-tl-CreateEditScopes-sb.htm`
+  - Computing Traceability and Analysis — `tra-m-tl-ComputingCoverageAnalyzing-sb.htm`
+- **Navigating Models and Links** — `smv-m-Navigate-sb.htm`
+  - Customizing the Tree Display — `smv-t-TreeRootChange.htm`
+  - Customizing Navigation with a Semantic Browser — `smv-t-SemanticBrowserCreate.htm`
+  - Retrieving Scope Where an Object Is Used — `tra-t-ScopeUsage.htm`
+  - Navigating with Context — `smv-t-ContextNavigate.htm`
+  - Navigating with Baskets and My Objects — `smv-t-SubtreeOpen.htm`
+  - Synchronizing Multiple Instances of Systems Traceability — `smv-t-MultiWidgetSynchronize.htm`
+  - Downloading or Uploading Files — `smv-t-ExternalDocument.htm`
+  - Accessing the 3DEXPERIENCE Platform from Systems Traceability — `smv-t-3DXPlatformAccess.htm`
+- **Searching For Objects** — `smv-m-Search-sb.htm`
+  - Searching For a 3DEXPERIENCE Object in the Database — `smv-t-Search3DEXPERIENCE.htm`
+  - Searching For a 3DEXPERIENCE Object in a Repository — `smv-t-SearchRepository.htm`
+  - Searching For or In a DOORS Model — `smv-t-SearchDoors.htm`
+  - Searching in a MagicDraw Project — `smv-t-SearchMagicDraw.htm`
+  - Searching in a ReqIf Model — `smv-t-SearchReqIf.htm`
+  - Searching in a Scope — `tra-t-Search.htm`
+- **Creating a Traceability System** — `tra-m-TraceabilityCreate-sb.htm`
+  - Creating and Editing Scopes — `tra-t-ScopeLinksManage.htm`
+  - Creating Traceability Channels — `tra-t-TraceabilityChannelCreate.htm`
+  - Creating Traceability Objects in Folders — `tra-t-FoldersManage.htm`
+  - Defining Root Elements Parameters — `tra-t-Parameters.htm`
+  - Retrieving Links from an .rqtfimage — `tra-t-linksReqtify.htm`
+- **Computing Traceability** — `tra-m-TraceabilityCompute-sb.htm`
+  - About Traceability Computation — `tra-c-TraceabilityAnalysis.htm`
+  - Computing Traceability — `tra-t-TraceabilityCompute.htm`
+  - Refreshing Traceability — `tra-t-TraceabilityRefresh.htm`
+- **Analyzing Traceability** — `tra-m-TraceabilityAnalyze-sb.htm`
+  - About Scope and Traceability — `tra-c-Scope.htm`
+  - Analyzing Traceability in Tables — `tra-t-TablesAnalyze.htm`
+  - Entering the Coverage View — `tra-t-CoverageGraphicalView.htm`
+  - Analyzing Coverage in the Graphical View — `tra-t-TraceabilityAnalyze.htm`
+  - Analyzing Coverage in a Matrix — `tra-t-CoverageMatrixView.htm`
+  - Analyzing Errors — `tra-t-ErrorAnalyze.htm`
+  - Analyzing Links from an .rqtfimage File — `tra-t-ReqtifyLinkSet.htm`
+  - Emphasizing Links — `tra-t-EmphasizeLink.htm`
+  - Extracting Attributes with the Attributes Selector View — `tra-t-AttributeSelect.htm`
+  - Filtering Traceability — `tra-t-ConfigurationFilterApply.htm`
+- **Editing Traceability** — `tra-m-TraceabilityManage-sb.htm`
+  - Creating and Deleting Links from the Coverage View — `tra-t-LinksPLMCreate.htm`
+  - Creating Links from the Matrix View — `tra-t-MatrixLinksCreate.htm`
+  - Creating Links from a Link Set — `tra-t-LinksSet.htm`
+  - Constraining Link Set Links in a Scope — `tra-t-Constraint.htm`
+  - Managing Scope, Pattern and Link Set Revision — `tra-t-ScopeLinksReroute.htm`
+  - Rerouting Links in a Linkset — `tra-t-RerouteLinks.htm`
+- **Comparing Elements and Links** — `smv-m-Compare-sb.htm`
+  - Comparing Links Between Two Link Sets — `smv-t-ScopeLinksCompare.htm`
+  - Comparing Elements in a Diff — `smv-t-DiffCompare.htm`
+  - Comparing Traceability Models with Snapshots — `smv-t-SnapshotCompare.htm`
+- **Reviewing Documents** — `smv-m-Review-sb.htm`
+  - About Annotations and Reviews — `smv-c-ReviewAnnotation.htm`
+  - Managing Reviews — `smv-t-Review.htm`
+  - Adding and Editing Annotations — `smv-t-Annotation.htm`
+  - Creating an Issue on an Annotation — `smv-t-AnnotationIssueCreate.htm`
+- **Exporting Traceability** — `smv-m-ExcelExport-sb.htm`
+  - About Excel Export: Supported Formats — `smv-r-ExcelExport.htm`
+  - Exporting Link Sets, Reviews and Reqtify Objects to Excel — `smv-t-ExcelExport.htm`
+  - Exporting to ReqIFz — `smv-t-ReqIfExport.htm`
+- **Working with Patterns** — `tra-m-Pattern-sb.htm`
+  - About Patterns — `tra-c-Pattern.htm`
+  - About Pattern Templates — `tra-c-PatternTemplate.htm`
+  - Pattern Examples — `tra-m-PatternExamples-sb.htm`
+  - Defining a Pattern — `tra-m-PatternDefine-sb.htm`
+  - Testing a Pattern — `tra-t-PatternDebug.htm`
+  - Applying a Pattern to a Model or Document — `tra-t-PatternApply.htm`
+  - Pattern Elements — `tra-m-PatternElements-sb.htm`
+- **About Report Generation with Traceability Data** — `tra-c-TraceabilityTemplateRGD.htm`
+- **Administration** — `smv-m-ad-sb.htm`
+  - Administrator Preferences — `smv-m-ad-Preferences-sb.htm`
+  - OCL Configuration — `tra-m-PatternOCLExamples-sb.htm`
+  - Configuration — `smv-m-ad-Configuration-sb.htm`
+  - Connector Development: Software Development Kit (SDK) — `smv-c-ad-ConnectorDev-SDK.htm`
+  - Connector Configuration — `smv-m-ad-Connector-sb.htm`
+- **Reference Information: Connectors and Supported Formats** — `smv-m-Ref-Connector-sb.htm`
+  - About Connectors — `smv-r-Connectors.htm`
+  - 3DEXPERIENCE Connectors — `smv-m-Ref-Connector-3DEXPERIENCE-sb.htm`
+  - Adobe Acrobat — `smv-r-Connectors-Default-Acrobat.htm`
+  - ATLASSIAN Jira — `smv-r-Connectors-XSR2-JIRA.htm`
+  - C and C++ Code — `smv-r-Connectors-Default-CandHSourceCode.htm`
+  - Dassault Systèmes Connectors — `smv-m-Ref-Connector-DassaultSystemes-sb.htm`
+  - Functional Mock-Up Interface (FMI) — `smv-r-Connectors-XSR2-FMU.htm`
+  - HTML Source Code — `smv-r-Connectors-Default-HTLMSourceCode.htm`
+  - IBM Connectors — `smv-m-Ref-Connector-IBM-sb.htm`
+  - Jama Connect — `smv-r-Connectors-JamaConnect.htm`
+  - JSON Source Code — `smv-r-Connectors-Default-JSON.htm`
+  - MathWorks: Simulink — `smv-r-Connectors-XSR3-MatLabSimulink.htm`
+  - Microsoft Office Connectors — `smv-m-Ref-Connector-MicrosoftOffice-sb.htm`
+  - PLCopen — `smv-r-Connectors-Default-PLCOpen.htm`
+  - PTC: Integrity Modeler — `smv-r-Connectors-XSR3-PTCIntegrityModeler.htm`
+  - ReqIF (Requirements Interchange Format) — `smv-r-Connectors-XSR1-Reqif.htm`
+  - SGI-based Connectors — `smv-m-SGIBasedConnectors-sb.htm`
+  - Text File — `smv-r-Connectors-Default-Text.htm`
+  - UNICOM: System Architect — `smv-r-Connectors-XSR3-SystemArchitect.htm`
+  - Web Graphics — `smv-r-Connectors-Default-WebPage.htm`
+  - XML Source Code — `smv-r-Connectors-Default-XMLSourceCode.htm`
+
+## Systems Modeling and Execution
+
+
+### Behavior Experience (`SemUserMap`)
+
+- What's New: R2026x GA, R2024x FD04, R2024x FD01
+- **Behavior Experience Basics** — `sem-m-ba-sb.htm`
+  - Related Guides and Resources — `sem-r-rg.htm`
+  - Behavior Experience Access to Content — `sem-c-AccessToContent.htm`
+  - Predefined Queries — `sem-c-PredefinedQueries.htm`
+  - User Interface — `sem-m-ui-sb.htm`
+  - Customizing Preferences — `sem-t-cu-Preferences.htm`
+- **Managing Behavior Experience** — `sem-m-SystemExperiment-sb.htm`
+  - About Behavior Experience — `sem-c-About.htm`
+  - Accessing the Behavior Experience App — `sem-t-WorkbenchEnter.htm`
+  - Creating a Behavior Experience from a Model — `sem-t-Create.htm`
+  - Simulating a Configured System — `sem-t-ConfiguredSystem.htm`
+- **Working with Models** — `sem-m-Model-sb.htm`
+  - Navigating through a Model — `sem-t-Model-FLEswitch.htm`
+  - Working with the 2D Graph — `svecommon-t-Management-2DGraph.htm`
+  - Managing 2D and 3D Views — `fleinfra-t-ViewsManage.htm`
+  - Replacing the Model with a New Branch or Revision — `rsi-t-SimReplaceModel.htm`
+- **Defining a Scenario** — `sem-m-Scenario-sb.htm`
+  - Adding or Editing a Scenario — `sem-t-Scenario-Create.htm`
+  - Copying and Pasting a Scenario — `sem-t-Scenario-CopyPaste.htm`
+  - Updating a Scenario — `sem-t-Scenario-Update.htm`
+  - Opening a Behavior in the Dymola Behavior Modeling App — `sem-t-Scenario-BehaviorOpen.htm`
+  - Selecting a Behavior in a Multi-Behavior Model — `sveforsem-t-MultiBehavior.htm`
+  - Displaying 3D Visualization Objects — `sveforsem-t-3DVisualizationObjects.htm`
+  - Working with Excitations and Probes — `sem-m-ExcitationsProbes-sb.htm`
+- **Running a Simulation** — `sem-m-Simulation-sb.htm`
+  - Setting up a Simulation — `sem-t-SetupExecute.htm`
+  - Simulating and Generating Results — `sem-t-Results-Compute.htm`
+  - Simulating in a Preview Mode — `sem-t-Results-Preview.htm`
+  - Running a Behavior Experience with Batch — `sem-t-Run-Batch.htm`
+  - Managing Simulation Options Using the Simulation Options Dialog Box — `fleinfra-t-SimulationOptionsManage.htm`
+- **Analyzing Results** — `sem-m-Analysis-sb.htm`
+  - About Analyzing Results — `sem-c-Analyzing-About.htm`
+  - About Analyzing a Failed Initialization — `dbminfra-c-Analyzing-FailedInitialization-About.htm`
+  - Opening Simulation Results — `sem-t-Results-Open.htm`
+  - Replaying an Animation — `sem-t-Results-3DAnimation.htm`
+  - Managing a 3D Animation — `dbminfra-t-3DAnimation.htm`
+  - Monitoring Variables on the Diagram — `dbminfra-t-MonitorVariablesOnDiagram.htm`
+  - Tracing and Sweeping — `kin-m-TraceSweep-sb.htm`
+  - Detecting and Handling Physical Clashes — `sem-t-Results-Clash.htm`
+  - Working with the Variable Browser — `svecommon-t-VariableBrowserWorkWith.htm`
+  - Working with Plots — `xyplot-m-Plot-sb.htm`
+  - Displaying the Diagram View of a Modelica Class in an Immersive Dockable Panel — `sveforsem-t-Display2DModelInPanel.htm`
+  - Viewing Computation Incidents — `sem-t-Results-Analyze.htm`
+  - Publishing Knowledgeware Results as Parameter Ports — `sem-t-Results-toParameterPorts.htm`
+  - Working with Variable Dependencies and Equation Incidence — `dbminfra-m-WorkingWithVariableDependencies-sb.htm`
+  - Simulation Analysis: Analyzing Numeric Intergration and Events — `dbminfra-m-SimulationAnalysis-sb.htm`
+- **Comparing Simulated Models** — `svecommon-t-CompareSimulatedModels.htm`
+- **Exporting** — `sem-m-Export-sb.htm`
+  - About Exporting Simulation Results — `sem-c-Results-Export.htm`
+  - Generating File from Results — `rsi-t-SimExportResults.htm`
+  - Generating File from Results by Simulation Setup — `sem-t-Results-ExportCSV-viaSetting.htm`
+  - Exporting Scenarios and Results — `sem-t-Results-ExperimentExport.htm`
+  - Exporting Simulation Results — `sem-t-Results-Export.htm`
+  - Exporting Selected Variables to File — `dbminfra-t-ExportSelectedVariablesToFile.htm`
+  - Exporting the Animation of Mechanisms — `kin-t-Results-Animation-Export.htm`
+- **About Report Generation with Behavior Experience Data** — `sem-c-DataNavigationRGD.htm`
+- **Reference Information** — `sem-m-Reference-sb.htm`
+  - Design Range Management — `catsem-r-DesignRange.htm`
+  - Dialog Boxes — `sem-m-ui-DialogBoxes-sb.htm`
+  - Behavior Experience in Editability Mode — `sem-r-ui-Editability.htm`
+  - Dymosim Integrators — `svecommon-c-DymosimIntegrators.htm`
+  - Compilers — `svecommon-c-Compilers.htm`
+  - Knowledge Packages — `sem-m-Reference-KnowledgePackages-sb.htm`
+
+### Dymola Behavior Modeling (`DbmUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD02, R2024x FD01, R2024x GA
+- **Dymola Behavior Modeling Basics** — `dbm-m-ba-sb.htm`
+  - Related Guides and Resources — `dbm-r-rg.htm`
+  - Dymola Behavior Modeling Access to Content — `dbm-c-AccessToContent.htm`
+  - Predefined Queries — `dbm-c-PredefinedQueries.htm`
+  - User Interface — `dbm-m-ui-sb.htm`
+  - Dymola Behavior Modeling Keyboard Shortcuts — `dbm-r-ui-Shortcuts.htm`
+  - Customizing Preferences — `dbm-t-cu-Preferences.htm`
+- **Working on Libraries Tutorial** — `dbm-m-tu-sb.htm`
+  - Create a Dymola Behavior Library — `dbm-t-tu-DynamicBehaviorLibraryCreate.htm`
+  - Create a Model to Store the Behavior Content — `dbm-t-tu-BehaviorContentCreate.htm`
+  - Create Behavior Content in the Model — `dbm-t-tu-BehaviorContentModelCreate.htm`
+  - Edit Model Parameters — `dbm-t-tu-ModelParametersEdit.htm`
+  - Simulate the Model — `dbm-t-tu-ModelSimulate.htm`
+- **About Dymola Behavior Modeling** — `dbm-c-ByBwithDBM.htm`
+- **Entering the Dymola Behavior Modeling App** — `dbm-t-WorkbenchEnter.htm`
+- **Managing Display** — `dbm-m-ViewsManagement-sb.htm`
+  - Using a Grid — `fleinfra-t-Grid.htm`
+  - Managing 2D and 3D Views — `fleinfra-t-ViewsManage.htm`
+  - Managing Back and Front Objects in the Icon Layer — `dbm-t-Display-VisualOrderManage.htm`
+  - Switching from Diagram Layer to Icon Layer — `dbm-t-Display-IconLayer.htm`
+  - Filtering Diagram Components by Name or Inheritance — `dbm-t-Display-FilterDiagram.htm`
+  - Managing Display Units and Units — `dbm-t-Display-Units.htm`
+  - Exporting the Diagram or Icon Layer as a Picture — `dbm-t-ExportDiagramAsPicture.htm`
+- **Working with Behaviors** — `dbm-m-Logical-sb.htm`
+  - About Behaviors — `sbi-c-Behaviors.htm`
+  - Updating Behavior Ports and Interfaces — `sbi-t-InterfaceUpdate.htm`
+  - Connecting to Functional or Logical Ports or Interfaces — `dbm-t-Behavior-ConnectToPortsAndInterfaces.htm`
+  - Creating Inner and Outer Models for Context Behavior — `sbi-t-Class-InnerModelCreate.htm`
+  - Creating and Using Design Tables — `dbm-t-DesignTables_forBehaviors.htm`
+  - Simulating Behaviors Using EKL Scripting and Retrieving the Results — `dbm-t-Knowledge-Scripting-SimulateModel_forBehaviors.htm`
+  - Switching from Dymola Behavior Modeling to Functional & Logical Design — `dbm-t-Switch.htm`
+- **Working with Behavior Libraries** — `dbm-m-Libraries-sb.htm`
+  - About Behavior Libraries — `dbm-c-Libraries-About.htm`
+  - Opening a Dymola Behavior Library — `dbm-t-Libraries-Open.htm`
+  - Selecting Favorite Libraries — `dbm-t-Libraries-Default.htm`
+  - Creating a Modelica Library or Dymola Behavior Library — `dbm-t-Libraries-Create.htm`
+  - Importing a Modelica Library or a Modelica Model — `dbm-t-Libraries-Import.htm`
+  - Exporting a Library or a Model to a Modelica File — `dbm-t-Libraries-Export.htm`
+  - Checking a Behavior Library — `svefordbm-t-BehaviorCheck.htm`
+  - Managing External Resources — `dbm-t-ManagingExternalResources.htm`
+  - Displaying the Structure of a Library — `dbm-t-libraries-structure.htm`
+  - Working with Encrypted Libraries — `dbm-m-Libraries-Encryption-sb.htm`
+  - Finding Where a Modelica Library Is Used — `dbminfra-t-FindingUseOfLibrariesByRelationalExplorer.htm`
+  - Unloading a Library — `dbm-t-Libraries-Unload.htm`
+  - Comparing Libraries or Other Classes, and Merging Different Versions of a Library — `dbm-t-Libraries-CompareAndMergeLibraries.htm`
+  - Versioning — `dbm-m-Libraries-Versioning-sb.htm`
+- **Managing Classes** — `dbm-m-Classes-sb.htm`
+  - About Modelica Classes — `dbm-c-Modelicaclass.htm`
+  - About Tools for Managing Classes — `dbm-c-class-Managing-About.htm`
+  - Working with Package Browsers — `dbm-m-class-PackageBrowsers-sb.htm`
+  - Working with Preferred Classes Browsers — `dbm-t-class-PreferredClassesWorkWith.htm`
+  - Working with the Proposed Classes Browser — `dbm-t-class-ProposedClassesWorkWith.htm`
+  - Creating a Class — `dbm-m-class-CreateClass-sb.htm`
+  - Selecting or Activating a Class — `dbm-t-class-Activate.htm`
+  - Navigating the History of Activated Classes — `dbm-t-class-Navigate.htm`
+  - Checking a Class — `dbm-t-Class-Check.htm`
+  - Moving a class — `dbm-t-class-PackageBrowserMove.htm`
+  - Deleting a Class — `dbm-t-class-Deletion.htm`
+  - Duplicating a Class — `dbm-t-class-Duplicate.htm`
+  - Copying, Cutting and Pasting Classes — `dbm-t-class-CutCopyPaste.htm`
+  - Copying the Modelica Path of a Class — `dbm-t-class-CopyPath.htm`
+  - Opening Class in a New Tab — `dbm-t-class-NewWindowOpen.htm`
+  - Displaying a Class in Immersive Dockable Panel — `dbm-t-class-DisplayInImmersivePanel.htm`
+  - Editing Class Attributes — `dbm-t-class-ClassAttributEdit.htm`
+  - Editing the Coordinate System Using the Mouse — `dbm-t-class-CoordinateSystemEdit.htm`
+  - Propagating a Replaceable Class — `dbm-t-class-PropagatingReplaceable.htm`
+  - Locking and Unlocking a Class — `dbm-t-Class-LockUnlock.htm`
+  - Protecting Classes — `dbm-t-Class-Protect.htm`
+  - Comparing and Merging Classes — `dbm-t-Class-CompareAndMergeClasses.htm`
+  - Working with Model Examples — `dbm-m-class-WorkingWithModelExamples-sb.htm`
+  - Displaying and Editing Modelica Text — `dbm-m-class-ModelicaText-sb.htm`
+  - Creating and Editing Enumeration Types — `dbm-t-Class-Enumeration-Create.htm`
+  - Calling External C Functions in a Function — `dbm-t-Class-Function-CreateFuncCallingExtCFunc.htm`
+  - Controlling Graphical Annotations of Icons by Parameters — `dbm-t-class-component-VariableDependentGraphics.htm`
+  - Recomputing the Cut Joint Configuration — `dbm-t-class-RecomputeCutJointConfiguration.htm`
+  - Documentation — `dbm-m-class-Documentation-sb.htm`
+- **Managing Components** — `dbm-m-class-Components-sb.htm`
+  - About Modelica Components — `dbm-c-component.htm`
+  - Working with the Component Browser — `dbm-t-ComponentBrowserWorkWith.htm`
+  - Instantiating a Component — `dbm-t-class-Component-Instantiate.htm`
+  - Accessing Model Examples — `dbm-t-Component-Demos.htm`
+  - Selecting a Component — `dbm-t-class-component-Select.htm`
+  - Renaming a Component — `dbm-t-class-component-Rename.htm`
+  - Duplicating Components — `dbm-t-class-components-Duplicate.htm`
+  - Exchanging a Component Class — `dbm-t-class-components-Replace.htm`
+  - Dragging a Model, Block, Type, or Record to the Component Browser — `dbm-t-class-DraggingToComponentBrowser.htm`
+  - Working with Replaceable Components — `dbm-t-class-components-Redeclare.htm`
+  - Removing Inherited Components and Connections from an Extended Model — `dbm-t-class-components-SelectiveModelExtension.htm`
+  - Showing Components — `dbm-t-class-component-ComponentShow.htm`
+  - Navigating the Component Path — `dbm-t-class-component-ComponentPathNavigationBar.htm`
+  - Showing Class Definition — `dbm-t-class-component-ClassDefinitionShow.htm`
+  - Showing the Diagram Layer of a Component — `dbm-t-class-component-DiagramShow.htm`
+  - Associating a Modelica Command with a Model — `dbm-t-Class-ModelicaCommandAssociate.htm`
+  - Component Display — `dbm-m-ComponentDisplay-sb.htm`
+  - Connection — `dbm-m-class-Connectors-sb.htm`
+- **Defining Parameters and Variables** — `dbm-m-class-Parameters-sb.htm`
+  - About Parameters and Variables — `dbm-c-class-Parameters-About.htm`
+  - Working with the Parameter and Variable Editor — `dbm-t-ParameterVariableEditorWorkWith.htm`
+  - Parameters Edition — `dbm-m-ClassParameterEdition-sb.htm`
+  - Component Parameters Edition — `dbm-m-ComponentParameterEdition-sb.htm`
+- **Knowledge Handling** — `dbm-m-Knowledge-sb.htm`
+  - About Knowledge Handling Features in Dymola Behavior Modeling — `dbm-c-Knowledge-About.htm`
+  - Creating and Using Design Tables — `dbminfra-t-DesignTables.htm`
+  - Creating and Using Resource Tables — `dbm-t-ResourceTables.htm`
+  - Using the Enterprise Knowledge Language (EKL) — `dbm-m-Knowledge-Scripting-sb.htm`
+- **Generating Modelica Models from Models from Other Apps** — `dbm-m-GeneratingModelsFromModelsFromOtherApps-sb.htm`
+  - Generating a Modelica Representation of a Mechanism of a Physical Product — `dbm-m-TranslateMechanismToModelica-sb.htm`
+  - Generating a Modelica Representation of an Engineering Model (3D Piping, HVAC, or Schematic P&ID Model) — `dbm-m-TranslatePipingModelToModelica-sb.htm`
+  - Updating, from the Physical or Logical Model, a Generated Modelica Model of a Kinematic Mechanism or an Engineering Model — `dbm-t-UpdateGeneratedModelicaModelFromPhysicalModel.htm`
+  - Retrieving the Kinematic Mechanism, the 3D Piping Model, or the 3D HVAC Model — `dbm-t-RetrieveMechanismFromModelicaModel.htm`
+- **Synchronous Handling and State Machines** — `dbm-m-Synchronous-StateMachines-sb.htm`
+  - About Synchronous Handling and State Machines — `dbm-c-Synchronous-StateMachines-About.htm`
+  - Creating and Simulating a Simple State Machine — `dbm-t-StateMachines.htm`
+- **Interfacing Other Simulation Environments** — `dbm-m-Interfacing-sb.htm`
+  - About Interfacing Other Simulation Environments — `dbm-c-Interfacing-About.htm`
+  - Matlab Interface — `dbm-m-Interfacing-Matlab-sb.htm`
+  - Functional Mock-up Interface (FMI) — `dbm-m-Interfacing-FMI-sb.htm`
+  - FMI for Embedded Systems (eFMI) — `dbm-c-Interfacing-eFMI-About.htm`
+  - System Structure and Parameterization (SSP) — `dbm-m-Interfacing-SSP-sb.htm`
+  - DDE Communication — `dbm-m-Interfacing-DDE-sb.htm`
+  - Code and Model Export — `dbm-m-Interfacing-CodeAndModelExport-sb.htm`
+  - Python Interface — `dbm-m-Interfacing-Python-sb.htm`
+  - JavaScript Interface — `dbm-c-JavascriptInterface.htm`
+- **Performing a Virtual Execution** — `svefordbm-m-sb.htm`
+  - About Virtual Execution — `svefordbm-c-About.htm`
+  - Working with the Variable Browser — `svecommon-t-VariableBrowserWorkWith.htm`
+  - Defining a Virtual Execution — `svefordbm-m-VirtualExecution-Definition-sb.htm`
+  - Running a Virtual Execution — `svefordbm-m-VirtualExecution-Run-sb.htm`
+  - Analyzing Virtual Execution Results — `svefordbm-m-VirtualExecution-Analysis-sb.htm`
+  - Managing Variable Selections — `svefordbm-m-VirtualExecution-VariableSelections-sb.htm`
+  - Postprocessing with Integrated Linear Systems Analysis Tools — `svefordbm-m-VirtualExecution-PostProcessing-sb.htm`
+  - Saving Initial Values in the Model — `svefordbm-t-InitialValues-SaveInModel.htm`
+  - Scripting — `svefordbm-m-VirtualExecution-Scripting-sb.htm`
+  - Saving Snapshots of Results During Simulation — `svefordbm-t-SaveSnapshots.htm`
+  - Comparing Simulated Models — `svecommon-t-CompareSimulatedModels.htm`
+- **Refreshing All Objects in Model** — `systemsinfravpe-t-GlobalRefreshSession.htm`
+- **Updating Libraries and Behaviors** — `sbi-t-Update.htm`
+- **Working with Dymola Flags** — `dbm-t-FlagHandlingCommand.htm`
+- **Reference Information** — `dbm-m-rf-sb.htm`
+  - Design Range Management — `catdbm-r-DesignRange.htm`
+  - Dymola Behavior Modeling Browsers and Editors — `dbm-r-ui-BrowsersEditors.htm`
+  - Dialog Boxes — `dbm-m-ui-DialogBoxes-sb.htm`
+  - Dymola Behavior Modeling in Editability Mode — `dbm-r-ui-Editability.htm`
+  - Dymosim Integrators — `svecommon-c-DymosimIntegrators.htm`
+  - National Language Support — `dbm-c-NLS.htm`
+  - Compilers — `svecommon-c-Compilers.htm`
+  - Knowledge Packages — `dbm-m-KnowledgePackages-sb.htm`
+- **Administrator Tasks** — `dbm-m-AdminInstall-sb.htm`
+  - Installing 3D XML Modelica Libraries — `dbm-t-ad-LibraryImport.htm`
+  - Installing Windows Subsystem for Linux (WSL) — `dbm-t-ad-InstallWSL.htm`
+
+### Software Production Engineering (`CatEspUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01
+- **Software Production Engineering Basics** — `catesp-m-ba-sb.htm`
+  - Related Guides and Resources — `catesp-r-rg.htm`
+  - Software Production Engineering Access to Content — `catesp-c-AccessToContent.htm`
+  - User Interface — `catesp-m-ui-sb.htm`
+- **Introductory Concepts** — `catesp-m-intro-sb.htm`
+  - Software Production Engineering Concepts — `catesp-c-intro-SoftProdEngineering-About.htm`
+  - Software Producer Model — `catesp-m-SoftwareProdModel-sb.htm`
+  - Source Model Traceability — `catesp-c-intro-Traceability.htm`
+  - Target Specification — `catesp-m-intro-TargetSpecs-sb.htm`
+  - About Licensing and Credits — `catesp-c-SoftwareProdOperations-AboutLicensing.htm`
+- **Getting Started** — `catesp-m-GettingStarted-sb.htm`
+  - Managing Resources — `catesp-t-Resources-Manage.htm`
+  - Computing Operations — `catesp-t-Operations-Compute.htm`
+- **AUTOSAR Runnable Code Generation** — `catesp-m-AUTOSAR-Middleware-Generate-sb.htm`
+  - About AUTOSAR Middleware Generation — `catesp-c-AUTOSARGeneration-About.htm`
+  - Characteristics of Middleware Generation Operation for AUTOSAR — `catesp-r-AUTOSARGeneration-Characteristics.htm`
+  - Data Management for AUTOSAR Middleware Generation — `catesp-r-AUTOSARGeneration-DataManagement.htm`
+  - Code Generation for AUTOSAR Middleware Generation — `catesp-c-AUTOSARGeneration-CodeGeneration.htm`
+  - Validation Rules for AUTOSAR Middleware Generation — `catesp-r-AUTOSARGeneration-ValidationTypes.htm`
+- **C++ Builder Operations** — `catesp-m-CPPBuilder-sb.htm`
+  - About C++ Builder — `catesp-c-CPPBuilder-About.htm`
+  - Characteristics of C++ Builder — `catesp-r-CPPBuilder-Characteristics.htm`
+- **Component Tester Operations** — `catesp-m-ComponentTester-Generate-sb.htm`
+  - About Component Tester Generator — `catesp-c-Component-Tester-About.htm`
+  - Characteristics of the Component Tester Generator — `catesp-r-Component-Tester-Characteristics.htm`
+- **eFMU Operations** — `catesp-m-eFMU-Generate-sb.htm`
+  - eFMU Algorithm Code to Component Generation — `catesp-m-eFMU-Component-Generate-sb.htm`
+  - eFMU Component to Production Code Generation — `catesp-m-eFMU-ProductionCode-Generate-sb.htm`
+  - eFmu Algorithm Code to Production Code Generation — `catesp-m-eFMU-AlgorithmToProduction-Generate-sb.htm`
+  - eFMU Binary Code Generation — `catesp-m-eFMU-BinaryCode-Generate-sb.htm`
+- **FMU Operations** — `catesp-m-FMU-Generate-sb.htm`
+  - FMU Middleware Generator — `catesp-m-FMU-GenerateMiddleware-sb.htm`
+  - FMU Target Build — `catesp-m-FMU-TargetBuild-sb.htm`
+  - FMU Compliance Checker — `catesp-m-FMU-ComplianceChecker-sb.htm`
+- **UML and SysML to C and C++ Operations** — `catesp-m-SysMLUML-Generate-sb.htm`
+  - About UML and SysML to C and C++ — `catesp-c-UMLtoCAndCPP-About.htm`
+  - UML and SysML to C and C++ Supported Elements — `catesp-m-UMLtoCandCPP-SupportedElements-sb.htm`
+  - Validation Constraints for UML Models — `catesp-r-UMLConstraints.htm`
+  - UML and SysML to C Generator — `catesp-m-UMLtoC-Generate-sb.htm`
+  - UML and SysML to C++ Generator — `catesp-m-UMLtoCPP-Generate-sb.htm`
+- **UML to Java Operations** — `catesp-m-UMLtoJava-Generate-sb.htm`
+  - Supported Elements for Classes to Java Code — `catesp-r-UMLtoJava-Classes-SupportedElements.htm`
+  - Characteristics of UML and SysML to Java Generator — `catesp-r-UMLtoJava-Characteristics.htm`
+  - Generated Files for Classes in Java Code — `catesp-r-UMLtoJava-Classes-GeneratedFiles.htm`
+  - Generated Java Code for Classes — `catesp-r-UMLtoJava-Classes-GeneratedCode.htm`
+- **UML to Kotlin Operations** — `catesp-m-UMLtoKotlin-sb.htm`
+  - Supported Elements for UML Classes to Kotlin Code — `catesp-r-KotlinSupportedElements.htm`
+  - Characteristics of UML and SysML to Kotlin Generator — `catesp-r-UMLtoKotlin-Characteristics.htm`
+  - Validation Constraints for Kotlin Generation — `catesp-r-KotlinConstraints.htm`
+  - Generated Files for Classes in Kotlin Code — `catesp-r-KotlinGeneratedFiles.htm`
+  - Generated Kotlin Code for Classes — `catesp-r-KotlinGeneratedCode.htm`
+
+### Systems Simulation Analysis (`CATSiaUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01
+- **Systems Simulation Analysis Basics** — `catsidinfra-m-ba-sb.htm`
+  - Related Guides and Resources — `catsidinfra-r-rg.htm`
+  - Systems Simulation Analysis Access to Content — `catsidinfra-c-AccessToContent.htm`
+  - Predefined Queries — `catsidinfra-c-PredefinedQueries.htm`
+  - Systems Simulation Analysis Workflow — `catsidinfra-r-Workflow.htm`
+  - User Interface — `catsidinfra-m-ui-sb.htm`
+  - Customizing Preferences — `catsidinfra-t-cu-Preferences.htm`
+  - Customizing Preferences Setup — `catsidinfra-t-cu-PreferencesSetup.htm`
+  - Displaying Properties — `catsidinfra-t-PropertiesDisplay.htm`
+- **Opening the Systems Simulation Analysis App** — `catsia-t-Start.htm`
+- **Managing Studies** — `catsidinfra-m-Studies-Manage-sb.htm`
+  - About Assessment Specifications — `catsidinfra-c-ModelSpecification.htm`
+  - Managing a Study — `catsidinfra-t-Study-Create.htm`
+  - Managing an Assessment — `catsidinfra-t-Assessment-Manage.htm`
+  - Importing Parameter Sets — `catsidinfra-t-ParameterSets-Import.htm`
+  - Editing Parameters and Variables — `catsidinfra-t-ParametersAndVariables-Edit.htm`
+  - Managing Assessment Specifications — `catsidinfra-t-ModelSpecs-Explore.htm`
+  - Creating a Link to the Current Study — `catsidinfra-t-CopyLinkToClipboard.htm`
+- **Managing Cockpits** — `catsidinfra-m-Cockpits-Manage-sb.htm`
+  - About Cockpit — `catsidinfra-c-Cockpit-About.htm`
+  - Simulating a Model and Comparing Simulation Results in a Cockpit — `catsidinfra-t-Cockpit-Simulate.htm`
+- **Managing Revisions** — `catsidinfra-t-Dependencies-Manage.htm`
+- **Displaying Documentation** — `catsidinfra-t-DocumentationDisplay.htm`
+- **Analyzing Simulation Results** — `catsidinfra-m-PostProcess-sb.htm`
+  - About Analyzing Simulation Results — `catsidinfra-c-Plots-About.htm`
+  - About Charts — `catsidinfra-c-Charts-About.htm`
+  - About Simulation Results Windows Properties — `catsidinfra-c-PlotProperties-About.htm`
+  - About Display Units, In Particular on the Y-axes of a Chart — `catsidinfra-c-UnitsInCharts-About.htm`
+  - Displaying Simulation Results — `catsidinfra-t-SimulationResults-Plot.htm`
+  - Comparing Signals from Different Assessments — `catsidinfra-t-ComparisonChartCreate.htm`
+  - Generating Reports — `catsia-m-GeneratingReports-sb.htm`
+  - Exporting Simulation Results — `catsidinfra-t-SimulationResults-Export.htm`
+- **Managing Simulation** — `catsidinfra-m-Simulation-Manage-sb.htm`
+  - About Systems Unit Credits — `catsidinfra-c-SystemsUnitCredtis-About.htm`
+  - About Simulation — `catsidinfra-c-Simulation-About.htm`
+  - About Animation — `catsidinfra-c-Animation-About.htm`
+  - About Parametric Simulation — `catsidinfra-c-ParamSimulation-About.htm`
+  - Setting up a Simulation — `catsidinfra-t-Experiment-Setup.htm`
+  - Simulating a Model and Handling Simulations History — `catsidinfra-t-Model-Simulate.htm`
+  - Creating and Simulating a Parametric Task — `catsidinfra-t-ParametricTask-Simulate.htm`
+  - Messages Reporting — `catsidinfra-m-MessagesReporting-sb.htm`
+
+### Systems Simulation Design (`CATSidUserMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD02, R2024x FD01, R2024x GA
+- **Systems Simulation Design Basics** — `catsidinfra-m-ba-sb.htm`
+  - Related Guides and Resources — `catsidinfra-r-rg.htm`
+  - About Systems Simulation Design Home Page — `catsid-r-HomePage.htm`
+  - Systems Simulation Design Access to Content — `catsidinfra-c-AccessToContent.htm`
+  - Predefined Queries — `catsidinfra-c-PredefinedQueries.htm`
+  - User Interface — `catsidinfra-m-ui-sb.htm`
+  - Systems Simulation Design Keyboard Shortcuts — `catsidinfra-r-ui-Shortcuts.htm`
+  - Customizing Preferences — `catsidinfra-t-cu-Preferences.htm`
+  - Customizing Preferences Setup — `catsidinfra-t-cu-PreferencesSetup.htm`
+  - Displaying Properties — `catsidinfra-t-PropertiesDisplay.htm`
+- **Opening the Systems Simulation Design App** — `catsid-t-Start.htm`
+- **Managing Study Templates** — `catsidinfra-m-Studies-Manage-sb.htm`
+  - About Assessment Specifications — `catsidinfra-c-ModelSpecification.htm`
+  - Managing a Study Template — `catsidinfra-t-Study-Create.htm`
+  - Managing Assessment Templates — `catsidinfra-t-AssessmentTemplate-Manage.htm`
+  - Managing Prebuilt Models — `catsid-t-PrebuiltModel-Manage.htm`
+  - Importing Parameter Sets — `catsidinfra-t-ParameterSets-Import.htm`
+  - Editing Parameters and Variables — `catsidinfra-t-ParametersAndVariables-Edit.htm`
+  - Managing Assessment Specifications — `catsidinfra-t-ModelSpecs-Explore.htm`
+  - Composing Models — `catsidinfra-t-Model-Compose.htm`
+  - Creating a Link to the Current Study Template — `catsidinfra-t-CopyLinkToClipboard.htm`
+- **Managing Classes** — `catsidinfra-m-ClassManaging-sb.htm`
+  - Search a Class — `catsid-t-ClassSearch.htm`
+  - Displaying Documentation — `catsidinfra-t-DocumentationDisplay.htm`
+- **Managing Cockpits** — `catsidinfra-m-Cockpits-Manage-sb.htm`
+  - About Cockpit — `catsidinfra-c-Cockpit-About.htm`
+  - Creating a Cockpit — `catsidinfra-t-Cockpit-Manage.htm`
+  - Working with Dynamic Texts in a Cockpit — `catsidinfra-t-Cockpit-Manage-DynamicTexts.htm`
+  - Simulating a Model in a Cockpit — `catsidinfra-t-Cockpit-Simulate.htm`
+- **Managing Lifecycle** — `catsidinfra-m-Lifecycle-Manage-sb.htm`
+  - Exposing Templates — `catsid-t-Templates-Configure.htm`
+  - Managing Revisions and Iterations — `catsidinfra-t-Dependencies-Manage.htm`
+- **Analyzing Simulation Results** — `catsidinfra-m-PostProcess-sb.htm`
+  - About Analyzing Simulation Results — `catsidinfra-c-Plots-About.htm`
+  - About Charts — `catsidinfra-c-Charts-About.htm`
+  - About Simulation Results Windows Properties — `catsidinfra-c-PlotProperties-About.htm`
+  - About Display Units, In Particular on the Y-axes of a Chart — `catsidinfra-c-UnitsInCharts-About.htm`
+  - Displaying Simulation Results — `catsidinfra-t-SimulationResults-Plot.htm`
+  - Comparing Signals from Different Assessment Templates — `catsidinfra-t-ComparisonChartCreate.htm`
+  - Exporting Simulation Results — `catsidinfra-t-SimulationResults-Export.htm`
+- **Managing Simulation** — `catsidinfra-m-Simulation-Manage-sb.htm`
+  - About Simulation — `catsidinfra-c-Simulation-About.htm`
+  - About Animation — `catsidinfra-c-Animation-About.htm`
+  - About Parametric Simulation — `catsidinfra-c-ParamSimulation-About.htm`
+  - Setting up a Simulation — `catsidinfra-t-Experiment-Setup.htm`
+  - Simulating a Model — `catsidinfra-t-Model-Simulate.htm`
+  - Creating and Simulating a Parametric Task — `catsidinfra-t-ParametricTask-Simulate.htm`
+  - Messages Reporting — `catsidinfra-m-MessagesReporting-sb.htm`
+- **Importing Modelica Models and Libraries** — `catsid-m-Import-sb.htm`
+  - Importing .mo, and .moe, and .mol Files — `catsid-t-Import-moFiles.htm`
+  - Importing 3DXML Files — `catsid-t-Import-3DXML.htm`
+  - Importing FMU Files — `catsid-t-Import-fmuFiles.htm`
+  - Importing SSP Files — `catsid-t-Import-sspFiles.htm`
+
+## Platform Common (3DEXPERIENCE TOC)
+
+
+### 3DEXPERIENCE Desktop Apps (공통 UI) (`ComUserMap`)
+
+- What's New: R2026x GA, R2025x FD04, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Welcome Page** — `com-c-WelcomePage.htm`
+- **Desktop Apps Basics** — `com-m-NativeAppsBasics-sb.htm`
+  - Related Guides and Resources — `com-r-rg.htm`
+  - User Interface — `exp3dbasics-m-ui-sb.htm`
+  - Keyboard Shortcuts — `exp3dbasics-r-ui-KeyboardShortcuts.htm`
+  - Creating New Content — `exp3dbasics-m-ObjectCreate-Object-sb.htm`
+  - Opening Content — `exp3dbasics-m-OpenCommand-sb.htm`
+  - Working with Multiple Roots — `com-m-MultipleRoots-sb.htm`
+  - Selecting Objects — `exp3dbasics-t-PointerSelectionTrap.htm`
+  - Editing Objects — `exp3dbasics-m-Edit-sb.htm`
+  - Saving Content — `exp3dbasics-t-Save.htm`
+  - Using Favorites — `exp3dbasics-t-Favorites.htm`
+  - About Favorites — `exp3dbasics-c-Favorites.htm`
+  - Tree and 3D Area — `exp3dbasics-m-Tree-sb.htm`
+  - Basic Viewing Commands — `exp3dbasics-r-BasicViewingCommands.htm`
+  - Printing Objects — `exp3dbasics-t-Print.htm`
+  - Publishing and Sharing 3D Products to 3DSwym — `exp3dbasics-t-3DSwym-Publish.htm`
+  - 3DSwym — `exp3dbasics-m-3DMessaging-sb.htm`
+  - Switching Apps — `exp3dbasics-t-Switch-NativeApps.htm`
+- **Desktop Apps Advanced** — `com-m-NativeAppsCommonServices-sb.htm`
+  - User Interface — `com-m-ui-sb.htm`
+  - Keyboard Shortcuts — `com-r-ui-KeyboardShortcuts.htm`
+  - Using Persistent Searches — `com-t-Search-PersistentSearch.htm`
+  - Opening Content — `com-m-Open-sb.htm`
+  - Selecting — `com-m-Select-sb.htm`
+  - Editing Objects — `com-m-Edit-sb.htm`
+  - Saving — `com-m-Save-sb.htm`
+  - Viewing — `com-m-View-sb.htm`
+  - Immersive Virtuality — `com-m-ImmersiveVirtuality-sb.htm`
+  - Printing — `print-m-Print-sb.htm`
+  - Touch and Multi-Touch — `com-m-Touch-sb.htm`
+  - Tools — `com-m-InfraTools-sb.htm`
+  - Introducing Design Range Management — `designrange-m-sb.htm`
+  - 3DSwym with Co-Review — `com-m-Collaborate-CoReview-sb.htm`
+  - Reference Information — `com-m-rf-sb.htm`
+- **색인** — `Index.htm`
+
+### Enterprise Knowledge Language (EKL Reference) (`EKLRefMap`)
+
+- What's New: R2026x GA, R2025x FD03, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x FD02, R2024x FD01, R2024x GA
+- **Tutorial: Enterprise Knowledge Language Overview** — `ekl-t-tl-IntroducingEKL.htm`
+- **Variables** — `kwa-r-variable.htm`
+- **Types, Functions, and Methods** — `kwa-r-typeandfunction.htm`
+- **Operators** — `kwa-r-operator.htm`
+- **Control Flow Statements** — `kwa-m-controlflowstatement-sb.htm`
+  - The if ... else ... else ... if Statement — `kwa-r-ifelsestatement.htm`
+  - Loops — `kwa-m-Loop-sb.htm`
+  - Exit Keyword — `kwa-r-exitkeyword.htm`
+  - ExitFunction — `kwa-r-ExitFunction.htm`
+- **Comments** — `kwa-r-comments.htm`
+- **Magnitude** — `kwa-r-magnitude.htm`
+- **Basic Types, Methods, and Functions** — `kwa-m-EKL-GS-sb.htm`
+  - Mathematics — `kwa-m-EKL-Maths-GS-sb.htm`
+  - Strings — `kwa-m-r-EKL-String-GS-sb.htm`
+  - Messages and Macros Functions — `kwa-r-EKL-Messages-GS.htm`
+  - Wireframe Constructors — `kwa-m-EKL-Wireframe-GS-sb.htm`
+  - Lists — `kwa-r-EKL-List-GS.htm`
+  - Script Editors — `kwa-m-ScriptEditor-sb.htm`
+- **Advanced Types and Functions** — `kwa-m-EKL-Advanced-sb.htm`
+  - Creating Data Using Functions — `kwa-m-EKL-DataCreate-sb.htm`
+  - Design Table Functions — `kwa-r-EKL-DTFunctions.htm`
+  - Handling Text Files: OpenTextFile — `kwa-r-EKL-TextFile.htm`
+  - Using the Query, Access, and Find Methods — `kwa-m-EKL-Advanced-Methods-sb.htm`
+  - Working with XML Documents — `kwa-m-EKL-Advanced_XML-sb.htm`
+  - Handling the CATRsc File — `kwa-r-HandlingCATRscFile.htm`
+  - Managing Errors — `kwa-r-EKL-Errors.htm`
+  - Creating a Progress Bar — `kwa-c-progressbar.htm`
+  - Working with Configured Resources — `kwa-m-configuredresources-sb.htm`
+- **Knowledge Packages** — `kwa-m-packages-sb.htm`
+  - 3D Modeling Apps — `kwa-m-3DModeling-sb.htm`
+  - Content and Simulation Apps — `kwa-m-ContentAndSimulation-sb.htm`
+  - Social and Collaborative Apps — `kwa-m-socialandcollaborative-sb.htm`
+  - Information Intelligence — `kwa-m-InfoIntelligence-sb.htm`
+- **Server Types and Functions** — `eklkwa-m-Server-sb.htm`
+  - About the EKL Client and Server — `eklkwa-c-ClientServer.htm`
+  - About EKL Server Functions — `eklkwa-m-AboutEKLServerFunctions-sb.htm`
+  - EKL Functions by Modeler — `eklkwa-m-EKLFunctionsModelers-sb.htm`
+
+### PLM Components (`PLMModelersUserMap`)
+
+- **Basic PLM Objects** — `PLMModelers-r-PLMCoreObjects.htm`
+  - Reference — `PLMModelers-r-PLMCoreObjects.htm`
+  - Instance — `PLMModelers-r-PLMCoreObjects.htm`
+  - Representation Reference — `PLMModelers-r-PLMCoreObjects.htm`
+  - Representation Instance — `PLMModelers-r-PLMCoreObjects.htm`
+  - Main Attributes — `PLMModelers-r-PLMCoreObjects.htm`
+  - Ports — `PLMModelers-r-PLMCoreObjects.htm`
+  - Connections — `PLMModelers-r-PLMCoreObjects.htm`
+  - IRPC Conceptual Model — `PLMModelers-r-PLMCoreObjects.htm`
+- **Readability Inheritance** — `PLMModelers-c-PublicPrivate.htm`
+  - Private and Public States Inheritance — `PLMModelers-c-PublicPrivate.htm`
+  - Example — `PLMModelers-c-PublicPrivate.htm`
+- **Component Family Modeler** — `PLMModelersComponentFamily-m-CompFam-sb.htm`
+  - Collaboration Operations with Component Family Modeler — `lifecollabref-r-ComponentFamily.htm`
+  - Lifecycle Operations with Component Family Modeler — `lifecycleref-r-ComponentFamily.htm`
+- **Configuration Modeler** — `PLMModelersConfiguration-m-sb.htm`
+  - Collaboration Operations with Configuration Modeler — `PLMModelersConfiguration-r-collaboration.htm`
+  - Lifecycle Operations with Configuration Modeler — `PLMModelersConfiguration-r-lifecycle.htm`
+- **Data Setup and Business Rules Modeler** — `PLMModelersDataSetup-m-sb.htm`
+  - Collaboration Operations with Data Setup and Business Rules Modeler — `PLMModelersDataSetup-r-collaboration.htm`
+  - Lifecycle Operations with Data Setup and Business Rules Modeler — `PLMModelersDataSetup-r-lifecycle.htm`
+- **Design Experience Modeler** — `PLMModelersDesignExperience-m-sb.htm`
+  - Collaboration Operations with Design Experience Modeler — `PLMModelersDesignExperience-r-collaboration.htm`
+  - Lifecycle Operations with Design Experience Modeler — `PLMModelersDesignExperience-r-lifecycle.htm`
+  - Predefined Queries — `PLMModelersDesignExperience-c-PredefinedQueries.htm`
+- **Document Modeler** — `PLMModelersDocument-m-sb.htm`
+  - Collaboration Operations with Document Modeler — `PLMModelersDocument-r-collaboration.htm`
+  - Lifecycle Operations with Document Modeler — `PLMModelersDocument-r-lifecycle.htm`
+- **Favorite Modeler** — `PLMModelersFavorite-m-sb.htm`
+  - Native Favorite Modeler — `PLMModelersNativeFavorite-m-sb.htm`
+  - Relations Favorite Modeler — `PLMModelersRelationsFavorite-m-sb.htm`
+- **Feature Specialization Modeler** — `PLMModelersFeatureSpecialization-m-sb.htm`
+  - Collaboration Operations with Feature Specialization Modeler — `PLMModelersFeatureSpecialization-r-collaboration.htm`
+  - Lifecycle Operations with Feature Specialization Modeler — `PLMModelersFeatureSpecialization-r-lifecycle.htm`
+- **Filter Modelers** — `PLMModelersFilters-m-sb.htm`
+  - Advanced Filter Modeler — `PLMModelersAdvancedFilter-m-sb.htm`
+  - Classic Filter Modeler — `PLMModelersClassicFilter-m-sb.htm`
+- **Functional Modeler** — `PLMModelersFunctional-m-sb.htm`
+  - Functional Data Model — `PLMModelersFunctional-r-DataModel.htm`
+  - Collaboration Operations with Functional Modeler — `PLMModelersFunctional-r-collaboration.htm`
+  - Lifecycle Operations with Functional Modeler — `PLMModelersFunctional-r-lifecycle.htm`
+- **Geology Modeler** — `PLMModelers-m-Geology-sb.htm`
+  - Collaboration Operations with Geology Modeler (GML) — `PLMModelersGeology-r-Collaboration.htm`
+  - Lifecycle Operations with Geology Modeler (GML) — `PLMModelersGeology-r-Lifecycle.htm`
+- **Logical Modeler** — `PLMModelersLogical-m-sb.htm`
+  - Logical Data Model — `PLMModelersLogical-r-DataModel.htm`
+  - Collaboration Operations with Logical Modeler — `PLMModelersLogical-r-collaboration.htm`
+  - Lifecycle Operations with Logical Modeler — `PLMModelersLogical-r-lifecycle.htm`
+- **Material Modeler** — `PLMModelersMaterial-m-Material-sb.htm`
+  - Material Data Model — `PLMModelersMaterial-r-DataModel.htm`
+  - Collaboration Operations with Material Modeler — `PLMModelersMaterial-r-collaboration.htm`
+  - Lifecycle Operations with Material Modeler — `PLMModelersMaterial-r-lifecycle.htm`
+- **MSR Simulation Modeler** — `PLMModelersMSRSimulation-m-sb.htm`
+  - Lifecycle Operations with MSR Simulation Modeler — `PLMModelersMSRSimulation-r-Lifecycle.htm`
+  - Collaboration Operations with MSR Simulation Modeler — `PLMModelersMSRSimulation-r-Collaboration.htm`
+- **Portfolio Modeler** — `PLMModelersPortfolio-m-sb.htm`
+  - Collaboration Operations with Portfolio Modeler — `PLMModelersPortfolio-r-collaboration.htm`
+  - Lifecycle Operations with Portfolio Modeler — `PLMModelersPortfolio-r-lifecycle.htm`
+- **Product Modeler** — `PLMModelersProduct-m-Product-sb.htm`
+  - About Product Modeler — `PLMModelersProduct-c-About.htm`
+  - Product Modeler's Basic Concepts — `PLMModelersProduct-c-BasicConcepts.htm`
+  - Product Objects — `PLMModelersProduct-m-ProductObjects-sb.htm`
+  - Product Graphic Properties — `PLMModelersProduct-r-ProductGraphicProperties.htm`
+  - Product Deformability — `PLMModelersProduct-c-DeformableProduct.htm`
+  - Product Position Mechanism — `PLMModelersProduct-r-Flexibility.htm`
+  - Lifecycle Operations with Product Modeler — `PLMModelersProduct-r-Lifecycle.htm`
+  - Collaboration Operations with Product Modeler — `PLMModelersProduct-r-Collaboration.htm`
+  - Authoring Operations Availability with Product Modeler — `PLMModelersProduct-r-AuthoringOperations.htm`
+- **Simulation Process Modeler** — `PLMModelersSimulation-m-sb.htm`
+  - Collaboration Operations with Simulation Process Modeler — `PLMModelersSimulation-r-Collaboration.htm`
+  - Lifecycle Operations with Simulation Process Modeler — `PLMModelersSimulation-r-Lifecycle.htm`
+- **SOLIDWORKS Modeler** — `PLMModelersSWS-m-sb.htm`
+  - Collaboration Operations with SOLIDWORKS Modeler — `PLMModelersSWS-r-collaboration.htm`
+  - Lifecycle Operations with SOLIDWORKS Modeler — `PLMModelersSWS-r-lifecycle.htm`
+- **System Modeler** — `PLMModelersSystem-m-System-sb.htm`
+  - About System Models — `PLMModelersSystem-c-About.htm`
+  - System Data Model — `PLMModelersSystem-r-DataModel.htm`
+  - Information Panel for System Models — `PLMModelersSystem-c-InformationPanel.htm`
+  - Restoring or Deleting System Models from the Recycle Bin — `PLMModelersSystem-t-RecycleBin.htm`
+  - Lifecycle Operations with System Modeler — `PLMModelersSystem-r-Lifecycle.htm`
+  - Collaboration Operations with System Modeler — `PLMModelersSystem-r-Collaboration.htm`
+  - Baseline Responsibilities Access — `PLMModelersSystemBase-m-access-roles-sb.htm`
+
+### Desktop Apps Preferences (`PreferencesMap`)
+
+- **Accessing Preferences** — `preferences-t-PreferencesAccess.htm`
+- **Searching for Preferences from the User Assistance Portal** — `preferences-t-PortalAccess.htm`
+- **Searching for Preferences from the Preferences Dialog Box** — `preferences-t-PreferencesSearch.htm`
+- **Common Preferences** — `preferences-m-Common-sb.htm`
+  - Profile — `preferences-c-General-Profile.htm`
+  - General — `preferences-m-AllGeneral-sb.htm`
+  - 2D 3D View Display — `preferences-m-Display-sb.htm`
+  - User Interface — `preferences-m-UserInterface-sb.htm`
+  - Parameters, Measures, and Units — `preferences-m-ParamMeasuresUnits-sb.htm`
+  - Object Properties — `preferences-m-Modeling-sb.htm`
+  - Exchange Management — `preferences-m-ExchangeManagement-sb.htm`
+  - Deployment and Administration — `preferences-m-DeployAdmin-sb.htm`
+- **App Preferences** — `preferences-m-AllPreferences-sb.htm`
+  - Social and Collaborative — `preferences-m-SocialCollab-sb.htm`
+  - 3D Modeling — `preferences-m-3DModeling-sb.htm`
+  - Simulation — `preferences-m-Simulation-sb.htm`
+
+## 3D Design (SOLIDWORKS TOC, CATIA 공유)
+
+
+### Drawings (`A3dDrwsUserMap`)
+
+- What's New: 
+- **Drawing Basics** — `a3ddrws-m-Basics-sb.htm`
+  - Related Guides and Resources — `a3ddrws-r-relatedguides.htm`
+  - Drawings Access to Content — `gdr-c-AccessToContent.htm`
+  - User Interface — `a3ddrws-m-UserInterface-sb.htm`
+  - Basic Concepts — `gdr-m-BasicConcepts-sb.htm`
+  - Predefined Queries — `gdr-c-PredefinedQueries.htm`
+- **Managing Drawing Representation** — `gdr-m-DrawingRepresentationManagement-sb.htm`
+  - About Drawing Representations — `gdr-c-DrawingRepresentation.htm`
+  - Generating a New Drawing — `gdr-t-DrawingRepresentationManagement-NewDrawingGenerate.htm`
+  - Creating a Drawing Interactively — `gdr-t-CreateNewDrawing.htm`
+  - Exporting a Drawing Representation (Save As) — `gdr-t-DrawingRepresentationExport.htm`
+  - Working with Drawing Representation — `gdr-m-WorkwithDrawingRepresentation-sb.htm`
+- **Copying and Pasting Elements** — `gdr-t-ElementsCopyPaste.htm`
+- **Inserting an Object** — `gdr3dmaster-t-ObjectInsert.htm`
+- **Working with Sheets** — `gdr-m-Sheets-sb.htm`
+  - About Defining a Sheet: Sheet Browser — `gdr3dmaster-c-SheetDefine.htm`
+  - Defining a Sheet — `gdr-t-SheetDefine.htm`
+  - Modifying a Sheet — `gdr-t-SheetModify.htm`
+  - Managing a Sheet — `gdr3dmaster-t-Sheets-AddDeleteEdit.htm`
+  - Reordering a Sheet or a View — `gdr3dmaster-t-SheetsOrViewsReorder.htm`
+  - Copying Background View from First Sheet — `gdr-t-Sheets-BackgroundViewFromFirstSheetCopy.htm`
+  - Working with Frame and Title Block — `gdr3dmaster-m-FrameTitleblock-sb.htm`
+  - Managing Drawing Standards — `gdr-m-Sheets-DrawingStandardManage-sb.htm`
+- **Creating Views** — `gdr-m-ViewCreation-sb.htm`
+  - View Creation Concepts — `gdr-m-ViewCreation-Concepts-sb.htm`
+  - Creating Views — `gdr-t-ViewCreation-Views.htm`
+  - Defining the View Plane — `gdr-t-ViewCreation-ViewPlaneDefine.htm`
+  - Creating Views Using Folding Lines — `gdr-t-ViewCreation-ViewUsingFoldingLines.htm`
+  - Creating a Multiple View Projection — `gdr-t-ViewCreation-MultipleViewProjection.htm`
+  - Reframing a View — `gdr-t-ViewModification-ViewReframe.htm`
+  - Creating a Front View — `gdr-t-ViewCreation-FrontView.htm`
+  - Working with Views with Object Filters — `gdr-t-ViewCreation-ViewWithFilters.htm`
+  - Creating Quick Generative Views — `gdr-t-ViewCreation-DelayedUpdate.htm`
+  - Creating an Unfolded View — `gdr-t-ViewCreation-UnfoldedView.htm`
+  - Creating a View from 3D — `gdr3dmaster-t-ViewFrom3DCreate.htm`
+  - Creating a Projection View — `gdr-t-ViewCreation-ProjectionView.htm`
+  - Creating an Auxiliary View — `gdr-t-ViewCreation-AuxiliaryView.htm`
+  - Creating an Isometric View — `gdr-t-ViewCreation-IsometricView.htm`
+  - Creating an Exploded View from Design Review — `gdr-t-ViewCreation-ExplodedView.htm`
+  - Creating Sections — `gdr-m-Sections-sb.htm`
+  - Creating Detail Views — `gdr-m-DetailViews-sb.htm`
+  - Creating and Modifying Clippings — `gdr-m-Clipping-sb.htm`
+  - Adding and Modifying 3D Clippings — `gdr3dmaster-m-3DClipping-sb.htm`
+  - Creating and Modifying Breaks — `gdr-m-BreakViews-sb.htm`
+  - Creating and Modifying Breakout Views — `gdr-m-BreakoutViews-sb.htm`
+  - Creating Views via the Wizard — `gdr-t-ViewCreation-ViewsViaTheWizard.htm`
+- **Customizing View Content** — `gdr-m-ViewContentCustomization-sb.htm`
+  - View Content Customizing Concepts — `gdr-m-ViewContentCustomization-Concepts-sb.htm`
+  - Overloading Element Properties — `gdr-t-ViewModification-ElementPropertiesOverload.htm`
+  - Modifying a Callout Geometry — `gdr-t-ViewModification-CalloutGeometry.htm`
+  - Duplicating Generative Geometry — `gdr-t-ViewModification-GenerativeGeometryDuplicate.htm`
+  - Generating Hatched Areas from 3D Specifications — `gdr-t-ViewModification-GenerateHatchedAreas.htm`
+  - Copying View Format — `gdr-t-CopyViewFormat.htm`
+  - Managing the Graphical Properties of Generated Geometry and Dress-Up — `gdr-m-GraphPropsOfGenGeomAndDressUp-sb.htm`
+- **Managing Views** — `gdr-m-ViewManagement-sb.htm`
+  - About Moving Views — `gdr-c-ViewModification-ViewMove.htm`
+  - About Copy View with Link Object — `gdr3dmaster-c-Annotations-CopyViewWithLinks.htm`
+  - Browsing, Organizing, and Editing : View Browser — `gdr3dmaster-t-ViewBrowser.htm`
+  - Moving Views — `gdr3dmaster-t-ViewModification-MovingViews.htm`
+  - Positioning a View — `gdr-t-ViewPosition.htm`
+  - Positioning a View Independently of its Reference View — `gdr3dmaster-t-ViewPositionIndependentlyOfReference.htm`
+  - Locating Reference/Resulting Views — `gdr-t-ViewModification-ReferenceResultingViewLocate.htm`
+  - Isolating Views — `gdr-t-ViewModification-GeneratedViewIsolate.htm`
+  - Creating a Copy View with Link Object — `gdr3dmaster-t-Annotations-CopyViewWithLinks.htm`
+  - Locking a View — `gdr-t-ViewModification-ViewLock.htm`
+  - Modifying Views — `gdr-m-ViewModification-sb.htm`
+  - Editing S Break Symbols — `gdr-t-EditingSBreakSymbol.htm`
+  - Showing Geometry in Views — `gdr-t-ViewModification-GeometryInViewShow.htm`
+  - Analyzing View Geometries — `gdr3dmaster-t-GeometryInViewsAnalyze.htm`
+  - Upgrading Views — `gdr3dmaster-t-GeometryInViewsUpgrade.htm`
+  - Managing View Texts — `gdr3dmaster-t-ViewTextCustomize.htm`
+- **Managing View Update** — `gdr-m-ViewUpdate-sb.htm`
+  - About Update and PLM Update — `gdr-c-ViewUpdate.htm`
+  - Updating Views — `gdr-t-ViewUpdate-ViewsUpdate.htm`
+  - Updating Drawings Including the Bills of Materials Using the Batch Monitor — `gdr-t-DrawingsUsingBatchMonitorUpdate.htm`
+  - Updating Specific Views Using the Batch Monitor — `gdr-t-UpdateSpecificViewsBatchMonitor.htm`
+  - Computing the Drawing PLM Update Status — `gdr-t-ViewUpdate-DrawingPLMUpdateStatusCompute.htm`
+- **Creating 2D Geometry** — `gdr-m-2DGeometry-sb.htm`
+  - 2D Geometry Concepts — `gdr-m-2DGeometryConcepts-sb.htm`
+  - Creating Profiles — `dys-t-SimpleProfileSketch-Profile.htm`
+  - Creating Rectangles — `dys-t-SimpleProfileSketch-Rectangle.htm`
+  - Creating Oriented Rectangles — `dys-t-PreDefinedProfileSketch-OrientedRectangle.htm`
+  - Creating Parallelograms — `dys-t-PreDefinedProfileSketch-Parallelogram.htm`
+  - Creating Elongated Holes — `dys-t-PreDefinedProfileSketch-ElongatedHole.htm`
+  - Creating Cylindrical Elongated Holes — `dys-t-PreDefinedProfileSketch-CylindricalElongatedHole.htm`
+  - Creating Keyhole Profiles — `dys-t-PreDefinedProfileSketch-KeyholeProfile.htm`
+  - Creating Polygons — `dys-t-PreDefinedProfileSketch-Polygon.htm`
+  - Creating Centered Rectangles — `dys-t-PreDefinedProfileSketch-CenteredRectangle.htm`
+  - Creating Centered Parallelograms — `dys-t-PreDefinedProfileSketch-CenteredParallelogram.htm`
+  - Creating Circles — `dys-t-SimpleProfileSketch-Circle.htm`
+  - Creating Three Point Circles — `dys-t-SimpleProfileSketch-ThreePointCircle.htm`
+  - Creating Circles Using Coordinates — `dys-t-SimpleProfileSketch-CircleCoordinateUse.htm`
+  - Creating Tri-Tangent Circles — `dys-t-SimpleProfileSketch-TriTangentCircle.htm`
+  - Creating Arcs — `dys-t-SimpleProfileSketch-Arc.htm`
+  - Creating Three Point Arcs — `dys-t-SimpleProfileSketch-ThreePointArc.htm`
+  - Creating Three Point Arcs Starting with Limits — `dys-t-SimpleProfileSketch-ThreePointArcLimit.htm`
+  - Creating a Tangent Arc — `dys-t-OperationProfilePerform-TangentArc.htm`
+  - Creating Splines — `dys-t-SimpleProfileSketch-Spline.htm`
+  - Connecting Curves — `dys-t-SimpleProfileSketch-CurveConnect.htm`
+  - Creating Ellipses — `dys-t-SimpleProfileSketch-Ellipse.htm`
+  - Creating Parabolas by Focus — `dys-t-SimpleProfileSketch-ParabolaFocus.htm`
+  - Creating Hyperbolas by Focus — `dys-t-SimpleProfileSketch-HyperbolaFocus.htm`
+  - Creating Conic Curves — `dys-t-SimpleProfileSketch-ConicCurve.htm`
+  - Creating Lines — `dys-t-SimpleProfileSketch-Line.htm`
+  - Creating Infinite Lines — `dys-t-SimpleProfileSketch-InfiniteLine.htm`
+  - Creating Bisecting Lines — `dys-t-SimpleProfileSketch-BisectingLine.htm`
+  - Creating Bi-Tangent Lines — `dys-t-SimpleProfileSketch-BiTangentLine.htm`
+  - Creating Lines Normal to a Curve — `dys-t-SimpleProfileSketch-LineNormalCurve.htm`
+  - Creating a Point — `dys-t-SimpleProfileSketch-Point.htm`
+  - Creating Points Using Coordinates — `dys-t-SimpleProfileSketch-PointUsingCoordinate.htm`
+  - Creating Equidistant Points — `dys-t-SimpleProfileSketch-EquidistantPoint.htm`
+  - Creating Points Using Intersection — `dys-t-SimpleProfileSketch-PointUsingIntersection.htm`
+  - Creating Points Using Projection — `dys-t-SimpleProfileSketch-PointUsingProjection.htm`
+  - Performing Auto-Search on Profiles — `dys-t-BeforeYouBegin-AutoSearchProfilePerform.htm`
+- **Modifying 2D Geometry** — `gdr-m-2DGeometryModification-sb.htm`
+  - Modifying 2D Geometry Concepts — `gdr-m-2DGeometryModificationConcepts-sb.htm`
+  - Modifying Element Coordinates — `dys-t-SketchEdit-ElementCoordinatesModify.htm`
+  - Converting Standard into Construction Elements — `dys-t-BeforeYoubegin-StandardConstructionElementConvert.htm`
+  - Editing a Spline — `dys-t-SketchEdit-SplineEdit.htm`
+  - Creating Corners — `dys-t-OperationProfilePerform-Corner.htm`
+  - Creating Chamfers — `dys-t-OperationProfilePerform-Chamfer.htm`
+  - Trimming Elements — `dys-t-OperationProfilePerform-ElementTrim.htm`
+  - Breaking Elements — `dys-t-OperationProfilePerform-ElementBreak.htm`
+  - Breaking and Trimming Elements — `dys-t-OperationProfilePerform-ElementBreakTrim.htm`
+  - Trimming Elements using Boolean Trim Operations — `dys-t-OperationProfilePerform-BooleanTrim.htm`
+  - Closing Elements — `dys-t-OperationProfilePerform-ElementClose.htm`
+  - Complementing an Arc (Circle or Ellipse) — `dys-t-OperationProfilePerform-ArcComplement.htm`
+  - Creating Mirrored Elements — `dys-t-OperationProfilePerform-MirroredElement.htm`
+  - Moving Elements by Symmetry — `dys-t-OperationProfilePerform-ElementSymmetryMove.htm`
+  - Translating Elements — `dys-t-OperationProfilePerform-ElementTranslate.htm`
+  - Rotating Elements — `dys-t-OperationProfilePerform-ElementRotate.htm`
+  - Scaling Elements — `dys-t-OperationProfilePerform-ElementScale.htm`
+  - Duplicating 2D Elements Using Offset — `dys-t-OperationProfilePerform-2DElementOffsetDuplicate.htm`
+  - Duplicating Multiple 2D Elements Using Offset — `dys-t-OperationProfilePerform-Multiple2DElementOffsetDuplicate.htm`
+  - Aligning Points — `dys-t-OperationProfilePerform-AlignPoints.htm`
+  - Measuring — `gdr3dmaster-t-ItemsOrBetweenItemsMeasure.htm`
+- **Using SmartPick** — `dys-m-SmartPick-sb.htm`
+  - What is SmartPick ? — `dys-c-SmartPick-WhatSmartPick.htm`
+  - SmartPicking — `dys-c-SmartPick-SmartPick.htm`
+  - About Geometry Using SmartPick — `dys-c-SmartPick-GeometryUsingSmartPick.htm`
+  - About Dragging Using SmartPick — `dys-c-SmartPick-DraggingUsingSmartPick.htm`
+- **Applying Constraints** — `gdr-m-Constraints-sb.htm`
+  - About Constraints — `gdr-m-ConstraintsConcepts-sb.htm`
+  - Creating Constraints — `gdr3dmaster-t-ConstraintsQuick.htm`
+  - Applying Same Constraints to a Set of Elements — `dys-t-ConstraintSet-ApplySameConstraint.htm`
+  - Creating Constraints via SmartPick — `gdr3dmaster-t-ConstraintsViaSmartPick.htm`
+  - Creating Contact Constraints — `dys-t-ConstraitSet-ContactConstraint.htm`
+  - Creating Constraints Between 2D and Generated Elements — `gdr-t-Constraints-CnstsBtwn2DAndGeneratedElmnts.htm`
+  - Visualizing Broken Constraints between 2D and Generated Elements — `gdr-t-Constraints-BrokenCnstsBtwn2DAndGeneratedElmntsVisualize.htm`
+- **Working with Fix Together Items** — `gdr3dmaster-m-FixTogether-sb.htm`
+  - About Grouping Elements Together — `dys-c-ElementTogetherFix.htm`
+  - About the Catalog Structure — `dys-c-ConstraintSet-CatalogCreation.htm`
+  - Creating a Group Reference — `gdr3dmaster-t-FixTogether-FixTogetherReference.htm`
+  - Creating a Catalog — `dys-t-ConstraintSet-CatalogCreation.htm`
+  - Grouping Sketch Elements Together — `dys-t-ConstraintSet-ElementTogetherFix.htm`
+  - Inserting Groups in an Existing Catalog — `dys-t-ConstraintSet-InsertingFixTogetherCatalog.htm`
+  - Instantiating Group Items — `dys-t-ConstraintSet-InstantiatingFixTogetherCatalog.htm`
+- **Working with 2D Components** — `gdr3dmaster-m-2DComponents-sb.htm`
+  - 2D Components Concepts — `gdr3dmaster-m-2DComponents-Concepts-sb.htm`
+  - Creating a 2D Component Reference — `gdr3dmaster-t-2DComponents-2DComponentReference.htm`
+  - Instantiating a 2D Component — `gdr3dmaster-t-2DComponents-2DComponentInstantiate.htm`
+  - Multiple Instantiation From a List of Points — `gdr3dmaster-t-2DComponents-Multiple2DComponentsFromListOfPointsInstantiate.htm`
+  - Creating a Catalog — `gdr3dmaster-t-2DComponents-2DComponentInCatalog.htm`
+  - Editing a 2D Component — `gdr3dmaster-t-2DComponents-2DComponentEdit.htm`
+  - Instantiating a 2D Component from a Catalog — `gdr3dmaster-t-2DComponents-2DComponentFromCatalogInstantiate.htm`
+  - Exploding a 2D Component from a Detail Sheet — `gdr3dmaster-t-2DComponents-2DComponentInstanceFromDetailSheetInstantiate.htm`
+  - Exposing a 2D Component from a Catalog — `gdr3dmaster-t-2DComponents-2DComponentInstanceFromCatalogExpose.htm`
+  - Modifying Annotation Text and Orientation in a 2D Component — `gdr3dmaster-t-2DComponents-AnnotationTextAndOrientationIn2DComponentInstanceModify.htm`
+- **Working with Generative View Style** — `gdr-m-GVS-sb.htm`
+  - About Generative View Styles — `gdr-c-GVS.htm`
+  - Creating a View using Generative View Styles — `gdr-t-GVS-ViewUsingGVSCreate.htm`
+  - Switching a View to Another Generative View Style — `gdr-t-GVS-ViewToAnotherGVSSwitch.htm`
+  - Applying the Generative Style of a View to Another View — `gdr-t-GVS-GVSToAnotherViewApply.htm`
+  - Managing Generative View Styles — `gdr-t-GVS-GVSToAViewApply.htm`
+- **Generating and Analyzing Dimensions** — `gdr-m-DimensionGeneration-sb.htm`
+  - About Dimension Generation — `gdr-c-DimensionGeneration.htm`
+  - Generating Dimensions in One Shot — `gdr-t-DimensionGeneration-DimensionsInOneShot.htm`
+  - Generating Dimensions Semi-Automatically — `gdr-t-DimensionGeneration-DimensionsSemiAutomatically.htm`
+  - Positioning Dimensions (View per View) — `gdr-t-DimensionGeneration-DimensionsViewPerViewPosition.htm`
+  - Filtering Dimension Generation — `gdr-t-DimensionGeneration-GeneratedDimensionsFilter.htm`
+  - Analyzing Generated Dimensions — `gdr-t-DimensionGeneration-GeneratedDimensionsAnalyze.htm`
+  - Analyzing Interfering Dimensions — `gdr-t-DimensionGeneration-InterferingDimensionsAnalyze.htm`
+- **Working with Annotations** — `gdr-m-Annotations-sb.htm`
+  - Annotations Concepts — `gdr-m-Annotations-Concepts-sb.htm`
+  - Modifying Annotation Positioning — `gdr3dmaster-t-Annotations-PositionModify.htm`
+  - Performing an Advanced Search — `gdr3dmaster-t-Annotations-AdvancedSearch.htm`
+  - Querying Annotation Links — `gdr3dmaster-t-Annotations-LinksQuery.htm`
+  - Adding Attribute Links — `gdr3dmaster-t-AttributeLinksToTextAdd.htm`
+  - Adding Global Attributes — `gdr3dmaster-t-AttributeLinksGlobal.htm`
+  - Working with Texts — `gdr3dmaster-m-Texts-sb.htm`
+  - Working with Tables, Balloons, and Bill of Materials — `gdr3dmaster-m-Tables-sb.htm`
+  - Working with Labels — `gdr3dmaster-m-Labels-sb.htm`
+  - Working with Dimensions — `gdr3dmaster-m-Dimensions-sb.htm`
+  - Working with Tolerances — `gdr3dmaster-m-Tolerances-sb.htm`
+  - Working with Symbols — `gdr-m-Symbols-sb.htm`
+  - Creating a Weld — `gdr-t-Annotations-GeometryWeld.htm`
+- **Managing Text and Table Templates** — `gdr3dmaster-m-TextTemplates-sb.htm`
+  - About Text and Table Templates — `gdr3dmaster-c-TextTemplates.htm`
+  - Browsing and Editing Templates: Template Browser — `gdr3dmaster-t-TemplateBrowser.htm`
+  - Creating Text and Table Templates — `gdr3dmaster-t-TextTemplates-TextTemplateCreate.htm`
+  - Storing Text and Table Templates in a Catalog — `gdr3dmaster-t-TextTemplates-TextTemplateStore.htm`
+  - Instantiating Templates — `gdr3dmaster-m-TemplatesInstantiate-sb.htm`
+- **Dressing Up Elements** — `gdr-m-DressUpElements-sb.htm`
+  - About Dress-Up Elements — `gdr-c-DressUpElements.htm`
+  - About Creating Arrows — `gdr3dmaster-c-DressUp-Arrow.htm`
+  - Creating Center Lines Without a Reference — `gdr3dmaster-t-DressUp-CenterLineNoReference.htm`
+  - Creating Center Lines With a Reference — `gdr3dmaster-t-DressUp-CenterLineWithReference.htm`
+  - Modifying Center Lines or Axis Lines — `gdr3dmaster-t-DressUp-AxisLineOrCenterLineModify.htm`
+  - Creating Arrows — `gdr3dmaster-t-DressUp-Arrow.htm`
+  - Creating Threads Without a Reference — `gdr3dmaster-t-DressUp-ThreadNoReference.htm`
+  - Creating Threads With a Reference — `gdr3dmaster-t-DressUp-ThreadWithReference.htm`
+  - Creating Axis Lines — `gdr3dmaster-t-DressUp-AxisLine.htm`
+  - Creating Axis Lines and Center Lines — `gdr3dmaster-t-DressUp-AxisLineAndCenterLine.htm`
+  - Working with Area Fill — `gdr3dmaster-m-AreaFill-sb.htm`
+- **Using Knowledgeware Tools** — `gdr-m-KnowledgewareTools-sb.htm`
+  - Deactivating Annotations — `gdr-t-KnowledgewareTools-AnnotationsDeactivate.htm`
+  - Deactivating Table Rows — `gdr-t-KnowledgewareTools-TableRowsDeactivate.htm`
+  - Setting Relations Between Dimensional Constraints — `gdr-t-KnowledgewareTools-RelationsBtwnDimensionalCnstsSet.htm`
+  - Synchronizing External Parameters — `gdr-t-KnowledgewareTools-ExternalParametersSynchronize.htm`
+- **Working with Images** — `gdr3dmaster-m-Images-sb.htm`
+  - About Inserting a Picture in a Table Cell — `gdr3dmaster-c-Annotations-TableInsertPicture.htm`
+  - About Inserting Images — `gdr3dmaster-c-Images-RasterOrVectorInsert.htm`
+  - Inserting a Picture in a Table Cell — `gdr3dmaster-t-Annotations-TableInsertPicture.htm`
+  - Inserting Images (Raster or Vector) — `gdr3dmaster-t-Images-RasterOrVectorInsert.htm`
+  - Modifying a Picture — `gdr3dmaster-t-Annotations-TableInsertPictureModify.htm`
+  - Editing Raster Images — `gdr3dmaster-t-Images-RasterEdit.htm`
+- **Printing** — `gdr3dmaster-m-Print-sb.htm`
+  - Printing a Sheet — `gdr3dmaster-t-Print-Sheet.htm`
+  - Visualizing the Print Area — `gdr3dmaster-t-Print-VisualizePrintArea.htm`
+- **Dealing with DXF/DWG Data** — `dxf-m-DXF-sb.htm`
+  - DXF/DWG Concepts — `dxf-m-c-DXF-sb.htm`
+  - Importing a DXF/DWG File — `dxf-t-Import.htm`
+  - Exporting Data to a DXF/DWG File — `dxf-t-Export.htm`
+  - Using DataExchangePLMBatch — `FormatExchange-t-PLMBatch.htm`
+- **About View Dress-up Parameters** — `generativeviewstyles-c-ad-ViewDressUpParams.htm`
+- **View Dress-up Parameters** — `generativeviewstyles-r-ad-ViewDressUpParams.htm`
+- **Property and Parameter Information** — `a3ddrws-m-PropertyParameter-sb.htm`
+  - Border Properties — `properties-c-ui-Border.htm`
+  - Chamfer Properties — `properties-c-ui-Chamfer.htm`
+  - Font Properties — `properties-c-ui-Font.htm`
+  - Dimension Texts Properties — `properties-c-ui-DimensionTexts.htm`
+  - Dimension Line Properties — `properties-c-ui-DimensionLine.htm`
+  - Extension Line Properties — `properties-c-ui-ExtensionLine.htm`
+  - Label Properties — `properties-c-ui-Label.htm`
+  - Picture Properties — `properties-c-ui-Picture.htm`
+  - Sheet Properties — `properties-c-ui-Sheet.htm`
+  - System Properties — `properties-c-ui-System.htm`
+  - Tolerance Properties — `properties-c-ui-Tolerance.htm`
+  - Value Properties — `properties-c-ui-Value.htm`
+  - View Properties — `properties-c-ui-View.htm`
+  - Dimension System Styles — `standards-r-ad-DimensionSystemStyles.htm`
+  - Sheet Styles — `standards-r-ad-SheetStyles.htm`
+  - 2D Layout For 3D Design Parameters — `generativeviewstyles-r-ad-2DLayoutFor3DDesign.htm`
+  - 3D Tolerancing & Annotation Parameters — `generativeviewstyles-r-ad-FunctionalTolerancingAnnotationParams.htm`
+  - Common 3D Modeling Parameters — `generativeviewstyles-r-ad-Common3DModeling.htm`
+- **Data Setup** — `pjrid1-m-PRM-sb.htm`
+  - Drafting and 3D Master Resources: Available Resources — `pjrid1-r-AvailableResources.htm`
+  - Creating a Resource Table — `pjr-t-PRM-SetupDataTableCreate.htm`
+  - Associating a Resource Table with a Collaborative Space — `pjr-t-PRM-SetupDataTablePOProjectAssociate.htm`
+- **Customizing** — `gdr3dmaster-m-ToolbarsCustomize-sb.htm`
+  - About Customizing Properties — `gdr3dmaster-c-ToolbarsCustomize.htm`
+  - Customizing Properties Boxes — `gdr3dmaster-t-ToolbarsCustomize.htm`
+  - Customizing an Action Bar by Adding Commands — `gdr3dmaster-t-ToolbarCustomizeAddCommands.htm`
+- **Customizing Preferences** — `gdr3dmaster-t-CustomizingPreferences.htm`
+- **Reference Information** — `gdr-m-rf-sb.htm`
+  - Drawings File-based Design Import — `fbdi-r-mechanical-gdr.htm`
+  - Drawings Database Design Import — `dbdi-r-mechanical-gdr.htm`
+  - Polyhedral Geometry in Drafting — `catgdr-r-polyedral.htm`
+  - Using Drawings with the Design Range Management — `gdr-c-DrawingGenerationUsingLargeRange.htm`
+  - Quality Rules Management — `gdr3dmaster-r-QualityRulesCollection.htm`
+  - Dialog Boxes — `gdr-m-DialogBoxes-sb.htm`
+  - Drafting Interface in Editability Mode — `gdr-r-ui-EditabilityMode.htm`
+- **Administration** — `standards-m-ad-sb.htm`
+  - Administration Concepts — `standards-m-ad-Concepts-sb.htm`
+  - Working with Standards and Generative View Styles — `standards-t-ad-StandardsAdminister.htm`
+  - Upgrading Standard and Generative View Style Files from Previous Releases — `standards-t-ad-StandardsUpgrade.htm`
+  - Setting Standard Parameters — `standards-m-ad-StandardParameters-sb.htm`
+  - Setting Styles — `standards-m-ad-StandardStyles-sb.htm`
+
+## Admin (Fluid Systems)
+
+
+### Piping & Tubing Design Admin (`PipAdminMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x GA
+- **Basic Concepts** — `fluidicinfra-c-ad-FluidSystemsBasicConcepts.htm`
+- **Set Up Procedure** — `pip-m-ad-SetUp-sb.htm`
+  - Set Up Procedure - Quick Start — `pip-t-ad-SetUpProcedure-QuickStart.htm`
+  - Set Up Procedure - Detailed — `pip-t-ad-SetUpProcedure-Detailed.htm`
+- **Creating Piping/Tubing Objects** — `pip-m-ad-ObjectCreate-sb.htm`
+  - About Creating Parts References — `fluidicinfra-c-ad-AboutCreatingPartsReferences.htm`
+  - About Cut Elbow — `fluidicinfra-c-ad-CutElbow.htm`
+  - About Component Groups — `fluidicinfra-c-ad-AboutComponentGroup.htm`
+  - Creating Pipe/Tube References — `fluidicinfra-t-ad-PipeReferenceCreate.htm`
+  - Creating Parts References — `fluidicinfra-t-ad-CreatePartReferences.htm`
+  - Creating Parametric Parts — `fluidicinfra-t-ad-CreateParametricParts.htm`
+  - Creating a Component Group — `fluidicinfra-t-ad-ComponentGroup.htm`
+  - Creating Insulation — `fluidicinfra-t-ad-CreateInsulation.htm`
+  - Creating a Raw Material — `fluidicinfra-m-ad-RawMaterial-sb.htm`
+- **Creating Catalogs** — `pip-m-ad-Catalogs-sb.htm`
+  - Creating a Catalog for 3D Components — `fluidicinfra-t-ad-Catalogs-Create.htm`
+  - Adding Keywords to a Catalog — `fluidicinfra-t-ad-Catalogs-Keywords.htm`
+  - Adding 3D Components to a Catalog — `fluidicinfra-t-ad-Catalogs-AddParts.htm`
+  - Creating a Catalog of 2D Symbols and Text — `fluidicinfra-t-ad-Catalogs-Create-2D.htm`
+- **Creating Line IDs** — `pip-m-ad-LineID-sb.htm`
+  - About Line IDs — `fluidicinfra-c-ad-About-LineID.htm`
+  - Creating a Line ID — `pip-t-PipingLine-CreateLine.htm`
+- **Working with Knowledge** — `pip-m-ad-Templates-sb.htm`
+  - Knowledge Packages — `pip-m-KnowledgePackages-sb.htm`
+  - Creating and Applying Knowledge Rules — `fluidicinfra-t-ad-KnowledgeRules-Creating.htm`
+  - Creating a Report Template — `pip-t-ad-Template-Report-Creating.htm`
+- **Piping & Tubing File-based Design Import** — `pip-m-ad-FBDI-sb.htm`
+  - Piping & Tubing 3D Design File-based Design Import: Objects — `fbdi-r-equipsystems-pip1.htm`
+  - Piping & Tubing 3D Design File-based Design Import: Attributes — `fbdi-r-equipsystems-pip2.htm`
+- **Piping & Tubing Database Design Import** — `pip-m-ad-DBDI-sb.htm`
+  - Piping & Tubing 3D Design Database Design Import: Objects — `dbdi-r-equipsystems-pip1.htm`
+  - Piping & Tubing 3D Design Database Design Import: Attributes — `dbdi-r-equipsystems-pip2.htm`
+- **Integration with Generative Drafting** — `pip-m-ad-GvsIntegration-sb.htm`
+  - About Integration with the Drafting App — `fluidicinfra-c-ad-Gvs-About.htm`
+  - Setting up Generative View Style Parameters — `fluidicinfra-t-ad-Gvs-SettingUp.htm`
+  - Creating 2D Symbols and Text — `pip-m-ad-2dSymbolsAndText-sb.htm`
+- **Configuring Export to .pcf (ISOGEN)** — `pip-m-ad-ISOGEN-sb.htm`
+  - About ISOGEN Integration — `pip-c-ISOGEN.htm`
+  - Export to .pcf (ISOGEN) Set Up Procedure — `pip-t-ad-ISOGEN-SettingUp.htm`
+- **Configuring Import from IFC format** — `fluidicinfra-c-ad-IFCformat.htm`
+- **Data Setup** — `pip-m-ad-ProjectResourceManagement-sb.htm`
+  - Creating a Resource Table — `pjr-t-PRM-SetupDataTableCreate.htm`
+  - Associating a Resource Table with a Collaborative Space — `pjr-t-PRM-SetupDataTablePOProjectAssociate.htm`
+  - Piping/Tubing Design Resources — `pjrpip-r-PipingTubingDesignResources.htm`
+  - Piping/Tubing Discipline Resources — `pjrple-r-PipingTubingDisciplineResources.htm`
+  - Piping/Tubing Specification Resources — `pjrpip-r-PipingTubingSpecificationResources.htm`
+  - Equipment Resources — `pjrele-r-EquipmentsResources.htm`
+  - Business Logic — `fluidicinfra-m-ad-BL-sb.htm`
+  - Piping/Tubing Resource Files — `system-m-ad-ResourceFiles-sb.htm`
+- **Managing Welds in Fluidic Apps** — `fluidicinfra-t-ad-ManageWeld.htm`
+- **Defining Object Naming Rules** — `system-c-ad-DesignRule-ObjectNaming.htm`
+- **Validating Piping Resource Setup** — `pip-t-ad-Validate-Setup.htm`
+- **Custom Attributes for Piping and Tubing Types** — `pip-c-ad-CustomAttributes.htm`
+
+### Electrical Raceway Design Admin (`RcwAdminMap`)
+
+- What's New: R2026x GA, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x GA
+- **Creating Raceway Objects** — `rcw-m-ad-ObjectCreate-sb.htm`
+  - About Creating Parts References — `fluidicinfra-c-ad-AboutCreatingPartsReferences.htm`
+  - About Cut Elbow — `fluidicinfra-c-ad-CutElbow.htm`
+  - About Component Groups — `fluidicinfra-c-ad-AboutComponentGroup.htm`
+  - Creating Tray References — `fluidicinfra-t-ad-PipeReferenceCreate.htm`
+  - Creating Parts References — `fluidicinfra-t-ad-CreatePartReferences.htm`
+  - Creating Parametric Parts — `fluidicinfra-t-ad-CreateParametricParts.htm`
+  - Creating a Component Group — `fluidicinfra-t-ad-ComponentGroup.htm`
+  - Creating a Raw Material — `fluidicinfra-m-ad-RawMaterial-sb.htm`
+- **Creating Catalogs** — `rcw-m-ad-Catalog-sb.htm`
+  - Creating a Catalog for 3D Components — `fluidicinfra-t-ad-Catalogs-Create.htm`
+  - Adding Keywords to a Catalog — `fluidicinfra-t-ad-Catalogs-Keywords.htm`
+  - Adding 3D Components to a Catalog — `fluidicinfra-t-ad-Catalogs-AddParts.htm`
+  - Creating a Catalog of 2D Symbols and Text — `fluidicinfra-t-ad-Catalogs-Create-2D.htm`
+- **Integration with Drafting** — `rcw-m-ad-Drafting-sb.htm`
+  - About Integration with the Drafting App — `fluidicinfra-c-ad-Gvs-About.htm`
+  - Setting up Generative View Style Parameters — `fluidicinfra-t-ad-Gvs-SettingUp.htm`
+  - Creating 2D Symbols and Text — `rcw-m-ad-2DSymbolsAndText-sb.htm`
+- **Working with Knowledge** — `rcw-m-ad-Knowledge-sb.htm`
+  - Knowledge Packages — `rcw-m-ad-PackageKnowledge-sb.htm`
+  - Creating and Applying Knowledge Rules — `fluidicinfra-t-ad-KnowledgeRules-Creating.htm`
+  - Creating a Report Template — `pip-t-ad-Template-Report-Creating.htm`
+- **Raceway Database Design Import** — `rcw-m-ad-DBDI-sb.htm`
+  - Electrical Raceway Design Database Design Import: Objects — `dbdi-r-equipsystems-rcw1.htm`
+  - Electrical Raceway Design Database Design Import: Attributes — `dbdi-r-equipsystems-rcw2.htm`
+- **Raceway File-based Design Import** — `rcw-m-ad-FBDI-sb.htm`
+  - Electrical Raceway Design File-based Design Import: Objects — `fbdi-r-equipsystems-rcw1.htm`
+  - Electrical Raceway Design File-based Design Import: Attributes — `fbdi-r-equipsystems-rcw2.htm`
+- **Configuring Import from IFC format** — `fluidicinfra-c-ad-IFCformat.htm`
+- **Data Setup** — `rcw-m-ad-DataSetup-sb.htm`
+  - Raceway Design Resources — `pjrrcw-r-RacewayDesignResources.htm`
+  - Raceway Specification Resources — `pjrrcw-r-RacewaySpecificationResources.htm`
+  - Business Logic — `rcw-m-ad-BL-sb.htm`
+  - Raceway Resource Files — `rcw-m-ad-ResourceFiles-sb.htm`
+- **Custom Attributes for Raceway Types** — `rcw-c-ad-CustomAttributes.htm`
+
+### HVAC Design Admin (`HvaAdminMap`)
+
+- What's New: R2026x GA, R2025x FD02, R2025x FD01, R2025x GA, R2024x FD04, R2024x FD03, R2024x GA
+- **Creating HVAC Objects** — `hva-m-ad-ObjectCreate-sb.htm`
+  - About Creating Parts References — `fluidicinfra-c-ad-AboutCreatingPartsReferences.htm`
+  - About Cut Elbow — `fluidicinfra-c-ad-CutElbow.htm`
+  - About Component Groups — `fluidicinfra-c-ad-AboutComponentGroup.htm`
+  - Creating Duct References — `fluidicinfra-t-ad-PipeReferenceCreate.htm`
+  - Creating Parts References — `fluidicinfra-t-ad-CreatePartReferences.htm`
+  - Creating Parametric Parts — `fluidicinfra-t-ad-CreateParametricParts.htm`
+  - Creating a Component Group — `fluidicinfra-t-ad-ComponentGroup.htm`
+  - Creating Insulation — `fluidicinfra-t-ad-CreateInsulation.htm`
+  - Creating a Raw Material — `fluidicinfra-m-ad-RawMaterial-sb.htm`
+- **Creating Catalogs** — `hva-m-ad-CatalogCreate-sb.htm`
+  - Creating a Catalog for 3D Components — `fluidicinfra-t-ad-Catalogs-Create.htm`
+  - Adding Keywords to a Catalog — `fluidicinfra-t-ad-Catalogs-Keywords.htm`
+  - Adding 3D Components to a Catalog — `fluidicinfra-t-ad-Catalogs-AddParts.htm`
+  - Creating a Catalog of 2D Symbols and Text — `fluidicinfra-t-ad-Catalogs-Create-2D.htm`
+- **Create Line IDs** — `hva-m-ad-LineID-sb.htm`
+  - About Line IDs — `fluidicinfra-c-ad-About-LineID.htm`
+  - Creating a Line ID — `fluidsysteminfra-t-LineID-Create.htm`
+- **Working with Knowledge** — `hva-m-ad-TemplatesCreate-sb.htm`
+  - Knowledge Packages — `hva-m-ad-KnowledgePackages-sb.htm`
+  - Creating and Applying Knowledge Rules — `fluidicinfra-t-ad-KnowledgeRules-Creating.htm`
+  - Creating a Report Template — `pip-t-ad-Template-Report-Creating.htm`
+- **HVAC File-based Design Import** — `hva-m-ad-FBDI-sb.htm`
+  - HVAC Design File-Based Design Import: Objects — `fbdi-r-equipsystems-hva1.htm`
+  - HVAC Design File-based Design Import: Attributes — `fbdi-r-equipsystems-hva2.htm`
+- **HVAC Database Design Import** — `hva-m-ad-DBDI-sb.htm`
+  - HVAC Design Database Design Import: Objects — `dbdi-r-equipsystems-hva1.htm`
+  - HVAC Design Database Design Import: Attributes — `dbdi-r-equipsystems-hva2.htm`
+- **Integration with Generative Drafting** — `hva-m-ad-GVS-sb.htm`
+  - About Integration with the Drafting App — `fluidicinfra-c-ad-Gvs-About.htm`
+  - Setting up Generative View Style Parameters — `fluidicinfra-t-ad-Gvs-SettingUp.htm`
+  - Creating 2D Symbols and Text — `hva-m-ad-2DSymbolAndText-sb.htm`
+- **Configuring Import from IFC format** — `fluidicinfra-c-ad-IFCformat.htm`
+- **Data Setup** — `hva-m-ad-ProjectResourceManagement-sb.htm`
+  - Creating a Resource Table — `pjr-t-PRM-SetupDataTableCreate.htm`
+  - Associating a Resource Table with a Collaborative Space — `pjr-t-PRM-SetupDataTablePOProjectAssociate.htm`
+  - HVAC Design Resources — `pjrhva-r-HVACDesignResources.htm`
+  - HVAC Discipline Resources — `pjrhva-r-HVACDisciplineResources.htm`
+  - HVAC Specification Resources — `pjrhva-r-HVACSpecificationResources.htm`
+  - Equipment Resources — `pjrele-r-EquipmentsResources.htm`
+  - Business Logic — `hva-m-ad-BL-sb.htm`
+  - HVAC Resource Files — `hva-m-ad-ResourceFiles-sb.htm`
+- **Custom Attributes for HVAC Types** — `hva-c-ad-CustomAttributes.htm`

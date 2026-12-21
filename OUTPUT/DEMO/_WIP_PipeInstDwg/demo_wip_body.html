@@ -1,0 +1,192 @@
+<div class="app">
+
+<header class="tb">
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 15h6v-5h6"/><circle cx="12" cy="10" r="1.6"/></svg></div>
+  <div class="ttl"><b>배관 설치도 자동화 · Pipe Install Drawing</b><span>HWOPipeInstDwg v01 · ER Block (합성 샘플)</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Tree 검색 (예: PY104, B145)" aria-label="Tree 검색"></label>
+  <div class="chips">
+    <span class="chip">REQ <b>배관 설치도 View·라벨·심볼</b></span>
+    <span class="chip">REQ <b>3D 모델 기반 설치도</b></span>
+    <span class="chip">REQ <b>Auto. Dimension</b></span>
+    <span class="chip mock">Demo mock-up</span>
+  </div>
+</header>
+
+<div class="main">
+  <aside class="pane l" aria-label="Spec Tree">
+    <div class="ph">Tree<span class="hint" id="treeCnt"></span></div>
+    <div class="tree" id="tree" role="tree"></div>
+  </aside>
+
+  <div class="vpcell">
+    <div id="vp" class="vp3">
+      <div id="labels"></div>
+      <div id="triad"></div>
+      <div class="hud" id="hud">드래그 회전 · 휠 확대 · 우클릭 이동<br>배관·Support 클릭 선택</div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+    <div id="dwg" aria-label="Drawing sheet"></div>
+    <div class="vpmode" role="group" aria-label="화면 전환">
+      <button id="m3d" aria-pressed="true">3D Model</button><button id="mdwg" aria-pressed="false">Drawing</button>
+    </div>
+
+    <div class="ftb" id="ftb" role="toolbar" aria-label="Install Drawing 툴바">
+      <span class="tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="12" height="7" rx="1"/><path d="M15 10.5h6M9 14v5"/></svg>Install Drawing</span>
+      <label>Text <select id="tbTH"><option>1.5</option><option selected>2.0</option><option>2.5</option><option>3.0</option></select></label>
+      <label>Box <select id="tbBox"><option value="rect" selected>Box Rect</option><option value="under">Under Line</option><option value="none">None</option></select></label>
+      <label>Leader <select id="tbLead"><option value="1" selected>On</option><option value="0">Off</option></select></label>
+      <label>방향 <select id="tbDir"><option value="H">Horizontal</option><option value="V">Vertical</option><option value="F" selected>Flow</option></select></label>
+      <label>Deck Height <select id="tbDeck"><option value="T">Top/Btm</option><option value="C" selected>Center</option><option value="N">None</option></select></label>
+      <span class="sep"></span>
+      <label>Selection <select id="tbSel"><option value="W" selected>by Window boundary</option><option value="D">by Digitize</option></select></label>
+      <span class="cnt" id="tbSelCnt" hidden></span>
+    </div>
+
+    <section class="dlg" id="dlg" aria-label="Pipe Install Drawing">
+      <div class="bar" id="dlgBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 15h6v-5h6"/></svg>
+        <b>Pipe Install Drawing</b>
+        <button class="x" id="dlgX" aria-label="닫기">✕</button>
+      </div>
+      <div class="bd">
+        <fieldset>
+          <legend>View · Area Volume · 단면</legend>
+          <div class="row"><label>View 종류</label><div class="seg" id="typeSeg">
+            <button data-t="P" aria-pressed="true">Plan</button><button data-t="S" aria-pressed="false">Section</button><button data-t="E" aria-pressed="false">Elevation</button></div></div>
+          <div class="row"><label for="vName">View 이름</label><input id="vName" type="text" style="flex:1;font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg)"></div>
+          <div class="row" id="rDeck"><label for="selDeck">Deck</label><select id="selDeck"><option value="A">A-DECK → B-DECK (27700~30700)</option></select></div>
+          <div class="row" id="rFr"><label>FR 범위</label><select id="frFrom"></select><span class="hint">~</span><select id="frTo"></select></div>
+          <div class="row" id="rSec"><label for="frSec">단면 위치</label><select id="frSec"></select><span class="hint">두께</span><select id="thk"><option>400</option><option selected>800</option><option>1600</option></select></div>
+          <div class="row" id="rLong"><label for="lgSec">단면 위치</label><select id="lgSec"></select><span class="hint">두께</span><select id="thkL"><option>300</option><option selected>600</option><option>1200</option></select></div>
+          <div class="row" id="rLook"><label>보는 방향</label><div class="seg" id="lookSeg"></div></div>
+          <div class="row"><label for="scale">Scale</label><select id="scale"><option value="30">1/30</option><option value="50" selected>1/50</option><option value="100">1/100</option></select></div>
+        </fieldset>
+        <fieldset>
+          <legend>Spool &amp; Support Labeling</legend>
+          <div class="chk" id="spoolChk"></div>
+          <div class="chk">
+            <label><input type="checkbox" id="oSup" checked> Support Label</label>
+            <label><input type="checkbox" id="oValve" checked> Valve No <input type="text" id="oPost" value="V" style="width:28px;font:inherit;font-size:11px;padding:1px 3px;border:1px solid var(--line);background:var(--panel);color:var(--fg)"></label>
+            <label><input type="checkbox" id="oGask" checked> Gasket Type</label>
+            <label><input type="checkbox" id="oEq" checked> 장비 Tag</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Symbol</legend>
+          <div class="chk">
+            <label><input type="checkbox" id="oSec" checked> Section Mark (Pipe Up)</label>
+            <label><input type="checkbox" id="oIns" checked> Insulation Mark</label>
+            <label><input type="checkbox" id="oSlop" checked> Slop Mark</label>
+            <label>Min. Slop <select id="oSlopA"><option>1.0</option><option selected>3.0</option><option>5.0</option></select>°</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dimension · Position Ruler</legend>
+          <div class="chk">
+            <label><input type="checkbox" id="oDH" checked> 가로 치수</label>
+            <label><input type="checkbox" id="oDV" checked> 세로 치수</label>
+            <label><input type="checkbox" id="oRul" checked> FR Position Ruler</label>
+            <label>병합 간격 <select id="oGap"><option>100</option><option selected>300</option><option>600</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Sheet.1 View 목록</legend>
+          <div class="vlist" id="vlist"></div>
+        </fieldset>
+        <div id="pre" class="pre info"><span class="dot"></span><span id="preT">—</span></div>
+      </div>
+      <div class="ft">
+        <button class="btn sm" id="bNew">새 View</button>
+        <div class="btns">
+          <button class="btn primary" id="bOK">OK</button>
+          <button class="btn" id="bCancel">Cancel</button>
+          <button class="btn" id="bApply">Apply</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pane r" aria-label="결과 패널">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="res" aria-selected="true">생성 결과</button>
+      <button role="tab" data-t="list" aria-selected="false">라벨 · 치수</button>
+      <button role="tab" data-t="rule" aria-selected="false">Rule</button>
+      <button role="tab" data-t="fg" aria-selected="false">요구 대응</button>
+    </div>
+    <div class="tp" id="tp-res" role="tabpanel">
+      <div class="kpi" id="kpi"></div>
+      <h3>View별 생성 객체</h3>
+      <div class="tblw"><table><thead><tr><th>View</th><th>Item</th><th>라벨</th><th>심볼</th><th>치수 H/V</th><th>Ruler</th></tr></thead><tbody id="resT"></tbody></table></div>
+      <h3>Rule 실행 Log</h3>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="tp" id="tp-list" role="tabpanel" hidden>
+      <div class="row"><label for="listView" style="min-width:0">View</label><select id="listView" style="flex:1"></select></div>
+      <h3>라벨 · 심볼</h3>
+      <div class="tblw"><table><thead><tr><th>종류</th><th>Text</th><th>Item</th><th>각도</th></tr></thead><tbody id="txtT"></tbody></table></div>
+      <h3>설치 치수</h3>
+      <div class="tblw"><table><thead><tr><th>방향</th><th>기준면</th><th>값</th><th>Item</th></tr></thead><tbody id="dimT"></tbody></table></div>
+    </div>
+    <div class="tp" id="tp-rule" role="tabpanel" hidden>
+      <div class="row" style="justify-content:space-between"><h3>현재 설정 = CAA Rule 파일 (.hidr)</h3><button class="btn sm" id="bCopyRule">복사</button></div>
+      <p class="note">Dialog와 툴바에서 고른 값이 그대로 HWOPipeInstDwg v01의 Rule 키가 됩니다. 이 내용을 .hidr로 저장해 CATIA 명령 "Pipe install drawing"에서 선택합니다.</p>
+      <pre class="rule" id="ruleTxt"></pre>
+    </div>
+    <div class="tp" id="tp-fg" role="tabpanel" hidden>
+      <h3>데모가 보여주는 HWO 요구 항목</h3>
+      <div class="req">
+        <div><b>View 생성 · Area Volume · 단면 지정</b><span class="hint">XY/YZ/XZ 단면 + 보는 방향, Area 안 모델만 추출</span><span class="g ootb">v01</span></div>
+        <div><b>라벨 (Label/Symbol 다이얼로그 항목)</b><span class="hint">Text·Box·Leader·방향, Spool 필드, Deck Height, Support/Valve/Gasket</span><span class="g ootb">v01</span></div>
+        <div><b>심볼</b><span class="hint">Pipe Up/DN Section Mark, 관 단면, Insulation, Slop Mark</span><span class="g part">v01 (Ditto 대신 Frame Text·2D)</span></div>
+        <div><b>Position Ruler</b><span class="hint">FR 눈금 + 이름</span><span class="g ootb">v01</span></div>
+        <div><b>설치 치수 가로·세로 (Plan/Section/Elevation)</b><span class="hint">FR / LONG / DECK 기준면에서 Distance 치수</span><span class="g ootb">v01</span></div>
+        <div><b>선실 내부: Panel·장비 간 치수</b><span class="hint">구역별 Dimension 기준 상이</span><span class="g v2">v02</span></div>
+        <div><b>Bulkhead · Stiffener 실형상 기준 치수</b><span class="hint">구조 모델 면 인식 필요</span><span class="g v2">v02</span></div>
+      </div>
+      <p class="note">배관·기준면·Support 위치는 데모용 합성 데이터이며 HWO 실데이터가 아닙니다. 라벨 배치·UP/DN·Slope·치수 계산은 CAA v01 Core(HWOPidPlanner.cpp)와 같은 규칙을 JavaScript로 옮긴 것입니다.</p>
+      <p class="note">화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="ab" aria-label="Action Bar">
+  <div class="icons">
+    <div class="grp" data-g="std">
+      <button class="ib" id="abFitS" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+      <button class="ib" id="abReset" title="Sheet 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="c-wr"/></svg><span>Sheet 비우기</span></button>
+    </div>
+    <div class="grp on" data-g="pid">
+      <button class="ib" id="abDlg" aria-pressed="true" title="Pipe Install Drawing Dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 15h6v-5h6" class="c-hl" stroke-width="2.2"/></svg><span>Install Dwg</span></button>
+      <button class="ib" id="abArea" aria-pressed="true" title="3D에서 Area Volume 표시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" class="c-hl" stroke-dasharray="2.5 2"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Area 표시</span></button>
+      <button class="ib" id="abSample" title="Plan · Section · Elevation 3개 View 한 번에 생성"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1" class="c-ac"/><rect x="3" y="13" width="18" height="8" rx="1" class="c-hl"/></svg><span>P·S·E 생성</span></button>
+      <div class="sep"></div>
+      <button class="ib" id="abDig" aria-pressed="false" title="by Digitize: 3D·Tree에서 Item 선택"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 3l12 8-5 1 3 6-2 1-3-6-4 3z" class="c-ac"/></svg><span>Digitize</span></button>
+    </div>
+    <div class="grp" data-g="view">
+      <button class="ib" id="ab3d" title="3D Model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="c-ac"/></svg><span>3D Model</span></button>
+      <button class="ib" id="abDwg" title="Drawing Sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 15h7v5h-7z" class="c-ac"/></svg><span>Drawing</span></button>
+      <button class="ib" id="abIso" title="Iso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg><span>Iso</span></button>
+      <button class="ib" id="abTop" title="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="c-ac"/></svg><span>Top</span></button>
+      <button class="ib" id="abLook" title="현재 View 방향으로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="c-hl"/></svg><span>View 방향</span></button>
+    </div>
+    <div class="grp" data-g="rep">
+      <button class="ib" id="abRule" title="Rule(.hidr) 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4" class="c-ac"/></svg><span>Rule</span></button>
+      <button class="ib" id="abCsv" title="라벨·치수 CSV 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/><path d="M11 8l6 6M17 8l-6 6" class="c-ok"/></svg><span>CSV 복사</span></button>
+      <button class="ib" id="abFG" title="요구 대응"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="c-ok"/></svg><span>요구 대응</span></button>
+    </div>
+  </div>
+  <div class="secs" role="tablist" aria-label="Action Bar Section">
+    <button role="tab" data-s="std" aria-selected="false">Standard</button>
+    <button role="tab" data-s="pid" aria-selected="true">Install Drawing</button>
+    <button role="tab" data-s="view" aria-selected="false">View</button>
+    <button role="tab" data-s="rep" aria-selected="false">Report</button>
+  </div>
+</nav>
+
+<footer class="sb">
+  <span id="prompt">View 종류와 Area를 지정하고 Apply를 누르세요</span>
+  <span class="mode" id="mode">대기</span>
+  <span class="r hide-m" id="hudInfo"></span>
+  <span class="r">Unit mm</span>
+</footer>
+</div>

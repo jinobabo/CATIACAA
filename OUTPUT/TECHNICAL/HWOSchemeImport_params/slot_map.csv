@@ -1,0 +1,8 @@
+# HWO slot family (from slot_rules.json) or AM CUT code , SDD slot name (Data Setup) — default = family name / HWO_SLOT_STD [E]
+# AM CUT codes in DM222: STB%-7 x61; STB*-7 x19; STB-7 x7; STC* x77; TG%-8 x11; TG%-9 x11
+KEY,SDD_SLOT
+HWO_SLOT_K,HWO_SLOT_K
+HWO_SLOT_KD,HWO_SLOT_KD
+HWO_SLOT_OO,HWO_SLOT_OO
+HWO_SLOT_ODO,HWO_SLOT_ODO
+STD,HWO_SLOT_STD

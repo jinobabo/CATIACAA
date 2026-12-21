@@ -1,0 +1,11 @@
+# hwo_ocx_sfd_options.txt - OCX -> SFD Plates (v02). Copy to %HWO_OCX_CONFIG%. Missing keys keep the default.
+prefix      = OCX_         # name prefix of created panels / planes / sketches (regeneration deletes this prefix)
+category    = SldPanel     # default SFD panel category (HWOStairGen R2026x value)
+# desc: <OCX Panel Description> = <SFD category name of your Data Setup>   (examples, uncomment after checking the names)
+# desc: General Deck = Deck
+# desc: Tight Wall = Bulkhead
+contourTol  = 5            # mm  plate outline simplification (sketch lines)
+planeTol    = 0.5          # mm  coplanar plates share one support plane
+throwSign   = 0            # 0 = SFD default, 1 / -1 = thickness along + / - support normal (axis planes)
+includeCurved = 0          # 1 = curved / knuckled plates on their best-fit plane (approximation)
+maxPlates   = 0            # 0 = all (the dialog overrides)

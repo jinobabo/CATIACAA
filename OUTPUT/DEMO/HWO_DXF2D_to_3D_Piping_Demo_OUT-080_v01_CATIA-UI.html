@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DXF 2D 기반 3D Piping 모델링 (OUT-080)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* CAD workbench mock-up: top bar · spec tree | 3D viewport + floating command dialog | side panel · action bar · status/prompt bar */
+:root{
+  --bg:#e7ebef; --panel:#ffffff; --panel-2:#f3f5f7; --line:#cdd4db; --fg:#1d2730; --muted:#5f6b77;
+  --sel:#d6e7f6; --sel-line:#4a8fc6; --accent:#0f6db3; --hl:#ef8a00; --hl-soft:#fdf0dc;
+  --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3; --info:#2f6fb5; --info-soft:#e3edf8;
+  --vp-top:#c7d4e2; --vp-bot:#f5f7f9; --label-bg:rgba(255,255,255,.93); --label-fg:#1d2730;
+  --bar:#ffffff; --ab:#f8f9fa; --shadow:0 6px 22px rgba(20,35,50,.18);
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191f; --panel:#1b222a; --panel-2:#212a33; --line:#313c48; --fg:#e3e8ee; --muted:#97a3b0;
+  --sel:#1d3a55; --sel-line:#5aa2dc; --accent:#4a9be0; --hl:#f5a23a; --hl-soft:#3a2a14;
+  --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a; --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2c3846; --vp-bot:#12171d; --label-bg:rgba(20,26,33,.9); --label-fg:#e3e8ee;
+  --bar:#1b222a; --ab:#1b222a; --shadow:0 6px 22px rgba(0,0,0,.5); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:12.5px;line-height:1.4}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:11px}
+
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+
+/* ---------- top bar ---------- */
+.tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--bar);border-bottom:1px solid var(--line);min-width:0}
+.badge{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.tb .ttl{display:flex;flex-direction:column;min-width:0}
+.tb .ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .ttl span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:var(--panel-2)}
+.search input{flex:1;border:none;background:none;font:inherit;color:var(--fg);outline:none;min-width:0}
+.search:focus-within{border-color:var(--sel-line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.mock{border-color:var(--hl);color:var(--hl)}
+
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.pane{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.pane.l{border-right:1px solid var(--line)}
+.pane.r{border-left:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:600;font-size:12px}
+
+/* tree */
+.tree{overflow:auto;padding:4px 0 10px;flex:1}
+.tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;cursor:default;white-space:nowrap;border:1px solid transparent;user-select:none}
+.tn:hover{background:var(--panel-2)}
+.tn.sel{background:var(--sel);border-color:var(--sel-line)}
+.tn .cv{width:14px;flex:none;text-align:center;color:var(--muted);font-size:10px;cursor:pointer}
+.tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center}
+.tn .ti svg{width:15px;height:15px}
+.tn .tl{overflow:hidden;text-overflow:ellipsis}
+.tn .tm{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);padding-left:6px}
+.tn.off .tl{color:var(--muted);text-decoration:line-through}
+.tn.hit .tm{color:var(--warn);font-weight:600}
+.tn.empty .tl{color:var(--muted);font-style:italic}
+.i-prod{color:var(--accent)} .i-deck{color:#6b7f95} .i-space{color:#3a7f98} .i-wall{color:#2c6f8f}
+.i-folder{color:#c49a3a} .i-item{color:#b07a4a} .i-rail{color:var(--hl)} .i-piece{color:#7da63a}
+
+/* viewport */
+.vpcell{position:relative;min-width:0;min-height:0}
+#vp{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--vp-top),var(--vp-bot))}
+#vp>canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line)}
+.lb.ft{background:var(--info);color:#fff;border-color:var(--info);font-weight:600}
+.lb.sp{font-size:10px;border-color:var(--info);color:var(--info)}
+.lb.pc{background:var(--hl);color:#1b1206;border-color:var(--hl);font-weight:600}
+.lb.op{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.cut{border-color:var(--warn);color:var(--warn)}
+#triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none}
+#triad canvas{width:84px;height:84px;display:block}
+.tx{position:absolute;font-family:var(--mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.hud{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:var(--muted);pointer-events:none;text-align:right}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:var(--shadow);z-index:5}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+
+/* command dialog */
+.dlg{position:absolute;left:12px;top:12px;width:340px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);z-index:4}
+.dlg[hidden]{display:none}
+.dlg .bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--panel-2);border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.dlg .bar b{font-size:12.5px;font-weight:600;flex:1}
+.dlg .bar svg{width:16px;height:16px;color:var(--hl)}
+.x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--muted)}
+.x:hover{background:var(--line);color:var(--fg)}
+.dlg .bd{overflow:auto;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+fieldset{border:1px solid var(--line);border-radius:3px;margin:0;padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+legend{font-size:11.5px;font-weight:600;padding:0 4px;color:var(--fg)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>label:first-child{min-width:92px;color:var(--muted)}
+select,input[type=number]{font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:78px;font-family:var(--mono)}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{font-size:12px;padding:3px 9px;border:none;background:var(--panel);color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--fg);font-weight:600}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font-size:12px;font-weight:500;padding:4px 12px;border-radius:2px;border:1px solid var(--line);background:var(--panel);cursor:pointer;min-width:64px}
+.btn:hover{border-color:var(--sel-line)}
+.btn.sm{padding:3px 9px;font-size:11.5px;min-width:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pick[aria-pressed="true"]{border-color:var(--hl);background:var(--hl-soft)}
+.btn.danger{color:var(--warn)}
+.btn:focus-visible,.seg button:focus-visible,.ab button:focus-visible,.tabs button:focus-visible,.x:focus-visible{outline:2px solid var(--sel-line);outline-offset:1px}
+.items{display:flex;flex-direction:column;gap:3px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:2px;font-size:11.5px}
+.item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tag{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.item.hit{border-color:var(--warn);background:var(--warn-soft)}
+.item.hit .tag{color:var(--warn);font-weight:600}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:2px;font-size:11.5px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)} .pre.bad{background:var(--warn-soft);color:var(--warn)} .pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:7px;height:7px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.dlg .ft{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-top:1px solid var(--line);background:var(--panel-2);border-radius:0 0 4px 4px;flex-wrap:wrap}
+.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,60%{box-shadow:0 0 0 2px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* side panel */
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.tabs button{flex:1;border:none;background:none;padding:7px 6px;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--accent);background:var(--panel)}
+.tp{overflow:auto;flex:1;padding:10px;display:flex;flex-direction:column;gap:10px}
+.tp[hidden]{display:none}
+.tp h3{margin:0;font-size:12px;font-weight:600}
+.log{font-family:var(--mono);font-size:11px;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:2px;padding:4px 6px;background:var(--panel-2)}
+.log .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600}
+.log .pass .k{color:var(--ok)} .log .fail .k{color:var(--warn)} .log .info .k{color:var(--muted)} .log .cut .k{color:var(--warn)} .log .opp .k{color:var(--ok)}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:11px;background:var(--panel-2)}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono)}
+td.deck{font-weight:600;font-family:var(--mono);vertical-align:top;border-right:1px solid var(--line)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+tr.act td{background:var(--hl-soft)}
+.req{display:flex;flex-direction:column;gap:6px}
+.req div{border:1px solid var(--line);border-radius:3px;padding:7px 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.req b{font-size:12px;font-weight:600}
+.req .hint{grid-column:1}
+.g{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:2px;grid-row:1/3;grid-column:2}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--hl-soft);color:var(--hl)} .g.ootb{background:var(--ok-soft);color:var(--ok)}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
+
+/* ---------- action bar ---------- */
+.ab{display:flex;flex-direction:column;align-items:center;background:var(--ab);border-top:1px solid var(--line);padding:4px 8px 0;min-width:0}
+.ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ab .grp{display:none;gap:2px}
+.ab .grp.on{display:flex}
+.ab .sep{width:1px;background:var(--line);margin:4px 4px}
+.ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--fg);flex:none}
+.ab .ib:hover{background:var(--panel);border-color:var(--line)}
+.ab .ib[aria-pressed="true"]{background:var(--sel);border-color:var(--sel-line)}
+.ab .ib svg{width:26px;height:26px}
+.ab .ib span{white-space:nowrap}
+.ab .secs{display:flex;gap:0;border-top:1px solid var(--line);margin-top:1px}
+.ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px}
+.ab .secs button[aria-selected="true"]{color:var(--accent);font-weight:600;border-top-color:var(--accent)}
+.c-hl{color:var(--hl)} .c-ac{color:var(--accent)} .c-wr{color:var(--warn)} .c-ok{color:var(--ok)}
+
+/* ---------- status / prompt bar ---------- */
+.sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--panel-2);border-top:1px solid var(--line);font-size:11.5px;min-width:0}
+.sb #prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb #prompt::before{content:"▸ ";color:var(--accent)}
+.sb .mode{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.sb .mode.on{border-color:var(--hl);color:var(--hl)}
+.sb .r{color:var(--muted);white-space:nowrap;font-family:var(--mono);font-size:10.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){.main{grid-template-columns:220px minmax(0,1fr) 320px}.chips .chip:not(.mock){display:none}}
+@media (max-width:980px){
+  .app{height:auto;min-height:100vh}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .vpcell{order:-1;display:flex;flex-direction:column;gap:8px}
+  #vp{position:relative;inset:auto;height:62vh;min-height:340px}
+  .dlg{position:static;width:auto;max-height:none;margin:0 12px 4px}
+  .pane.l{border-right:none;border-top:1px solid var(--line);max-height:340px}
+  .pane.r{border-left:none;border-top:1px solid var(--line)}
+  .search{display:none}
+  .sb .r.hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.tbar{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:flex-start;pointer-events:none;z-index:4}
+.tbar .tbx{pointer-events:auto;display:flex;align-items:stretch;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);max-width:100%;overflow-x:auto}
+.tbar .tgrip{display:flex;align-items:center;gap:6px;padding:0 9px;background:var(--panel-2);border-right:1px solid var(--line);font-size:11px;font-weight:600;white-space:nowrap}
+.tbar .tgrip svg{width:15px;height:15px;color:var(--hl)}
+.tbar .tf{display:flex;flex-direction:column;gap:1px;padding:4px 8px;border-right:1px solid var(--line);min-width:0}
+.tbar .tf:last-child{border-right:none}
+.tbar .tf span{font-size:10px;color:var(--muted);white-space:nowrap}
+.tbar .tf select{font-size:11.5px;padding:2px 4px;min-width:78px;max-width:150px}
+.tbar .tf{flex:none}
+#tp-ln td,#tp-ln th{padding:4px 4px}
+#tp-ln .ln small{display:block;color:var(--muted);font-size:10px}
+#tp-ln td.ln{white-space:nowrap}
+.stepnav{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.stepnav button{border:none;background:var(--panel);font-size:11px;padding:4px 2px;cursor:pointer;color:var(--muted);line-height:1.25}
+.stepnav button+button{border-left:1px solid var(--line)}
+.stepnav button[aria-current="step"]{background:var(--sel);color:var(--fg);font-weight:600}
+.stepnav button.done{color:var(--ok)}
+.stepnav button.done::before{content:"✓ "}
+.fgtag{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:2px;margin-left:auto}
+.fgtag.gap{background:var(--warn-soft);color:var(--warn)} .fgtag.part{background:var(--hl-soft);color:var(--hl)} .fgtag.ootb{background:var(--ok-soft);color:var(--ok)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:11.5px}
+.kv span:nth-child(odd){color:var(--muted)}
+.lay{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:11.5px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.vcard{border:1px solid var(--line);border-radius:3px;padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+.vcard b{font-size:12px}
+td.zsrc-sec{color:var(--ok)} td.zsrc-in{color:var(--hl);font-weight:600}
+tr.sel td{background:var(--sel)}
+input.zin{width:62px;padding:2px 3px;font-size:11px}
+.dlg{top:66px}
+#tp-ln table{font-size:11px}
+#tp-ln td.m{font-size:10.5px}
+@media (max-width:980px){.tbar{position:static;padding:0 12px}.tbar .tbx{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="tb">
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h6V8h6v8h6"/><circle cx="3" cy="18" r="1.5"/></svg></div>
+  <div class="ttl"><b>DXF 2D 기반 3D Piping 모델링 · 배관 설계</b><span>HWO_ER_Piping_From_DXF A.1 — 타 조선소 2D 도면 기반 초기 배치</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Tree 검색 (예: FO-101, SECTION)"></label>
+  <div class="chips">
+    <span class="chip">Scope <b>OUT-080</b></span>
+    <span class="chip">ER <b>없음 (프로젝트 개발)</b></span>
+    <span class="chip">L4 <b>FL.3.1.1 Pipe Routing</b></span>
+    <span class="chip mock">Demo mock-up</span>
+  </div>
+</header>
+
+<div class="main">
+  <aside class="pane l" aria-label="Spec Tree">
+    <div class="ph">Tree<span class="hint" id="treeCnt"></span></div>
+    <div class="tree" id="tree" role="tree"></div>
+  </aside>
+
+  <div class="vpcell">
+    <div id="vp">
+      <div id="labels"></div>
+      <div id="triad"></div>
+      <div class="hud">드래그 회전 · 휠 확대 · 우클릭 이동<br>2D 배관선 · 3D 배관 클릭 선택</div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+
+    <div class="tbar" aria-label="DXF Piping Toolbar">
+      <div class="tbx">
+        <div class="tgrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h6V8h6v8h6"/></svg>DXF Piping</div>
+        <label class="tf"><span>Line Spec</span><select id="tSpec"></select></label>
+        <label class="tf"><span>Nominal Size</span><select id="tSize"></select></label>
+        <label class="tf"><span>Z 기준</span><select id="tZ"><option value="sec">Section 연계</option><option value="in">직접 입력 일괄</option></select></label>
+        <label class="tf"><span>Picking</span><select id="tSnap"><option value="poly">Polyline 추종</option><option value="p2p">Point to Point</option></select></label>
+        <label class="tf"><span>Elbow</span><select id="tElb"><option value="lr">LR Elbow 1.5D</option><option value="bend">Bend R=3D</option></select></label>
+      </div>
+    </div>
+
+    <section class="dlg" id="dlg" aria-label="DXF to 3D Piping">
+      <div class="bar" id="dlgBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18h6V8h6v8h6"/><circle cx="3" cy="18" r="1.5"/></svg>
+        <b>DXF to 3D Piping</b>
+        <button class="x" id="dlgX" aria-label="닫기">✕</button>
+      </div>
+      <div class="bd">
+        <div class="stepnav" id="stepnav">
+          <button data-s="1">① Import</button><button data-s="2">② View 정렬</button><button data-s="3">③ Line·Z</button><button data-s="4">④ Route</button><button data-s="5">⑤ Support</button>
+        </div>
+
+        <div data-p="1" class="pnl">
+          <fieldset><legend style="display:flex;gap:6px;width:100%">DXF 파일 <span class="fgtag ootb">OOTB</span></legend>
+            <label class="row"><input type="checkbox" checked disabled> <span class="mono">ER_PIPING_PLAN_3RD_DK.dxf</span></label>
+            <label class="row"><input type="checkbox" checked disabled> <span class="mono">ER_PIPING_SECTION_FR40.dxf</span></label>
+            <div class="row"><label>단위</label><select disabled><option>mm (1:1)</option></select><span class="hint">AutoCAD R2018 DXF</span></div>
+          </fieldset>
+          <fieldset><legend>Import Layer</legend><div class="lay" id="layList"></div></fieldset>
+        </div>
+
+        <div data-p="2" class="pnl" hidden>
+          <fieldset><legend style="display:flex;gap:6px;width:100%">View별 방향 · 좌표 <span class="fgtag gap">Gap · 개발</span></legend>
+            <div class="vcard"><b>PLAN_3RD_DK</b>
+              <div class="row"><label>View 유형</label><select id="vT1"><option>Plan (위에서)</option><option>Section</option><option>Elevation</option></select></div>
+              <div class="row"><label>평면 위치</label><span class="mono">Z =</span><input type="number" id="vZ1" value="9800" step="100"><span class="hint">mm, 3rd Deck</span></div>
+              <div class="row"><label>DXF (0,0) →</label><span class="mono">X</span><input type="number" id="vX1" value="24000" step="800"><span class="mono">Y</span><input type="number" id="vY1" value="-6000" step="100"></div>
+            </div>
+            <div class="vcard"><b>SECTION_FR40</b>
+              <div class="row"><label>View 유형</label><select id="vT2"><option>Section (Looking Fwd)</option><option>Plan</option><option>Elevation</option></select></div>
+              <div class="row"><label>평면 위치</label><span class="mono">X =</span><input type="number" id="vX2" value="32000" step="800"><span class="hint">mm, FR40</span></div>
+              <div class="row"><label>DXF (0,0) →</label><span class="mono">Y</span><input type="number" id="vY2" value="-6000" step="100"><span class="mono">Z</span><input type="number" id="vZ2" value="9800" step="100"></div>
+            </div>
+            <div class="btns"><button class="btn sm pick" id="bRefPick" aria-pressed="false">기준점 2개 Pick (FR · CL)</button></div>
+          </fieldset>
+        </div>
+
+        <div data-p="3" class="pnl" hidden>
+          <fieldset><legend style="display:flex;gap:6px;width:100%">Line 인식 규칙 <span class="fgtag gap">Gap · 개발</span></legend>
+            <div class="kv"><span>Line No. 패턴</span><span class="mono">{SYS}-{NNN}-{SIZE}</span><span>Layer → System</span><span class="mono">P-FO · P-SW · P-CW · P-LO · P-BG</span><span>Spec</span><span>System별 기본 Spec (Toolbar로 변경)</span></div>
+          </fieldset>
+          <fieldset><legend>Z 결정</legend>
+            <label class="row"><input type="checkbox" id="zSec" checked> Section View 교차점에서 Z 자동 산출</label>
+            <div class="row"><label for="zDef">미연계 Line Z</label><input type="number" id="zDef" value="10200" step="100"><span class="hint">mm, 직접 입력</span></div>
+            <div class="row"><label for="zRis">Riser 이후 Z</label><input type="number" id="zRis" value="12400" step="100"><span class="hint">mm, 직접 입력</span></div>
+          </fieldset>
+        </div>
+
+        <div data-p="4" class="pnl" hidden>
+          <fieldset><legend style="display:flex;gap:6px;width:100%">2D 추종 Routing <span class="fgtag part">Partial · 개발</span></legend>
+            <p class="note" style="margin:0">Toolbar의 Picking 방식에 따라 동작합니다. <b>2D Polyline 추종</b>은 배관선 한 번 클릭으로 전체 Line을, <b>Point to Point</b>는 클릭할 때마다 다음 구간을 만듭니다.</p>
+            <div class="btns"><button class="btn sm pick" id="bPick" aria-pressed="false">3D에서 2D 배관선 연속 Picking</button><button class="btn sm" id="bAll">전체 Line Auto Route</button></div>
+          </fieldset>
+          <fieldset><legend>Line 상태</legend><div class="items" id="items"></div></fieldset>
+        </div>
+
+        <div data-p="5" class="pnl" hidden>
+          <fieldset><legend style="display:flex;gap:6px;width:100%">2D 기반 Support 배치 <span class="fgtag part">Partial · 개발</span></legend>
+            <div class="kv"><span>인식 Layer</span><span class="mono">SUPT (Block: HGR-A)</span><span>배치 대상</span><span>Route 완료 Line</span></div>
+            <div class="row"><label>Support Type</label><select id="supT"><option value="rod">Rod Hanger + U-Bolt</option><option value="ang">Angle Bracket + U-Bolt</option></select></div>
+            <div class="row"><label>상부 기준</label><select id="supR"><option>4th Deck 하면 (Z 13,000)</option></select></div>
+          </fieldset>
+        </div>
+
+        <div id="pre" class="pre info"><span class="dot"></span><span id="preT">—</span></div>
+      </div>
+      <div class="ft">
+        <button class="btn sm danger" id="bReset">처음부터</button>
+        <div class="btns">
+          <button class="btn primary" id="bOK">OK</button>
+          <button class="btn" id="bCancel">Cancel</button>
+          <button class="btn" id="bApply">Apply</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pane r" aria-label="결과 패널">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="ln" aria-selected="true">Line 인식</button>
+      <button role="tab" data-t="log" aria-selected="false">생성 Log</button>
+      <button role="tab" data-t="fg" aria-selected="false">Fit / Gap</button>
+    </div>
+    <div class="tp" id="tp-ln" role="tabpanel">
+      <div class="row" style="justify-content:space-between"><h3>2D에서 인식한 배관 Line</h3><button class="btn sm" id="bCopy">Excel용 복사</button></div>
+      <div class="tblw"><table><thead><tr><th>Line No. / Spec</th><th>Z 출처</th><th>Z (mm)</th><th>P / E</th><th>Sup.</th></tr></thead><tbody id="lnT"></tbody></table></div>
+      <h3>요약</h3>
+      <div class="tblw"><table><tbody id="sumT"></tbody></table></div>
+      <p class="note">Z 출처가 <b style="color:var(--hl)">직접 입력</b>인 구간은 2D 도면만으로 높이를 알 수 없어 설계자가 값을 넣은 곳입니다. 표의 값을 고치면 해당 Line을 다시 Route할 수 있습니다.</p>
+    </div>
+    <div class="tp" id="tp-log" role="tabpanel" hidden>
+      <h3>실행 Log</h3>
+      <div class="log" id="log" style="max-height:none"></div>
+    </div>
+    <div class="tp" id="tp-fg" role="tabpanel" hidden>
+      <h3>OUT-080 요구 항목 Fit / Gap</h3>
+      <div class="req">
+        <div><b>① DXF/DWG Import</b><span class="hint">Dealing with DXF/DWG Data</span><span class="g ootb">OOTB</span></div>
+        <div><b>② 2D View 3D 공간 정렬</b><span class="hint">Plan·Section·Elevation별 방향·좌표 설정 Custom 명령</span><span class="g gap">Gap</span></div>
+        <div><b>③ 2D 선 Snap 연속 Routing</b><span class="hint">Route 생성(Point to Point) + 2D Polyline 추종 개발</span><span class="g part">Partial</span></div>
+        <div><b>④ Plan/Section 연계 Z값</b><span class="hint">다중 View 연계 좌표 산출 Custom 개발</span><span class="g gap">Gap</span></div>
+        <div><b>⑤ 2D 기반 Support 배치</b><span class="hint">Standard Placement + 2D 위치 인식 자동 배치 개발</span><span class="g part">Partial</span></div>
+      </div>
+      <p class="note">판정 출처: HWO_NonER169_StoryBoard_V2_FitGap.xlsx (OUT-080, CATIA R2026x 매뉴얼 기준, R&amp;D 확인 필요). SIL v05 분류: OOTB GAP : Customization (ER 없음 · 프로젝트 개발).</p>
+      <p class="note">데모의 Gap·Partial 단계(②~⑤)는 개발 후 동작을 가정한 화면입니다. 표준 기능만 쓰면 ②·④는 설계자가 수작업으로 2D를 3D 평면에 맞추고 높이를 직접 입력해야 합니다.</p>
+      <p class="note">도면 내용(구역 FR30~FR50, Line 5개, 높이, Spec 명칭, Support 위치)은 데모용 가정값이며 실제 HWO 도면이 아닙니다. 화면 구성은 CATIA 작업 화면 배치를 참고한 목업입니다.</p>
+    </div>
+  </aside>
+</div>
+
+<nav class="ab" aria-label="Action Bar">
+  <div class="icons">
+    <div class="grp" data-g="std">
+      <button class="ib" id="abUndo" title="마지막 Route 되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-4"/></svg><span>Undo</span></button>
+      <button class="ib" id="abFit2" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+    </div>
+    <div class="grp on" data-g="dxf">
+      <button class="ib" data-step="1" title="DXF Import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M12 10v7M9 14l3 3 3-3" class="c-ac"/></svg><span>DXF Import</span></button>
+      <button class="ib" data-step="2" title="View 정렬"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 17l7-3 11 3-7 3z"/><path d="M14 4v10" class="c-hl"/><path d="M14 4l6 2v10l-6-2" class="c-hl"/></svg><span>View 정렬</span></button>
+      <button class="ib" data-step="3" title="Line 인식 · Z 결정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 18h6V8h6v8h6"/><path d="M19 3v6M16 6l3-3 3 3" class="c-hl"/></svg><span>Line · Z</span></button>
+      <button class="ib" data-step="4" title="2D 추종 Auto Route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h6V8h6v8h6" class="c-ac"/></svg><span>Auto Route</span></button>
+      <button class="ib" id="abPick" aria-pressed="false" title="연속 Picking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 3l12 7-5 1.5L9.5 17z" class="c-hl"/><path d="M14 14l5 5"/></svg><span>연속 Pick</span></button>
+      <button class="ib" data-step="5" title="2D 기반 Support 배치"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 4h18"/><path d="M12 4v10" class="c-hl"/><circle cx="12" cy="17" r="3.2" class="c-ac"/></svg><span>Support</span></button>
+    </div>
+    <div class="grp" data-g="view">
+      <button class="ib" id="abIso" title="Isometric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="c-ac"/></svg><span>Iso</span></button>
+      <button class="ib" id="abTop" title="Top (Plan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="c-ac"/></svg><span>Top</span></button>
+      <button class="ib" id="abSec" title="Section FR40 방향"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="4" width="14" height="14" rx="1"/><path d="M1 11h6M4 8l3 3-3 3" class="c-ac"/></svg><span>Section</span></button>
+      <button class="ib" id="ab2D" aria-pressed="false" title="2D View 숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="c-ac"/></svg><span>2D 숨기기</span></button>
+      <button class="ib" id="abFit" title="전체 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="c-ac"/></svg><span>Fit All</span></button>
+    </div>
+    <div class="grp" data-g="rep">
+      <button class="ib" id="abLn" title="Line 인식 표"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11M15 9v11" class="c-ac"/></svg><span>Line 목록</span></button>
+      <button class="ib" id="abCopy" title="Excel용 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/></svg><span>Excel 복사</span></button>
+      <button class="ib" id="abFG" title="HWO 요구 Fit/Gap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="c-ok"/><path d="M17 17l4 2M21 17l-4 2" class="c-wr"/></svg><span>Fit / Gap</span></button>
+    </div>
+  </div>
+  <div class="secs" role="tablist" aria-label="Action Bar Section">
+    <button role="tab" data-s="std" aria-selected="false">Standard</button>
+    <button role="tab" data-s="dxf" aria-selected="true">DXF Piping</button>
+    <button role="tab" data-s="view" aria-selected="false">View</button>
+    <button role="tab" data-s="rep" aria-selected="false">Report</button>
+  </div>
+</nav>
+
+<footer class="sb">
+  <span id="prompt">명령 또는 객체를 선택하세요</span>
+  <span class="mode" id="mode">대기</span>
+  <span class="r hide-m" id="hudStep"></span>
+  <span class="r">Unit mm · Ship Coord.</span>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const S = 0.001, XC = 32000, ZB = 9800, ZDK4 = 13000;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FR = x => 'FR' + Math.round(x/800);
+
+/* ---------- DXF content (demo assumptions, ship coordinates mm) ---------- */
+const OD = {'40A':48.6,'65A':76.3,'80A':89.1,'100A':114.3,'150A':165.2};
+const SPECS = ['A1-FO16K','A3-LO10K','B1-BG10K','B2-SW-CUNI','C1-FW10K'];
+const LAYERS = [
+  {id:'P-FO', name:'Fuel Oil', col:'#b5651d'}, {id:'P-SW', name:'Sea Water', col:'#2e8b57'},
+  {id:'P-CW', name:'Cooling FW', col:'#2f6fd0'}, {id:'P-LO', name:'Lub. Oil', col:'#c9a227'},
+  {id:'P-BG', name:'Bilge', col:'#6b6f2e'}, {id:'SUPT', name:'Support Block', col:'#c8362f'},
+  {id:'HULL', name:'Deck · Hull · Frame', col:'#7a8794'}, {id:'TEXT', name:'Line No. · 주기', col:'#5f6b77'}];
+const LCOL = Object.fromEntries(LAYERS.map(l=>[l.id, l.col]));
+const LINES = [
+  {no:'FO-101-65A',  layer:'P-FO', size:'65A',  spec:'A1-FO16K',   pts:[[25000,-4500],[33000,-4500],[33000,1500],[39000,1500]]},
+  {no:'SW-201-150A', layer:'P-SW', size:'150A', spec:'B2-SW-CUNI', pts:[[24500,3500],[30000,3500],[30000,-1000],[38500,-1000]]},
+  {no:'CW-301-100A', layer:'P-CW', size:'100A', spec:'C1-FW10K',   pts:[[26000,-2500],[36000,-2500],[36000,4800]], riser:1},
+  {no:'LO-401-40A',  layer:'P-LO', size:'40A',  spec:'A3-LO10K',   pts:[[27000,600],[35000,600]]},
+  {no:'BG-501-80A',  layer:'P-BG', size:'80A',  spec:'B1-BG10K',   pts:[[37000,-5200],[39500,-5200],[39500,-3000]]}];
+// Section FR40 content: Z of each line where it crosses X = 32,000
+const SEC_Z = {'FO-101-65A':11200, 'SW-201-150A':10600, 'CW-301-100A':11600, 'LO-401-40A':10900};
+LINES.forEach(L=>{ L.key=L.no; L.orig={no:L.no,size:L.size,spec:L.spec}; L.st='new'; L.segZ=[]; L.zsrc=[]; L.objs=null; L.sups=[]; L.done=0; L.pipes=0; L.elbows=0; L.len=0; });
+
+const st = { step:1, done:new Set(), imported:false, aligned:false, sel:-1, pick:false, hide2D:false, dlg:true,
+  hist:[], open:new Set(['root','views','lines']) };
+
+/* ---------- Scene ---------- */
+const vp = $('vp'), labelsEl = $('labels');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2)); vp.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 400);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, .85));
+const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(-6,10,8); scene.add(dl);
+const grid = new THREE.GridHelper(60, 60, 0x9aa7b4, 0xc3ccd5); grid.material.transparent = true; grid.material.opacity = .45; grid.position.y = -0.01; scene.add(grid);
+const pipeRoot = new THREE.Group(); scene.add(pipeRoot);
+const supRoot = new THREE.Group(); scene.add(supRoot);
+const ghostRoot = new THREE.Group(); scene.add(ghostRoot);
+const deck4 = new THREE.Mesh(new THREE.BoxGeometry(16, 0.02, 12), new THREE.MeshStandardMaterial({color:0x9fb0c0, transparent:true, opacity:.14, depthWrite:false}));
+deck4.position.set(0, (ZDK4-ZB)*S, 0); deck4.visible = false; scene.add(deck4);
+const W3 = (X,Y,Z) => new THREE.Vector3((X-XC)*S, (Z-ZB)*S, Y*S);   // ship → three
+
+/* axis triad: ship X longitudinal, Y transverse, Z vertical */
+const triEl = $('triad');
+const tri = new THREE.WebGLRenderer({antialias:true, alpha:true}); tri.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tri.setSize(84,84); triEl.appendChild(tri.domElement);
+const triScene = new THREE.Scene(), triCam = new THREE.PerspectiveCamera(40,1,.1,10);
+const AX = [{v:new THREE.Vector3(1,0,0), c:0xd23c3c, t:'X', css:'#d23c3c'},{v:new THREE.Vector3(0,0,1), c:0x2f9a4a, t:'Y', css:'#2f9a4a'},{v:new THREE.Vector3(0,1,0), c:0x2f6fd0, t:'Z', css:'#2f6fd0'}];
+AX.forEach(a=>{ triScene.add(new THREE.ArrowHelper(a.v, new THREE.Vector3(0,0,0), 1, a.c, .3, .16)); const el=document.createElement('span'); el.className='tx'; el.textContent=a.t; el.style.color=a.css; triEl.appendChild(el); a.el=el; });
+
+/* labels: anchored to a world position or an Object3D */
+let labels = [];
+function addLabel(text, anchor, cls, group){ const el=document.createElement('div'); el.className='lb '+(cls||''); el.textContent=text; labelsEl.appendChild(el); labels.push({el,anchor,group}); return el; }
+function clearLabels(prefix){ labels = labels.filter(L=>{ if(!prefix || L.group.startsWith(prefix)){ L.el.remove(); return false; } return true; }); }
+const v3 = new THREE.Vector3();
+function placeLabels(){ const w=vp.clientWidth, h=vp.clientHeight; labels.forEach(L=>{
+  if(L.anchor.isObject3D){ if(!visibleChain(L.anchor)){ L.el.style.display='none'; return; } L.anchor.getWorldPosition(v3); } else v3.copy(L.anchor);
+  v3.project(camera); if(v3.z>1||v3.z<-1){L.el.style.display='none';return;}
+  L.el.style.display=''; L.el.style.left=((v3.x+1)/2*w)+'px'; L.el.style.top=((1-v3.y)/2*h)+'px'; }); }
+function visibleChain(o){ for(let p=o; p; p=p.parent) if(!p.visible) return false; return true; }
+
+/* ---------- 2D views (DXF) ---------- */
+function lineObj(pts, col, opacity){
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  return new THREE.Line(g, new THREE.LineBasicMaterial({color:new THREE.Color(col), transparent:opacity<1, opacity:opacity||1}));
+}
+function anchor(parent, x, y, z){ const o=new THREE.Object3D(); o.position.set(x,y,z); parent.add(o); return o; }
+// PLAN: local (u,v) → (u*S, 0, v*S) ; DXF origin = (X 24,000 , Y -6,000)
+const plan = new THREE.Group(); plan.visible = false; scene.add(plan);
+const P = (u,v,h) => new THREE.Vector3(u*S, h||0.003, v*S);
+const planPick = [];
+(function buildPlan(){
+  const bg = new THREE.Mesh(new THREE.PlaneGeometry(16.6, 12.6), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.55, depthWrite:false, side:THREE.DoubleSide}));
+  bg.rotation.x = -Math.PI/2; bg.position.set(8, 0, 6); plan.add(bg);
+  plan.add(lineObj([P(0,0),P(16000,0),P(16000,12000),P(0,12000),P(0,0)], LCOL.HULL));
+  plan.add(lineObj([P(-300,6000),P(16300,6000)], LCOL.HULL, .6));
+  for(let fr=30; fr<=50; fr++){ const u=fr*800-24000; plan.add(lineObj([P(u,0),P(u,fr%5? 250:600)], LCOL.HULL, .8)); if(fr%5===0) addLabel('FR'+fr, anchor(plan,u*S,0,-0.35), '', 'v1'); }
+  addLabel('CL', anchor(plan,-0.5,0,6), '', 'v1');
+  addLabel('PLAN_3RD_DK.dxf', anchor(plan,0.2,0,12.55), 'sp', 'v1t');
+  LINES.forEach((L,i)=>{
+    const pts = L.pts.map(([x,y])=>P(x-24000, y+6000, 0.006));
+    plan.add(lineObj(pts, LCOL[L.layer]));
+    // invisible fat pick tubes per segment
+    for(let k=0;k<pts.length-1;k++){
+      const a=pts[k], b=pts[k+1], len=a.distanceTo(b);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len+0.3, 0.05, 0.35), new THREE.MeshBasicMaterial({visible:false}));
+      m.position.copy(a).add(b).multiplyScalar(.5); m.rotation.y = -Math.atan2(b.z-a.z, b.x-a.x); m.userData = {line:i, seg:k}; plan.add(m); planPick.push(m);
+    }
+    const [x0,y0] = L.pts[0], [x1,y1] = L.pts[1];
+    addLabel(L.no, anchor(plan, ((x0+x1)/2-24000)*S, 0, (y0+6000)*S + (y1===y0? -0.25:0)), '', 'v1');
+    if(L.riser!=null){ const [rx,ry]=L.pts[L.riser]; const c=new THREE.Mesh(new THREE.RingGeometry(.12,.17,24), new THREE.MeshBasicMaterial({color:LCOL[L.layer], side:THREE.DoubleSide})); c.rotation.x=-Math.PI/2; c.position.copy(P(rx-24000,ry+6000,0.008)); plan.add(c); addLabel('RISER ▲', anchor(plan,(rx-24000)*S+0.25,0,(ry+6000)*S+0.25), 'cut', 'v1'); }
+  });
+  // support blocks (SUPT): crosses along straight runs, every ~2,000 mm
+  SUP_PTS().forEach(s=>{ const c = P(s.x-24000, s.y+6000, 0.008), d=0.12;
+    plan.add(lineObj([c.clone().add(new THREE.Vector3(-d,0,-d)), c.clone().add(new THREE.Vector3(d,0,d))], LCOL.SUPT));
+    plan.add(lineObj([c.clone().add(new THREE.Vector3(-d,0,d)), c.clone().add(new THREE.Vector3(d,0,-d))], LCOL.SUPT)); });
+})();
+function SUP_PTS(){
+  if(SUP_PTS.c) return SUP_PTS.c; const out=[];
+  LINES.forEach((L,i)=>{ for(let k=0;k<L.pts.length-1;k++){ const [x0,y0]=L.pts[k],[x1,y1]=L.pts[k+1], len=Math.hypot(x1-x0,y1-y0), n=Math.floor((len-1200)/2000);
+    for(let j=0;j<=n;j++){ const t=(600+j*2000)/len; if(t>0.97) break; out.push({line:i, seg:k, x:x0+(x1-x0)*t, y:y0+(y1-y0)*t, no:'SUP-'+String(out.length+1).padStart(2,'0')}); } } });
+  return (SUP_PTS.c = out);
+}
+// SECTION FR40: local (u,v) → (u*S, v*S, 0) ; u = Y + 6,000 , v = Z - 9,800
+const sec = new THREE.Group(); sec.visible = false; scene.add(sec);
+const Q = (u,v) => new THREE.Vector3(u*S, v*S, 0);
+(function buildSection(){
+  const bg = new THREE.Mesh(new THREE.PlaneGeometry(12.6, 4.2), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.5, depthWrite:false, side:THREE.DoubleSide}));
+  bg.position.set(6, 1.6, -0.002); sec.add(bg);
+  sec.add(lineObj([Q(0,0),Q(12000,0)], LCOL.HULL)); sec.add(lineObj([Q(0,3200),Q(12000,3200)], LCOL.HULL));
+  sec.add(lineObj([Q(0,-200),Q(0,3400)], LCOL.HULL)); sec.add(lineObj([Q(12000,-200),Q(12000,3400)], LCOL.HULL));
+  sec.add(lineObj([Q(6000,-300),Q(6000,3500)], LCOL.HULL, .5));
+  addLabel('3RD DK  EL 9,800', anchor(sec, 0.2, 0.12, 0), '', 'v2'); addLabel('4TH DK  EL 13,000', anchor(sec, 0.2, 3.32, 0), '', 'v2');
+  addLabel('SECTION_FR40.dxf (Looking Fwd)', anchor(sec, 0, 3.95, 0), 'sp', 'v2t');
+  LINES.forEach(L=>{ const z = SEC_Z[L.key]; if(z==null) return;
+    const seg = L.pts.findIndex((p,k)=>k<L.pts.length-1 && (p[0]-32000)*(L.pts[k+1][0]-32000)<0); const y = L.pts[seg][1];
+    const r = Math.max(OD[L.size]/2, 35)*S;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(r*0.75, r, 28), new THREE.MeshBasicMaterial({color:LCOL[L.layer], side:THREE.DoubleSide}));
+    ring.position.copy(Q(y+6000, z-ZB)); sec.add(ring);
+    addLabel(`${L.no.split('-').slice(0,2).join('-')}  EL ${fmt(z)}`, anchor(sec, (y+6000)*S, (z-ZB)*S + 0.2, 0), '', 'v2'); });
+})();
+// unaligned (as imported, 2D sheets laid flat side by side) vs aligned transforms
+const T = {
+  plan:{ un:{p:new THREE.Vector3(-19,0,-8), q:new THREE.Quaternion()},
+         al:{p:new THREE.Vector3((24000-XC)*S, 0, -6000*S), q:new THREE.Quaternion()} },
+  sec: { un:{p:new THREE.Vector3(1,0.004,-1.5), q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0))},
+         al:{p:new THREE.Vector3(0, 0, -6000*S), q:new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-Math.PI/2,0))} }};
+function setView(g, k, s){ g.position.copy(s.p); g.quaternion.copy(s.q); }
+let anims = [];
+function animateTo(g, a, b, ms, done){ anims.push({g, a, b, t0:performance.now(), ms, done}); }
+function stepAnims(now){ anims = anims.filter(A=>{ const t=Math.min(1,(now-A.t0)/A.ms), e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  A.g.position.lerpVectors(A.a.p, A.b.p, e); A.g.quaternion.copy(A.a.q).slerp(A.b.q, e); if(t>=1){ A.done&&A.done(); return false; } return true; }); }
+
+/* ---------- Z determination ---------- */
+function computeZ(L){
+  const useSec = $('zSec').checked && $('tZ').value==='sec', zDef = +$('zDef').value, zRis = +$('zRis').value;
+  const n = L.pts.length-1, z = new Array(n).fill(null), src = new Array(n).fill('');
+  const crossSeg = L.pts.findIndex((p,k)=>k<n && (p[0]-32000)*(L.pts[k+1][0]-32000)<0);
+  const zs = useSec ? SEC_Z[L.key] : null;
+  for(let k=0;k<n;k++){
+    const afterRiser = L.riser!=null && k>=L.riser;
+    if(afterRiser){ z[k] = L.zOver?.[k] ?? zRis; src[k] = 'in'; }
+    else if(zs!=null && crossSeg>=0){ z[k] = zs; src[k] = k===crossSeg ? 'sec' : 'sec*'; }
+    else { z[k] = L.zOver?.[k] ?? zDef; src[k] = 'in'; }
+  }
+  L.segZ = z; L.zsrc = src;
+}
+function zText(L){ const u=[...new Set(L.segZ)]; return u.map(fmt).join(' → '); }
+function zSrcText(L){ const hasIn=L.zsrc.includes('in'), hasSec=L.zsrc.some(s=>s.startsWith('sec'));
+  return hasSec && hasIn ? 'Section + 직접 입력' : hasSec ? 'Section FR40' : '직접 입력'; }
+
+/* ---------- 3D route generation ---------- */
+function path3(L){ const out=[]; L.pts.forEach(([x,y],k)=>{
+  if(k===0){ out.push([x,y,L.segZ[0]]); return; }
+  if(k===L.pts.length-1){ out.push([x,y,L.segZ[k-1]]); return; }
+  const za=L.segZ[k-1], zb=L.segZ[k]; out.push([x,y,za]); if(za!==zb) out.push([x,y,zb]); }); return out; }
+const matCache = {};
+const mat = (col, kind) => matCache[col+kind] || (matCache[col+kind] = new THREE.MeshStandardMaterial({color:new THREE.Color(kind==='fit'? shade(col):col), roughness:.55, metalness:.15}));
+function shade(c){ const k=new THREE.Color(c); k.multiplyScalar(.62); return k; }
+const selMat = new THREE.MeshStandardMaterial({color:0xef8a00, roughness:.5, emissive:0x3a2200});
+function buildRoute(i, upto){
+  const L = LINES[i]; if(L.objs) pipeRoot.remove(L.objs);
+  const g = new THREE.Group(); g.userData.line=i; pipeRoot.add(g); L.objs = g;
+  const pts = path3(L).map(p=>W3(...p)), r = Math.max(OD[L.size]/2,35)*S, D = OD[L.size]*S;
+  const R = ($('tElb').value==='bend' ? 3 : 1.5) * D, col = LCOL[L.layer];
+  const segN = Math.min(upto ?? pts.length-1, pts.length-1);
+  let pipes=0, elb=0, len=0;
+  for(let k=0;k<segN;k++){
+    const a=pts[k].clone(), b=pts[k+1].clone(), dir=b.clone().sub(a).normalize();
+    if(k>0) a.add(dir.clone().multiplyScalar(R)); if(k<pts.length-2) b.sub(dir.clone().multiplyScalar(R));
+    const l=a.distanceTo(b); len += pts[k].distanceTo(pts[k+1]);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,20), mat(col,'pipe'));
+    m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir); m.userData={line:i}; g.add(m); pipes++;
+    if(k>0){ const p=pts[k], d0=p.clone().sub(pts[k-1]).normalize(), d1=dir;
+      const curve=new THREE.QuadraticBezierCurve3(p.clone().sub(d0.clone().multiplyScalar(R)), p.clone(), p.clone().add(d1.clone().multiplyScalar(R)));
+      const e=new THREE.Mesh(new THREE.TubeGeometry(curve,14,r*($('tElb').value==='bend'?1:1.08),16,false), mat(col, $('tElb').value==='bend'?'pipe':'fit')); e.userData={line:i}; g.add(e); elb++; }
+  }
+  L.pipes=pipes; L.elbows=elb; L.len=len; L.done=segN; L.total=pts.length-1;
+  L.st = segN>=pts.length-1 ? 'routed' : (segN>0 ? 'partial' : 'ready');
+  if(st.sel===i) highlight(i);
+}
+function routeAnimated(i, cb){
+  const L = LINES[i]; const n = path3(L).length-1; let k = L.done||0;
+  setMode('Routing', true);
+  (function next(){ k++; buildRoute(i, k); refresh(false);
+    if(k<n) setTimeout(next, 260); else { log('ROUTE', `${L.no} · Pipe ${L.pipes} · ${$('tElb').value==='bend'?'Bend':'Elbow'} ${L.elbows} · ${fmt(L.len)} mm`, 'pass'); st.hist.push(i); if(st.done.has(5)) placeSupports(); refresh(); cb&&cb(); } })();
+}
+function clearRoute(i){ const L=LINES[i]; if(L.objs){ pipeRoot.remove(L.objs); L.objs=null; } L.done=0; L.pipes=L.elbows=L.len=0; L.st = st.done.has(3)?'ready':'new'; clearSup(i); }
+
+/* supports */
+function clearSup(i){ LINES[i].sups.forEach(o=>supRoot.remove(o)); LINES[i].sups=[]; }
+function placeSupports(){
+  let n=0;
+  LINES.forEach((L,i)=>{ clearSup(i); if(L.st!=='routed') return;
+    const r = Math.max(OD[L.size]/2,35);
+    SUP_PTS().filter(s=>s.line===i).forEach(s=>{
+      const z = L.segZ[s.seg], g = new THREE.Group(), c = W3(s.x, s.y, z);
+      const top = (ZDK4 - z - r)*S, rod = $('supT').value==='rod';
+      const along = new THREE.Vector3(L.pts[s.seg+1][0]-L.pts[s.seg][0], 0, L.pts[s.seg+1][1]-L.pts[s.seg][1]).normalize();
+      const ub = new THREE.Mesh(new THREE.TorusGeometry((r+12)*S, 6*S*1.6, 8, 24), mat('#c8362f','pipe')); ub.position.copy(c);
+      ub.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), along); g.add(ub);
+      if(rod){ const m=new THREE.Mesh(new THREE.CylinderGeometry(10*S*1.6,10*S*1.6,top,8), mat('#8a1f1a','pipe')); m.position.set(c.x, c.y + r*S + top/2, c.z); g.add(m); }
+      else { const w=0.06, m=new THREE.Mesh(new THREE.BoxGeometry(w,top,w), mat('#8a1f1a','pipe')); m.position.set(c.x+0.12, c.y + r*S + top/2, c.z); g.add(m);
+             const h=new THREE.Mesh(new THREE.BoxGeometry(0.18,w*.7,w), mat('#8a1f1a','pipe')); h.position.set(c.x+0.05, c.y - r*S - 0.03, c.z); g.add(h); }
+      const pl=new THREE.Mesh(new THREE.BoxGeometry(.16,.012,.16), mat('#8a1f1a','pipe')); pl.position.set(c.x, (ZDK4-ZB)*S-0.006, c.z); g.add(pl);
+      supRoot.add(g); L.sups.push(g); n++; });
+  });
+  return n;
+}
+
+/* ---------- selection & highlight ---------- */
+function highlight(i){
+  LINES.forEach((L,k)=>{ if(!L.objs) return; L.objs.children.forEach(m=>{ m.material = k===i ? selMat : mat(LCOL[L.layer], m.geometry.type==='TubeGeometry' && $('tElb').value!=='bend' ? 'fit':'pipe'); }); });
+  ghostRoot.children.forEach(g=>{ g.material.opacity = g.userData.line===i ? 1 : .55; });
+}
+function select(i){
+  st.sel = i; highlight(i);
+  if(i>=0){ const L=LINES[i]; $('tSpec').value=L.spec; $('tSize').value=L.size;
+    setPrompt(`${L.no} 선택 · ${L.spec} · ${L.size}` + (L.segZ.length? ` · Z ${zText(L)} (${zSrcText(L)})` : '')); }
+  refresh(false);
+}
+
+/* ---------- step logic ---------- */
+const STEP_NAME = {1:'DXF Import',2:'View 정렬',3:'Line 인식 · Z 결정',4:'2D 추종 Auto Route',5:'2D 기반 Support 배치'};
+function canRun(s){ return s===1 || st.done.has(s-1); }
+function goStep(s){
+  if(!canRun(s)){ toast(`먼저 ${STEP_NAME[s-1]} 단계를 실행하세요`,'bad'); s = Math.min(...[1,2,3,4,5].filter(k=>!st.done.has(k))); }
+  st.step = s; openDlg(true);
+  document.querySelectorAll('.pnl').forEach(p=>p.hidden = +p.dataset.p!==s);
+  document.querySelectorAll('#stepnav button').forEach(b=>{ const k=+b.dataset.s; b.classList.toggle('done', st.done.has(k)); if(k===s) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('.ab .ib[data-step]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.step===s));
+  $('hudStep').textContent = `Step ${s}/5 · ${STEP_NAME[s]}`;
+  const P = {1:'Apply: DXF 2개(Plan · Section)를 Import합니다', 2:'Apply: 각 2D View를 선체 좌표계 평면에 세웁니다 (Plan → Z 9,800, Section → X 32,000)',
+    3:'Apply: Layer·Text로 배관 Line을 인식하고 Section 교차점에서 Z를 산출합니다', 4:'3D에서 2D 배관선을 클릭하거나, Apply로 전체 Line을 Route합니다', 5:'Apply: SUPT Block 위치에 Support를 배치합니다'};
+  setPrompt(P[s]); setPick(false); refresh(false);
+}
+function run(s, cb){
+  if(!canRun(s)){ toast(`먼저 ${STEP_NAME[s-1]} 단계를 실행하세요`,'bad'); return; }
+  if(s<=2 && st.done.has(s)){ if(cb){ cb(); return; } toast(`${STEP_NAME[s]}는 이미 실행했습니다 — 다시 하려면 [처음부터]`,'info'); goStep(s+1); return; }
+  if(s===1){
+    plan.visible = sec.visible = true; setView(plan,0,T.plan.un); setView(sec,0,T.sec.un); st.imported = true;
+    log('IMPORT','ER_PIPING_PLAN_3RD_DK.dxf · Polyline 13 · Block(SUPT) '+SUP_PTS().length+' · Text 9','pass');
+    log('IMPORT','ER_PIPING_SECTION_FR40.dxf · Circle 4 · Line 5 · Text 6','pass');
+    log('INFO','DXF 원점 기준으로 2D 평면에 놓였습니다 — 3D 위치·방향은 아직 없음','info');
+    fitView('sheets'); finish(1, cb);
+  } else if(s===2){
+    T.plan.al.p.set((+$('vX1').value-XC)*S, (+$('vZ1').value-ZB)*S, +$('vY1').value*S);
+    T.sec.al.p.set((+$('vX2').value-XC)*S, (+$('vZ2').value-ZB)*S, +$('vY2').value*S);
+    const a1={p:plan.position.clone(), q:plan.quaternion.clone()}, a2={p:sec.position.clone(), q:sec.quaternion.clone()};
+    setMode('View 정렬', true); fitView('iso');
+    animateTo(plan, a1, T.plan.al, 1400); animateTo(sec, a2, T.sec.al, 1400, ()=>{
+      st.aligned = true; deck4.visible = true;
+      log('ALIGN',`PLAN_3RD_DK → Plan · Z ${fmt(+$('vZ1').value)} · 원점 X ${fmt(+$('vX1').value)} / Y ${fmt(+$('vY1').value)}`,'pass');
+      log('ALIGN',`SECTION_FR40 → Section · X ${fmt(+$('vX2').value)} (${FR(+$('vX2').value)}) · 원점 Y ${fmt(+$('vY2').value)} / Z ${fmt(+$('vZ2').value)}`,'pass');
+      finish(2, cb); });
+  } else if(s===3){
+    while(ghostRoot.children.length) ghostRoot.remove(ghostRoot.children[0]); clearLabels('z');
+    LINES.forEach((L,i)=>{ computeZ(L); if(L.st==='new') L.st='ready';
+      const pts = path3(L).map(p=>W3(...p)); const gl = lineObj(pts, LCOL[L.layer], .55); gl.material.transparent=true; gl.userData.line=i;
+      gl.computeLineDistances && gl.computeLineDistances(); ghostRoot.add(gl);
+      L.segZ.forEach((z,k)=>{ if(k>0 && z===L.segZ[k-1]) return; const [x0,y0]=L.pts[k],[x1,y1]=L.pts[k+1];
+        addLabel(`Z ${fmt(z)}${L.zsrc[k]==='in'?' · 입력':''}`, W3((x0+x1)/2,(y0+y1)/2,z).add(new THREE.Vector3(0,.18,0)), L.zsrc[k]==='in'?'pc':'op', 'z'); });
+      log('LINE', `${L.no} · ${L.spec} · Z ${zText(L)} (${zSrcText(L)})`, L.zsrc.includes('in')?'cut':'pass'); });
+    const nIn = LINES.filter(L=>L.zsrc.includes('in')).length;
+    toast(`Line ${LINES.length}개 인식 · 직접 입력 필요 ${nIn}개`, nIn?'info':'ok'); finish(3, cb);
+  } else if(s===4){
+    const todo = LINES.map((L,i)=>i).filter(i=>LINES[i].st!=='routed');
+    if(!todo.length){ finish(4, cb); return; }
+    (function next(){ const i = todo.shift(); if(i==null){ finish(4, cb); return; } routeAnimated(i, next); })();
+  } else if(s===5){
+    if(!LINES.some(L=>L.st==='routed')){ toast('Route 완료된 Line이 없습니다','bad'); return; }
+    const n = placeSupports(); log('SUPPORT', `SUPT Block ${n}개 위치에 ${$('supT').selectedOptions[0].text} 배치 · 상부 4th Deck`, 'pass'); finish(5, cb);
+  }
+}
+function finish(s, cb){ st.done.add(s); setMode('대기', false); if(!cb) toast(`${STEP_NAME[s]} 완료`,'ok'); refresh(); if(cb) cb(); else if(s<5) goStep(s+1); else goStep(5); }
+function runAll(){ const rest=[1,2,3,4,5].filter(s=>!st.done.has(s)); (function next(){ const s=rest.shift(); if(s==null){ toast('전체 단계 완료 — 2D 도면에서 3D 배관 생성','ok'); goStep(5); return; } goStep(s); run(s, next); })(); }
+function resetAll(){
+  LINES.forEach((L,i)=>{ clearRoute(i); Object.assign(L, L.orig); L.st='new'; L.segZ=[]; L.zsrc=[]; L.zOver=null; });
+  $('tZ').value='sec'; $('tElb').value='lr'; $('tSnap').value='poly'; $('zSec').checked=true; $('zDef').value=10200; $('zRis').value=12400;
+  while(ghostRoot.children.length) ghostRoot.remove(ghostRoot.children[0]); clearLabels('z');
+  plan.visible = sec.visible = false; deck4.visible=false; st.done.clear(); st.imported=st.aligned=false; st.sel=-1; st.hist=[];
+  $('log').innerHTML=''; log('INFO','초기화 — DXF Import부터 다시 시작합니다','info'); fitView('iso'); goStep(1);
+}
+
+/* ---------- UI helpers ---------- */
+function setPrompt(t){ $('prompt').textContent = t; }
+function setMode(t, on){ const m=$('mode'); m.textContent=t; m.classList.toggle('on', !!on); }
+let tT; function toast(msg, kind){ const t=$('toast'); t.textContent=msg; t.className='toast '+(kind||'info'); t.hidden=false; clearTimeout(tT); tT=setTimeout(()=>t.hidden=true, 2600); }
+function log(k, msg, cls){ const d=document.createElement('div'); d.className='l '+(cls||'info'); d.innerHTML=`<span class="k">${esc(k)}</span><span>${esc(msg)}</span>`; $('log').prepend(d); }
+function openDlg(v){ st.dlg=v; $('dlg').hidden=!v; }
+function setPick(v){ st.pick=v; $('bPick').setAttribute('aria-pressed', !!v); $('abPick').setAttribute('aria-pressed', !!v);
+  if(v){ setMode($('tSnap').value==='poly'?'Polyline 추종':'Point to Point', true); setPrompt($('tSnap').value==='poly' ? '2D Plan의 배관선을 클릭하세요 — 클릭한 Line 전체를 따라 3D 배관이 생성됩니다' : '2D 배관선을 연속 클릭하세요 — 클릭할 때마다 다음 구간이 생성됩니다'); }
+  else if(st.dlg) setMode('대기', false); }
+
+/* ---------- refresh: tree, tables, dialog preview ---------- */
+function refresh(full){
+  // dialog items (step 4)
+  $('items').innerHTML = LINES.map((L,i)=>`<div class="item${st.sel===i?' hit':''}" data-i="${i}"><span class="sw" style="background:${LCOL[L.layer]}"></span><span class="nm">${esc(L.no)}</span><span class="tag">${L.st==='routed'?'완료':L.st==='partial'?`${L.done}/${L.total} 구간`:L.st==='ready'?'대기':'-'}</span></div>`).join('');
+  $('items').querySelectorAll('.item').forEach(el=>el.onclick=()=>select(+el.dataset.i));
+  // preview line
+  const s = st.step, pre=$('pre'), preT=$('preT'); let cls='info', txt='';
+  if(s===1) txt = st.done.has(1) ? 'Import 완료 — 2D 도면이 원점 기준 평면에 놓여 있습니다 (높이·방향 없음)' : 'Plan 1장 · Section 1장, Layer 8개를 Import합니다';
+  if(s===2) txt = st.aligned ? 'Plan · Section이 선체 좌표계에 정렬되었습니다' : 'DXF 원점·평면 위치를 지정하면 2D View가 3D 공간에 세워집니다';
+  if(s===3){ const nIn = LINES.filter(L=>L.zsrc.includes('in')).length; txt = st.done.has(3) ? `Line ${LINES.length}개 인식 · Section 연계 Z ${LINES.length-LINES.filter(L=>L.zsrc.every(z=>z==='in')).length}개 · 직접 입력 포함 ${nIn}개` : 'Line No.·Size·Spec 인식, Section 교차점 Z 산출'; cls = st.done.has(3)&&nIn ? 'bad' : 'info'; }
+  if(s===4){ const n=LINES.filter(L=>L.st==='routed').length; txt = `Route 완료 ${n} / ${LINES.length} Line`; cls = n===LINES.length?'ok':'info'; }
+  if(s===5){ const n=LINES.reduce((a,L)=>a+L.sups.length,0); txt = n ? `Support ${n}개 배치 완료` : `SUPT Block ${SUP_PTS().length}개 인식 — Apply로 배치`; cls = n?'ok':'info'; }
+  pre.className='pre '+cls; preT.textContent = txt;
+  // line table
+  $('lnT').innerHTML = LINES.map((L,i)=>{ const has=L.segZ.length; const src = has? zSrcText(L):'-';
+    return `<tr data-i="${i}" class="${st.sel===i?'sel':''}"><td class="m ln"><span class="sw" style="background:${LCOL[L.layer]}"></span> ${esc(L.no)}<small>${esc(L.spec)}</small></td>
+    <td class="${!has?'':L.zsrc.includes('in')?'zsrc-in':'zsrc-sec'}">${src.replace('Section FR40','Section').replace('Section + 직접 입력','Section<br>+ 입력')}</td><td class="n">${has? zCells(L,i):'-'}</td>
+    <td class="n">${L.pipes? L.pipes+' / '+L.elbows:'-'}</td><td class="n">${L.sups.length||'-'}</td></tr>`; }).join('');
+  $('lnT').querySelectorAll('tr').forEach(tr=>tr.onclick=e=>{ if(e.target.tagName==='INPUT') return; select(+tr.dataset.i); });
+  $('lnT').querySelectorAll('input.zin').forEach(inp=>inp.onchange=()=>{ const L=LINES[+inp.dataset.i]; L.zOver=L.zOver||{}; L.zOver[+inp.dataset.k]=+inp.value; computeZ(L);
+    const wasRouted = L.st==='routed'||L.st==='partial'; if(wasRouted){ clearRoute(+inp.dataset.i); L.st='ready'; routeAnimated(+inp.dataset.i); } log('EDIT',`${L.no} Z 직접 입력 → ${fmt(+inp.value)}`,'info'); rebuildGhost(); refresh(); });
+  const tl = LINES.reduce((a,L)=>a+L.len,0), te=LINES.reduce((a,L)=>a+L.elbows,0), tp=LINES.reduce((a,L)=>a+L.pipes,0), ts=LINES.reduce((a,L)=>a+L.sups.length,0);
+  const nIn = LINES.filter(L=>L.zsrc.includes('in')).length;
+  $('sumT').innerHTML = `<tr><td>인식 Line</td><td class="n">${st.done.has(3)?LINES.length:0}</td></tr><tr><td>Z 직접 입력 필요 Line</td><td class="n">${st.done.has(3)?nIn:'-'}</td></tr>
+    <tr><td>Route 완료 Line</td><td class="n">${LINES.filter(L=>L.st==='routed').length}</td></tr><tr><td>Pipe / ${$('tElb').value==='bend'?'Bend':'Elbow'}</td><td class="n">${tp} / ${te}</td></tr>
+    <tr><td>배관 길이 (중심선)</td><td class="n">${fmt(tl)} mm</td></tr><tr><td>Support</td><td class="n">${ts}</td></tr>`;
+  if(full!==false) renderTree();
+}
+function zCells(L,i){ return L.segZ.map((z,k)=> (k>0 && z===L.segZ[k-1]) ? '' : (L.zsrc[k]==='in' ? `<input class="zin" type="number" step="100" value="${z}" data-i="${i}" data-k="${k}" aria-label="${esc(L.no)} 구간 ${k+1} Z">` : fmt(z))).filter(Boolean).join(' → '); }
+function rebuildGhost(){ while(ghostRoot.children.length) ghostRoot.remove(ghostRoot.children[0]); clearLabels('z');
+  LINES.forEach((L,i)=>{ if(!L.segZ.length) return; const gl=lineObj(path3(L).map(p=>W3(...p)), LCOL[L.layer], .55); gl.userData.line=i; ghostRoot.add(gl);
+    L.segZ.forEach((z,k)=>{ if(k>0&&z===L.segZ[k-1]) return; const [x0,y0]=L.pts[k],[x1,y1]=L.pts[k+1]; addLabel(`Z ${fmt(z)}${L.zsrc[k]==='in'?' · 입력':''}`, W3((x0+x1)/2,(y0+y1)/2,z).add(new THREE.Vector3(0,.18,0)), L.zsrc[k]==='in'?'pc':'op','z'); }); }); highlight(st.sel); }
+
+const ICON = {
+  prod:'<svg viewBox="0 0 16 16" class="i-prod"><rect x="2" y="3" width="12" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6h12" stroke="currentColor"/></svg>',
+  folder:'<svg viewBox="0 0 16 16" class="i-folder"><path d="M1.5 4h5l1.5 1.5h6.5v7.5h-13z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  view:'<svg viewBox="0 0 16 16" class="i-space"><path d="M2 12l5-2 7 2-5 2z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 3v7l5 2V5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  sup:'<svg viewBox="0 0 16 16" style="color:#c8362f"><path d="M2 2h12M8 2v7" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="11" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  part:'<svg viewBox="0 0 16 16" class="i-piece"><path d="M2 8h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'};
+const lineIcon = c => `<svg viewBox="0 0 16 16" style="color:${c}"><path d="M2 12h4V5h4v6h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+function renderTree(){
+  const q = $('q').value.trim().toLowerCase(), rows=[];
+  const node = (id, depth, icon, label, meta, opts={}) => { if(q && !label.toLowerCase().includes(q) && !opts.parent) return;
+    rows.push(`<div class="tn${opts.sel?' sel':''}${opts.empty?' empty':''}" role="treeitem" data-id="${id}" style="padding-left:${6+depth*14}px"><span class="cv" data-cv="${id}">${opts.kids? (st.open.has(id)?'▾':'▸'):''}</span><span class="ti">${icon}</span><span class="tl">${esc(label)}</span>${meta?`<span class="tm">${esc(meta)}</span>`:''}</div>`); };
+  node('root',0,ICON.prod,'ER_Piping_From_DXF A.1','',{kids:1,parent:1});
+  if(st.open.has('root')){
+    node('views',1,ICON.folder,'2D Views (DXF)', st.imported?'2':'0',{kids:1,parent:1});
+    if(st.open.has('views')){ if(!st.imported) node('v0',2,ICON.view,'Import 전','',{empty:1});
+      else { node('v1',2,ICON.view,'PLAN_3RD_DK.dxf', st.aligned?'Plan · Z 9,800':'미정렬'); node('v2',2,ICON.view,'SECTION_FR40.dxf', st.aligned?'Section · X 32,000':'미정렬'); } }
+    node('lines',1,ICON.folder,'Piping Lines', st.done.has(3)? String(LINES.length):'0',{kids:1,parent:1});
+    if(st.open.has('lines')){ if(!st.done.has(3)) node('l0',2,ICON.part,'Line 인식 전','',{empty:1});
+      else LINES.forEach((L,i)=>{ node('L'+i,2,lineIcon(LCOL[L.layer]),`${L.no} (${L.spec})`, L.st==='routed'?`Pipe ${L.pipes}`:L.st==='partial'?'진행':'대기',{kids:L.pipes?1:0, sel:st.sel===i, parent:1});
+        if(L.pipes && st.open.has('L'+i)){ for(let k=0;k<L.pipes;k++) node(`L${i}p${k}`,3,ICON.part,`Pipe.${k+1}`, ''); for(let k=0;k<L.elbows;k++) node(`L${i}e${k}`,3,ICON.part,`${$('tElb').value==='bend'?'Bend':'Elbow 90'}.${k+1}`, ''); if(L.sups.length) node(`L${i}s`,3,ICON.sup,`Support × ${L.sups.length}`,''); } }); }
+    const ns = LINES.reduce((a,L)=>a+L.sups.length,0); node('sups',1,ICON.sup,'Supports (HGR-A)', String(ns));
+  }
+  $('tree').innerHTML = rows.join(''); $('treeCnt').textContent = st.done.has(3) ? `Line ${LINES.length}` : '';
+  $('tree').querySelectorAll('.tn').forEach(el=>el.onclick=e=>{ const id=el.dataset.id;
+    if(e.target.dataset.cv){ st.open.has(id)?st.open.delete(id):st.open.add(id); renderTree(); return; }
+    const m=id.match(/^L(\d+)/); if(m) select(+m[1]); else if(id==='v2'){ fitView('sec'); } else if(id==='v1'){ fitView('top'); } });
+}
+
+/* ---------- camera ---------- */
+function fitView(k){
+  controls.target.set(0, 1.2, 0);
+  if(k==='top') camera.position.set(0, 24, 0.01);
+  else if(k==='sec') { controls.target.set(0,1.6,0); camera.position.set(-15, 1.8, 0.01); }
+  else if(k==='sheets'){ controls.target.set(-6,0,-2); camera.position.set(-6, 26, 12); }
+  else camera.position.set(-13, 10, 15);
+}
+
+/* ---------- toolbar ---------- */
+$('tSpec').innerHTML = SPECS.map(s=>`<option>${s}</option>`).join('');
+$('tSize').innerHTML = Object.keys(OD).map(s=>`<option>${s}</option>`).join('');
+$('tSpec').onchange = ()=>{ if(st.sel<0){ toast('먼저 Line을 선택하세요','info'); return; } const L=LINES[st.sel]; L.spec=$('tSpec').value; log('EDIT',`${L.no} Spec → ${L.spec}`,'info'); refresh(); };
+$('tSize').onchange = ()=>{ if(st.sel<0){ toast('먼저 Line을 선택하세요','info'); return; } const L=LINES[st.sel], old=L.size; L.size=$('tSize').value; L.no=L.no.replace(old,L.size);
+  if(L.objs) buildRoute(st.sel, L.done); log('EDIT',`${L.no} Size ${old} → ${L.size}`,'info'); refresh(); };
+$('tZ').onchange = ()=>{ log('INFO',`Z 기준 → ${$('tZ').selectedOptions[0].text}`,'info'); if(st.done.has(3)){ LINES.forEach(computeZ); LINES.forEach((L,i)=>{ if(L.objs) buildRoute(i, L.done); }); rebuildGhost(); if(LINES.some(L=>L.sups.length)) placeSupports(); toast('Z 재산출 — 생성된 배관에 반영','info'); } refresh(); };
+$('tSnap').onchange = ()=>{ if(st.pick) setPick(true); };
+$('tElb').onchange = ()=>{ LINES.forEach((L,i)=>{ if(L.objs) buildRoute(i, L.done); }); log('INFO',`Elbow → ${$('tElb').selectedOptions[0].text}`,'info'); refresh(); };
+
+/* ---------- dialog / action bar wiring ---------- */
+$('layList').innerHTML = LAYERS.map(l=>`<input type="checkbox" checked disabled><span class="sw" style="background:${l.col}"></span><span class="mono">${l.id}</span><span class="hint">${l.name}</span>`).join('');
+document.querySelectorAll('#stepnav button').forEach(b=>b.onclick=()=>goStep(+b.dataset.s));
+document.querySelectorAll('.ab .ib[data-step]').forEach(b=>b.onclick=()=>goStep(+b.dataset.step));
+$('bApply').onclick = ()=>run(st.step);
+$('bOK').onclick = ()=>runAll();
+$('bCancel').onclick = ()=>{ setPick(false); openDlg(false); setPrompt('명령 또는 객체를 선택하세요'); setMode('대기',false); };
+$('dlgX').onclick = $('bCancel').onclick;
+$('bReset').onclick = resetAll;
+$('bAll').onclick = ()=>{ if(!canRun(4)){ toast('먼저 Line 인식 · Z 결정을 실행하세요','bad'); return; } run(4); };
+$('bPick').onclick = $('abPick').onclick = ()=>{ if(!canRun(4)){ toast('먼저 Line 인식 · Z 결정을 실행하세요','bad'); return; } if(st.step!==4) goStep(4); setPick(!st.pick); };
+$('bRefPick').onclick = ()=>{ toast('기준점: FR30 (X 24,000) · CL (Y 0) 지정됨 — 데모에서는 값이 미리 입력되어 있습니다','info'); };
+$('abUndo').onclick = ()=>{ const i=st.hist.pop(); if(i==null){ toast('되돌릴 Route가 없습니다','info'); return; } clearRoute(i); LINES[i].st='ready'; st.done.delete(4); st.done.delete(5); log('UNDO',`${LINES[i].no} Route 삭제`,'info'); refresh(); };
+$('abFit').onclick = $('abFit2').onclick = $('abIso').onclick = ()=>fitView('iso');
+$('abTop').onclick = ()=>fitView('top'); $('abSec').onclick = ()=>fitView('sec');
+$('ab2D').onclick = ()=>{ st.hide2D=!st.hide2D; $('ab2D').setAttribute('aria-pressed', st.hide2D); if(st.imported){ plan.visible=sec.visible=!st.hide2D; } ghostRoot.visible = !st.hide2D; };
+function tab(t){ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===t)); ['ln','log','fg'].forEach(k=>$('tp-'+k).hidden = k!==t); }
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$('abLn').onclick = ()=>tab('ln'); $('abFG').onclick = ()=>tab('fg');
+function copyTable(){ const t = ['Line No.\tSpec\tSize\tZ 출처\tZ (mm)\tPipe\tElbow\tSupport\t길이(mm)'].concat(LINES.map(L=>[L.no,L.spec,L.size,L.segZ.length?zSrcText(L):'',L.segZ.length?zText(L):'',L.pipes,L.elbows,L.sups.length,Math.round(L.len)].join('\t'))).join('\n');
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast('Line 표를 복사했습니다 (Excel 붙여넣기)','ok')).catch(()=>toast('복사 권한이 없어 복사하지 못했습니다','bad')); }
+$('bCopy').onclick = $('abCopy').onclick = copyTable;
+document.querySelectorAll('.ab .secs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.ab .secs button').forEach(x=>x.setAttribute('aria-selected', x===b)); document.querySelectorAll('.ab .grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); });
+$('q').oninput = renderTree;
+
+/* dialog drag */
+(function(){ const dlg=$('dlg'), bar=$('dlgBar'); let drag=null;
+  bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return; const r=dlg.getBoundingClientRect(), pr=dlg.offsetParent.getBoundingClientRect(); drag={dx:e.clientX-r.left, dy:e.clientY-r.top, pr}; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e=>{ if(!drag) return; const pr=drag.pr; dlg.style.left=Math.max(0,Math.min(pr.width-dlg.offsetWidth, e.clientX-pr.left-drag.dx))+'px'; dlg.style.top=Math.max(0,Math.min(pr.height-40, e.clientY-pr.top-drag.dy))+'px'; });
+  bar.addEventListener('pointerup', ()=>drag=null); bar.addEventListener('pointercancel', ()=>drag=null); })();
+
+/* ---------- 3D picking ---------- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown', e=>{ down=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if(!down || Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; down=null;
+  const rc=renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX-rc.left)/rc.width)*2-1, -((e.clientY-rc.top)/rc.height)*2+1); ray.setFromCamera(mouse, camera);
+  const hp = ray.intersectObjects(pipeRoot.children, true)[0];
+  const h2 = plan.visible ? ray.intersectObjects(planPick)[0] : null;
+  if(st.pick && h2){
+    const i = h2.object.userData.line, L = LINES[i];
+    if(L.st==='routed'){ toast(`${L.no}는 이미 Route되었습니다`,'info'); select(i); return; }
+    select(i);
+    if($('tSnap').value==='poly'){ routeAnimated(i, ()=>{ toast(`${L.no} 생성 — 2D Polyline 추종`,'ok'); afterPickRoute(); }); }
+    else { const n = path3(L).length-1; buildRoute(i, (L.done||0)+1); log('PICK',`${L.no} 구간 ${L.done}/${n} 생성 (Point to Point)`,'pass');
+      if(L.done>=n){ st.hist.push(i); toast(`${L.no} 완료 — ${L.pipes} Pipe`,'ok'); afterPickRoute(); } else setPrompt(`${L.no} 구간 ${L.done}/${n} — 같은 선을 다시 클릭하면 다음 구간을 만듭니다`); refresh(); }
+    return;
+  }
+  if(hp){ let o=hp.object; while(o && o.userData.line==null) o=o.parent; if(o){ select(o.userData.line); return; } }
+  if(h2){ select(h2.object.userData.line); return; }
+  select(-1); setPrompt('명령 또는 객체를 선택하세요');
+});
+function afterPickRoute(){ if(LINES.every(L=>L.st==='routed')){ st.done.add(4); setPick(false); goStep(5); } refresh(); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(st.pick) setPick(false); else if(st.dlg) openDlg(false); } });
+
+/* ---------- loop ---------- */
+function resize(){ const w=vp.clientWidth, h=vp.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vp); resize();
+const tv = new THREE.Vector3();
+(function loop(now){
+  stepAnims(now||performance.now()); controls.update(); renderer.render(scene,camera); placeLabels();
+  triCam.position.copy(camera.position).sub(controls.target).setLength(3.4); triCam.lookAt(0,0,0); tri.render(triScene, triCam);
+  AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(triCam); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+  requestAnimationFrame(loop);
+})();
+
+log('INFO','DXF to 3D Piping 시작 — OK: 전체 단계 실행 · Apply: 현재 단계만 실행','info');
+fitView('iso'); goStep(1);
+})();
+</script>
+</body>
+</html>

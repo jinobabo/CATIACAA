@@ -1,0 +1,173 @@
+[2026-12-09 11:49:20.30] HWOMidshipGen v02.1 build
+[1/4] unzip
+[2/4] copy framework into workspace
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :        17        17         0         0         0         0
+   Files :        25        25         0         0         0         0
+   Bytes :   176.0 k   176.0 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           2,651,441 Bytes/sec.
+   Speed :             151.717 MegaBytes/min.
+   Ended : 2026? 12? 9? ??? ?? 11:49:24
+
+* mkmk version 6.428.0.26210 64-bit (built Wed, Jul 29, 2026 at 20:00) *
+* mkmk runtime path "C:\DS\B428_R~1\win_b64" *
+* Operating system Microsoft Windows [Version 10.0.26200.9974] 64-bit *
+* mkmk targeting  Windows_NT 64-bit mode (win_b64) *
+WARNING: Cannot determine the location of the Semeru Java Development Kit v21.0.4 64-bit folder.
+* Microsoft Reference Assemblies detected (C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2).
+* Microsoft.NET Framework detected (C:\Windows\Microsoft.NET\Framework64\v4.0.30319).
+* Visual Studio Professional 2022 v17.14.37906.3 detected [expecting v17.4.33603.86] ("C:\Program Files\Microsoft Visual Studio\2022\Professional") *
+* Visual Studio Professional 2022 v17.14.37906.3 profile detected ("C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvarsall.bat") *
+* Setting Microsoft Visual C++ v17.14.37906.3 arch=amd64 Windows SDK v10.0.22621.0 environment *
+********************************************************************** 
+** Visual Studio 2022 Developer Command Prompt v17.14.45
+** Copyright (c) 2025 Microsoft Corporation
+********************************************************************** 
+[vcvarsall.bat] Environment initialized for: 'x64'
+* Microsoft Visual C++ Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64).
+* Microsoft Visual Build Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\amd64).
+* Microsoft.NET Framework Tools located (C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\Roslyn).
+* Microsoft Windows Kit v10.0.22621.0 detected (C:\Program Files (x86)\Windows Kits\10) *
+* Microsoft Windows Kit Tools located (C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64).
+* Microsoft Windows SDK detected (C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools) *
+* Microsoft Windows SDK Tools located (C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64) *
+WARNING: Cannot determine the location of the Intel FORTRAN Compiler v2024.2.1083 folder.
+* Version DSx.Dev Visual Compiler: 1.0-1.5 *
+[3/4] mkmk -a HWOMidshipGen
+## Populating 2 workspace(s) with frameworks and modules ...
+## Concatenation of Workspaces is:
+## - Workspace[1]: Pathname= drwxrwxrwx      4096 12 09 2026 11:49 "C:\CAA_WS\HWO_R2026x"
+## - Workspace[2]: Pathname= drwxrwxrwx    262144 11 25 2026 08:51 "C:\DS\B428"
+## 2 workspace(s) populated with 516 frameworks and 3048 modules.
+
+## start step: CIbuild   at 12/09/2026-11:49:36
+# make: HWOMidshipGen HWOMidshipGen\IdentityCard\IdentityCard.xml
+## end   step: CIbuild   at 12/09/2026-11:49:36
+
+## start step: DataUpdate   at 12/09/2026-11:49:36
+# make:  HWOMidshipGen\IdentityCard\Objects\win_b64\.mkdata.mkb
+## end   step: DataUpdate   at 12/09/2026-11:49:37
+
+## start step: DataUpdate   at 12/09/2026-11:49:37
+# make:  HWOMidshipGen\HWOMidshipCAA.m\Objects\win_b64\.mkdata.mkb
+# make:  HWOMidshipGen\HWOMidshipGenRsc.m\Objects\win_b64\.mkdata.mkb
+## end   step: DataUpdate   at 12/09/2026-11:49:37
+
+## start step: fwcleanup   at 12/09/2026-11:49:37
+## end   step: fwcleanup   at 12/09/2026-11:49:37
+
+## start step: headerlist   at 12/09/2026-11:49:37
+# make:  HWOMidshipGen\various\win_b64\HList\PrivateInterfaces.hl
+# make:  HWOMidshipGen\various\win_b64\HList\ProtectedInterfaces.hl
+# make:  HWOMidshipGen\various\win_b64\HList\PublicInterfaces.hl
+## end   step: headerlist   at 12/09/2026-11:49:37
+
+## start step: headermap   at 12/09/2026-11:49:37
+# make:  HWOMidshipGen\ImportedInterfaces\win_b64\.HeaderTable.map
+## end   step: headermap   at 12/09/2026-11:49:37
+
+## start step: buildtimedata   at 12/09/2026-11:49:37
+## end   step: buildtimedata   at 12/09/2026-11:49:38
+
+## start step: fwgrammar   at 12/09/2026-11:49:38
+## end   step: fwgrammar   at 12/09/2026-11:49:38
+
+## start step: cppgrammar   at 12/09/2026-11:49:38
+# make:  tools\data\mkCAAV5Licensing.cpp.CPP
+mkCAAV5Licensing.cpp.CPP
+## end   step: cppgrammar   at 12/09/2026-11:49:38
+
+## start step: headerlist   at 12/09/2026-11:49:38
+## end   step: headerlist   at 12/09/2026-11:49:38
+
+## start step: headermap   at 12/09/2026-11:49:38
+## end   step: headermap   at 12/09/2026-11:49:38
+
+## start step: grammar1st   at 12/09/2026-11:49:38
+## end   step: grammar1st   at 12/09/2026-11:49:38
+
+## start step: typelibgrammar   at 12/09/2026-11:49:38
+## end   step: typelibgrammar   at 12/09/2026-11:49:38
+
+## start step: headerruler   at 12/09/2026-11:49:38
+## end   step: headerruler   at 12/09/2026-11:49:38
+
+## start step: compilation   at 12/09/2026-11:49:38
+# make:  HWOMidshipGen\HWOMidshipCAA.m: creates the precompiled header
+mkmksourceforpch.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\src\HWOMidAddin.cpp
+HWOMidAddin.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\src\HWOMidBridge.cpp
+HWOMidBridge.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\src\HWOMidBuilderCAA.cpp
+HWOMidBuilderCAA.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\src\HWOMidCmd.cpp
+HWOMidCmd.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\src\HWOMidCore.cpp
+HWOMidCore.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\src\HWOMidFiles.cpp
+HWOMidFiles.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\src\HWOMidPlanner.cpp
+HWOMidPlanner.cpp
+# make:  HWOMidshipGen\HWOMidshipCAA.m\LocalGenerated\win_b64\mkCAAV5Licensing.cpp
+mkCAAV5Licensing.cpp
+## end   step: compilation   at 12/09/2026-11:49:59
+
+## start step: headerlist   at 12/09/2026-11:49:59
+## end   step: headerlist   at 12/09/2026-11:49:59
+
+## start step: headermap   at 12/09/2026-11:49:59
+## end   step: headermap   at 12/09/2026-11:49:59
+
+## start step: sourceruler   at 12/09/2026-11:49:59
+## end   step: sourceruler   at 12/09/2026-11:49:59
+
+## start step: link1st   at 12/09/2026-11:49:59
+# make: HWOMidshipGen\HWOMidshipCAA.m win_b64\code\lib\HWOMidshipCAA.lib
+   Creating library C:\CAA_WS\HWO_R2026x\.\win_b64\code\lib\HWOMidshipCAA.lib and object C:\CAA_WS\HWO_R2026x\.\win_b64\code\lib\HWOMidshipCAA.exp
+## end   step: link1st   at 12/09/2026-11:50:00
+
+## start step: link2nd   at 12/09/2026-11:50:00
+# make: HWOMidshipGen\HWOMidshipCAA.m win_b64\code\bin\HWOMidshipCAA.dll
+## end   step: link2nd   at 12/09/2026-11:50:07
+
+## start step: webgrammar1st   at 12/09/2026-11:50:07
+## end   step: webgrammar1st   at 12/09/2026-11:50:07
+
+## start step: webgrammar2nd   at 12/09/2026-11:50:07
+## end   step: webgrammar2nd   at 12/09/2026-11:50:07
+
+## start step: runtimedata   at 12/09/2026-11:50:07
+# make: Treating CATNls HWOMidshipGen\HWOMidshipGenRsc.m\src\CNext\resources\msgcatalog\HWOMidAddin.CATNls
+# make:  HWOMidshipGen\HWOMidshipGenRsc.m\src\CNext\resources\msgcatalog\HWOMidHeader.CATRsc
+# make: Treating CATNls HWOMidshipGen\HWOMidshipGenRsc.m\src\CNext\resources\msgcatalog\Korean\HWOMidDlg.CATNls
+# make: Treating CATNls HWOMidshipGen\HWOMidshipGenRsc.m\src\CNext\resources\msgcatalog\HWOMidDlg.CATNls
+# make:  HWOMidshipGen\HWOMidshipGenRsc.m\src\CNext\resources\graphic\icons\normal\I_HWOMidship.png
+# make: Treating CATNls HWOMidshipGen\HWOMidshipGenRsc.m\src\CNext\resources\msgcatalog\HWOMidHeader.CATNls
+# make:  HWOMidshipGen\HWOMidshipGenRsc.m\src\CNext\code\dictionary\HWOMidshipGen.dico
+## end   step: runtimedata   at 12/09/2026-11:50:07
+
+## start step: moddummynls   at 12/09/2026-11:50:07
+# make: HWOMidshipGen\HWOMidshipGenRsc.m win_b64\resources\msgcatalog\HWOMidAddin.CATNls
+# make: HWOMidshipGen\HWOMidshipGenRsc.m win_b64\resources\msgcatalog\HWOMidHeader.CATNls
+# make: HWOMidshipGen\HWOMidshipGenRsc.m win_b64\resources\msgcatalog\HWOMidDlg.CATNls
+## end   step: moddummynls   at 12/09/2026-11:50:07
+
+## start step: dummynls   at 12/09/2026-11:50:07
+## end   step: dummynls   at 12/09/2026-11:50:07
+[4/4] mkCreateRuntimeView
+
+## start step: mkCreateRuntimeView   at 12/09/2026-11:50:08
+# make:  C:\CAA_WS\HWO_R2026x\win_b64\code\dictionary\DirForBinOMDictionary\ObjectModelerBinaryDictionary.bindict
+## end   step: mkCreateRuntimeView   at 12/09/2026-11:50:08
+
+[OK] HWOMidshipCAA.dll 
+[OK] dictionary 
+[2026-12-09 11:50:08.78] BUILD DONE

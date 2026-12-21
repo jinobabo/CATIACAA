@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HWO SFD Import v05.1 — STEP 파일 직접 Import 데모 (CATIA UI)</title>
+<style>
+:root{
+  /* CATIA work screen: light chrome, blue-grey viewport, one blue accent for selection/commands */
+  --chrome:#eef1f5; --panel:#ffffff; --line:#c9d1dc; --ink:#1d2733; --muted:#5b6878;
+  --accent:#0b6bcb; --accent-soft:#dcebfb; --select:#f08c1a; --ok:#1f8a4c; --warn:#b26a00; --bad:#c23b3b;
+  --vp-top:#f7f9fc; --vp-bottom:#bcc8d8;
+  --font-ui:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",Consolas,monospace;
+  color-scheme:light;
+  /* layout: header / [spec tree | 3D viewport | result panel] / action bar / status bar */
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--chrome);color:var(--ink);font:13px/1.45 var(--font-ui);display:grid;grid-template-rows:40px minmax(0,1fr) auto 26px;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+header{display:flex;align-items:center;gap:12px;padding:0 12px;background:#26303d;color:#e9eef5}
+header .brand{font-weight:600;letter-spacing:.2px;white-space:nowrap}
+header .app{color:#aab6c5;white-space:nowrap}
+header .spacer{flex:1}
+header select{background:#36424f;color:#fff;border:1px solid #4b5866;border-radius:4px;padding:3px 6px}
+.chip{font-size:11.5px;padding:2px 8px;border-radius:10px;background:#5a3e10;color:#ffd99a;white-space:nowrap}
+main{display:grid;grid-template-columns:240px minmax(0,1fr) 310px;min-height:0}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;min-height:0}
+.side.right{border-right:none;border-left:1px solid var(--line)}
+.side h2{font-size:12px;font-weight:600;margin:0;padding:8px 10px;border-bottom:1px solid var(--line);background:#f6f8fb;position:sticky;top:0;z-index:1}
+#tree{padding:6px 4px 12px;font-size:12.5px}
+.node{display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:3px;white-space:nowrap;cursor:default}
+.node.sel{background:var(--accent-soft);color:var(--accent)}
+.node.pick{cursor:pointer}.node.pick:hover{background:#eef3f9}
+.tw{width:12px;flex:none;text-align:center;color:var(--muted);cursor:pointer;user-select:none}
+.ico{width:14px;height:14px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.25)}
+.dim{color:var(--muted)}
+.hidden-node{opacity:.45}
+#vpwrap{position:relative;min-height:0;background:linear-gradient(var(--vp-top),var(--vp-bottom))}
+#vp{position:absolute;inset:0}
+#triad{position:absolute;left:10px;bottom:10px;width:96px;height:96px;pointer-events:none}
+#vpinfo{position:absolute;left:12px;top:10px;font-size:12px;color:#33404f;background:rgba(255,255,255,.75);padding:4px 8px;border-radius:4px;max-width:60%}
+#err{position:absolute;inset:auto 12px 120px 12px;display:none;background:#fff3f3;border:1px solid #e3a6a6;color:var(--bad);padding:10px 12px;border-radius:6px}
+.dlg{position:absolute;top:12px;right:12px;width:290px;background:var(--panel);border:1px solid #93a3b8;border-radius:4px;box-shadow:0 6px 18px rgba(20,35,60,.18);font-size:12.5px}
+.dlg .ttl{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#dfe6ef;border-bottom:1px solid #b9c5d4;font-weight:600;cursor:move;user-select:none}
+.dlg .ttl button{border:none;background:none;font-size:15px;line-height:1;padding:0 2px}
+.dlg .bd{padding:8px 10px;display:grid;gap:6px}
+.dlg label{display:flex;align-items:center;gap:6px}
+.fld{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:center}
+.fld span{color:var(--muted)}
+.fld code{font-family:var(--font-mono);font-size:11.5px;background:#f3f5f8;border:1px solid var(--line);padding:2px 5px;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:2px}
+.sum div{background:#f3f6fa;border:1px solid var(--line);border-radius:3px;padding:4px 6px;text-align:center}
+.sum b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.dlg .ft{display:flex;justify-content:flex-end;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+.btn{border:1px solid #9aa9bb;background:#f7f9fb;border-radius:3px;padding:3px 12px}
+.btn:hover{background:#eaf1f9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#actionbar{background:var(--panel);border-top:1px solid var(--line)}
+.tabs{display:flex;gap:2px;padding:4px 8px 0;background:#e4e9ef;border-bottom:1px solid var(--line)}
+.tab{border:1px solid transparent;border-bottom:none;background:none;padding:4px 14px;border-radius:4px 4px 0 0;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:500;margin-bottom:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;min-height:44px;align-items:center}
+.tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fafbfd;border-radius:4px;padding:4px 10px}
+.tool:hover{border-color:#90a6c0;background:#eef4fb}
+.tool[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tool svg{width:16px;height:16px;flex:none}
+footer{display:flex;align-items:center;gap:16px;padding:0 10px;background:#dfe5ec;border-top:1px solid var(--line);font-size:12px;color:#34404d;white-space:nowrap;overflow:hidden}
+footer .prompt{font-weight:500}
+footer .sep{color:#9aa7b6}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:3px 8px;border-bottom:1px solid #edf0f4;vertical-align:top}
+th{color:var(--muted);font-weight:500;width:42%}
+td{font-variant-numeric:tabular-nums;word-break:break-word}
+.rep td{padding:3px 6px}
+.res-ok{color:var(--ok);font-weight:500}.res-bad{color:var(--bad);font-weight:500}.res-warn{color:var(--warn);font-weight:500}
+.pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;border:1px solid currentColor}
+.sect{padding:6px 2px 10px}
+.sect h3{font-size:12px;margin:6px 8px;color:var(--muted);font-weight:600}
+.note{font-size:11.5px;color:var(--muted);padding:6px 10px}
+@media (max-width:980px){
+  body{grid-template-rows:40px minmax(0,1fr) auto 26px}
+  main{grid-template-columns:200px minmax(0,1fr)}
+  .side.right{display:none}
+  header .app{display:none}
+}
+@media (max-width:640px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .side.left{display:none}
+  .dlg{width:240px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<style>
+/* ---- v05.1 additions ---------------------------------------------------- */
+.tools .grp{display:flex;align-items:center;gap:6px;padding-right:10px;margin-right:4px;border-right:1px solid var(--line)}
+.tools .grp:last-child{border-right:none}
+.tools .glabel{font-size:11px;color:var(--muted);writing-mode:horizontal-tb;margin-right:2px}
+.tool.new{position:relative}
+.tool.new::after{content:"v05.1";position:absolute;top:-7px;right:-4px;font-size:9.5px;background:var(--accent);color:#fff;border-radius:6px;padding:0 4px}
+.tool[disabled]{opacity:.45;cursor:not-allowed}
+.overlay{position:fixed;inset:0;background:rgba(20,30,45,.28);display:none;align-items:center;justify-content:center;z-index:20}
+.overlay.on{display:flex}
+.fdlg{width:min(620px,94vw);background:var(--panel);border:1px solid #8796ab;border-radius:4px;box-shadow:0 12px 32px rgba(10,25,50,.28)}
+.fdlg .ttl{padding:7px 12px;background:#dfe6ef;border-bottom:1px solid #b9c5d4;font-weight:600}
+.fdlg .path{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.fdlg .path code{flex:1;font-family:var(--font-mono);font-size:11.5px;background:#f3f5f8;border:1px solid var(--line);padding:3px 6px;border-radius:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist{margin:0;padding:4px 0;list-style:none;height:170px;overflow:auto;border-bottom:1px solid var(--line)}
+.flist li{display:grid;grid-template-columns:22px 1fr 110px 150px;gap:6px;padding:4px 12px;cursor:pointer;font-size:12.5px;align-items:center}
+.flist li:hover{background:#eef3f9}
+.flist li[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+.flist .sz,.flist .ty{color:var(--muted);font-variant-numeric:tabular-nums}
+.fdlg .row{display:flex;gap:8px;align-items:center;padding:8px 12px}
+.fdlg .row code{flex:1;font-family:var(--font-mono);font-size:12px;border:1px solid var(--line);padding:3px 6px;border-radius:3px;min-height:24px}
+.fdlg .ft{display:flex;justify-content:flex-end;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}
+.steps{display:grid;gap:4px;margin:2px 0}
+.step{display:grid;grid-template-columns:18px 1fr;gap:6px;align-items:start;font-size:12px;color:var(--muted)}
+.step .dot{width:12px;height:12px;border-radius:50%;border:2px solid #b7c2d0;margin-top:2px}
+.step.run{color:var(--ink)}.step.run .dot{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+.step.done{color:var(--ink)}.step.done .dot{background:var(--ok);border-color:var(--ok)}
+.step.warn .dot{background:var(--warn);border-color:var(--warn)}
+.step small{display:block;color:var(--muted);font-family:var(--font-mono);font-size:11px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.legend{position:absolute;left:118px;bottom:12px;display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:4px;max-width:calc(100% - 140px)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:11px;height:11px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.rec tr{cursor:pointer}.rec tr:hover td{background:#f4f8fd}.rec tr.sel td{background:var(--accent-soft)}
+.rec{table-layout:fixed}.rec td,.rec th{padding:3px 5px;width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec{font-size:11.5px}.rec col.c1{width:33%}.rec col.c2{width:12%}.rec col.c3{width:33%}.rec col.c4{width:22%}
+.rep td:first-child{width:30px;white-space:nowrap}
+#vpinfo:empty{display:none}
+.files code{font-family:var(--font-mono);font-size:11px;display:block;padding:1px 10px;color:#33404f;word-break:break-all}
+.banner{margin:6px 8px;padding:6px 8px;border-radius:4px;font-size:12px;border:1px solid}
+.banner.info{background:#eef5fd;border-color:#b6d1f0;color:#1f4f84}
+.banner.warn{background:#fff7e8;border-color:#efcd8f;color:#7a4c00}
+.dlg .bd select{font:inherit;border:1px solid var(--line);border-radius:3px;padding:2px 4px}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">3DEXPERIENCE · CATIA</span>
+  <span class="app">Structure Functional Design — HWO SFD Import v05.1 · STEP 파일 직접 Import</span>
+  <span class="spacer"></span>
+  <span class="chip" title="실제 STEP(SDD_Test A.stp)을 v05.1 C++ 리더·인식기로 오프라인 처리한 결과와 Dry-run 계획으로 그린 화면입니다. CATIA 실행 결과가 아닙니다.">오프라인 검증 데이터 · CATIA 실행 전</span>
+  <button type="button" class="btn" id="reset" style="background:#36424f;color:#fff;border-color:#4b5866">처음부터</button>
+</header>
+<main>
+  <aside class="side left"><h2>Spec Tree</h2><div id="tree" role="tree"></div></aside>
+  <section id="vpwrap" aria-label="3D viewport">
+    <div id="vp"></div>
+    <canvas id="triad" width="192" height="192" aria-hidden="true"></canvas>
+    <div id="vpinfo"></div>
+    <div class="legend" id="legend"></div>
+    <div id="err"></div>
+    <div class="dlg" id="dlg" role="dialog" aria-labelledby="dlgT" hidden>
+      <div class="ttl" id="dlgH"><span id="dlgT">HWO</span><button type="button" id="dlgX" aria-label="닫기">×</button></div>
+      <div class="bd" id="dlgB"></div>
+      <div class="ft" id="dlgF"></div>
+    </div>
+  </section>
+  <aside class="side right">
+    <h2>Result</h2>
+    <div id="result"></div>
+  </aside>
+</main>
+<div id="actionbar">
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-tab="import" aria-selected="true">HWO SFD Import</button>
+    <button class="tab" role="tab" data-tab="structure" aria-selected="false">Structure</button>
+    <button class="tab" role="tab" data-tab="view" aria-selected="false">View</button>
+  </div>
+  <div class="tools" id="tools"></div>
+</div>
+<footer><span class="prompt" id="prompt"></span><span class="sep">|</span><span id="selinfo">선택 없음</span><span class="sep">|</span><span>단위 mm · 선박 좌표 (X 선수 방향, Y 좌현, Z 상방)</span></footer>
+
+<div class="overlay" id="fov" role="dialog" aria-modal="true" aria-labelledby="fTtl">
+  <div class="fdlg">
+    <div class="ttl" id="fTtl">HWO SFD Import from STEP file — 파일 선택</div>
+    <div class="path"><span class="dim">찾는 위치</span><code>D:\01.Proposal\04 Hanwha OCEAN\000.1HWO Pilot 2025\02.Project\AX 부문\On-Premise\Model Conversion</code></div>
+    <ul class="flist" id="flist" role="listbox" aria-label="STEP 파일"></ul>
+    <div class="row"><span class="dim">파일 이름</span><code id="fname"></code></div>
+    <div class="row"><span class="dim">파일 형식</span><code>STEP (*.stp;*.step)</code></div>
+    <div class="ft"><button type="button" class="btn primary" id="fOpen">열기</button><button type="button" class="btn" id="fCancel">취소</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D = {"rec": [{"member_id": "Deck spn-49692105-00003356", "member_type": "PLATE", "section_type": "PLATE", "section": "", "thickness": "20", "height": "18600", "length": "21600", "flange_width": "", "flange_thickness": "", "fillet_radii": "", "anchor": "", "support_ref": "", "grid_ref": "", "plane_grid": "DECK_Z8500", "trace_mode": "", "web_grid": "", "support_grid": "", "end_limit": "", "note": "moulded = stiffener side", "p0_y": "", "plane_offset": "8500", "web_dz": "", "flange_dy": ""}, {"member_id": "DkLStf-L.17", "member_type": "STIFFENER", "section_type": "T", "section": "T292.1x320x23.1/41.4", "thickness": "23.114", "height": "292.1", "length": "18600", "flange_width": "320.04", "flange_thickness": "41.402", "fillet_radii": "12.7", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.17+0", "plane_grid": "", "trace_mode": "GRID_INTERSECT", "web_grid": "L.17", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "note": "support=Deck spn-49692105-00003356", "p0_y": "10200", "plane_offset": "", "web_dz": "-1", "flange_dy": "-1"}, {"member_id": "DkLStf-L.14", "member_type": "STIFFENER", "section_type": "FB", "section": "FB160x10", "thickness": "10", "height": "160", "length": "18600", "flange_width": "", "flange_thickness": "", "fillet_radii": "", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.14+0", "plane_grid": "", "trace_mode": "GRID_INTERSECT", "web_grid": "L.14", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "note": "support=Deck spn-49692105-00003356", "p0_y": "8400", "plane_offset": "", "web_dz": "-1", "flange_dy": "-1"}, {"member_id": "DkLStf-L.9", "member_type": "STIFFENER", "section_type": "HP", "section": "HP200x12", "thickness": "12", "height": "200", "length": "18600", "flange_width": "39.974", "flange_thickness": "", "fillet_radii": "8", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.9+0", "plane_grid": "", "trace_mode": "GRID_INTERSECT", "web_grid": "L.9", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "note": "support=Deck spn-49692105-00003356", "p0_y": "5400", "plane_offset": "", "web_dz": "-1", "flange_dy": "-1"}, {"member_id": "DkLStf-L.4", "member_type": "STIFFENER", "section_type": "L", "section": "L200x90x10/10", "thickness": "10", "height": "200", "length": "18600", "flange_width": "90", "flange_thickness": "10", "fillet_radii": "7 14", "anchor": "WEB_FACE", "support_ref": "Deck spn-49692105-00003356", "grid_ref": "L.4+0", "plane_grid": "", "trace_mode": "GRID_INTERSECT", "web_grid": "L.4", "support_grid": "DECK_Z8500", "end_limit": "PANEL_BOUNDARY", "note": "support=Deck spn-49692105-00003356", "p0_y": "2400", "plane_offset": "", "web_dz": "-1", "flange_dy": "-1"}], "rep": [{"member_id": "-", "action": "BEGIN", "result": "OK", "object_id": "CTX", "message": ""}, {"member_id": "-", "action": "SRS Y=-10800.0", "result": "OK", "object_id": "SRS_LONG.-18", "message": "LONG.-18"}, {"member_id": "-", "action": "SRS Y=10800.0", "result": "OK", "object_id": "SRS_LONG.18", "message": "LONG.18"}, {"member_id": "-", "action": "REF_PLANE X=15600.0", "result": "OK", "object_id": "HWO_REF_X=15600.0", "message": "no SRS plane -> absolute plane"}, {"member_id": "-", "action": "REF_PLANE X=34200.0", "result": "OK", "object_id": "HWO_REF_X=34200.0", "message": "no SRS plane -> absolute plane"}, {"member_id": "Deck spn-49692105-00003356", "action": "CREATE_PLATE t=20 on Z=8500.0", "result": "OK", "object_id": "PANEL_Deck spn-49692105-00003356", "message": ""}, {"member_id": "-", "action": "SRS Y=10200.0", "result": "OK", "object_id": "SRS_LONG.17", "message": "LONG.17"}, {"member_id": "DkLStf-L.17", "action": "CREATE_STIFFENER T292.1x320x23.1/41.4 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.17, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.17", "message": ""}, {"member_id": "-", "action": "SRS Y=8400.0", "result": "OK", "object_id": "SRS_LONG.14", "message": "LONG.14"}, {"member_id": "DkLStf-L.14", "action": "CREATE_STIFFENER FB160x10 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.14, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.14", "message": ""}, {"member_id": "-", "action": "SRS Y=5400.0", "result": "OK", "object_id": "SRS_LONG.9", "message": "LONG.9"}, {"member_id": "DkLStf-L.9", "action": "CREATE_STIFFENER HP200x12 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.9, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.9", "message": ""}, {"member_id": "-", "action": "SRS Y=2400.0", "result": "OK", "object_id": "SRS_LONG.4", "message": "LONG.4"}, {"member_id": "DkLStf-L.4", "action": "CREATE_STIFFENER L200x90x10/10 on PANEL_Deck spn-49692105-00003356 [DMS x LONG.4, HWO_REF_X=15600.0 .. HWO_REF_X=34200.0]", "result": "OK", "object_id": "DkLStf-L.4", "message": ""}, {"member_id": "-", "action": "END (dry-run)", "result": "OK", "object_id": "CTX", "message": ""}], "grid": [["Y", "L.-18", "-10800", "L", "-18", "600", "0", "LONG.-18"], ["Y", "L.4", "2400", "L", "4", "600", "0", "LONG.4"], ["Y", "L.9", "5400", "L", "9", "600", "0", "LONG.9"], ["Y", "L.14", "8400", "L", "14", "600", "0", "LONG.14"], ["Y", "L.17", "10200", "L", "17", "600", "0", "LONG.17"], ["Y", "L.18", "10800", "L", "18", "600", "0", "LONG.18"], ["Z", "DECK_Z8500", "8500", "DECK_Z8500", "0", "0", "8500", ""]], "solids": [{"name": "Deck spn-49692105-00003356", "nf": 6, "ncyl": 0, "x0": 15600.0, "x1": 34200.0, "poly": [[-10800.0, 8520.0], [-10800.0, 8500.0], [-10800.0, 8500.0], [-10800.0, 8520.0]], "lo": [15600.0, -10800.0, 8500.0], "hi": [34200.0, 10800.0, 8520.0]}, {"name": "DkLStf-L.17", "nf": 12, "ncyl": 2, "x0": 15600.0, "x1": 34200.0, "poly": [[10028.42, 8207.9], [10028.42, 8249.3], [10164.19, 8249.3], [10166.66, 8249.55], [10169.05, 8250.27], [10171.24, 8251.44], [10173.17, 8253.02], [10174.75, 8254.95], [10175.92, 8257.14], [10176.64, 8259.52], [10176.89, 8262.0], [10176.89, 8500.0], [10200.0, 8500.0], [10200.0, 8262.0], [10200.24, 8259.52], [10200.97, 8257.14], [10202.14, 8254.95], [10203.72, 8253.02], [10205.64, 8251.44], [10207.84, 8250.27], [10210.22, 8249.55], [10212.7, 8249.3], [10348.46, 8249.3], [10348.46, 8207.9]], "lo": [15600.0, 10028.423, 8207.9], "hi": [34200.0, 10348.463, 8500.0]}, {"name": "DkLStf-L.14", "nf": 6, "ncyl": 0, "x0": 15600.0, "x1": 34200.0, "poly": [[8400.0, 8500.0], [8400.0, 8340.0], [8390.0, 8340.0], [8390.0, 8500.0]], "lo": [15600.0, 8390.0, 8340.0], "hi": [34200.0, 8400.0, 8500.0]}, {"name": "DkLStf-L.9", "nf": 9, "ncyl": 2, "x0": 15600.0, "x1": 34200.0, "poly": [[5400.0, 8500.0], [5400.0, 8300.0], [5368.0, 8300.0], [5366.51, 8300.14], [5365.08, 8300.55], [5363.75, 8301.23], [5362.56, 8302.14], [5361.57, 8303.25], [5360.79, 8304.53], [5360.27, 8305.93], [5360.02, 8307.4], [5360.05, 8308.9], [5360.36, 8310.36], [5360.93, 8311.74], [5361.75, 8312.99], [5362.78, 8314.06], [5364.0, 8314.93], [5384.0, 8326.47], [5385.35, 8327.46], [5386.47, 8328.7], [5387.31, 8330.15], [5387.83, 8331.74], [5388.0, 8333.4], [5388.0, 8500.0]], "lo": [15600.0, 5360.02437, 8300.0], "hi": [34200.0, 5400.0, 8500.0]}, {"name": "DkLStf-L.4", "nf": 10, "ncyl": 2, "x0": 15600.0, "x1": 34200.0, "poly": [[2400.0, 8500.0], [2400.0, 8300.0], [2310.0, 8300.0], [2310.0, 8303.0], [2310.11, 8304.22], [2310.42, 8305.39], [2310.94, 8306.5], [2311.64, 8307.5], [2312.5, 8308.36], [2313.5, 8309.06], [2314.61, 8309.58], [2315.78, 8309.89], [2317.0, 8310.0], [2376.0, 8310.0], [2378.43, 8310.21], [2380.79, 8310.84], [2383.0, 8311.88], [2385.0, 8313.28], [2386.72, 8315.0], [2388.12, 8317.0], [2389.16, 8319.21], [2389.79, 8321.57], [2390.0, 8324.0], [2390.0, 8500.0]], "lo": [15600.0, 2310.0, 8300.0], "hi": [34200.0, 2400.0, 8500.0]}]};
+const FILES = [
+  { name: 'SDD_Test A.stp', size: 69917, type: 'STEP AP242 · 3DEXPERIENCE SDD', kind: 'solid' },
+  { name: 'SFD_Test A.1.stp', size: 18296, type: 'STEP AP242 · SFD 면 모델', kind: 'surface' }
+];
+const STAMP = '20261031_060512';
+const COL = { PLATE: 0x8fb8e8, T: 0xe9a23f, FB: 0xe9c43f, HP: 0xc98be0, L: 0x6cc08a, SRS: 0x5b8fd6, REF: 0xd06c5c, STEP: 0xb9c3cf, SEL: 0xf08c1a };
+const TYPE_LABEL = { PLATE: '판 (Panel)', T: 'T형', FB: 'Flat Bar', HP: 'Bulb (HP)', L: 'Angle (L)' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = v => { const n = Number(v); return v === '' || !Number.isFinite(n) ? v : (Math.abs(n) >= 100 ? n.toLocaleString('en-US', { maximumFractionDigits: 1 }) : String(+n.toFixed(3))); };
+
+const S = { phase: 'empty', target: 'SFD', mode: null, file: null, sel: null, tab: 'import', showSrs: true, showStep: true, timer: [], built: new Set(), open: { srs: true, ref: true, pan: true, stf: true, step: true } };
+
+/* ================================================================ 3D */
+let renderer, scene, camera, controls, root, groups = {}, meshes = {}, ready = false;
+const C0 = new THREE.Vector3(24900, 0, 8400);
+function initGL() {
+  if (!window.THREE || !THREE.OrbitControls) throw new Error('3D 라이브러리(three.js)를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침하세요.');
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  $('vp').appendChild(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(30, 1, 10, 1e7);
+  camera.up.set(0, 0, 1);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a94a3, 0.8));
+  const key = new THREE.DirectionalLight(0xffffff, 0.6); camera.add(key); key.position.set(0.4, 0.6, 1); scene.add(camera);
+  root = new THREE.Group(); root.position.copy(C0).multiplyScalar(-1); scene.add(root);
+  for (const g of ['srs', 'ref', 'step', 'sfd']) { groups[g] = new THREE.Group(); root.add(groups[g]); }
+  new ResizeObserver(resize).observe($('vpwrap')); resize();
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: -(e.clientY - r.top) / r.height * 2 + 1 }, camera);
+    const vis = Object.values(meshes).filter(m => m.visible && m.parent && m.parent.visible);
+    const hit = ray.intersectObjects(vis, false)[0];
+    select(hit ? hit.object.userData.id : null);
+  });
+  fit('iso');
+  ready = true;
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); drawTriad(); })();
+}
+function resize() { if (!renderer) return; const w = $('vpwrap').clientWidth, h = $('vpwrap').clientHeight; renderer.setSize(w, h); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix(); }
+function fit(view) {
+  const R = 16000, dirs = { iso: [1.1, -1.25, 0.85], front: [0, -1, 0.02], top: [0.001, -0.001, 1], section: [-1, 0, 0.12] };
+  const d = new THREE.Vector3(...(dirs[view] || dirs.iso)).normalize();
+  controls.target.set(0, 0, 0); camera.position.copy(d.multiplyScalar(R * (view === 'section' ? 1.1 : 2.2))); controls.update();
+}
+function drawTriad() {
+  const c = $('triad'), g = c.getContext('2d'), s = c.width; g.clearRect(0, 0, s, s);
+  const q = camera.quaternion.clone().invert(), o = s / 2;
+  [['X', [1, 0, 0], '#d04a3a'], ['Y', [0, 1, 0], '#3c9a4a'], ['Z', [0, 0, 1], '#2f6fd0']].map(([n, v, col]) => {
+    const p = new THREE.Vector3(...v).applyQuaternion(q); return { n, col, x: p.x, y: p.y, z: p.z };
+  }).sort((a, b) => a.z - b.z).forEach(a => {
+    g.strokeStyle = a.col; g.fillStyle = a.col; g.lineWidth = 5; g.beginPath(); g.moveTo(o, o); g.lineTo(o + a.x * 62, o - a.y * 62); g.stroke();
+    g.font = 'bold 26px sans-serif'; g.fillText(a.n, o + a.x * 78 - 8, o - a.y * 78 + 9);
+  });
+}
+function mat(color, opts = {}) { return new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.75, metalness: 0.05, side: THREE.DoubleSide }, opts)); }
+// section polygon (Y,Z) extruded along X from x0 to x1
+function prism(poly, x0, x1, material) {
+  const sh = new THREE.Shape(poly.map(p => new THREE.Vector2(p[0], p[1])));
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0, bevelEnabled: false });
+  geo.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, x0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1));
+  const m = new THREE.Mesh(geo, material);
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: 0x34404f, transparent: true, opacity: 0.55 })));
+  return m;
+}
+function box(lo, hi, material) {
+  const geo = new THREE.BoxGeometry(hi[0] - lo[0], hi[1] - lo[1], Math.max(hi[2] - lo[2], 1));
+  const m = new THREE.Mesh(geo, material); m.position.set((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x34404f, transparent: true, opacity: 0.5 })));
+  return m;
+}
+function plane(axis, pos, a0, a1, b0, b1, color, opacity) {
+  const g = new THREE.PlaneGeometry(1, 1), m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false }));
+  if (axis === 'Y') { m.scale.set(a1 - a0, b1 - b0, 1); m.rotation.x = Math.PI / 2; m.position.set((a0 + a1) / 2, pos, (b0 + b1) / 2); }
+  if (axis === 'X') { m.scale.set(a1 - a0, b1 - b0, 1); m.rotation.y = Math.PI / 2; m.position.set(pos, (a0 + a1) / 2, (b0 + b1) / 2); }
+  if (axis === 'Z') { m.scale.set(a1 - a0, b1 - b0, 1); m.position.set((a0 + a1) / 2, (b0 + b1) / 2, pos); }
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color, transparent: true, opacity: Math.min(1, opacity * 4) }));
+  m.add(e); return m;
+}
+const recOf = id => D.rec.find(r => r.member_id === id);
+const solidOf = id => D.solids.find(s => s.name === id);
+const colorOf = r => r.member_type === 'PLATE' ? COL.PLATE : (COL[r.section_type] || COL.FB);
+
+function buildSrs() {
+  groups.srs.clear();
+  D.grid.filter(g => g[0] === 'Y').forEach(g => {
+    const m = plane('Y', +g[2], 14800, 35000, 7700, 9000, COL.SRS, 0.07); m.userData.id = 'SRS:' + g[7]; groups.srs.add(m);
+  });
+}
+function buildStep() {
+  groups.step.clear();
+  D.solids.forEach(s => {
+    const r = recOf(s.name), col = S.phase === 'read' ? COL.STEP : colorOf(r);
+    const material = mat(col, { transparent: true, opacity: 0.55 });
+    const m = r.member_type === 'PLATE' ? box(s.lo, s.hi, material) : prism(s.poly, s.x0, s.x1, material);
+    m.userData.id = s.name; meshes['STEP:' + s.name] = m; groups.step.add(m);
+  });
+}
+function buildSfdObject(id) {
+  const r = recOf(id), s = solidOf(id);
+  const material = mat(colorOf(r));
+  const m = r.member_type === 'PLATE' ? box(s.lo, s.hi, material) : prism(s.poly, s.x0, s.x1, material);
+  m.userData.id = id; meshes['SFD:' + id] = m; groups.sfd.add(m);
+}
+function buildRef() {
+  groups.ref.clear();
+  [15600, 34200].forEach(x => { const m = plane('X', x, -11600, 11600, 7700, 9000, COL.REF, 0.08); m.userData.id = 'REF:' + x; groups.ref.add(m); });
+}
+function applyVisibility() {
+  groups.srs.visible = S.showSrs;
+  groups.step.visible = S.showStep && (S.phase !== 'empty');
+  groups.ref.visible = S.phase === 'built' || S.phase === 'building';
+  Object.entries(meshes).forEach(([k, m]) => {
+    const on = S.sel && m.userData.id === S.sel;
+    m.material.emissive && m.material.emissive.setHex(on ? 0x6a3500 : 0x000000);
+  });
+  legend();
+}
+function legend() {
+  const it = [];
+  if (S.phase !== 'empty' && S.phase !== 'surface') {
+    if (S.phase === 'read') it.push(['STEP Solid (읽음)', COL.STEP]);
+    else { it.push(['판', COL.PLATE], ['T', COL.T], ['FB', COL.FB], ['HP', COL.HP], ['L', COL.L]); }
+  }
+  if (S.showSrs) it.push(['SRS LONG.n', COL.SRS]);
+  if (S.phase === 'built' || S.phase === 'building') it.push(['절대 기준면 X', COL.REF]);
+  $('legend').innerHTML = it.map(([n, c]) => `<span><i style="background:#${c.toString(16).padStart(6, '0')}"></i>${esc(n)}</span>`).join('');
+  $('legend').style.display = it.length ? 'flex' : 'none';
+}
+
+/* ================================================================ Spec tree */
+const node = (lvl, label, opts = {}) =>
+  `<div class="node${opts.pick ? ' pick' : ''}${S.sel && S.sel === opts.id ? ' sel' : ''}${opts.dim ? ' hidden-node' : ''}" role="treeitem" style="padding-left:${6 + lvl * 14}px" ${opts.id ? `data-id="${esc(opts.id)}"` : ''} ${opts.tw ? `aria-expanded="${S.open[opts.tw]}"` : ''}>` +
+  `<span class="tw" ${opts.tw ? `data-tw="${opts.tw}"` : ''}>${opts.tw ? (S.open[opts.tw] ? '▾' : '▸') : ''}</span>` +
+  (opts.color != null ? `<span class="ico" style="background:#${opts.color.toString(16).padStart(6, '0')}"></span>` : '') +
+  `<span>${label}</span></div>`;
+function tree() {
+  const h = [];
+  const sdd = S.target === 'SDD' && (S.phase === 'built' || S.phase === 'building');
+  h.push(node(0, sdd ? '<b>SDD_Test_Assembly</b> <span class="dim">(Root)</span>' : '<b>SFD_Test_Part</b> <span class="dim">(UI-active)</span>'));
+  h.push(node(1, 'Space Reference System <span class="dim">(SRS 참조)</span>', { tw: 'srs' }));
+  if (S.open.srs) D.grid.filter(g => g[0] === 'Y').forEach(g => h.push(node(2, `${g[7]} <span class="dim">Y=${fmt(g[2])}</span>`, { color: COL.SRS, id: 'SRS:' + g[7], pick: true })));
+  if (S.phase === 'built' || S.phase === 'building') {
+    h.push(node(1, (sdd ? 'HWO_SDD_Ref' : 'HWO_Import_RefGeometry') + ' <span class="dim">(절대 기준면)</span>', { tw: 'ref' }));
+    if (S.open.ref) [15600, 34200].filter(x => S.built.has('REF:' + x)).forEach(x => h.push(node(2, `HWO_REF_X=${x}.0`, { color: COL.REF, id: 'REF:' + x, pick: true })));
+    h.push(node(1, sdd ? 'Panels <span class="dim">(Product별)</span>' : 'Panels', { tw: 'pan' }));
+    if (S.open.pan) D.rec.filter(r => r.member_type === 'PLATE' && S.built.has(r.member_id)).forEach(r => {
+      h.push(node(2, `${esc(r.member_id)} <span class="dim">t${r.thickness}</span>`, { color: COL.PLATE, id: r.member_id, pick: true }));
+      h.push(node(3, '<span class="dim">Plate.1 · Support Z=8500 (절대면) · Limit LONG.-18 / LONG.18 / X=15600 / X=34200</span>'));
+    });
+    h.push(node(1, sdd ? 'Stiffeners <span class="dim">(Product별)</span>' : 'Stiffeners', { tw: 'stf' }));
+    if (S.open.stf) D.rec.filter(r => r.member_type === 'STIFFENER' && S.built.has(r.member_id)).forEach(r => {
+      h.push(node(2, `${esc(r.member_id)} <span class="dim">${esc(r.section)}</span>`, { color: colorOf(r), id: r.member_id, pick: true }));
+      h.push(node(3, `<span class="dim">SurfSurf: DMS × LONG.${r.web_grid.split('.')[1]} · ${r.anchor === 'WEB_FACE' ? 'Web face' : 'Web centre'}</span>`));
+    });
+  }
+  if (S.phase !== 'empty' && S.showStep) {
+    h.push(node(1, `STEP 미리보기: ${esc(S.file.name)} <span class="dim">(읽기 전용 · 모델에 저장 안 됨)</span>`, { tw: 'step' }));
+    if (S.open.step) D.solids.forEach(s => {
+      const r = recOf(s.name);
+      h.push(node(2, `${esc(s.name)} <span class="dim">${S.phase === 'read' ? s.nf + ' faces' : (r.member_type === 'PLATE' ? 'PLATE' : r.section)}</span>`, { color: S.phase === 'read' ? COL.STEP : colorOf(r), id: s.name, pick: true }));
+    });
+  }
+  $('tree').innerHTML = h.join('');
+}
+$('tree').addEventListener('click', e => {
+  const tw = e.target.closest('[data-tw]'); if (tw) { S.open[tw.dataset.tw] = !S.open[tw.dataset.tw]; tree(); return; }
+  const n = e.target.closest('.node.pick'); if (n) select(n.dataset.id);
+});
+
+/* ================================================================ selection / result panel */
+function select(id) {
+  S.sel = id || null; tree(); applyVisibility(); result();
+  $('selinfo').textContent = id ? id : '선택 없음';
+}
+function propsHtml(id) {
+  if (!id) return '';
+  if (id.startsWith('SRS:')) { const g = D.grid.find(x => 'SRS:' + x[7] === id); return `<table><tr><th>SRS 평면</th><td>${g[7]}</td></tr><tr><th>위치</th><td>Y = ${fmt(g[2])} (L.${g[4]} × ${g[5]})</td></tr><tr><th>근거</th><td>부재 이름 -L.n → 간격 ${g[5]} mm 자동 추정</td></tr></table>`; }
+  if (id.startsWith('REF:')) return `<table><tr><th>기준면</th><td>HWO_REF_X=${id.slice(4)}.0</td></tr><tr><th>이유</th><td>CROSS(Frame) SRS 이름이 없어 절대 평면으로 생성</td></tr></table>`;
+  const r = recOf(id), s = solidOf(id); if (!r) return '';
+  const rows = [['Member', r.member_id], ['인식', r.member_type === 'PLATE' ? 'PLATE' : `${r.member_type} · ${TYPE_LABEL[r.section_type] || r.section_type}`]];
+  if (r.member_type === 'PLATE') rows.push(['두께', r.thickness + ' mm'], ['크기', `${fmt(r.length)} × ${fmt(r.height)} mm`], ['Moulded 면', `Z = ${fmt(r.plane_offset)} (Stiffener 쪽), throw +Z`], ['Grid', r.plane_grid]);
+  else rows.push(['단면', r.section], ['Web t × H', `${r.thickness} × ${r.height}`], r.flange_width ? ['Flange', `${fmt(r.flange_width)}${r.flange_thickness ? ' × ' + fmt(r.flange_thickness) : ''}`] : null, r.fillet_radii ? ['Fillet R', r.fillet_radii] : null,
+    ['길이', fmt(r.length) + ' mm'], ['Anchor', r.anchor === 'WEB_FACE' ? 'Web face (moulded)' : 'Web centre'], ['Support', r.support_ref], ['Grid', `${r.grid_ref} → SRS LONG.${r.web_grid.split('.')[1]}`], ['Trace', r.trace_mode === 'GRID_INTERSECT' ? 'SurfSurf (판 DMS × SRS)' : 'On curve (절대)'], ['끝단', r.end_limit === 'PANEL_BOUNDARY' ? '판 경계까지' : '절대'] );
+  rows.push(['STEP B-Rep', `${s.nf} faces${s.ncyl ? ` (원통 fillet ${s.ncyl})` : ''}`]);
+  return '<table>' + rows.filter(Boolean).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</table>';
+}
+function files() {
+  const b = `%TEMP%\\HWO_${S.file.name.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9._-]/g, '_')}_${STAMP}`;
+  return `<div class="files">${['.brep', '_SFD_Params.csv', '_SFD_Params_grid.csv', '_SFD_Params_import_report.csv'].map(x => `<code>${esc(b + x)}</code>`).join('')}</div>`;
+}
+function result() {
+  const h = [];
+  if (S.phase === 'empty') {
+    h.push(`<div class="banner info"><b>시작</b>: 액션바 <b>HWO SFD Import</b> 탭에서 <b>Check STEP file</b>을 눌러 .stp를 고르세요. 결과가 맞으면 <b>SFD from STEP file</b>로 생성합니다.</div>`);
+    h.push(`<div class="sect"><h3>v05.1 흐름</h3><table><tr><th>1 읽기</th><td>hwo::SfdStepReader (C++, CATIA 안)</td></tr><tr><th>2 인식</th><td>hwo::SfdBrepRecognizer — PLATE / FB / L / T / HP / REVIEW, Grid, SRS</td></tr><tr><th>3 생성</th><td>v03·v04 Planner + SFD / SDD Builder</td></tr><tr><th>필요 없음</th><td>표준 STEP Import, 트리 선택, Python</td></tr></table></div>`);
+  }
+  if (S.phase === 'surface') {
+    h.push(`<div class="banner warn"><b>${esc(S.file.name)}</b>: Solid(MANIFOLD_SOLID_BREP) 0개, SFD 면 모델(SHELL_BASED_SURFACE_MODEL) 7개.<br>면 모델 Import는 아직 지원하지 않습니다 (다음 단계, 사용자 결정 2026-10-31).</div>`);
+  }
+  if (['read', 'checked', 'building', 'built'].includes(S.phase)) {
+    const nP = D.rec.filter(r => r.member_type === 'PLATE').length, nS = D.rec.filter(r => r.member_type === 'STIFFENER').length;
+    if (S.phase === 'built') h.push(`<div class="banner info"><b>${S.target} 생성 완료</b> — Created 5 / Skipped 0 / Failed 0 · SRS 6 / 절대면 2 · SurfSurf 4</div>`);
+    if (S.phase === 'checked') h.push(`<div class="banner info"><b>Check 완료 (dry-run)</b> — 모델은 바뀌지 않았습니다. 생성하려면 <b>SFD from STEP file</b> 또는 <b>SDD from STEP file</b>.</div>`);
+    h.push(`<div class="sect"><h3>인식 결과 · ${esc(S.file.name)}</h3><table class="rec"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><tr><th>Member</th><th>구분</th><th>단면</th><th>Grid</th></tr>` +
+      D.rec.map(r => `<tr title="${esc(r.member_id)}" data-id="${esc(r.member_id)}" class="${S.sel === r.member_id ? 'sel' : ''}"><td><span class="ico" style="display:inline-block;vertical-align:-2px;background:#${colorOf(r).toString(16).padStart(6, '0')}"></span> ${esc(r.member_id.replace(' spn-49692105-00003356', '').replace('DkLStf-', 'Stf '))}</td><td>${r.member_type === 'PLATE' ? '판' : r.section_type}</td><td>${esc(r.section || 't' + r.thickness)}</td><td>${esc(r.web_grid ? 'LONG.' + r.web_grid.split('.')[1] : 'Z 8500')}</td></tr>`).join('') +
+      `</table><p class="note">PLATE ${nP} · STIFFENER ${nS} · REVIEW 0 · Grid 7 (L.n = 600·n → SRS LONG.n)</p></div>`);
+    if (S.sel) h.push(`<div class="sect"><h3>Properties</h3>${propsHtml(S.sel)}</div>`);
+    if (S.phase === 'building' || S.phase === 'built') {
+      const done = D.rep.filter((x, i) => i < S.repN);
+      h.push(`<div class="sect"><h3>Import report (${done.length}/${D.rep.length})</h3><table class="rep">` +
+        done.map(x => `<tr><td class="res-ok">${x.result}</td><td>${esc(x.action.replace(/ on PANEL_Deck spn-49692105-00003356/, ' on Deck'))}</td></tr>`).join('') + '</table></div>');
+    }
+    h.push(`<div class="sect"><h3>작업 파일</h3>${files()}</div>`);
+    h.push(`<p class="note">검증: 같은 STEP에서 C++ 리더·인식기 결과가 Python v03과 바이트 단위로 같음 (B-Rep dump · Params · Grid). 단면은 STEP 원형(fillet 포함)으로 표시했고, 카탈로그 단면 매칭 전입니다.</p>`);
+  } else if (S.sel) h.push(`<div class="sect"><h3>Properties</h3>${propsHtml(S.sel)}</div>`);
+  $('result').innerHTML = h.join('');
+}
+$('result').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) select(tr.dataset.id); });
+
+/* ================================================================ action bar */
+const ICON = {
+  file: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/></svg>',
+  check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 1.5h5l3 3v10H4z"/><path d="M6 10l1.5 1.5L10.5 8"/></svg>',
+  sfd: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 6h13"/><path d="M4 6v6M8 6v6M12 6v6"/></svg>',
+  sdd: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="3" width="13" height="3"/><path d="M4 6v7h2M10 6v7h2"/></svg>',
+  model: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 4l6-2.5L14 4v8l-6 2.5L2 12z"/><path d="M2 4l6 2.5L14 4M8 6.5v8"/></svg>',
+  csv: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="12" height="12"/><path d="M2 6h12M2 10h12M6 2v12"/></svg>',
+  eye: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z"/><circle cx="8" cy="8" r="2"/></svg>',
+  fit: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 5V1.5H5M11 1.5h3.5V5M14.5 11v3.5H11M5 14.5H1.5V11"/></svg>'
+};
+function tools() {
+  const t = (id, label, icon, o = {}) => `<button type="button" class="tool${o.nw ? ' new' : ''}" data-cmd="${id}" ${o.dis ? 'disabled' : ''} ${o.pressed != null ? `aria-pressed="${o.pressed}"` : ''} title="${esc(o.tip || label)}">${ICON[icon]}${esc(label)}</button>`;
+  const g = (label, items) => `<div class="grp"><span class="glabel">${label}</span>${items.join('')}</div>`;
+  const busy = S.phase === 'building';
+  let h = '';
+  if (S.tab === 'import') h = g('STEP 파일', [t('chkF', 'Check STEP file', 'check', { nw: 1, dis: busy, tip: '.stp를 읽어 인식만 합니다 (모델 변경 없음)' }), t('sfdF', 'SFD from STEP file', 'sfd', { nw: 1, dis: busy }), t('sddF', 'SDD from STEP file', 'sdd', { nw: 1, dis: busy })]) +
+    g('STEP 모델', [t('m1', 'Check STEP model', 'model', { dis: 1, tip: '곡면(B-spline) 블록용: 표준 Import 후 트리 선택 — 이 데모 범위 밖' }), t('m2', 'SFD from STEP model', 'model', { dis: 1, tip: '곡면 블록용 — 이 데모 범위 밖' })]) +
+    g('CSV (v04)', [t('c1', 'Import SFD from params', 'csv', { dis: 1, tip: 'v04 CSV 경로 (그대로 유지)' })]);
+  if (S.tab === 'structure') h = g('SFD', [t('x', 'Panel', 'sfd', { dis: 1 }), t('x', 'Stiffener', 'sfd', { dis: 1 }), t('x', 'Member', 'sfd', { dis: 1 })]) + '<span class="note">이 데모는 HWO SFD Import 명령만 동작합니다.</span>';
+  if (S.tab === 'view') h = g('보기', [t('fitIso', 'Fit · Iso', 'fit'), t('fitSec', '단면 방향', 'fit'), t('fitTop', 'Top', 'fit')]) +
+    g('표시', [t('tSrs', 'SRS 평면', 'eye', { pressed: S.showSrs }), t('tStep', 'STEP 미리보기', 'eye', { pressed: S.showStep, dis: S.phase === 'empty' })]);
+  $('tools').innerHTML = h;
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; S.tab = b.dataset.tab; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === b)); tools(); });
+$('tools').addEventListener('click', e => {
+  const b = e.target.closest('.tool'); if (!b || b.disabled) return;
+  const c = b.dataset.cmd;
+  if (c === 'chkF') openFile('CHECK'); if (c === 'sfdF') openFile('SFD'); if (c === 'sddF') openFile('SDD');
+  if (c === 'fitIso') fit('iso'); if (c === 'fitSec') fit('section'); if (c === 'fitTop') fit('top');
+  if (c === 'tSrs') { S.showSrs = !S.showSrs; applyVisibility(); tools(); }
+  if (c === 'tStep') { S.showStep = !S.showStep; applyVisibility(); tree(); tools(); }
+});
+
+/* ================================================================ file dialog */
+let fsel = 0;
+function openFile(mode) {
+  S.mode = mode;
+  $('fTtl').textContent = { CHECK: 'Check STEP file', SFD: 'HWO SFD Import from STEP file', SDD: 'HWO SDD Import from STEP file' }[mode] + ' — 파일 선택';
+  $('flist').innerHTML = FILES.map((f, i) => `<li role="option" data-i="${i}" aria-selected="${i === fsel}"><span>${ICON.file}</span><span>${esc(f.name)}</span><span class="sz">${f.size.toLocaleString('en-US')} bytes</span><span class="ty">${esc(f.type)}</span></li>`).join('');
+  $('fname').textContent = FILES[fsel].name;
+  $('fov').classList.add('on'); $('fOpen').focus();
+  prompt('STEP 파일을 선택하고 열기를 누르세요');
+}
+$('flist').addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; fsel = +li.dataset.i; [...$('flist').children].forEach((x, i) => x.setAttribute('aria-selected', i === fsel)); $('fname').textContent = FILES[fsel].name; });
+$('flist').addEventListener('dblclick', () => $('fOpen').click());
+$('fCancel').addEventListener('click', () => { $('fov').classList.remove('on'); prompt(idlePrompt()); });
+$('fOpen').addEventListener('click', () => { $('fov').classList.remove('on'); run(FILES[fsel]); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('fov').classList.contains('on')) $('fCancel').click(); });
+
+/* ================================================================ command flow */
+function prompt(t) { $('prompt').textContent = t; }
+function idlePrompt() { return S.phase === 'built' ? `${S.target} 생성 완료 — 객체를 선택해 속성을 확인하세요` : (S.phase === 'checked' ? 'Check 완료 — SFD from STEP file로 생성할 수 있습니다' : 'HWO SFD Import 탭에서 명령을 선택하세요'); }
+function clearTimers() { S.timer.forEach(clearTimeout); S.timer = []; }
+const later = (ms, f) => S.timer.push(setTimeout(f, ms));
+function dialog(title, body, foot) { $('dlgT').textContent = title; $('dlgB').innerHTML = body; $('dlgF').innerHTML = foot || ''; $('dlg').hidden = false; }
+function stepsHtml(st) {
+  return '<div class="steps">' + st.map(s => `<div class="step ${s.state || ''}"><span class="dot"></span><span>${s.t}${s.d ? `<small>${s.d}</small>` : ''}</span></div>`).join('') + '</div>';
+}
+function run(file) {
+  clearTimers();
+  S.file = file; S.sel = null; $('selinfo').textContent = '선택 없음'; S.built = new Set(); S.repN = 0; groups.sfd.clear(); Object.keys(meshes).forEach(k => { if (k.startsWith('SFD:')) delete meshes[k]; });
+  const mode = S.mode, title = { CHECK: 'Check STEP file', SFD: 'SFD from STEP file', SDD: 'SDD from STEP file' }[mode];
+  if (mode !== 'CHECK') S.target = mode;
+  const st = [{ t: 'STEP 읽기 — hwo::SfdStepReader' }, { t: '인식 — hwo::SfdBrepRecognizer' }, { t: mode === 'CHECK' ? '생성 계획 (dry-run)' : 'Command 확인' }];
+  dialog(title, `<div class="fld"><span>File</span><code>${esc(file.name)}</code></div>` + stepsHtml(st));
+  st[0].state = 'run'; dialog(title, `<div class="fld"><span>File</span><code>${esc(file.name)}</code></div>` + stepsHtml(st));
+  prompt('STEP 파일을 읽는 중…');
+  if (file.kind === 'surface') {
+    later(700, () => {
+      st[0].state = 'warn'; st[0].d = 'entities 374 · MANIFOLD_SOLID_BREP 0 · SHELL_BASED_SURFACE_MODEL 7';
+      S.phase = 'surface'; groups.step.clear();
+      dialog(title, `<div class="fld"><span>File</span><code>${esc(file.name)}</code></div>` + stepsHtml(st.slice(0, 1)) +
+        `<div class="banner warn" style="margin:2px 0">No solid in this file. SFD surface export is not supported yet.</div>`, `<button type="button" class="btn primary" data-close>OK</button>`);
+      tree(); result(); applyVisibility(); tools(); prompt('Solid가 없는 SFD 면 모델입니다 — Solid STEP을 선택하세요');
+    });
+    return;
+  }
+  later(700, () => {
+    st[0].state = 'done'; st[0].d = 'entities 1,398 · MANIFOLD_SOLID_BREP 5 · 조립 배치 0 · 원통 fillet 면 6';
+    st[1].state = 'run'; S.phase = 'read'; buildStep(); applyVisibility(); tree(); result();
+    dialog(title, `<div class="fld"><span>File</span><code>${esc(file.name)}</code></div>` + stepsHtml(st));
+    prompt('판 · Stiffener 인식 중…');
+  });
+  later(1600, () => {
+    st[1].state = 'done'; st[1].d = 'PLATE 1 · STIFFENER 4 (T · FB · HP · L) · REVIEW 0 · Grid 7';
+    S.phase = 'checked'; buildStep(); applyVisibility(); tree(); result();
+    if (mode === 'CHECK') {
+      st[2].state = 'done'; st[2].d = 'Created 5 · SRS 6 / 절대면 2 · SurfSurf 4 · OnCurve 0';
+      dialog(title, `<div class="fld"><span>File</span><code>${esc(file.name)}</code></div>` + stepsHtml(st) +
+        `<div class="sum"><div><span class="dim">Solids</span><b>5</b></div><div><span class="dim">Plan</span><b>5</b></div><div><span class="dim">REVIEW</span><b>0</b></div></div>`,
+        `<button type="button" class="btn primary" data-close>OK</button>`);
+      prompt(idlePrompt());
+    } else {
+      st[2].state = 'run';
+      dialog(title,
+        `<div class="fld"><span>File</span><code>${esc(file.name)}</code></div>` + stepsHtml(st) +
+        `<div class="fld"><span>Target</span><code>${mode === 'SFD' ? 'SFD_Test_Part (UI-active)' : 'SDD_Test_Assembly (Root)'}</code></div>` +
+        `<div class="fld"><span>Work folder</span><code>%TEMP%</code></div>` +
+        `<div class="fld"><span>SRS map</span><code>없음 (L.n → LONG.n 규칙)</code></div>` +
+        `<div class="sum"><div><span class="dim">Members</span><b>5</b></div><div><span class="dim">Created</span><b id="cnt">0</b></div><div><span class="dim">REVIEW</span><b>0</b></div></div>`,
+        `<button type="button" class="btn primary" id="bOK">OK</button><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn" id="bApply">Apply</button>`);
+      prompt('OK 또는 Apply로 생성합니다');
+    }
+  });
+}
+function build(keepOpen) {
+  clearTimers(); S.phase = 'building'; S.built = new Set(); S.repN = 1; groups.sfd.clear(); buildRef(); tools();
+  const seq = D.rep.slice(1);
+  seq.forEach((x, i) => later(260 * (i + 1), () => {
+    S.repN = i + 2;
+    if (x.object_id.startsWith('HWO_REF_X=')) S.built.add('REF:' + parseInt(x.object_id.slice(10)));
+    if (x.action.startsWith('CREATE_')) { S.built.add(x.member_id); buildSfdObject(x.member_id); if ($('cnt')) $('cnt').textContent = [...S.built].filter(k => recOf(k)).length; }
+    if (i === seq.length - 1) {
+      S.phase = 'built'; S.showStep = false; prompt(idlePrompt());
+      if (!keepOpen) $('dlg').hidden = true;
+      else dialog(S.target + ' from STEP file', `<div class="banner info" style="margin:0">Created 5 / Skipped 0 / Failed 0<br>Planes: SRS 6 / 절대 2 · Stiffeners: SurfSurf 4</div>`, `<button type="button" class="btn primary" data-close>OK</button>`);
+      tools();
+    } else prompt(`생성 중… ${x.action.split(' ')[0]} ${x.member_id !== '-' ? x.member_id : x.object_id}`);
+    tree(); result(); applyVisibility();
+  }));
+}
+$('dlg').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { if (S.phase === 'building') return; $('dlg').hidden = true; prompt(idlePrompt()); }
+  if (e.target.id === 'bOK') build(false);
+  if (e.target.id === 'bApply') build(true);
+});
+$('dlgX').addEventListener('click', () => { if (S.phase !== 'building') { $('dlg').hidden = true; prompt(idlePrompt()); } });
+(function drag() {
+  let o = null; $('dlgH').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = $('dlg').getBoundingClientRect(), p = $('vpwrap').getBoundingClientRect(); o = [e.clientX - r.left, e.clientY - r.top, p]; $('dlgH').setPointerCapture(e.pointerId); });
+  $('dlgH').addEventListener('pointermove', e => { if (!o) return; const d = $('dlg'); d.style.right = 'auto'; d.style.left = Math.max(0, e.clientX - o[2].left - o[0]) + 'px'; d.style.top = Math.max(0, e.clientY - o[2].top - o[1]) + 'px'; });
+  $('dlgH').addEventListener('pointerup', () => { o = null; });
+})();
+function reset() {
+  clearTimers(); Object.assign(S, { phase: 'empty', target: 'SFD', mode: null, file: null, sel: null, showSrs: true, showStep: true, built: new Set(), repN: 0 });
+  if (ready) { groups.sfd.clear(); groups.step.clear(); groups.ref.clear(); for (const k in meshes) delete meshes[k]; applyVisibility(); fit('iso'); }
+  $('dlg').hidden = true; tree(); result(); tools(); prompt(idlePrompt()); $('selinfo').textContent = '선택 없음';
+}
+$('reset').addEventListener('click', reset);
+
+try { initGL(); buildSrs(); } catch (e) { $('err').style.display = 'block'; $('err').textContent = e.message; }
+reset();
+</script>
+</body>
+</html>

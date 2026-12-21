@@ -1,0 +1,2 @@
+[2026-12-08 12:50:08.72] HWOOcxImport v02.1 build
+[ERROR] CATIA 3DEXPERIENCE.exe is running - close CATIA first - HWOOcxCAA.dll is locked 

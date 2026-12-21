@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Area Support Rule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* OUT-223 Area기반 Support Rule 정의 — demo content styles (layout comes from the CATIA shell) */
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --panel-2:#f5f7f9; --line:#d5dbe2; --fg:#18212b; --muted:#5b6876;
+  --accent:#d97a12; --accent-soft:#fbeedc; --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3;
+  --info:#2f6fb5; --info-soft:#e3edf8; --label-bg:rgba(255,255,255,.93); --label-fg:#18212b;
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#1a2129; --panel-2:#202933; --line:#2e3946; --fg:#e4e9ef; --muted:#9aa7b5;
+  --accent:#f0a040; --accent-soft:#3a2a14; --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a;
+  --info:#6aa8ec; --info-soft:#172a40; --label-bg:rgba(20,26,33,.9); --label-fg:#e4e9ef; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a2129; --panel-2:#202933; --line:#2e3946; --fg:#e4e9ef; --muted:#9aa7b5;
+  --accent:#f0a040; --accent-soft:#3a2a14; --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a;
+  --info:#6aa8ec; --info-soft:#172a40; --label-bg:rgba(20,26,33,.9); --label-fg:#e4e9ef; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:12.5px;line-height:1.45}
+h1,h2,h3{margin:0}
+.chip{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.ok{color:var(--ok);border-color:var(--ok)} .chip.bad{color:var(--warn);border-color:var(--warn)} .chip.acc{color:var(--accent);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;min-width:0}
+.card>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)}
+.card>header h2{font-size:12px;font-weight:600}
+.body{padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.tabs{display:flex;gap:2px}
+.sect{display:flex;flex-direction:column;gap:6px}
+.sect>.t{font-size:11.5px;font-weight:600;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+.sect>.t em{font-style:normal;font-family:var(--mono);font-weight:500;color:var(--muted);font-size:10.5px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.row>label:first-child{min-width:78px;color:var(--muted)}
+select,input[type=text],input[type=number]{font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:70px;font-family:var(--mono)}
+input[type=checkbox]{accent-color:var(--info)}
+textarea{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);width:100%;resize:vertical}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:11px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:inherit;font-size:12px;font-weight:500;padding:3px 10px;border-radius:2px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--info)}
+.btn.sm{padding:2px 8px;font-size:11.5px}
+.btn.primary{background:var(--info);border-color:var(--info);color:#fff}
+.btn.danger{color:var(--warn)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:2px;font-size:11.5px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)} .pre.bad{background:var(--warn-soft);color:var(--warn)} .pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:7px;height:7px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.pre ul{margin:2px 0 0;padding-left:16px}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:3px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:10.5px;background:var(--panel-2)}
+td.n{text-align:right;font-family:var(--mono)} td.m{font-family:var(--mono)}
+td input[type=number]{width:62px} td select{max-width:118px}
+tr.sel td{background:var(--accent-soft)}
+tr.err td{background:var(--warn-soft)}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--panel-2)}
+.dual{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:stretch}
+.dual .lst{border:1px solid var(--line);border-radius:2px;height:206px;overflow:auto;background:var(--panel)}
+.dual .lst label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;padding:3px 6px;border-bottom:1px solid var(--line);font-size:11.5px;cursor:pointer;align-items:center}
+.dual .lst label:hover{background:var(--panel-2)}
+.dual .lst .g2{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.dual .lst .cap{position:sticky;top:0;background:var(--panel-2);padding:3px 6px;font-size:10.5px;font-weight:600;border-bottom:1px solid var(--line)}
+.dual .mid{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.dual .mid .btn{padding:3px 8px;font-family:var(--mono)}
+.chips2{display:flex;gap:4px;flex-wrap:wrap}
+.chips2 button{font-family:var(--mono);font-size:11px;padding:2px 7px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);cursor:pointer}
+.chips2 button[aria-pressed="true"]{border-color:var(--info);background:var(--info-soft);color:var(--info);font-weight:600}
+.sub-tabs{display:flex;border-bottom:1px solid var(--line)}
+.sub-tabs button{border:none;background:none;padding:4px 10px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.sub-tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--info)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:12px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--mono);font-size:11.5px}
+.tag{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:2px;background:var(--panel-2);border:1px solid var(--line)}
+.prac{font-family:var(--mono);font-size:10.5px;color:var(--info)}
+#vp{position:relative;height:640px;overflow:hidden}
+#vp canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line)}
+.lb.ar{font-family:var(--sans);font-weight:600;font-size:11px}
+.lb.ar.on{background:var(--accent);color:#1b1206;border-color:var(--accent)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.ok{border-color:var(--ok);color:var(--ok)}
+.lb.h{font-size:10px}
+.hud{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{font-size:11px;padding:2px 7px;border-radius:2px;background:var(--label-bg);color:var(--muted);border:1px solid var(--line)}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:7}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+.log{font-family:var(--mono);font-size:11px;display:flex;flex-direction:column;gap:2px}
+.log .l{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600}
+.log .pass .k{color:var(--ok)} .log .fail .k{color:var(--warn)} .log .info .k{color:var(--muted)} .log .mod .k{color:var(--info)}
+.empty{color:var(--muted);font-size:12px}
+.doc{border:1px solid var(--line);border-radius:2px;padding:10px 12px;background:var(--panel);font-size:11.5px;display:flex;flex-direction:column;gap:8px}
+.doc h3{font-size:13px} .doc h4{margin:6px 0 2px;font-size:12px}
+pre.data{margin:0;font-family:var(--mono);font-size:10.5px;line-height:1.5;background:var(--panel-2);border:1px solid var(--line);border-radius:2px;padding:8px;overflow:auto;max-height:260px;white-space:pre}
+.req{display:flex;flex-direction:column;gap:6px}
+.req .st{border:1px solid var(--line);border-radius:3px;padding:6px 8px;display:flex;flex-direction:column;gap:3px}
+.req .st b{font-size:12px}
+.req .st div{display:flex;justify-content:space-between;gap:8px;font-size:11.5px}
+.g{font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;white-space:nowrap}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--accent-soft);color:var(--accent)} .g.ootb{background:var(--ok-soft);color:var(--ok)}
+.foot{color:var(--muted);font-size:11px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+/* ===== CATIA-style workbench shell (demo mock-up) ===== */
+:root{
+  --cs-bg:#e7ebef; --cs-panel:#ffffff; --cs-panel2:#f3f5f7; --cs-line:#cdd4db; --cs-fg:#1d2730; --cs-muted:#5f6b77;
+  --cs-blue:#0f6db3; --cs-sel:#d6e7f6; --cs-selline:#4a8fc6; --cs-hl:#ef8a00; --cs-hl-soft:#fdf0dc;
+  --cs-vp-top:#c7d4e2; --cs-vp-bot:#f5f7f9; --cs-shadow:0 6px 22px rgba(20,35,50,.18);
+  --cs-sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --cs-mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --cs-bg:#14191f; --cs-panel:#1b222a; --cs-panel2:#212a33; --cs-line:#313c48; --cs-fg:#e3e8ee; --cs-muted:#97a3b0;
+  --cs-blue:#4a9be0; --cs-sel:#1d3a55; --cs-selline:#5aa2dc; --cs-hl:#f5a23a; --cs-hl-soft:#3a2a14;
+  --cs-vp-top:#2c3846; --cs-vp-bot:#12171d; --cs-shadow:0 6px 22px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{
+  --cs-bg:#14191f; --cs-panel:#1b222a; --cs-panel2:#212a33; --cs-line:#313c48; --cs-fg:#e3e8ee; --cs-muted:#97a3b0;
+  --cs-blue:#4a9be0; --cs-sel:#1d3a55; --cs-selline:#5aa2dc; --cs-hl:#f5a23a; --cs-hl-soft:#3a2a14;
+  --cs-vp-top:#2c3846; --cs-vp-bot:#12171d; --cs-shadow:0 6px 22px rgba(0,0,0,.5)}
+
+html,body.cs-on{height:100%}
+.cs-on [hidden]{display:none!important}
+.cs-search svg{width:14px;height:14px;flex:none;color:var(--cs-muted)}
+body.cs-on{margin:0!important;padding:0!important;background:var(--cs-bg);color:var(--cs-fg);font-family:var(--cs-sans);overflow:hidden}
+.cs-app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;font-size:12.5px;line-height:1.4}
+.cs-app button{font:inherit;color:inherit}
+
+/* top bar */
+.cs-tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--cs-panel);border-bottom:1px solid var(--cs-line);min-width:0}
+.cs-badge{width:28px;height:28px;border-radius:6px;background:var(--cs-blue);color:#fff;display:grid;place-items:center;flex:none}
+.cs-badge svg{width:18px;height:18px}
+.cs-ttl{display:flex;flex-direction:column;min-width:0}
+.cs-ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-ttl span{font-size:11px;color:var(--cs-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--cs-line);border-radius:14px;padding:3px 10px;background:var(--cs-panel2)}
+.cs-search input{flex:1;border:none;background:none;font:inherit;color:var(--cs-fg);outline:none;min-width:0}
+.cs-search:focus-within{border-color:var(--cs-selline)}
+.cs-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.cs-chips .chip{font-family:var(--cs-mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--cs-line);border-radius:3px;background:var(--cs-panel);color:var(--cs-muted);white-space:nowrap}
+.cs-chips .chip b{color:var(--cs-fg);font-weight:600}
+.cs-chips .cs-mock{border-color:var(--cs-hl);color:var(--cs-hl)}
+.cs-tbx{display:flex;gap:6px;align-items:center}
+
+/* main */
+.cs-main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.cs-pane{background:var(--cs-panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.cs-pane.l{border-right:1px solid var(--cs-line)}
+.cs-pane.r{border-left:1px solid var(--cs-line)}
+.cs-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--cs-line);background:var(--cs-panel2);font-weight:600;font-size:12px}
+.cs-ph .cs-hint{font-weight:400}
+.cs-hint{color:var(--cs-muted);font-size:11px}
+
+/* tree */
+.cs-tree{overflow:auto;padding:4px 0 10px;flex:1}
+.cs-tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;white-space:nowrap;border:1px solid transparent;user-select:none;cursor:default}
+.cs-tn:hover{background:var(--cs-panel2)}
+.cs-tn.sel{background:var(--cs-sel);border-color:var(--cs-selline)}
+.cs-tn .cv{width:14px;flex:none;text-align:center;color:var(--cs-muted);font-size:10px;cursor:pointer}
+.cs-tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--cs-muted)}
+.cs-tn .ti svg{width:15px;height:15px}
+.cs-tn .tl{overflow:hidden;text-overflow:ellipsis}
+.cs-tn .tm{margin-left:auto;font-family:var(--cs-mono);font-size:10px;color:var(--cs-muted);padding-left:6px}
+.cs-tn.off .tl{color:var(--cs-muted);text-decoration:line-through}
+.cs-tn.warn .tm{color:#c8362f;font-weight:600}
+.cs-tn.ok .tm{color:#1f8a5b;font-weight:600}
+.cs-tn.empty .tl{color:var(--cs-muted);font-style:italic}
+.cs-tn .sw{width:9px;height:9px;border-radius:2px;flex:none}
+.ti.c-prod{color:var(--cs-blue)} .ti.c-folder{color:#c49a3a} .ti.c-hl{color:var(--cs-hl)} .ti.c-ok{color:#5f9a2e} .ti.c-geo{color:#3a7f98} .ti.c-warn{color:#c8362f}
+
+/* viewport cell */
+.cs-vpcell{position:relative;min-width:0;min-height:0;overflow:hidden}
+.cs-vpcell #vp{position:absolute!important;inset:0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important;background:linear-gradient(var(--cs-vp-top),var(--cs-vp-bot))}
+.cs-vpcell .hud{left:auto!important;right:10px;bottom:8px!important;justify-content:flex-end}
+.cs-triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none;z-index:2}
+.cs-triad canvas{width:84px;height:84px;display:block}
+.cs-tx{position:absolute;font-family:var(--cs-mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.cs-vbar{position:absolute;top:8px;right:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px)}
+.cs-vbar>*{box-shadow:0 2px 8px rgba(20,35,50,.15)}
+.cs-vbar .vbar{display:grid!important;grid-template-columns:auto auto;gap:6px;justify-items:end;box-shadow:none}
+.cs-vbar .vbar #dwSeg{grid-column:1/-1}
+.cs-vbar .vbar #optSeg{display:none!important}
+.cs-vbar .seg button{font-size:12px}
+.cs-vbar .seg{background:var(--cs-panel)}
+
+/* command dialog */
+.cs-dlg{position:absolute;left:12px;top:12px;width:360px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--cs-panel);border:1px solid var(--cs-line);border-radius:4px;box-shadow:var(--cs-shadow);z-index:6}
+.cs-dlg[hidden]{display:none}
+.cs-dlg .cs-bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--cs-panel2);border-bottom:1px solid var(--cs-line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.cs-dlg .cs-bar b{font-size:12.5px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-dlg .cs-bar>svg{width:16px;height:16px;color:var(--cs-hl);flex:none}
+.cs-x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--cs-muted)}
+.cs-x:hover{background:var(--cs-line);color:var(--cs-fg)}
+.cs-dlg .cs-bd{overflow:auto;min-height:0}
+.cs-dlg .cs-ft{display:flex;justify-content:flex-end;gap:6px;padding:7px 10px;border-top:1px solid var(--cs-line);background:var(--cs-panel2);border-radius:0 0 4px 4px}
+.cs-btn{font-size:12px;padding:4px 14px;border-radius:2px;border:1px solid var(--cs-line);background:var(--cs-panel);cursor:pointer;min-width:64px}
+.cs-btn:hover{border-color:var(--cs-selline)}
+.cs-btn.cs-pri{background:var(--cs-blue);border-color:var(--cs-blue);color:#fff}
+
+/* demo content restyled inside the dialog */
+.cs-dlg .card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.cs-dlg .card>header{display:none!important}
+.cs-dlg .body{padding:8px 10px!important;gap:8px!important}
+.cs-dlg .sect{border:1px solid var(--cs-line);border-radius:3px;padding:6px 8px 8px}
+.cs-dlg .sect>.t{text-transform:none!important;letter-spacing:0!important;color:var(--cs-fg)!important;font-size:11.5px!important}
+.cs-on .btn.primary{background:var(--cs-blue)!important;border-color:var(--cs-blue)!important;color:#fff!important}
+.cs-on .card>header h2{text-transform:none!important;letter-spacing:0!important}
+
+/* side panel */
+.cs-tabs{display:flex;border-bottom:1px solid var(--cs-line);background:var(--cs-panel2);overflow-x:auto}
+.cs-tabs button{flex:1;border:none;background:none;padding:7px 8px;font-size:12px;color:var(--cs-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.cs-tabs button[aria-selected="true"]{color:var(--cs-fg);font-weight:600;border-bottom-color:var(--cs-blue);background:var(--cs-panel)}
+.cs-tp{overflow:auto;flex:1;min-height:0}
+.cs-tp[hidden]{display:none}
+.cs-tp .card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.cs-tp .card>header{background:transparent!important;border-bottom:1px solid var(--cs-line)}
+.cs-tp .log{max-height:none!important}
+.cs-fg{padding:10px;display:flex;flex-direction:column;gap:10px}
+.cs-fg h3{margin:0;font-size:12px;font-weight:600}
+.cs-fg .req{grid-template-columns:minmax(0,1fr)!important;margin:0!important}
+.cs-fg .foot,.cs-fg .cs-note{margin:0!important;color:var(--cs-muted);font-size:11px;line-height:1.5}
+
+/* action bar */
+.cs-ab{display:flex;flex-direction:column;align-items:center;background:var(--cs-panel);border-top:1px solid var(--cs-line);padding:4px 8px 0;min-width:0}
+.cs-ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.cs-ab .grp{display:none;gap:2px}
+.cs-ab .grp.on{display:flex}
+.cs-ab .sep{width:1px;background:var(--cs-line);margin:4px}
+.cs-ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:76px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--cs-fg);flex:none}
+.cs-ab .ib:hover{background:var(--cs-panel2);border-color:var(--cs-line)}
+.cs-ab .ib[aria-pressed="true"]{background:var(--cs-sel);border-color:var(--cs-selline)}
+.cs-ab .ib svg{width:26px;height:26px}
+.cs-ab .ib span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cs-ab .ib small{font-family:var(--cs-mono);font-size:9px;color:var(--cs-muted);margin-top:-2px}
+.cs-ab .secs{display:flex;border-top:1px solid var(--cs-line);margin-top:1px;overflow-x:auto;max-width:100%}
+.cs-ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--cs-muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px;white-space:nowrap}
+.cs-ab .secs button[aria-selected="true"]{color:var(--cs-blue);font-weight:600;border-top-color:var(--cs-blue)}
+.cs-a{color:var(--cs-blue)} .cs-o{color:var(--cs-hl)} .cs-r{color:#c8362f} .cs-g{color:#1f8a5b}
+
+/* status / prompt bar */
+.cs-sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--cs-panel2);border-top:1px solid var(--cs-line);font-size:11.5px;min-width:0}
+.cs-sb .cs-prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-sb .cs-prompt::before{content:"▸ ";color:var(--cs-blue)}
+.cs-sb .cs-mode{font-family:var(--cs-mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--cs-line);border-radius:2px;background:var(--cs-panel);white-space:nowrap}
+.cs-sb .cs-mode.on{border-color:var(--cs-hl);color:var(--cs-hl)}
+.cs-sb .cs-st{color:var(--cs-muted);white-space:nowrap;font-family:var(--cs-mono);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+
+.cs-ab .ib:focus-visible,.cs-ab .secs button:focus-visible,.cs-tabs button:focus-visible,.cs-x:focus-visible,.cs-btn:focus-visible{outline:2px solid var(--cs-selline);outline-offset:1px}
+
+@media (max-width:1240px){.cs-main{grid-template-columns:220px minmax(0,1fr) 330px}.cs-chips .chip:not(.cs-mock){display:none}}
+@media (max-width:980px){
+  body.cs-on{overflow:auto}
+  .cs-app{height:auto;min-height:100vh}
+  .cs-main{grid-template-columns:minmax(0,1fr)}
+  .cs-vpcell{order:-1;display:flex;flex-direction:column;gap:8px;overflow:visible}
+  .cs-vpcell #vp{position:relative!important;inset:auto!important;height:62vh!important;min-height:340px!important}
+  .cs-dlg{position:static;width:auto!important;max-height:none;margin:0 12px 4px}
+  .cs-pane.l{border-right:none;border-top:1px solid var(--cs-line);max-height:340px}
+  .cs-pane.r{border-left:none;border-top:1px solid var(--cs-line);max-height:none}
+  .cs-tp{overflow:visible}
+  .cs-search{display:none}
+  .cs-sb .cs-st{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cs-app *{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+
+
+<div class="top">
+  <div>
+    <h1>Area기반 Support Rule 정의</h1>
+    <div class="sub">설계자가 Support Area를 만들고, Area별 Pipe Bore 범위 · 사용 Ancillary · Ancillary Type(Common / Specific) · Span/Leg Profile · Height별 Support Type&Size를 Practice 기준으로 정의합니다. 완성된 Area Rule은 Practice 문건과 .data 파일로 내보내고, 타 호선에서 Import해 재사용합니다. 정의한 Rule은 OUT-224 Support 자동 생성에서 조회됩니다.</div>
+  </div>
+  <div class="chips">
+    <span class="chip">Scope <b>OUT-223</b></span>
+    <span class="chip">ER <b>ER184084</b></span>
+    <span class="chip">L4 <b>FL.3.3.3</b> Support 3D 모델링</span>
+  </div>
+</div>
+
+<div class="grid">
+  <section class="card" aria-label="Area Rule Definition">
+    <header><h2>Area Rule Definition</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-s1">1</button><button role="tab" id="tab-s2">2</button><button role="tab" id="tab-s3">3</button>
+        <button role="tab" id="tab-s4">4</button><button role="tab" id="tab-s5">5</button><button role="tab" id="tab-s6">6</button>
+        <button role="tab" id="tab-s7">7</button><button role="tab" id="tab-s8">8</button><button role="tab" id="tab-test">T</button>
+      </div>
+    </header>
+    <div class="body" id="dlgTop"></div>
+    <div class="body" id="pane"></div>
+  </section>
+
+  <div class="vpwrap">
+    <div id="vp"><div id="labels"></div>
+      <div class="hud"><span>드래그 회전 · 휠 확대 · 우클릭 이동 · Area 클릭 선택</span><span id="hudArea"></span></div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </div>
+
+  <div class="out">
+    <section class="card" id="cardSum"><header><h2 id="sumT">Area Rule</h2><span class="chip" id="sumState"></span></header><div class="body" id="sum"></div></section>
+    <section class="card" id="cardLog"><header><h2>Rule 정의 이력</h2><span class="chip" id="logState">대기</span></header><div class="body"><div class="log" id="log"></div></div></section>
+    <section class="card" id="cardDoc"><header><h2>Practice 문건 · .data</h2></header><div class="body" id="doc"><div class="empty">STEP 7에서 Practice 문건을 만들거나 .data로 Export하면 여기에 표시됩니다.</div></div></section>
+  </div>
+</div>
+
+<div class="req" id="reqList"></div>
+<p class="foot">Area 이름, Bore 구간, Ancillary 코드(UBLT · STRP · PLCP …), Profile, Height 구간, Practice 기준값은 HWO 원문(Area기반 Support Rule 정의 시스템 구축_R1) 화면 예시를 바탕으로 정한 데모용 가정값입니다. Main Frame은 12종 중 4종, Sub Frame은 66종 중 7종만 표시했습니다. .data 파일 형식은 예시이며 실제 형식은 HWO와 협의가 필요합니다. 판정(OOTB / Partial / Gap)은 OUT-223 StoryBoard V4 Fit/Gap 기준입니다.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/* ---------------- Master data (demo assumptions) ---------------- */
+const ND = [15,20,25,32,40,50,65,80,100,125,150,200,250,300,350,400,450,500,600];
+const CAT = [
+  {id:'UBLT-A1', grp:'UBLT', name:'U-Bolt A1', nd:'15~50', rod:10, hole:12},
+  {id:'UBLT-A2', grp:'UBLT', name:'U-Bolt A2', nd:'65~150', rod:12, hole:14},
+  {id:'UBLT-A3', grp:'UBLT', name:'U-Bolt A3', nd:'200~300', rod:16, hole:18},
+  {id:'STRP-B1', grp:'STRP', name:'Strap B1', nd:'200~350', rod:16, hole:18},
+  {id:'STRP-B2', grp:'STRP', name:'Strap B2 (Heavy)', nd:'400~600', rod:20, hole:22},
+  {id:'PLCP-A',  grp:'PLCP', name:'Pipe Clamp A', nd:'15~50', rod:8, hole:10},
+  {id:'PLCP-B',  grp:'PLCP', name:'Pipe Clamp B', nd:'65~100', rod:10, hole:12},
+  {id:'RUBR-R1', grp:'RUBR', name:'Rubber Clamp R1', nd:'15~80', rod:8, hole:10},
+  {id:'SHOE-S1', grp:'SHOE', name:'Pipe Shoe S1', nd:'100~300', rod:0, hole:0},
+  {id:'GIDE-G1', grp:'GIDE', name:'Guide G1', nd:'50~200', rod:0, hole:0},
+  {id:'ANCH-H1', grp:'ANCH', name:'Anchor H1', nd:'50~300', rod:0, hole:0},
+  {id:'SADL-C1', grp:'SADL', name:'Saddle C1', nd:'150~350', rod:0, hole:0}
+];
+const GRPS = [...new Set(CAT.map(c=>c.grp))];
+const catById = id => CAT.find(c=>c.id===id);
+const SPECS0 = {S11:{mat:'S4 · SUS304', pad:'SL2 · 2T SUS Liner'}, C21:{mat:'MG · Mild Steel Galv.', pad:'—'}, L10:{mat:'MB · Mild Steel Black', pad:'TL4 · 4T Teflon Liner'}};
+const SYS = ['FW','SW','LO','FO','CO','BG','ST','HY'];
+const PROF = {'L50x50x5':{a:50,t:5,w:3.77},'L50x50x6':{a:50,t:6,w:4.43},'L65x65x6':{a:65,t:6,w:5.91},'L75x75x9':{a:75,t:9,w:9.96},'L90x90x10':{a:90,t:10,w:13.3},'CH100x50':{a:100,t:5,w:9.36},'H150x75':{a:150,t:7,w:14.0}};
+const MAIN = {P2:'Π 2-Leg', P1:'Γ 1-Leg', T1:'T 1-Leg', H2:'H-Frame'};
+const SUBS = ['A01','A02','A03','B01','B02','C01','D01'];
+const TYPES = ['기장','선장','선실'];
+const PRACTICE = {'기장':{min:15,max:300,hmax:1400}, '선장':{min:25,max:350,hmax:1500}, '선실':{min:15,max:100,hmax:800}};
+const TCOL = {'기장':0x2f6fb5,'선장':0x2f9e6e,'선실':0xc9962b};
+const SLOTS = [{x:-12,z:-7,w:9,d:6},{x:1,z:-7,w:8,d:5},{x:-12,z:1.5,w:9,d:5},{x:1,z:0.5,w:8,d:6},{x:-2.2,z:-7,w:2.6,d:13.5}];
+const SAMPLE = {'기장':{bores:[50,150,350], hs:[400,800,1200]}, '선장':{bores:[40,200,400], hs:[500,1000,1500]}, '선실':{bores:[25,80,150], hs:[300,650]}};
+
+function mkArea(o){ return Object.assign({id:'a'+Math.random().toString(36).slice(2,7), name:'', type:'기장', desc:'', min:null, max:null, anc:[], common:[], specific:[],
+  prof:{span:'L75x75x9', leg:'L75x75x9', brace:'L50x50x6'}, heights:[], slot:0}, o); }
+const ST = {
+  projects:[{id:'AAAA', name:'AAAA호선', hull:'H-AAAA', areas:[
+    mkArea({id:'a1', name:'MP_GE_HSTD', type:'기장', desc:'기관실 일반배관', min:15, max:300, slot:0,
+      anc:['UBLT-A1','UBLT-A2','UBLT-A3','STRP-B1','SHOE-S1'],
+      common:[{min:15,max:50,anc:'UBLT-A1'},{min:65,max:150,anc:'UBLT-A2'},{min:200,max:300,anc:'STRP-B1'}],
+      specific:[{spec:'S11', sys:['SW'], min:100, max:150, anc:'SHOE-S1'}],
+      prof:{span:'L75x75x9', leg:'L75x75x9', brace:'L50x50x6'},
+      heights:[{from:0,to:500,main:'P2',sub:'A01',prof:'L50x50x6'},{from:500,to:1000,main:'P2',sub:'B01',prof:'L75x75x9'},{from:1000,to:1400,main:'H2',sub:'D01',prof:'L90x90x10'}]}),
+    mkArea({id:'a2', name:'AA_ACCOM', type:'선실', desc:'선실 구역 배관', min:15, max:100, slot:1,
+      anc:['PLCP-A','PLCP-B','RUBR-R1'], common:[{min:15,max:50,anc:'PLCP-A'},{min:65,max:100,anc:'PLCP-B'}], specific:[],
+      prof:{span:'L50x50x5', leg:'L50x50x5', brace:'L50x50x5'},
+      heights:[{from:0,to:400,main:'P1',sub:'A02',prof:'L50x50x5'}]})
+  ]}],
+  cur:'AAAA', area:'a1', step:'s1', done:new Set(), draft:null, specs:clone(SPECS0), autoNew:true,
+  exports:[], showAll:true, s4tab:'common', s4sys:[], s4form:{spec:'S11', min:65, max:150, anc:''}, s3sel:{L:new Set(), R:new Set()}, s3grp:'', s7inc:null,
+  imp:{src:-1, target:'BBBB', map:{}}, test:{bore:80, spec:'S11', sys:'FW', h:600}, testRes:null, hlRow:-1
+};
+const proj = () => ST.projects.find(p=>p.id===ST.cur);
+const areas = () => proj().areas;
+const area = () => areas().find(a=>a.id===ST.area) || areas()[0];
+
+/* ---------------- Scene ---------------- */
+const vp = $('vp'), labelsEl = $('labels');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2)); vp.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 300);
+camera.position.set(10, 17, 23);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); window.__cs={camera:camera,controls:controls};
+controls.target.set(-5, 0.4, -0.5); controls.enableDamping = true; controls.dampingFactor = .12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, .85));
+const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(-6,14,8); scene.add(dl);
+const floor = new THREE.Mesh(new THREE.BoxGeometry(30, .04, 19), new THREE.MeshStandardMaterial({color:0x8f99a3, roughness:.95}));
+floor.position.set(-2,-.02,-.6); scene.add(floor);
+const grid = new THREE.GridHelper(30, 30, 0x5d6975, 0x77838f); grid.position.set(-2,.002,-.6); grid.material.opacity=.22; grid.material.transparent=true; scene.add(grid);
+const root = new THREE.Group(); scene.add(root);
+let pickables = [];
+let labels = [];
+function addLabel(text, pos, cls){ const el=document.createElement('div'); el.className='lb '+(cls||''); el.textContent=text; labelsEl.appendChild(el); labels.push({el,pos}); }
+const v3 = new THREE.Vector3();
+function placeLabels(){ const w=vp.clientWidth, h=vp.clientHeight; labels.forEach(L=>{ v3.copy(L.pos).project(camera); if(v3.z>1||v3.z<-1){L.el.style.display='none';return;} L.el.style.display=''; L.el.style.left=((v3.x+1)/2*w)+'px'; L.el.style.top=((1-v3.y)/2*h)+'px'; }); }
+const ROWCOL = [0x2f6fb5, 0x1f8a5b, 0xb8459a, 0xc9962b, 0x2fa7b8, 0x7d5bd6];
+
+function heightRow(a, h){ return (a.heights||[]).findIndex(r=> h>=r.from && h<r.to) ; }
+function buildScene(){
+  while(root.children.length) root.remove(root.children[0]);
+  labels.forEach(L=>L.el.remove()); labels=[]; pickables=[];
+  areas().forEach(a=>{
+    const on = a.id===ST.area; if(!ST.showAll && !on) return;
+    const s = SLOTS[a.slot % SLOTS.length], H = 2.6, col = TCOL[a.type]||0x7d8796;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(s.w, H, s.d), new THREE.MeshStandardMaterial({color:col, transparent:true, opacity: on?.2:.07, depthWrite:false}));
+    box.position.set(s.x+s.w/2, H/2, s.z+s.d/2); box.userData.area=a.id; root.add(box); pickables.push(box);
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({color: on?0xef8a00:col, transparent:true, opacity: on?1:.55}));
+    ed.position.copy(box.position); root.add(ed);
+    addLabel(`${a.name} · ${a.type}`, new THREE.Vector3(s.x+.2, H+.15, s.z+.2), 'ar'+(on?' on':''));
+    const SM = SAMPLE[a.type] || SAMPLE['기장'];
+    // sample pipes: bore inside / outside the area range
+    SM.bores.forEach((b,i)=>{
+      const okB = a.min!=null && b>=a.min && b<=a.max, r = Math.max(.035, b/1000*.55);
+      const pz = s.z + s.d*(0.3+0.2*i), py = 1.95;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, s.w-.3, 16), new THREE.MeshStandardMaterial({color: okB?0x7f95ab:0xd2453b, roughness:.45, metalness:.4}));
+      m.rotation.z = Math.PI/2; m.position.set(s.x+s.w/2, py, pz); root.add(m);
+      if(on) addLabel(`${b}A ${okB?'':'· 범위 밖'}`, new THREE.Vector3(s.x+s.w-.4, py+r+.12, pz), okB?'h':'err h');
+    });
+    // sample supports at Practice heights → which Type&Size row applies
+    SM.hs.forEach((hmm,i)=>{
+      const ri = heightRow(a, hmm), row = a.heights[ri], ok = ri>=0;
+      const pr = PROF[ok?row.prof:'L50x50x5'] || PROF['L50x50x5'], t = Math.max(.05, pr.a/1000*1.3);
+      const mat = new THREE.MeshStandardMaterial({color: ok?ROWCOL[ri%ROWCOL.length]:0xd2453b, roughness:.5, metalness:.3, emissive: (on && ri===ST.hlRow && ok)?0x553300:0x000000});
+      const x = s.x + 1 + i*Math.min(2.6, (s.w-2)/Math.max(1,SM.hs.length-1)), h = hmm/1000, z0 = s.z+.6, z1 = s.z+s.d-.6, g = new THREE.Group();
+      const main = ok ? row.main : 'P2';
+      const leg = z=>{ const L=new THREE.Mesh(new THREE.BoxGeometry(t,h,t), mat); L.position.set(x,h/2,z); g.add(L); };
+      if(main==='P2'||main==='H2'){ leg(z0); leg(z1); }
+      if(main==='P1') leg(z0);
+      if(main==='T1') leg((z0+z1)/2);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(t, t, z1-z0+t), mat); beam.position.set(x, h, (z0+z1)/2); g.add(beam);
+      if(main==='H2'){ const br=new THREE.Mesh(new THREE.BoxGeometry(t*.8,t*.8,z1-z0), mat); br.position.set(x,h*.45,(z0+z1)/2); g.add(br); }
+      g.traverse(o=>{ o.userData.area=a.id; o.userData.h=hmm; }); root.add(g); g.children.forEach(c=>pickables.push(c));
+      if(on) addLabel(ok?`H${hmm} → ${MAIN[row.main].split(' ')[0]} ${row.sub}`:`H${hmm} · 미해당`, new THREE.Vector3(x, h+.28, z0), ok?'ok h':'err h');
+    });
+  });
+  $('hudArea').textContent = `${proj().name} · ${area()?area().name:'Area 없음'}`;
+}
+
+/* ---------------- Log / toast ---------------- */
+function log(k, m, c){ const L=$('log'); if(L.querySelector('.empty')) L.innerHTML=''; const e=document.createElement('div'); e.className='l '+(c||'info'); e.innerHTML=`<span class="k">${esc(k)}</span><span>${esc(m)}</span>`; L.appendChild(e); L.scrollTop=L.scrollHeight; }
+let toastT; function toast(m,k){ const t=$('toast'); t.textContent=m; t.className='toast '+(k||'info'); t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3400); }
+function done(s){ ST.done.add(s); }
+
+/* ---------------- Rule helpers ---------------- */
+function heightErrors(rows, type){
+  const errs = [], bad = new Set(), hmax = (PRACTICE[type]||{}).hmax || 0;
+  const idx = rows.map((r,i)=>i).sort((i,j)=>rows[i].from-rows[j].from);
+  rows.forEach((r,i)=>{ if(!(r.to>r.from)){ errs.push(`행 ${i+1}: To(${r.to})가 From(${r.from})보다 커야 합니다`); bad.add(i); } if(!r.sub||!r.prof||!r.main){ errs.push(`행 ${i+1}: Main Type · Sub Frame · Profile을 모두 지정하세요`); bad.add(i); } });
+  if(!rows.length){ errs.push('Height 구간이 하나도 없습니다'); return {errs, bad}; }
+  const f = rows[idx[0]];
+  if(f.from>0){ errs.push(`누락: 0 ~ ${f.from} mm 구간이 정의되지 않았습니다`); bad.add(idx[0]); }
+  for(let k=1;k<idx.length;k++){ const p=rows[idx[k-1]], c=rows[idx[k]];
+    if(c.from < p.to){ errs.push(`중복: 행 ${idx[k-1]+1}(${p.from}~${p.to})과 행 ${idx[k]+1}(${c.from}~${c.to})이 ${c.from}~${Math.min(p.to,c.to)} mm에서 겹칩니다`); bad.add(idx[k-1]); bad.add(idx[k]); }
+    else if(c.from > p.to){ errs.push(`누락: ${p.to} ~ ${c.from} mm 구간이 정의되지 않았습니다`); bad.add(idx[k-1]); bad.add(idx[k]); } }
+  const last = rows[idx[idx.length-1]]; const maxTo = Math.max(...rows.map(r=>r.to));
+  if(maxTo < hmax){ errs.push(`누락: ${maxTo} ~ ${hmax} mm (Practice ${type} 최대 Height) 구간이 없습니다`); bad.add(idx[idx.length-1]); }
+  return {errs, bad};
+}
+function commonErrors(a, rows){
+  const errs=[], bad=new Set();
+  rows.forEach((r,i)=>{ if(r.min>r.max){ errs.push(`행 ${i+1}: N/D Min이 Max보다 큽니다`); bad.add(i); }
+    if(a.min!=null && (r.min<a.min || r.max>a.max)){ errs.push(`행 ${i+1}: Area Bore 범위(${a.min}~${a.max}A)를 벗어납니다`); bad.add(i); }
+    if(!r.anc || !a.anc.includes(r.anc)){ errs.push(`행 ${i+1}: STEP 3에서 선택한 Ancillary가 아닙니다`); bad.add(i); } });
+  const s = rows.map((r,i)=>i).sort((i,j)=>rows[i].min-rows[j].min);
+  for(let k=1;k<s.length;k++){ const p=rows[s[k-1]], c=rows[s[k]]; if(c.min<=p.max){ errs.push(`중복: 행 ${s[k-1]+1}과 행 ${s[k]+1}의 N/D 구간이 겹칩니다`); bad.add(s[k-1]); bad.add(s[k]); } }
+  return {errs, bad};
+}
+function lookup(a, q){ // OUT-224 연계: Area Rule 조회
+  const out = {warn:[]};
+  if(a.min==null){ out.warn.push('Area Bore 범위가 정의되지 않았습니다'); return out; }
+  if(q.bore<a.min || q.bore>a.max){ out.warn.push(`Bore ${q.bore}A가 Area 범위(${a.min}~${a.max}A) 밖입니다`); }
+  const sp = a.specific.find(r=>r.spec===q.spec && r.sys.includes(q.sys) && q.bore>=r.min && q.bore<=r.max);
+  const cm = a.common.find(r=>q.bore>=r.min && q.bore<=r.max);
+  out.rule = sp ? 'Specific' : (cm ? 'Common' : null);
+  out.anc = (sp||cm||{}).anc; if(!out.anc) out.warn.push(`N/D ${q.bore}A에 해당하는 Ancillary Type이 없습니다`);
+  out.spec = ST.specs[q.spec]; if(!out.spec) out.warn.push(`Pipe Spec ${q.spec}가 등록되지 않았습니다`);
+  const ri = heightRow(a, q.h); out.row = a.heights[ri]; out.ri = ri; if(ri<0) out.warn.push(`Height ${q.h} mm에 해당하는 Support Type&Size가 없습니다`);
+  return out;
+}
+function nameOf(a, q, r){ const c = catById(r.anc); if(!c||!r.spec) return '—'; return `${c.grp}-J-${c.id.split('-')[1]}-${r.spec.mat.split(' ')[0]}${r.spec.pad!=='—'?'-'+r.spec.pad.split(' ')[0]:''}-${q.sys}`; }
+
+/* ---------------- Dialog top: project / area selector ---------------- */
+const STEPNAME = {s1:'Support Area 생성', s2:'Pipe Bore Min/Max', s3:'Ancillary Selection', s4:'Ancillary Type (Common / Specific)', s5:'Profile Selection', s6:'Height별 Support Type & Size', s7:'Practice 문건 · Export', s8:'타 호선 Import', test:'Area Rule 조회 Test (OUT-224 연계)'};
+function renderTop(){
+  const needArea = !['s1','s7','s8'].includes(ST.step);
+  $('dlgTop').hidden = !needArea;
+  if(!needArea) return;
+  $('dlgTop').innerHTML = `<div class="row"><label>Project</label><select id="tProj">${ST.projects.map(p=>`<option value="${p.id}" ${p.id===ST.cur?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+    <label style="min-width:auto;color:var(--muted)">Area</label><select id="tArea">${areas().map(a=>`<option value="${a.id}" ${a.id===ST.area?'selected':''}>${esc(a.name)}</option>`).join('')}</select><span class="tag">${esc(area()?area().type:'')}</span></div>`;
+  $('tProj').onchange = e=>{ ST.cur=e.target.value; ST.area=areas()[0]?areas()[0].id:null; setStep(ST.step); };
+  $('tArea').onchange = e=>{ ST.area=e.target.value; setStep(ST.step); };
+}
+
+/* ---------------- Steps ---------------- */
+function draftFor(s){
+  const a = area();
+  if(s==='s1') return {mode:'view', name:'', type:'기장', desc:''};
+  if(!a) return null;
+  if(s==='s2') return {min:a.min!=null?a.min:PRACTICE[a.type].min, max:a.max!=null?a.max:PRACTICE[a.type].max};
+  if(s==='s3') return {anc:a.anc.slice()};
+  if(s==='s4') return {common:clone(a.common), specific:clone(a.specific)};
+  if(s==='s5') return clone(a.prof);
+  if(s==='s6') return {rows:clone(a.heights), checked:false};
+  return {};
+}
+function setStep(s){
+  ST.step = s; ST.draft = draftFor(s); ST.hlRow = -1;
+  document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected', b.id==='tab-'+s));
+  renderTop(); renderPane(); refreshAll();
+}
+['s1','s2','s3','s4','s5','s6','s7','s8','test'].forEach(s=> $('tab-'+s).onclick = ()=>setStep(s));
+
+function renderPane(){
+  const P = $('pane'), a = area(), d = ST.draft, s = ST.step;
+  if(s!=='s1' && s!=='s7' && s!=='s8' && !a){ P.innerHTML='<div class="empty">먼저 STEP 1에서 Support Area를 만드세요.</div>'; return; }
+  if(s==='s1'){
+    const rows = areas().map(x=>`<tr class="click ${x.id===ST.area?'sel':''}" data-a="${x.id}"><td class="m">${esc(x.name)}</td><td>${esc(x.type)}</td><td class="n">${x.min!=null?x.min+'~'+x.max:'—'}</td><td>${esc(x.desc)}</td></tr>`).join('');
+    P.innerHTML = `<div class="sect"><div class="t">Support Area List <em>${esc(proj().name)} · ${areas().length}개</em></div>
+      <div class="tblw"><table><thead><tr><th>Name</th><th>Type</th><th>Bore(A)</th><th>Description</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="hint">Area가 없습니다. 새 Area를 만드세요.</td></tr>'}</tbody></table></div>
+      <div class="btns"><button class="btn sm" id="s1New">새 Area</button><button class="btn sm" id="s1Mod" ${a?'':'disabled'}>Modify</button><button class="btn sm danger" id="s1Del" ${a?'':'disabled'}>Delete</button></div></div>
+      ${d.mode!=='view'?`<div class="sect"><div class="t">${d.mode==='new'?'Create':'Modify'} <em>Project · Name · Type · Description</em></div>
+        <div class="row"><label>Project</label><span class="mono">${esc(proj().name)} (${esc(proj().hull)})</span></div>
+        <div class="row"><label for="s1Name">Name</label><input type="text" id="s1Name" value="${esc(d.name)}" placeholder="예: DP_OIL_TK" style="flex:1"></div>
+        <div class="row"><label for="s1Type">Type</label><select id="s1Type">${TYPES.map(t=>`<option ${t===d.type?'selected':''}>${t}</option>`).join('')}</select><span class="prac">Practice Bore ${PRACTICE[d.type].min}~${PRACTICE[d.type].max}A · H ≤ ${PRACTICE[d.type].hmax}</span></div>
+        <div class="row"><label for="s1Desc">Description</label><input type="text" id="s1Desc" value="${esc(d.desc)}" style="flex:1"></div>
+        <div class="hint">Apply 또는 OK를 누르면 Area가 ${d.mode==='new'?'생성':'수정'}되고 3D에 Area(Space) 영역이 표시됩니다.</div></div>`:''}
+      ${d.confirmDel?`<div class="pre bad"><span class="dot"></span><span>${esc(a.name)} Area와 연결된 Rule을 모두 삭제합니다. <button class="btn sm danger" id="s1DelYes">삭제</button> <button class="btn sm" id="s1DelNo">취소</button></span></div>`:''}`;
+    P.querySelectorAll('tr[data-a]').forEach(tr=> tr.onclick=()=>{ ST.area=tr.dataset.a; ST.draft.mode==='edit' ? (ST.draft=Object.assign(draftFor('s1'),{mode:'edit',name:area().name,type:area().type,desc:area().desc})) : 0; renderPane(); refreshAll(); });
+    $('s1New').onclick = ()=>{ ST.draft = {mode:'new', name:nextAreaName(), type:'선장', desc:''}; renderPane(); };
+    if(a){ $('s1Mod').onclick = ()=>{ ST.draft = {mode:'edit', name:a.name, type:a.type, desc:a.desc}; renderPane(); };
+      $('s1Del').onclick = ()=>{ ST.draft.confirmDel = true; renderPane(); }; }
+    if(d.confirmDel){ $('s1DelYes').onclick=()=>{ const n=a.name; proj().areas = areas().filter(x=>x.id!==a.id); ST.area = areas()[0]?areas()[0].id:null; log('DEL', `${n} Area 및 연결 Rule 삭제`, 'mod'); toast(`${n} 삭제`, 'info'); ST.draft=draftFor('s1'); renderPane(); refreshAll(); };
+      $('s1DelNo').onclick=()=>{ ST.draft.confirmDel=false; renderPane(); }; }
+    if(d.mode!=='view'){ $('s1Name').oninput=e=>d.name=e.target.value.toUpperCase().replace(/[^A-Z0-9_]/g,'_'); $('s1Name').onchange=()=>renderPane();
+      $('s1Type').onchange=e=>{ d.type=e.target.value; renderPane(); }; $('s1Desc').oninput=e=>d.desc=e.target.value; }
+  }
+  else if(s==='s2'){
+    const pr = PRACTICE[a.type];
+    const opt = v=>ND.map(n=>`<option ${n===v?'selected':''}>${n}</option>`).join('');
+    const out = d.min<pr.min || d.max>pr.max, bad = d.min>=d.max;
+    P.innerHTML = `<div class="sect"><div class="t">Pipe Bore Min / Max <em>N/D (A)</em></div>
+      <div class="row"><label>Min Bore</label><select id="s2Min">${opt(d.min)}</select><label style="min-width:auto;color:var(--muted)">Max Bore</label><select id="s2Max">${opt(d.max)}</select></div>
+      <div class="row"><label>Practice 기준</label><span class="prac">${a.type} · ${pr.min} ~ ${pr.max}A</span><button class="btn sm" id="s2Prac">Practice 값 적용</button></div>
+      ${bad?`<div class="pre bad"><span class="dot"></span><span>Min이 Max보다 작아야 합니다.</span></div>`:out?`<div class="pre info"><span class="dot"></span><span>Practice 기준(${pr.min}~${pr.max}A)을 벗어난 값입니다. 사유를 Description에 남기는 것을 권장합니다.</span></div>`:`<div class="pre ok"><span class="dot"></span><span>Practice 기준 범위 안입니다.</span></div>`}
+      <div class="hint">3D의 시험 배관 중 범위 밖 Bore는 빨간색으로 표시됩니다. Rule 범위 밖 배관은 OUT-224 Support 생성 시 Warning 대상입니다.</div></div>
+      <div class="sect"><div class="t">Rule 테이블 <em>Technological Table · OOTB</em></div><div class="tblw"><table><thead><tr><th>Area (Key)</th><th>Type</th><th>Min</th><th>Max</th></tr></thead><tbody>
+      ${areas().map(x=>`<tr class="${x.id===a.id?'sel':''}"><td class="m">${esc(x.name)}</td><td>${x.type}</td><td class="n">${x.id===a.id?d.min:(x.min??'—')}</td><td class="n">${x.id===a.id?d.max:(x.max??'—')}</td></tr>`).join('')}</tbody></table></div></div>`;
+    $('s2Min').onchange=e=>{ d.min=+e.target.value; renderPane(); }; $('s2Max').onchange=e=>{ d.max=+e.target.value; renderPane(); };
+    $('s2Prac').onclick=()=>{ d.min=pr.min; d.max=pr.max; renderPane(); };
+  }
+  else if(s==='s3'){
+    const L = CAT.filter(c=>!d.anc.includes(c.id) && (!ST.s3grp || c.grp===ST.s3grp)), R = d.anc.map(catById).filter(Boolean);
+    const inB = c=>{ const [lo,hi]=c.nd.split('~').map(Number); return a.min==null || (hi>=a.min && lo<=a.max); };
+    P.innerHTML = `<div class="sect"><div class="t">Ancillary Selection <em>Catalog ${CAT.length}종 중 선택</em></div>
+      <div class="row"><label>Group Filter</label><select id="s3G"><option value="">전체</option>${GRPS.map(g=>`<option ${g===ST.s3grp?'selected':''}>${g}</option>`).join('')}</select></div>
+      <div class="dual">
+        <div class="lst"><div class="cap">전체 Catalog (${L.length})</div>${L.map(c=>`<label><input type="checkbox" data-l="${c.id}" ${ST.s3sel.L.has(c.id)?'checked':''}><span>${esc(c.name)} <span class="g2">${c.id} · ${c.nd}A${inB(c)?'':' · 범위 밖'}</span></span></label>`).join('')||'<div class="hint" style="padding:6px">모두 선택됨</div>'}</div>
+        <div class="mid"><button class="btn" id="s3Add" title="선택 항목 추가">&gt;&gt;</button><button class="btn" id="s3Rem" title="선택 항목 제거">&lt;&lt;</button></div>
+        <div class="lst"><div class="cap">Area 사용 (${R.length})</div>${R.map(c=>`<label><input type="checkbox" data-r="${c.id}" ${ST.s3sel.R.has(c.id)?'checked':''}><span>${esc(c.name)} <span class="g2">${c.id} · ${c.nd}A</span></span></label>`).join('')||'<div class="hint" style="padding:6px">선택된 Ancillary가 없습니다</div>'}</div>
+      </div>
+      <div class="hint">Apply 하면 선택 결과가 ${esc(a.name)} Area Rule(Part Filter)로 저장됩니다. Bore 범위 밖 체결재는 "범위 밖"으로 표시됩니다.</div></div>`;
+    $('s3G').onchange=e=>{ ST.s3grp=e.target.value; renderPane(); };
+    P.querySelectorAll('[data-l]').forEach(c=>c.onchange=()=>{ c.checked?ST.s3sel.L.add(c.dataset.l):ST.s3sel.L.delete(c.dataset.l); });
+    P.querySelectorAll('[data-r]').forEach(c=>c.onchange=()=>{ c.checked?ST.s3sel.R.add(c.dataset.r):ST.s3sel.R.delete(c.dataset.r); });
+    $('s3Add').onclick=()=>{ if(!ST.s3sel.L.size){ toast('왼쪽 목록에서 추가할 Ancillary를 체크하세요','info'); return; } ST.s3sel.L.forEach(id=>{ if(!d.anc.includes(id)) d.anc.push(id); }); ST.s3sel.L.clear(); renderPane(); };
+    $('s3Rem').onclick=()=>{ if(!ST.s3sel.R.size){ toast('오른쪽 목록에서 제거할 Ancillary를 체크하세요','info'); return; } d.anc = d.anc.filter(id=>!ST.s3sel.R.has(id)); ST.s3sel.R.clear(); renderPane(); };
+  }
+  else if(s==='s4'){
+    const ancOpt = v=>`<option value="">—</option>`+a.anc.map(id=>`<option ${id===v?'selected':''}>${id}</option>`).join('');
+    const ndOpt = v=>ND.map(n=>`<option ${n===v?'selected':''}>${n}</option>`).join('');
+    const ce = commonErrors(a, d.common);
+    const tab = ST.s4tab;
+    let body='';
+    if(tab==='common'){
+      body = `<div class="hint">System Code와 관계없이 같은 Pipe Spec에 공통 적용됩니다. 신규 Pipe Spec이 등록되면 Common Rule이 자동으로 적용됩니다.</div>
+      <div class="tblw"><table><thead><tr><th>N/D Min</th><th>N/D Max</th><th>Ancillary Type</th><th>Rod/Hole</th><th></th></tr></thead><tbody>
+      ${d.common.map((r,i)=>{ const c=catById(r.anc); return `<tr class="${ce.bad.has(i)?'err':''}"><td><select data-c="${i}" data-k="min">${ndOpt(r.min)}</select></td><td><select data-c="${i}" data-k="max">${ndOpt(r.max)}</select></td><td><select data-c="${i}" data-k="anc">${ancOpt(r.anc)}</select></td><td class="m">${c&&c.rod?`M${c.rod} / Ø${c.hole}`:'—'}</td><td><button class="btn sm danger" data-cd="${i}">✕</button></td></tr>`; }).join('')}</tbody></table></div>
+      <div class="btns"><button class="btn sm" id="s4Add">행 추가</button></div>
+      ${ce.errs.length?`<div class="pre bad"><span class="dot"></span><span>${ce.errs.map(esc).join('<br>')}</span></div>`:''}
+      <div class="sect"><div class="t">Pipe Spec <em>재질 · Sliding Pad</em></div><div class="tblw"><table><thead><tr><th>Spec</th><th>재질</th><th>Pad</th><th>Rule</th></tr></thead><tbody>
+      ${Object.entries(ST.specs).map(([k,v])=>`<tr><td class="m">${k}</td><td>${esc(v.mat)}</td><td>${esc(v.pad)}</td><td>${v.isNew?(ST.autoNew?'<span class="g ootb">Common 자동 반영</span>':'<span class="g gap">미반영</span>'):'Common'}</td></tr>`).join('')}</tbody></table></div>
+      <div class="row"><label style="min-width:auto"><input type="checkbox" id="s4Auto" ${ST.autoNew?'checked':''}> 신규 Pipe Spec 자동 반영</label><button class="btn sm" id="s4NewSpec" ${ST.specs.F30?'disabled':''}>신규 Spec 등록 (F30)</button></div></div>`;
+    } else {
+      const f = ST.s4form;
+      body = `<div class="hint">Spec 단위로 별도 처리할 System Code를 고르고 &gt;&gt;로 이동한 뒤, N/D 범위와 Ancillary Type을 지정합니다. Specific Rule이 Common Rule보다 우선합니다.</div>
+      <div class="row"><label>Pipe Spec</label><select id="s4Spec">${Object.keys(ST.specs).map(k=>`<option ${k===f.spec?'selected':''}>${k}</option>`).join('')}</select></div>
+      <div class="row"><label>System Code</label><div class="chips2" id="s4Sys">${SYS.map(c=>`<button data-sys="${c}" aria-pressed="${ST.s4sys.includes(c)}">${c}</button>`).join('')}</div></div>
+      <div class="row"><label>N/D</label><select id="s4Min">${ndOpt(f.min)}</select><span>~</span><select id="s4Max">${ndOpt(f.max)}</select><label style="min-width:auto;color:var(--muted)">Type</label><select id="s4Anc">${ancOpt(f.anc)}</select><button class="btn sm primary" id="s4Push">&gt;&gt; 추가</button></div>
+      <div class="tblw"><table><thead><tr><th>Spec</th><th>System Code</th><th>N/D</th><th>Ancillary</th><th></th></tr></thead><tbody>
+      ${d.specific.map((r,i)=>`<tr><td class="m">${r.spec}</td><td class="m">${r.sys.join(', ')}</td><td class="n">${r.min}~${r.max}</td><td class="m">${r.anc}</td><td><button class="btn sm danger" data-sd="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="hint">Specific Rule이 없습니다 (General 상태)</td></tr>'}</tbody></table></div>`;
+    }
+    P.innerHTML = `<div class="sect"><div class="t">Ancillary Type <em>${esc(a.name)} · Bore ${a.min??'—'}~${a.max??'—'}A</em></div>
+      <div class="sub-tabs" role="tablist"><button data-t="common" aria-selected="${tab==='common'}">Common (${d.common.length})</button><button data-t="specific" aria-selected="${tab==='specific'}">Specific Rules (${d.specific.length})</button></div>${body}</div>`;
+    P.querySelectorAll('.sub-tabs button').forEach(b=>b.onclick=()=>{ ST.s4tab=b.dataset.t; renderPane(); });
+    if(tab==='common'){
+      P.querySelectorAll('select[data-c]').forEach(sel=>sel.onchange=()=>{ const r=d.common[+sel.dataset.c]; r[sel.dataset.k] = sel.dataset.k==='anc'?sel.value:+sel.value; renderPane(); });
+      P.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{ d.common.splice(+b.dataset.cd,1); renderPane(); });
+      $('s4Add').onclick=()=>{ const last=d.common[d.common.length-1]; const lo = last? (ND[ND.indexOf(last.max)+1]||last.max) : (a.min||15); d.common.push({min:lo, max:Math.min(a.max||lo, lo), anc:''}); renderPane(); };
+      $('s4Auto').onchange=e=>{ ST.autoNew=e.target.checked; renderPane(); refreshAll(); };
+      $('s4NewSpec').onclick=()=>{ ST.specs.F30={mat:'MB · Mild Steel Black', pad:'TL4 · 4T Teflon Liner', isNew:true}; log('SPEC', `신규 Pipe Spec F30 등록 → ${ST.autoNew?'Common Rule 자동 반영':'Rule 미반영 (수동 정의 필요)'}`, ST.autoNew?'pass':'fail'); toast(ST.autoNew?'F30 → Common Rule 자동 반영':'F30은 아직 Rule이 없습니다', ST.autoNew?'ok':'bad'); renderPane(); refreshAll(); };
+    } else {
+      const f = ST.s4form;
+      $('s4Spec').onchange=e=>f.spec=e.target.value;
+      P.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>{ const c=b.dataset.sys; ST.s4sys = ST.s4sys.includes(c)?ST.s4sys.filter(x=>x!==c):ST.s4sys.concat(c); b.setAttribute('aria-pressed', ST.s4sys.includes(c)); });
+      $('s4Min').onchange=e=>f.min=+e.target.value; $('s4Max').onchange=e=>f.max=+e.target.value; $('s4Anc').onchange=e=>f.anc=e.target.value;
+      $('s4Push').onclick=()=>{ if(!ST.s4sys.length){ toast('System Code를 하나 이상 고르세요','info'); return; } if(!f.anc){ toast('Ancillary Type을 고르세요','info'); return; } if(f.min>f.max){ toast('N/D Min이 Max보다 큽니다','bad'); return; }
+        d.specific.push({spec:f.spec, sys:ST.s4sys.slice(), min:f.min, max:f.max, anc:f.anc}); ST.s4sys=[]; renderPane(); };
+      P.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{ d.specific.splice(+b.dataset.sd,1); renderPane(); });
+    }
+  }
+  else if(s==='s5'){
+    const opt = v=>Object.keys(PROF).map(k=>`<option ${k===v?'selected':''}>${k}</option>`).join('');
+    const row = (k,l)=>{ const p=PROF[d[k]]; return `<tr><td>${l}</td><td><select data-p="${k}">${opt(d[k])}</select></td><td class="n">${p.a}</td><td class="n">${p.t}</td><td class="n">${p.w}</td></tr>`; };
+    P.innerHTML = `<div class="sect"><div class="t">Profile Selection <em>Material · Standard · Shape · Size</em></div>
+      <div class="row"><label>Material</label><select><option>SS400</option><option>SUS304</option></select><label style="min-width:auto;color:var(--muted)">Standard</label><select><option>KS</option><option>JIS</option></select></div>
+      <div class="tblw"><table><thead><tr><th>부재</th><th>Profile</th><th>A</th><th>t</th><th>kg/m</th></tr></thead><tbody>${row('span','Span (Beam)')}${row('leg','Leg')}${row('brace','Bracing')}</tbody></table></div>
+      <div class="hint">Area별 Span/Leg Profile을 지정하면 Support 생성(OUT-224) 시 자동 적용됩니다. Height 구간별로 다른 Profile이 필요하면 STEP 6에서 구간마다 지정합니다.</div></div>`;
+    P.querySelectorAll('[data-p]').forEach(sel=>sel.onchange=()=>{ d[sel.dataset.p]=sel.value; renderPane(); });
+  }
+  else if(s==='s6'){
+    const he = heightErrors(d.rows, a.type), pr = PRACTICE[a.type];
+    const sel = (v,arr)=>arr.map(x=>`<option value="${x[0]}" ${x[0]===v?'selected':''}>${x[1]}</option>`).join('');
+    P.innerHTML = `<div class="sect"><div class="t">Height별 Support Type &amp; Size <em>Practice ${a.type} · H ≤ ${pr.hmax} mm</em></div>
+      <div class="tblw"><table><thead><tr><th>#</th><th>From</th><th>To</th><th>Main</th><th>Sub Frame</th><th>Profile</th><th></th></tr></thead><tbody>
+      ${d.rows.map((r,i)=>`<tr class="${he.bad.has(i)&&d.checked?'err':''}${ST.hlRow===i?' sel':''}"><td class="n">${i+1}</td><td><input type="number" data-h="${i}" data-k="from" value="${r.from}" step="50"></td><td><input type="number" data-h="${i}" data-k="to" value="${r.to}" step="50"></td>
+        <td><select data-h="${i}" data-k="main">${sel(r.main, Object.entries(MAIN))}</select></td><td><select data-h="${i}" data-k="sub">${sel(r.sub, SUBS.map(x=>[x,x]))}</select></td><td><select data-h="${i}" data-k="prof">${sel(r.prof, Object.keys(PROF).map(x=>[x,x]))}</select></td><td><button class="btn sm danger" data-hd="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan="7" class="hint">Height 구간이 없습니다</td></tr>'}</tbody></table></div>
+      <div class="btns"><button class="btn sm" id="s6Add">구간 추가</button><button class="btn sm" id="s6Chk">범위 검증</button><button class="btn sm" id="s6Ex" title="Alt/Exception 시연">예외 시연 (중복 구간)</button></div>
+      ${d.checked?(he.errs.length?`<div class="pre bad"><span class="dot"></span><span><b>정의 오류 ${he.errs.length}건</b> — Apply할 수 없습니다<ul>${he.errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></span></div>`:`<div class="pre ok"><span class="dot"></span><span>0 ~ ${pr.hmax} mm 전 구간이 중복 · 누락 없이 정의되었습니다.</span></div>`):`<div class="hint">구간은 From 이상 ~ To 미만입니다. 범위 검증 또는 Apply 시 중복 · 누락을 검사합니다.</div>`}
+      <div class="hint">Main Frame 12종 · Sub Frame 66종 중 데모용 일부만 표시합니다. 3D의 시험 Support는 해당 Height 구간 색으로, 미해당은 빨간색으로 표시됩니다.</div></div>`;
+    P.querySelectorAll('[data-h]').forEach(el=>{ el.onchange=()=>{ const r=d.rows[+el.dataset.h], k=el.dataset.k; r[k] = (k==='from'||k==='to')?(+el.value||0):el.value; renderPane(); refreshAll(); }; el.onfocus=()=>{ ST.hlRow=+el.dataset.h; buildScene(); }; });
+    P.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>{ d.rows.splice(+b.dataset.hd,1); renderPane(); refreshAll(); });
+    $('s6Add').onclick=()=>{ const last=d.rows.reduce((m,r)=>Math.max(m,r.to),0); d.rows.push({from:last, to:Math.min(pr.hmax, last+400)||last+400, main:'P2', sub:'B01', prof:'L75x75x9'}); renderPane(); refreshAll(); };
+    $('s6Chk').onclick=()=>{ d.checked=true; renderPane(); const e=heightErrors(d.rows,a.type); if(e.errs.length){ log('CHECK', `${a.name} Height 범위 오류 ${e.errs.length}건: ${e.errs[0]}`, 'fail'); toast(`Height 범위 정의 오류 ${e.errs.length}건`, 'bad'); } else toast('Height 범위 검증 통과','ok'); };
+    $('s6Ex').onclick=()=>{ if(d.rows.length){ const r=d.rows[d.rows.length-1]; d.rows.push({from:Math.max(0,r.from+100), to:r.to+200, main:'P2', sub:'C01', prof:'L75x75x9'}); } d.checked=true; renderPane(); refreshAll(); toast('중복 구간을 넣었습니다 → 범위 검증 오류를 확인하세요','info'); };
+  }
+  else if(s==='s7'){
+    if(!ST.s7inc) ST.s7inc = new Set(areas().map(x=>x.id));
+    P.innerHTML = `<div class="sect"><div class="t">대상 Area <em>${esc(proj().name)}</em></div>
+      ${areas().map(x=>{ const st=ruleState(x); return `<label class="row"><input type="checkbox" data-i="${x.id}" ${ST.s7inc.has(x.id)?'checked':''}> <span class="mono">${esc(x.name)}</span> <span class="tag">${x.type}</span> ${st.ok?'<span class="g ootb">완성</span>':`<span class="g gap">미완성 · ${esc(st.miss.join(', '))}</span>`}</label>`; }).join('')}</div>
+      <div class="sect"><div class="t">출력 <em>Practice 문건 (Report) · .data (Rule Export)</em></div>
+      <div class="btns"><button class="btn sm" id="s7Doc">Practice 문건 생성</button><button class="btn sm primary" id="s7Exp">.data Export</button></div>
+      <div class="hint">.data에는 Area와 연관된 설정(Bore · Ancillary · Common/Specific · Profile · Type&amp;Size · Pipe Spec)이 모두 들어갑니다. Apply / OK는 두 가지를 함께 만듭니다.</div></div>
+      ${ST.exports.length?`<div class="sect"><div class="t">Export 이력</div>${ST.exports.map(x=>`<div class="row"><span class="mono">${esc(x.file)}</span><span class="hint">${x.areas.length} Area</span></div>`).join('')}</div>`:''}`;
+    P.querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{ c.checked?ST.s7inc.add(c.dataset.i):ST.s7inc.delete(c.dataset.i); });
+    $('s7Doc').onclick=()=>{ makeDoc(); }; $('s7Exp').onclick=()=>{ makeExport(); };
+  }
+  else if(s==='s8'){
+    const srcs = ST.exports;
+    const src = srcs[ST.imp.src] || null;
+    if(src) src.data.areas.forEach(x=>{ if(!(x.name in ST.imp.map)) ST.imp.map[x.name] = {to:x.name, on:true}; });
+    const tgt = ST.projects.find(p=>p.id===ST.imp.target);
+    P.innerHTML = `<div class="sect"><div class="t">Import 원본 <em>.data</em></div>
+      <div class="row"><label>Export 파일</label><select id="s8Src"><option value="-1">— 선택 —</option>${srcs.map((x,i)=>`<option value="${i}" ${i===ST.imp.src?'selected':''}>${esc(x.file)}</option>`).join('')}</select></div>
+      <div class="row"><label>파일 열기</label><input type="file" id="s8File" accept=".data,.json,.txt"></div>
+      ${!srcs.length?'<div class="pre info"><span class="dot"></span><span>STEP 7에서 .data를 Export하거나, 저장해 둔 .data 파일을 여세요.</span></div>':''}</div>
+      <div class="sect"><div class="t">대상 호선 <em>${tgt?'기존 Project':'새 Project 생성'}</em></div>
+      <div class="row"><label>Project</label><select id="s8Tgt">${['BBBB','CCCC'].concat(ST.projects.map(p=>p.id)).filter((v,i,a)=>a.indexOf(v)===i && v!==(src?src.data.project:'')).map(v=>`<option value="${v}" ${v===ST.imp.target?'selected':''}>${v}호선</option>`).join('')}</select></div></div>
+      ${src?`<div class="sect"><div class="t">Area 재매핑 <em>${esc(src.data.project)}호선 → ${esc(ST.imp.target)}호선</em></div><div class="tblw"><table><thead><tr><th></th><th>원본 Area</th><th>Type</th><th>대상 Area 이름</th><th>상태</th></tr></thead><tbody>
+        ${src.data.areas.map(x=>{ const m=ST.imp.map[x.name]; const ex = tgt && tgt.areas.some(y=>y.name===m.to); return `<tr><td><input type="checkbox" data-mo="${esc(x.name)}" ${m.on?'checked':''}></td><td class="m">${esc(x.name)}</td><td>${x.type}</td><td><input type="text" data-mt="${esc(x.name)}" value="${esc(m.to)}" style="width:130px"></td><td>${ex?'<span class="g part">덮어쓰기</span>':'<span class="g ootb">신규</span>'}</td></tr>`; }).join('')}</tbody></table></div></div>`:''}`;
+    $('s8Src').onchange=e=>{ ST.imp.src=+e.target.value; ST.imp.map={}; renderPane(); };
+    $('s8Tgt').onchange=e=>{ ST.imp.target=e.target.value; renderPane(); };
+    $('s8File').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const fr=new FileReader(); fr.onload=()=>{ try{ const txt=String(fr.result); const j=JSON.parse(txt.slice(txt.indexOf('{'))); if(!j.areas) throw 0; ST.exports.push({file:f.name, areas:j.areas.map(x=>x.name), data:j, text:txt}); ST.imp.src=ST.exports.length-1; ST.imp.map={}; log('OPEN', `${f.name} 읽음 · ${j.areas.length} Area`, 'info'); renderPane(); refreshAll(); }catch(err){ toast('.data 형식을 읽을 수 없습니다','bad'); } }; fr.readAsText(f); };
+    P.querySelectorAll('[data-mo]').forEach(c=>c.onchange=()=>{ ST.imp.map[c.dataset.mo].on=c.checked; });
+    P.querySelectorAll('[data-mt]').forEach(c=>c.onchange=()=>{ ST.imp.map[c.dataset.mt].to=c.value.toUpperCase().replace(/[^A-Z0-9_]/g,'_')||c.dataset.mt; renderPane(); });
+  }
+  else if(s==='test'){
+    const q = ST.test, r = ST.testRes;
+    P.innerHTML = `<div class="sect"><div class="t">조회 조건 <em>Support 생성 시 OUT-224가 넘기는 값</em></div>
+      <div class="row"><label>Bore (A)</label><select id="tB">${ND.map(n=>`<option ${n===q.bore?'selected':''}>${n}</option>`).join('')}</select><label style="min-width:auto;color:var(--muted)">Spec</label><select id="tS">${Object.keys(ST.specs).map(k=>`<option ${k===q.spec?'selected':''}>${k}</option>`).join('')}</select><label style="min-width:auto;color:var(--muted)">System</label><select id="tY">${SYS.map(k=>`<option ${k===q.sys?'selected':''}>${k}</option>`).join('')}</select></div>
+      <div class="row"><label>Height (mm)</label><input type="number" id="tH" value="${q.h}" step="50"><span class="hint">Deck ~ BOP</span></div>
+      <div class="hint">Apply를 누르면 ${esc(a.name)} Area Rule을 조회합니다.</div></div>
+      ${r?`<div class="sect"><div class="t">조회 결과 <em>${esc(a.name)}</em></div>
+        ${r.warn.length?`<div class="pre bad"><span class="dot"></span><span><b>Warning — Rule 미해당</b>: Support를 모델링하지 않고 수동 처리 안내<ul>${r.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></span></div>`:`<div class="pre ok"><span class="dot"></span><span>Rule 조회 성공 → Support 자동 생성 가능</span></div>`}
+        <dl class="kv"><dt>적용 Rule</dt><dd>${r.rule||'—'}</dd><dt>Ancillary</dt><dd>${r.anc||'—'}${r.anc&&catById(r.anc)&&catById(r.anc).rod?` · M${catById(r.anc).rod} / Hole Ø${catById(r.anc).hole}`:''}</dd>
+        <dt>재질 · Pad</dt><dd>${r.spec?esc(r.spec.mat)+' · '+esc(r.spec.pad):'—'}</dd><dt>Main · Sub Frame</dt><dd>${r.row?MAIN[r.row.main]+' · '+r.row.sub:'—'}</dd><dt>Profile</dt><dd>${r.row?r.row.prof:'—'}</dd>
+        <dt>Ancillary Name</dt><dd>${r.anc&&r.spec?esc(nameOf(a,q,r)):'—'}</dd></dl></div>`:''}`;
+    $('tB').onchange=e=>q.bore=+e.target.value; $('tS').onchange=e=>q.spec=e.target.value; $('tY').onchange=e=>q.sys=e.target.value; $('tH').onchange=e=>q.h=+e.target.value||0;
+  }
+}
+function nextAreaName(){ const used=new Set(areas().map(a=>a.name)); const c=['DP_OIL_TK','DK_UPPER','EG_PUMP_RM','AA_GALLEY','ST_CARGO']; return c.find(n=>!used.has(n)) || 'AREA_'+(areas().length+1); }
+function ruleState(a){ const miss=[]; if(a.min==null) miss.push('Bore'); if(!a.anc.length) miss.push('Ancillary'); if(!a.common.length) miss.push('Type'); if(!a.heights.length || heightErrors(a.heights,a.type).errs.length) miss.push('Type&Size'); return {ok:!miss.length, miss}; }
+
+/* ---------------- Apply (OK / Apply buttons) ---------------- */
+function apply(){
+  const s = ST.step, d = ST.draft, a = area();
+  if(s==='s1'){
+    if(d.mode==='view'){ toast('새 Area 또는 Modify를 먼저 누르세요','info'); return false; }
+    const nm = (d.name||'').trim(); if(!nm){ toast('Area Name을 입력하세요','bad'); return false; }
+    if(areas().some(x=>x.name===nm && (d.mode==='new' || x.id!==a.id))){ toast(`${nm}은(는) 이미 있는 Area입니다`,'bad'); return false; }
+    if(d.mode==='new'){ const used=new Set(areas().map(x=>x.slot)); let sl=0; while(used.has(sl)) sl++;
+      const na = mkArea({name:nm, type:d.type, desc:d.desc, slot:sl}); proj().areas.push(na); ST.area=na.id; log('CREATE', `${nm} (${d.type}) Area 생성 · Space 영역 표시 → 다음: STEP 2 Bore 범위`, 'pass'); toast(`${nm} Area 생성`,'ok'); }
+    else { Object.assign(a,{name:nm, type:d.type, desc:d.desc}); log('MODIFY', `${nm} Area 수정 (${d.type})`, 'mod'); toast(`${nm} 수정`,'ok'); }
+    done('s1'); ST.draft = {mode:'view'}; renderPane(); refreshAll(); return true;
+  }
+  if(!a && s!=='s7' && s!=='s8'){ toast('Area가 없습니다','bad'); return false; }
+  if(s==='s2'){ if(d.min>=d.max){ toast('Bore Min이 Max보다 작아야 합니다','bad'); return false; }
+    a.min=d.min; a.max=d.max; const pr=PRACTICE[a.type]; log('BORE', `${a.name} Bore ${d.min} ~ ${d.max}A${(d.min<pr.min||d.max>pr.max)?' (Practice 기준 밖)':''}`, 'pass'); done('s2'); toast(`${a.name} Bore ${d.min}~${d.max}A 저장`,'ok'); }
+  else if(s==='s3'){ a.anc=d.anc.slice(); a.common=a.common.filter(r=>a.anc.includes(r.anc)); log('ANC', `${a.name} Ancillary ${a.anc.length}종 → Part Filter 저장 (${a.anc.join(', ')||'없음'})`, 'pass'); done('s3'); toast(`Ancillary ${a.anc.length}종 저장`,'ok'); }
+  else if(s==='s4'){ const ce=commonErrors(a, d.common); if(ce.errs.length){ toast(`Common Rule 오류 ${ce.errs.length}건 — 수정 후 Apply`,'bad'); log('CHECK', `${a.name} Common Rule 오류: ${ce.errs[0]}`, 'fail'); ST.s4tab='common'; renderPane(); return false; }
+    a.common=clone(d.common); a.specific=clone(d.specific); log('TYPE', `${a.name} Ancillary Type · Common ${a.common.length} / Specific ${a.specific.length}`, 'pass'); done('s4'); toast('Ancillary Type 저장','ok'); }
+  else if(s==='s5'){ a.prof=clone(d); log('PROFILE', `${a.name} Span ${d.span} · Leg ${d.leg} · Bracing ${d.brace}`, 'pass'); done('s5'); toast('Profile 저장','ok'); }
+  else if(s==='s6'){ d.checked=true; const he=heightErrors(d.rows, a.type);
+    if(he.errs.length){ renderPane(); log('ERROR', `${a.name} Height 범위 정의 오류 ${he.errs.length}건 → 저장 안 함 (${he.errs[0]})`, 'fail'); toast(`정의 오류: ${he.errs[0]}`,'bad'); return false; }
+    a.heights=clone(d.rows).sort((x,y)=>x.from-y.from); d.rows=clone(a.heights); log('SIZE', `${a.name} Type&Size ${a.heights.length}구간 저장 (0~${Math.max(...a.heights.map(r=>r.to))} mm)`, 'pass'); done('s6'); toast('Support Type & Size 저장','ok'); }
+  else if(s==='s7'){ makeDoc(); makeExport(); }
+  else if(s==='s8'){ return doImport(); }
+  else if(s==='test'){ ST.testRes = lookup(a, ST.test); const r=ST.testRes;
+    if(r.warn.length){ log('WARN', `Rule 조회 ${a.name} · ${ST.test.bore}A ${ST.test.spec}/${ST.test.sys} H${ST.test.h} → ${r.warn[0]} (모델링 중단)`, 'fail'); toast('Warning: '+r.warn[0],'bad'); }
+    else { log('LOOKUP', `${a.name} · ${ST.test.bore}A ${ST.test.spec}/${ST.test.sys} H${ST.test.h} → ${r.rule} ${r.anc} · ${r.row.sub} · ${r.row.prof}`, 'pass'); toast('Rule 조회 성공','ok'); }
+    ST.hlRow = r.ri; }
+  ST.draft = draftFor(s); if(s==='s6') ST.draft.checked = true; renderPane(); refreshAll(); return true;
+}
+function cancel(){ ST.draft = draftFor(ST.step); renderPane(); refreshAll(); }
+
+/* ---------------- Practice 문건 / Export / Import ---------------- */
+function incAreas(){ const inc = ST.s7inc || new Set(areas().map(x=>x.id)); return areas().filter(x=>inc.has(x.id)); }
+function makeDoc(){
+  const list = incAreas(); if(!list.length){ toast('대상 Area를 하나 이상 고르세요','info'); return; }
+  const today = new Date().toISOString().slice(0,10);
+  $('doc').innerHTML = `<div class="doc"><h3>Pipe Support Practice — ${esc(proj().name)} (${esc(proj().hull)})</h3><div class="hint">Area기반 Support Rule · 생성일 ${today} · 3DEXPERIENCE Platform Report</div>
+    ${list.map((a,i)=>`<h4>${i+1}. ${esc(a.name)} · ${a.type} — ${esc(a.desc||'')}</h4>
+      <div>Pipe Bore: <b>${a.min??'—'} ~ ${a.max??'—'}A</b> · Ancillary: ${a.anc.join(', ')||'—'}</div>
+      <table><thead><tr><th>N/D</th><th>Common Ancillary</th><th>Rod/Hole</th></tr></thead><tbody>${a.common.map(r=>{const c=catById(r.anc);return `<tr><td class="n">${r.min}~${r.max}</td><td class="m">${r.anc}</td><td class="m">${c&&c.rod?'M'+c.rod+' / Ø'+c.hole:'—'}</td></tr>`;}).join('')||'<tr><td colspan="3">—</td></tr>'}</tbody></table>
+      ${a.specific.length?`<table><thead><tr><th>Spec</th><th>System</th><th>N/D</th><th>Specific Ancillary</th></tr></thead><tbody>${a.specific.map(r=>`<tr><td class="m">${r.spec}</td><td class="m">${r.sys.join(',')}</td><td class="n">${r.min}~${r.max}</td><td class="m">${r.anc}</td></tr>`).join('')}</tbody></table>`:''}
+      <div>Profile: Span ${a.prof.span} · Leg ${a.prof.leg} · Bracing ${a.prof.brace}</div>
+      <table><thead><tr><th>Height (mm)</th><th>Main</th><th>Sub Frame</th><th>Profile</th></tr></thead><tbody>${a.heights.map(r=>`<tr><td class="n">${r.from}~${r.to}</td><td>${MAIN[r.main]}</td><td class="m">${r.sub}</td><td class="m">${r.prof}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</tbody></table>`).join('')}
+    <h4>Pipe Spec</h4><table><thead><tr><th>Spec</th><th>재질</th><th>Sliding Pad</th></tr></thead><tbody>${Object.entries(ST.specs).map(([k,v])=>`<tr><td class="m">${k}</td><td>${esc(v.mat)}</td><td>${esc(v.pad)}</td></tr>`).join('')}</tbody></table></div>`;
+  log('DOC', `Practice 문건 생성 · ${list.map(a=>a.name).join(', ')}`, 'pass'); done('s7'); toast('Practice 문건 생성','ok'); window.__out223side && window.__out223side('doc'); refreshAll();
+}
+function makeExport(){
+  const list = incAreas(); if(!list.length){ toast('대상 Area를 하나 이상 고르세요','info'); return; }
+  const p = proj(), stamp = new Date().toISOString().slice(0,10).replace(/-/g,'');
+  const data = {format:'HWO-SUPPORT-AREA-RULE', version:1, project:p.id, hull:p.hull, exported:new Date().toISOString(), specs:ST.specs,
+    areas:list.map(a=>({name:a.name, type:a.type, desc:a.desc, bore:[a.min,a.max], ancillary:a.anc, common:a.common, specific:a.specific, profile:a.prof, typeSize:a.heights}))};
+  const text = `# Support Area Rule Export (.data) — ${p.name}\n` + JSON.stringify(data, null, 1);
+  const file = `${p.id}_SupportAreaRule_${stamp}_${ST.exports.length+1}.data`;
+  ST.exports.push({file, areas:list.map(a=>a.name), data:Object.assign({}, data, {areas:data.areas.map(x=>Object.assign({},x,{min:x.bore[0],max:x.bore[1]}))}), text});
+  let url=''; try{ url = URL.createObjectURL(new Blob([text], {type:'text/plain'})); }catch(e){}
+  const box = document.createElement('div'); box.className='sect'; box.innerHTML = `<div class="t">.data Export <em>${esc(file)}</em></div>${url?`<div class="btns"><a class="btn sm primary" href="${url}" download="${esc(file)}">파일 저장</a></div>`:''}<pre class="data">${esc(text.length>3200?text.slice(0,3200)+'\n…':text)}</pre>`;
+  const D = $('doc'); if(D.querySelector('.empty')) D.innerHTML=''; D.querySelectorAll('.sect').forEach(x=>x.remove()); D.appendChild(box);
+  log('EXPORT', `${file} · ${list.length} Area 연관 설정 일괄 추출`, 'pass'); done('s7'); toast(`.data Export: ${file}`,'ok'); window.__out223side && window.__out223side('doc'); refreshAll();
+}
+function doImport(){
+  const src = ST.exports[ST.imp.src]; if(!src){ toast('Import할 .data를 고르세요','bad'); return false; }
+  const j = src.data, sel = j.areas.filter(x=>ST.imp.map[x.name] && ST.imp.map[x.name].on); if(!sel.length){ toast('Import할 Area를 하나 이상 고르세요','bad'); return false; }
+  let tgt = ST.projects.find(p=>p.id===ST.imp.target);
+  if(!tgt){ tgt = {id:ST.imp.target, name:ST.imp.target+'호선', hull:'H-'+ST.imp.target, areas:[]}; ST.projects.push(tgt); }
+  let nNew=0, nOw=0;
+  sel.forEach(x=>{ const to = ST.imp.map[x.name].to; const ex = tgt.areas.find(y=>y.name===to);
+    const body = {name:to, type:x.type, desc:(x.desc||'')+` (← ${j.project}:${x.name})`, min:x.bore?x.bore[0]:x.min, max:x.bore?x.bore[1]:x.max, anc:x.ancillary||x.anc||[], common:clone(x.common||[]), specific:clone(x.specific||[]), prof:clone(x.profile||x.prof), heights:clone(x.typeSize||x.heights||[])};
+    if(ex){ Object.assign(ex, body); nOw++; } else { const used=new Set(tgt.areas.map(a=>a.slot)); let sl=0; while(used.has(sl)) sl++; tgt.areas.push(mkArea(Object.assign(body,{slot:sl}))); nNew++; } });
+  Object.entries(j.specs||{}).forEach(([k,v])=>{ if(!ST.specs[k]) ST.specs[k]=v; });
+  ST.cur = tgt.id; ST.area = tgt.areas[0].id;
+  log('IMPORT', `${src.file} → ${tgt.name}: 신규 ${nNew} · 덮어쓰기 ${nOw} Area (재매핑 ${sel.filter(x=>ST.imp.map[x.name].to!==x.name).length}건)`, 'pass'); done('s8');
+  toast(`${tgt.name}에 ${sel.length} Area Import`,'ok'); ST.draft=draftFor('s8'); renderPane(); refreshAll(); return true;
+}
+
+/* ---------------- Summary panel ---------------- */
+function renderSum(){
+  const a = area(); const S = $('sum');
+  if(!a){ S.innerHTML='<div class="empty">Area가 없습니다.</div>'; $('sumState').textContent=''; return; }
+  const st = ruleState(a); $('sumT').textContent = `${a.name} Area Rule`;
+  $('sumState').textContent = st.ok?'완성':'미완성'; $('sumState').className = 'chip '+(st.ok?'ok':'bad');
+  const he = heightErrors(a.heights, a.type);
+  S.innerHTML = `<dl class="kv"><dt>Project</dt><dd>${esc(proj().name)}</dd><dt>Type</dt><dd>${a.type} — ${esc(a.desc||'')}</dd><dt>Bore</dt><dd>${a.min??'—'} ~ ${a.max??'—'}A</dd>
+    <dt>Ancillary</dt><dd>${a.anc.join(', ')||'—'}</dd><dt>Profile</dt><dd>Span ${a.prof.span} · Leg ${a.prof.leg}</dd></dl>
+    <div class="tblw"><table><thead><tr><th>Rule</th><th>조건</th><th>Ancillary</th></tr></thead><tbody>
+    ${a.common.map(r=>`<tr><td>Common</td><td class="m">${r.min}~${r.max}A</td><td class="m">${r.anc}</td></tr>`).join('')}
+    ${a.specific.map(r=>`<tr><td>Specific</td><td class="m">${r.spec} · ${r.sys.join(',')} · ${r.min}~${r.max}A</td><td class="m">${r.anc}</td></tr>`).join('')}
+    ${!a.common.length&&!a.specific.length?'<tr><td colspan="3" class="hint">Ancillary Type 미정의</td></tr>':''}</tbody></table></div>
+    <div class="tblw"><table><thead><tr><th>Height</th><th>Main</th><th>Sub</th><th>Profile</th></tr></thead><tbody>
+    ${a.heights.map((r,i)=>`<tr class="${ST.hlRow===i?'sel':''}"><td class="n">${r.from}~${r.to}</td><td>${MAIN[r.main]}</td><td class="m">${r.sub}</td><td class="m">${r.prof}</td></tr>`).join('')||'<tr><td colspan="4" class="hint">Type&amp;Size 미정의</td></tr>'}</tbody></table></div>
+    ${he.errs.length&&a.heights.length?`<div class="pre bad"><span class="dot"></span><span>${esc(he.errs[0])}</span></div>`:''}
+    ${!st.ok?`<div class="hint">미완성 항목: ${esc(st.miss.join(', '))}</div>`:''}`;
+}
+
+/* ---------------- Fit/Gap list ---------------- */
+const FG = [
+  ['STEP 1 · Support Area 생성', [['Area(Space) 생성','ootb'],['Support Area List','gap']]],
+  ['STEP 2 · Bore Min/Max', [['Rule 테이블 (Technological Table)','ootb'],['Area별 Bore 범위','gap']]],
+  ['STEP 3 · Ancillary Selection', [['Ancillary Catalog / Filter','ootb'],['>> << 선택 UI','gap']]],
+  ['STEP 4 · Ancillary Type', [['Spec 조합 정의','part'],['Common / Specific','gap']]],
+  ['STEP 5 · Profile Selection', [['Profile Spec','ootb'],['Span/Leg Profile Rule','gap']]],
+  ['STEP 6 · Height별 Type & Size', [['Support Type 구조','ootb'],['Design Template','ootb'],['Height 범위 Rule (중복·누락 오류)','gap']]],
+  ['STEP 7 · Practice 문건 · Export', [['문건 생성','part'],['Rule Export','part']]],
+  ['STEP 8 · 타 호선 Import', [['Rule Import','ootb'],['호선 간 재사용 (Area 재매핑)','gap']]]
+];
+$('reqList').innerHTML = FG.map(([t,items])=>`<div class="st"><b>${esc(t)}</b>${items.map(([n,g])=>`<div><span>${esc(n)}</span><span class="g ${g}">${g==='ootb'?'OOTB':g==='part'?'Partial':'Gap'}</span></div>`).join('')}</div>`).join('');
+
+/* ---------------- Refresh / picking / loop ---------------- */
+function refreshAll(){ buildScene(); renderSum(); }
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown', e=>{ down=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if(!down || Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; down=null;
+  const rc = renderer.domElement.getBoundingClientRect(); mouse.set(((e.clientX-rc.left)/rc.width)*2-1, -((e.clientY-rc.top)/rc.height)*2+1);
+  ray.setFromCamera(mouse, camera); const h = ray.intersectObjects(pickables)[0]; if(!h) return;
+  const id = h.object.userData.area; if(id && id!==ST.area){ ST.area=id; if(ST.step==='s1'){ ST.draft={mode:'view'}; } else ST.draft=draftFor(ST.step); renderTop(); renderPane(); }
+  if(h.object.userData.h){ const a=area(), ri=heightRow(a, h.object.userData.h); ST.hlRow=ri; toast(ri>=0?`H${h.object.userData.h} mm → 구간 ${ri+1} · ${MAIN[a.heights[ri].main]} ${a.heights[ri].sub} · ${a.heights[ri].prof}`:`H${h.object.userData.h} mm는 정의된 Height 구간이 없습니다`, ri>=0?'info':'bad'); }
+  refreshAll();
+});
+function resize(){ const w=vp.clientWidth, h=vp.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vp); resize();
+(function loop(){ controls.update(); renderer.render(scene,camera); placeLabels(); requestAnimationFrame(loop); })();
+
+function frameArea(){ const a=area(); if(!a) return; const s=SLOTS[a.slot%SLOTS.length];
+  controls.target.set(s.x+s.w/2-3.4, .6, s.z+s.d/2); camera.position.copy(controls.target).add(new THREE.Vector3(8.5, 11, 14.5)); controls.update(); }
+window.__out223 = { apply, frameArea, cancel, setStep, ST, area, areas, proj, ruleState, heightErrors, MAIN, refreshAll, renderTop, renderPane,
+  toggleAll(){ ST.showAll=!ST.showAll; buildScene(); return ST.showAll; } };
+log('INFO', 'AAAA호선: MP_GE_HSTD(완성) · AA_ACCOM(Type&Size 일부) Area가 준비되어 있습니다', 'info');
+setStep('s1');
+})();
+</script>
+
+<script>
+/* ===== CATIA-style workbench shell (demo mock-up) — wraps an existing demo without changing its logic ===== */
+(function(){
+'use strict';
+const P = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  app:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  prod:   P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".18"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  folder: P('<path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z" fill="currentColor" fill-opacity=".8" stroke="none"/>'),
+  create: P('<rect x="3" y="7" width="14" height="14" rx="1"/><path d="M19 2v6M16 5h6" class="cs-a"/>'),
+  modify: P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4" class="cs-a"/>'),
+  util:   P('<path d="M14.5 5.5a4 4 0 00-5.2 5.2L4 16l4 4 5.3-5.3a4 4 0 005.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+  rule:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/><path d="M12 14l2 2 4-4" class="cs-g"/>'),
+  settings:P('<circle cx="12" cy="12" r="3" class="cs-a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  iso:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="cs-a"/>'),
+  top:    P('<rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="cs-a"/>'),
+  front:  P('<rect x="3" y="4" width="14" height="14" rx="1"/><path d="M23 11h-6M20 8l-3 3 3 3" class="cs-a"/>'),
+  side:   P('<rect x="7" y="4" width="14" height="14" rx="1"/><path d="M1 11h6M4 8l3 3-3 3" class="cs-a"/>'),
+  fit:    P('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="cs-a"/>'),
+  eye:    P('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="cs-a"/>'),
+  log:    P('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1" class="cs-a"/>'),
+  info:   P('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 11v6M12 7.5v.5" class="cs-a"/>'),
+  fitgap: P('<path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="cs-g"/><path d="M17 17l4 2M21 17l-4 2" class="cs-r"/>'),
+  update: P('<path d="M20 11a8 8 0 00-14-5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0014 5l2-2"/><path d="M20 21v-5h-5" class="cs-a"/>'),
+  sort:   P('<path d="M4 6h9M4 12h7M4 18h5"/><path d="M18 5v14M15 16l3 3 3-3" class="cs-a"/>'),
+  del:    P('<path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="cs-r"/>'),
+  run:    P('<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor" class="cs-a"/>'),
+  reset:  P('<path d="M4 4v6h6"/><path d="M5 15a8 8 0 102-9l-3 4"/>'),
+  undo:   P('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="cs-a"/>'),
+  redo:   P('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3" class="cs-a"/>'),
+  copy:   P('<rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/>'),
+  move:   P('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" class="cs-a"/>'),
+  pipe:   P('<path d="M2 9h20M2 15h20"/><path d="M7 7v10M17 7v10" class="cs-a"/>'),
+  support:P('<path d="M5 21V7h14v14" stroke-width="2.2"/><circle cx="12" cy="11" r="2.6" class="cs-o"/>'),
+  grid:   P('<path d="M3 3h18v18H3z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" opacity=".55"/>'),
+  wall:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5" opacity=".7"/>'),
+  fire:   P('<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 2 1 3 3 3 5 1-1 1.5-2 1.5-3 2 1.5 3.5 4.5 3.5 8 0 3-2 6-6 6z" class="cs-r"/>'),
+  room:   P('<path d="M3 21V8l9-5 9 5v13z"/><rect x="9" y="13" width="6" height="8"/>'),
+  furn:   P('<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11h18v6H3zM5 17v3M19 17v3"/>'),
+  stair:  P('<path d="M3 21h4v-4h4v-4h4V9h4V5h2"/>'),
+  palette:P('<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3h3a4 4 0 004-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.3" class="cs-r" fill="currentColor"/><circle cx="11" cy="7" r="1.3" class="cs-o" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" class="cs-a" fill="currentColor"/>'),
+  symbol: P('<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8" class="cs-a"/>'),
+  window: P('<rect x="3" y="4" width="18" height="14" rx="1"/><path d="M12 4v14M3 11h18"/><path d="M7 21h10" class="cs-a"/>'),
+  draw2d: P('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 16l4-8 3 5 3-3" class="cs-a"/>'),
+  deck:   P('<path d="M2 17h20M4 12h16M6 7h12"/>'),
+  item:   P('<rect x="7" y="3" width="10" height="18" rx="1"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/>'),
+  plate:  P('<path d="M3 15l9-5 9 5-9 5z" fill="currentColor" fill-opacity=".18"/><path d="M3 15v2l9 5 9-5v-2"/>'),
+  sketch: P('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M3 3h6M3 3v6" class="cs-a"/>'),
+  hole:   P('<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.2" class="cs-a"/>'),
+  split:  P('<path d="M2 12h8M14 12h8" class="cs-o" stroke-width="2.4"/><path d="M12 5v14" stroke-dasharray="2 2"/>'),
+  handle: P('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3" class="cs-o"/>'),
+  scenario:P('<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14l2 2 4-4" class="cs-g"/>'),
+  account:P('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0" class="cs-a"/>'),
+  web:    P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" class="cs-a"/>'),
+  material:P('<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" class="cs-o"/><rect x="3" y="13" width="8" height="8" class="cs-a"/><rect x="13" y="13" width="8" height="8"/>'),
+  view:   P('<path d="M3 7l4-3h10l4 3v10l-4 3H7l-4-3z"/><circle cx="12" cy="12" r="3" class="cs-a"/>')
+};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = (s, r) => typeof s==='string' ? (r||document).querySelector(s) : s;
+const mk = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+
+window.CatiaIcons = ICON;
+window.CatiaShell = function(cfg){
+  const api = { ICON, cfg };
+  document.body.classList.add('cs-on');
+  const app = mk('div','cs-app');
+
+  /* ---- top bar ---- */
+  const tb = mk('header','cs-tb', `<div class="cs-badge" aria-hidden="true">${cfg.icon?ICON[cfg.icon]||cfg.icon:ICON.app}</div>
+    <div class="cs-ttl"><b></b><span></span></div>
+    ${cfg.tree?`<label class="cs-search">${P('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input type="search" placeholder="${esc(cfg.searchHint||'Tree 검색')}" aria-label="Tree 검색"></label>`:'<div style="flex:1"></div>'}
+    <div class="cs-tbx"></div><div class="cs-chips"></div>`);
+  tb.querySelector('.cs-ttl b').textContent = cfg.title;
+  tb.querySelector('.cs-ttl span').textContent = cfg.product || '';
+  const chipBox = tb.querySelector('.cs-chips');
+  (cfg.chips ? [].concat(cfg.chips) : []).forEach(sel=> document.querySelectorAll(sel).forEach(c=>chipBox.appendChild(c)));
+  chipBox.appendChild(mk('span','chip cs-mock','Demo mock-up'));
+  (cfg.topExtra||[]).forEach(sel=>{ const e=q(sel); if(e) tb.querySelector('.cs-tbx').appendChild(e); });
+  const search = tb.querySelector('.cs-search input');
+
+  /* ---- main ---- */
+  const main = mk('div','cs-main');
+  let treeEl = null;
+  if(cfg.tree){
+    const l = mk('aside','cs-pane l'); l.setAttribute('aria-label','Spec Tree');
+    l.innerHTML = `<div class="cs-ph">${esc(cfg.treeTitle||'Tree')}<span class="cs-hint"></span></div><div class="cs-tree" role="tree"></div>`;
+    treeEl = l.querySelector('.cs-tree'); main.appendChild(l);
+  } else main.style.gridTemplateColumns = 'minmax(0,1fr) 360px';
+
+  const vpcell = mk('div','cs-vpcell');
+  const vp = q(cfg.viewport||'#vp'); vpcell.appendChild(vp);
+  (cfg.viewportExtra||[]).forEach(sel=>{ const e=q(sel); if(e){ const w=mk('div','cs-vbar'); w.appendChild(e); vp.appendChild(w); } });
+
+  /* command dialog */
+  const D = cfg.dialog || {};
+  const dlg = mk('section','cs-dlg'); dlg.setAttribute('aria-label', D.title||'Command');
+  dlg.innerHTML = `<div class="cs-bar">${ICON[D.icon||'create']}<b></b><button class="cs-x" aria-label="닫기">✕</button></div><div class="cs-bd"></div><div class="cs-ft">${D.buttons ? D.buttons.map((b,i)=>`<button class="cs-btn${b.primary?' cs-pri':''}" data-bi="${i}">${esc(b.label)}</button>`).join('') : '<button class="cs-btn cs-close">Close</button>'}</div>`;
+  if(D.width) dlg.style.width = D.width+'px';
+  const dlgBd = dlg.querySelector('.cs-bd');
+  [].concat(D.el||[]).forEach(sel=>{ const e=q(sel); if(e) dlgBd.appendChild(e); });
+  vpcell.appendChild(dlg);
+  main.appendChild(vpcell);
+
+  /* side panel */
+  const r = mk('aside','cs-pane r'); r.setAttribute('aria-label','결과 패널');
+  const tabs = mk('div','cs-tabs'); tabs.setAttribute('role','tablist'); r.appendChild(tabs);
+  const sideTabs = (cfg.side||[]).slice();
+  if(cfg.fitgap!==false) sideTabs.push({id:'fitgap', label:'Fit / Gap', fitgap:true});
+  const grab = sels => [].concat(sels||[]).flatMap(sel=> typeof sel==='string' ? [...document.querySelectorAll(sel)] : [sel]);
+  sideTabs.forEach(t=>{ t._els = t.fitgap ? grab((cfg.fitgap||{}).els||['.req','.foot']) : grab(t.el); });
+  sideTabs.forEach((t,i)=>{
+    const b = mk('button',null,esc(t.label)); b.setAttribute('role','tab'); b.dataset.t=t.id; b.setAttribute('aria-selected', i===0); tabs.appendChild(b);
+    const p = mk('div','cs-tp'); p.id='cs-tp-'+t.id; p.setAttribute('role','tabpanel'); p.hidden = i!==0;
+    if(t.fitgap){
+      p.classList.add('cs-fg'); const F = cfg.fitgap||{};
+      if(F.overview){ const o=q(F.overview); if(o){ p.appendChild(mk('h3',null,'데모 개요')); const n=mk('p','cs-note'); n.textContent=o.textContent.trim(); p.appendChild(n);} }
+      if(F.title!==false) p.appendChild(mk('h3',null,esc(F.title||'데모가 보여주는 HWO 요구 항목')));
+      t._els.forEach(e=>p.appendChild(e));
+      p.appendChild(mk('p','cs-note','화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.'));
+    } else t._els.forEach(e=>p.appendChild(e));
+    r.appendChild(p);
+  });
+  if(!sideTabs.length) r.hidden = true;
+  main.appendChild(r);
+  function sideTab(id){ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===id)); r.querySelectorAll('.cs-tp').forEach(p=>p.hidden = p.id!=='cs-tp-'+id); }
+  tabs.onclick = e=>{ const b=e.target.closest('button'); if(b) sideTab(b.dataset.t); };
+  api.sideTab = sideTab;
+
+  /* ---- action bar ---- */
+  const ab = mk('nav','cs-ab'); ab.setAttribute('aria-label','Action Bar');
+  const icons = mk('div','icons'), secs = mk('div','secs'); secs.setAttribute('role','tablist');
+  const allCmds = [];
+  (cfg.sections||[]).forEach((s,si)=>{
+    const g = mk('div','grp'+(si===(cfg.defaultSection||0)?' on':'')); g.dataset.g = si;
+    s.cmds.forEach(c=>{
+      if(c==='|'){ g.appendChild(mk('div','sep')); return; }
+      const b = mk('button','ib', `${ICON[c.icon]||c.icon||ICON.app}<span>${esc(c.label)}</span>${c.sub?`<small>${esc(c.sub)}</small>`:''}`);
+      b.title = c.title || c.label; b.setAttribute('aria-pressed','false'); c._b = b; allCmds.push(c);
+      b.onclick = ()=>runCmd(c); g.appendChild(b);
+    });
+    icons.appendChild(g);
+    const sb = mk('button',null,esc(s.name)); sb.setAttribute('role','tab'); sb.setAttribute('aria-selected', si===(cfg.defaultSection||0)); sb.dataset.s=si; secs.appendChild(sb);
+  });
+  secs.onclick = e=>{ const b=e.target.closest('button'); if(!b) return; secs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); icons.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); };
+  ab.appendChild(icons); ab.appendChild(secs);
+
+  /* ---- status / prompt bar ---- */
+  const sb = mk('footer','cs-sb', `<span class="cs-prompt"></span><span class="cs-mode">대기</span><span class="cs-st"></span><span class="cs-st">${esc(cfg.unit||'Unit mm')}</span>`);
+  const promptEl = sb.querySelector('.cs-prompt'), modeEl = sb.querySelector('.cs-mode'), stEl = sb.querySelectorAll('.cs-st')[0];
+  const DEF_PROMPT = cfg.prompt || '명령 또는 객체를 선택하세요';
+  api.prompt = t => { promptEl.textContent = t || DEF_PROMPT; promptEl.title = promptEl.textContent; };
+  api.mode = (t,on) => { modeEl.textContent = t; modeEl.classList.toggle('on', !!on); };
+  api.prompt();
+
+  app.appendChild(tb); app.appendChild(main); app.appendChild(ab); app.appendChild(sb);
+  if(cfg.keepHidden){ const hold = mk('div','cs-hold'); hold.hidden = true; grab(cfg.keepHidden).forEach(e=>hold.appendChild(e)); app.appendChild(hold); }
+  (cfg.remove||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=>e.remove()));
+  document.body.prepend(app);
+
+  /* ---- dialog behaviour ---- */
+  let activeCmd = null;
+  function openDlg(on, cmd){
+    dlg.hidden = !on;
+    if(on){ activeCmd = cmd || activeCmd; dlg.querySelector('.cs-bar b').textContent = D.titleFn ? D.titleFn(api) : (D.title||'Command') + (activeCmd&&activeCmd.dlgTitle!==''?' · '+(activeCmd.dlgTitle||activeCmd.label):''); api.mode(activeCmd?activeCmd.label:(D.title||'Command'), true); if(activeCmd&&activeCmd.prompt) api.prompt(activeCmd.prompt); }
+    else { activeCmd = null; api.mode('대기'); api.prompt(); }
+    pressed();
+  }
+  api.openDlg = openDlg;
+  const cancelDlg = ()=>{ if(D.onCancel) D.onCancel(api, activeCmd); openDlg(false); };
+  dlg.querySelector('.cs-x').onclick = cancelDlg;
+  const cb = dlg.querySelector('.cs-close'); if(cb) cb.onclick = cancelDlg;
+  dlg.querySelectorAll('.cs-ft [data-bi]').forEach(b=>{ const d = D.buttons[+b.dataset.bi]; b.onclick = ()=>{
+    if(d.act==='cancel') return cancelDlg();
+    const ok = D.onApply ? D.onApply(api, activeCmd) : true;
+    if(d.act==='ok' && ok!==false) openDlg(false);
+    setTimeout(refresh,0); }; });
+  api.setButtons = (labels)=>{ dlg.querySelectorAll('.cs-ft [data-bi]').forEach(b=>{ const l = labels && labels[D.buttons[+b.dataset.bi].act]; b.textContent = l || D.buttons[+b.dataset.bi].label; }); };
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden && !document.querySelector('.confirm:not([hidden]), #modal-root:not(:empty)')) cancelDlg(); });
+  (function drag(){ const bar = dlg.querySelector('.cs-bar'); let d=null;
+    bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return; const rc=dlg.getBoundingClientRect(), pr=vpcell.getBoundingClientRect(); d={dx:e.clientX-rc.left, dy:e.clientY-rc.top, pr}; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', e=>{ if(!d) return; const x=Math.max(0,Math.min(d.pr.width-dlg.offsetWidth, e.clientX-d.pr.left-d.dx)), y=Math.max(0,Math.min(d.pr.height-40, e.clientY-d.pr.top-d.dy)); dlg.style.left=x+'px'; dlg.style.top=y+'px'; });
+    bar.addEventListener('pointerup', ()=>d=null); bar.addEventListener('pointercancel', ()=>d=null); })();
+
+  function runCmd(c){
+    if(c.tab){
+      if(!dlg.hidden && activeCmd===c && c.toggle!==false){ openDlg(false); return; }
+      const t = q(c.tab); if(t) t.click();
+      openDlg(true, c);
+    }
+    if(c.dialog===true && dlg.hidden) openDlg(true, c);
+    if(c.toggleDialog){ if(dlg.hidden) openDlg(true, c); else openDlg(false); }
+    if(c.click){ const t = q(c.click); if(t) t.click(); }
+    if(c.side) sideTab(c.side);
+    if(c.view) api.view(c.view);
+    if(c.run) c.run(api);
+    if(c.prompt && !c.tab) api.prompt(c.prompt);
+    setTimeout(refresh, 0);
+  }
+  api.run = runCmd;
+  function pressed(){ allCmds.forEach(c=>{ let p=false; if(c.pressed) p=!!c.pressed(api); else if(c.tab) p = !dlg.hidden && activeCmd===c; else if(c.toggleDialog) p = !dlg.hidden; c._b.setAttribute('aria-pressed', p); }); }
+
+  /* ---- 3D view helpers (camera exposed by the demo as window.__cs) ---- */
+  const T = window.THREE, K = window.__cs;
+  if(T && K && K.camera && K.controls){
+    const home = { p:K.camera.position.clone(), t:K.controls.target.clone() };
+    api.view = kind=>{
+      const c=K.camera, ctl=K.controls;
+      if(cfg.views && cfg.views[kind]){ cfg.views[kind](c, ctl, T); ctl.update(); return; }
+      if(kind==='fit'||kind==='home'){ c.position.copy(home.p); ctl.target.copy(home.t); ctl.update(); return; }
+      const dir = {iso:[-.6,.6,.75], top:[0,1,.001], front:[0,.12,1], back:[0,.12,-1], side:[1,.12,0]}[kind] || [-.6,.6,.75];
+      const d = Math.max(c.position.distanceTo(ctl.target), .1);
+      c.position.copy(ctl.target).add(new T.Vector3(dir[0],dir[1],dir[2]).normalize().multiplyScalar(d)); ctl.update();
+    };
+    api.homeReset = ()=>{ home.p.copy(K.camera.position); home.t.copy(K.controls.target); };
+    // axis triad: red X (longitudinal), green Y (transverse), blue Z (vertical)
+    const tw = mk('div','cs-triad'); vp.appendChild(tw);
+    try{
+      const tr = new T.WebGLRenderer({antialias:true, alpha:true}); tr.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tr.setSize(84,84); tw.appendChild(tr.domElement);
+      const ts = new T.Scene(), tc = new T.PerspectiveCamera(40,1,.1,10);
+      const AX = (cfg.axes||[['X',[1,0,0],0xd23c3c,'#d23c3c'],['Y',[0,0,1],0x2f9a4a,'#2f9a4a'],['Z',[0,1,0],0x2f6fd0,'#2f6fd0']]).map(a=>{
+        const v = new T.Vector3(a[1][0],a[1][1],a[1][2]); ts.add(new T.ArrowHelper(v, new T.Vector3(), 1, a[2], .3, .16));
+        const el = mk('span','cs-tx'); el.textContent=a[0]; el.style.color=a[3]; tw.appendChild(el); return {v, el}; });
+      const tv = new T.Vector3();
+      (function loop(){ tc.position.copy(K.camera.position).sub(K.controls.target).setLength(3.4); tc.up.copy(K.camera.up); tc.lookAt(0,0,0); tr.render(ts,tc);
+        AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(tc); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+        requestAnimationFrame(loop); })();
+    }catch(e){ tw.remove(); }
+  } else api.view = ()=>{};
+
+  /* ---- Tree ---- */
+  const open = new Map(); let flat = [], selKeyCache='';
+  function renderTree(){
+    if(!treeEl) return;
+    let nodes; try{ nodes = cfg.tree(api) || []; }catch(e){ console.error(e); return; }
+    const ql = search ? search.value.trim().toLowerCase() : '';
+    const match = n => !ql || String(n.label).toLowerCase().includes(ql) || String(n.meta||'').toLowerCase().includes(ql) || (n.kids||[]).some(match);
+    let html=''; flat=[]; let cnt=0;
+    const walk = (n, depth, path) => {
+      if(!match(n)) return;
+      const key = path+'/'+(n.key||n.label), has = !!(n.kids&&n.kids.length);
+      const isOpen = ql ? true : (open.has(key) ? open.get(key) : n.open!==false);
+      const i = flat.push({n,key,has})-1; cnt++;
+      html += `<div class="cs-tn${n.sel?' sel':''}${n.cls?' '+n.cls:''}" role="treeitem" data-i="${i}"${has?` aria-expanded="${isOpen}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(isOpen?'▾':'▸'):''}</span>${n.swatch?`<span class="sw" style="background:${esc(n.swatch)}"></span>`:`<span class="ti c-${n.color||'geo'}">${ICON[n.icon]||''}</span>`}<span class="tl">${esc(n.label)}</span>${n.meta?`<span class="tm">${esc(n.meta)}</span>`:''}</div>`;
+      if(has && isOpen) n.kids.forEach(k=>walk(k, depth+1, key));
+    };
+    nodes.forEach(n=>walk(n,0,''));
+    const st = treeEl.scrollTop;
+    treeEl.innerHTML = html || '<div class="cs-tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+    treeEl.scrollTop = st;
+    treeEl.parentElement.querySelector('.cs-hint').textContent = ql ? `${cnt}개 일치` : (cfg.treeHint ? cfg.treeHint(api) : '');
+    const sel = treeEl.querySelector('.cs-tn.sel'); const sk = sel ? sel.dataset.i+sel.textContent : '';
+    if(sel && sk!==selKeyCache && sel.scrollIntoView){ const tr=treeEl.getBoundingClientRect(), sr=sel.getBoundingClientRect(); if(sr.top<tr.top||sr.bottom>tr.bottom) sel.scrollIntoView({block:'nearest'}); }
+    selKeyCache = sk;
+  }
+  if(treeEl){
+    treeEl.addEventListener('click', e=>{
+      const el = e.target.closest('.cs-tn'); if(!el || el.dataset.i==null) return; const f = flat[+el.dataset.i]; if(!f) return;
+      if(e.target.closest('[data-cv]') && f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); return; }
+      if(f.n.click){ f.n.click(api, e); setTimeout(refresh, 0); }
+      else if(f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); }
+    });
+    treeEl.addEventListener('dblclick', e=>{ const el=e.target.closest('.cs-tn'); const f=el&&flat[+el.dataset.i]; if(f&&f.has&&f.n.click){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); } });
+    if(search) search.addEventListener('input', renderTree);
+  }
+
+  /* ---- status mirrors ---- */
+  function status(){ if(cfg.status){ const t = typeof cfg.status==='function' ? cfg.status(api) : [].concat(cfg.status).map(s=>{const e=q(s); return e?e.textContent.trim():'';}).filter(Boolean).join(' · '); stEl.textContent=t; stEl.title=t; } }
+  let pending = false;
+  function refresh(){ pending=false; renderTree(); pressed(); status(); if(D.titleFn && !dlg.hidden) dlg.querySelector('.cs-bar b').textContent = D.titleFn(api); if(cfg.onRefresh) cfg.onRefresh(api); }
+  api.refresh = refresh;
+  const schedule = ()=>{ if(!pending){ pending=true; requestAnimationFrame(refresh); } };
+  (cfg.watch||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=> new MutationObserver(schedule).observe(e, {childList:true, subtree:true, attributes:true, characterData:true})));
+  app.addEventListener('click', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('change', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('input', e=>{ if(!e.target.closest('.cs-search')) setTimeout(schedule,0); }, true);
+
+  // prompt mirrors the demo's toast / message elements
+  [].concat(cfg.toast||[]).forEach(sel=>{ const t = q(sel); if(!t) return;
+    const read = ()=>{ const last = cfg.toastText ? cfg.toastText(t) : (!t.hidden ? t.textContent.trim() : ''); if(last) api.prompt(last); };
+    new MutationObserver(read).observe(t, {childList:true, subtree:true, characterData:true, attributes:true}); });
+  if(cfg.mode){ const m = q(cfg.mode); if(m){ const rd=()=>{ if(dlg.hidden||!activeCmd) api.mode(m.textContent.trim()||'대기', false); }; new MutationObserver(rd).observe(m,{childList:true,subtree:true,characterData:true}); } }
+
+  // initial state
+  if(D.open!==false && D.initial){ const c = allCmds.find(x=>x.label===D.initial); if(c){ if(c.tab){ const t=q(c.tab); if(t) t.click(); } openDlg(true, c); } else openDlg(true); }
+  else if(D.open===false) openDlg(false); else openDlg(true);
+  window.dispatchEvent(new Event('resize'));
+  refresh();
+  if(cfg.init) cfg.init(api);
+  return api;
+};
+})();
+
+</script>
+<script>
+(function(){
+  const X = window.__out223;
+  const STEPS = [
+    ['s1','Area List','create','Support Area 생성 · 수정 · 삭제','Area List에서 Support Area를 만드세요 (새 Area → Name · Type · Description → Apply)'],
+    ['s2','Bore 범위','pipe','Pipe Bore Min/Max','Area의 Pipe Bore Min / Max를 Practice 기준으로 정하세요'],
+    ['s3','Ancillary','support','Ancillary Selection','전체 Catalog에서 Area에 쓸 Ancillary를 골라 >> 로 옮기세요'],
+    ['s4','Anc. Type','rule','Ancillary Type (Common / Specific)','N/D별 Ancillary Type을 Common으로 정하고, 예외 System Code는 Specific Rules에 추가하세요'],
+    ['s5','Profile','wall','Profile Selection','Support Span / Leg / Bracing Profile을 고르세요'],
+    ['s6','Type & Size','stair','Height별 Support Type & Size','Practice 기준 Height 구간별 Main · Sub Frame · Profile을 정하세요 (중복 · 누락 시 정의 오류)']
+  ];
+  const stepCmd = ([s,l,ic,t,p],i) => ({ label:l, sub:'STEP '+(i+1), icon:ic, tab:'#tab-'+s, dlgTitle:'STEP '+(i+1)+' · '+t, title:'STEP '+(i+1)+' · '+t, prompt:'STEP '+(i+1)+': '+p });
+  const C = {};
+  const sections = [
+    { name:'Area Rule', cmds: STEPS.map(stepCmd).concat(['|', { label:'Rule 조회 Test', sub:'OUT-224', icon:'run', tab:'#tab-test', dlgTitle:'Area Rule 조회 Test (OUT-224 연계)', prompt:'Bore · Spec · System · Height를 넣고 Apply → Area Rule 조회 결과 또는 Warning' }]) },
+    { name:'Practice · Export', cmds:[
+      { label:'Practice 문건', sub:'STEP 7', icon:'scenario', tab:'#tab-s7', dlgTitle:'STEP 7 · Practice 문건 생성 / Export', prompt:'STEP 7: 대상 Area를 고르고 Practice 문건을 만들거나 .data로 Export하세요' },
+      { label:'.data Export', sub:'STEP 7', icon:'copy', run: api => { const c = C.s7; api.run(c); setTimeout(()=>{ const b=document.getElementById('s7Exp'); if(b) b.click(); }, 30); }, title:'Area 연관 설정을 .data로 일괄 추출' },
+      '|',
+      { label:'Import', sub:'STEP 8', icon:'update', tab:'#tab-s8', dlgTitle:'STEP 8 · 타 호선 Import 재사용', prompt:'STEP 8: Export된 .data를 고르고 대상 호선 · Area 재매핑을 정한 뒤 Apply' }
+    ]},
+    { name:'View', cmds:[
+      { label:'Iso', icon:'iso', view:'iso' }, { label:'Top', icon:'top', view:'top' }, { label:'Front', icon:'front', view:'front' }, { label:'Fit All', icon:'fit', view:'fit' }, { label:'Area 맞춤', icon:'view', run: ()=>X.frameArea(), title:'선택 Area로 화면 맞춤 (Reframe)' }, '|',
+      { label:'Area 전체', icon:'eye', run: ()=>X.toggleAll(), pressed: ()=>X.ST.showAll, title:'전체 Area / 선택 Area만 표시' }
+    ]},
+    { name:'Report', cmds:[
+      { label:'Area Rule', icon:'info', side:'sum' }, { label:'정의 이력', icon:'log', side:'log' }, { label:'문건 · .data', icon:'draw2d', side:'doc' }, { label:'Fit / Gap', icon:'fitgap', side:'fitgap' }
+    ]}
+  ];
+  sections[0].cmds.forEach(c=>{ if(c.tab) C[c.tab.slice(5)] = c; }); sections[1].cmds.forEach(c=>{ if(c.tab) C[c.tab.slice(5)] = c; });
+  const STEPLBL = {s1:'STEP 1 · Support Area 생성', s2:'STEP 2 · Pipe Bore Min/Max', s3:'STEP 3 · Ancillary Selection', s4:'STEP 4 · Ancillary Type', s5:'STEP 5 · Profile Selection', s6:'STEP 6 · Height별 Type & Size', s7:'STEP 7 · Practice 문건 / Export', s8:'STEP 8 · 타 호선 Import', test:'Rule 조회 Test (OUT-224)'};
+  const UCSTEPS = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+
+  const api = CatiaShell({
+    title: 'Area기반 Support Rule 정의 · Piping Design',
+    product: 'HWO_Support_RuleDB A.1 · OUT-223',
+    icon: 'rule',
+    chips: '.top .chips .chip',
+    searchHint: 'Tree 검색 (예: MP_GE, UBLT, B01)',
+    treeTitle: 'Tree · Support Rule DB',
+    viewport: '#vp',
+    dialog: {
+      el: 'section.card[aria-label="Area Rule Definition"]', title: 'Area Rule Definition', icon: 'rule', width: 450, initial: 'Area List',
+      titleFn: () => STEPLBL[X.ST.step] || 'Area Rule Definition',
+      buttons: [{label:'OK', act:'ok', primary:true}, {label:'Cancel', act:'cancel'}, {label:'Apply', act:'apply'}],
+      onApply: () => X.apply(), onCancel: () => X.cancel()
+    },
+    side: [
+      { id:'sum', label:'Area Rule', el:'#cardSum' },
+      { id:'log', label:'정의 이력', el:'#cardLog' },
+      { id:'doc', label:'문건 · .data', el:'#cardDoc' }
+    ],
+    fitgap: { overview: '.top .sub', title: 'OUT-223 Fit / Gap (StoryBoard V4)', els: ['#reqList', '.foot'] },
+    remove: ['.top', '.grid'],
+    watch: ['#log', '#sum', '#pane'],
+    toast: '#toast',
+    status: ['#hudArea'],
+    sections,
+    tree: (A) => {
+      const ST = X.ST;
+      const ucNode = { key:'uc', label:'Use Case 223 · Main Flow', icon:'scenario', color:'folder', meta:`${UCSTEPS.filter(s=>ST.done.has(s)).length} / 8`, kids: UCSTEPS.map((s,i)=>({
+        key:'u'+s, label:STEPLBL[s], icon:'scenario', color: ST.done.has(s)?'ok':'geo', cls: ST.done.has(s)?'ok':'', meta: ST.done.has(s)?'완료':'', sel: ST.step===s && !document.querySelector('.cs-dlg').hidden,
+        click: a => a.run(C[s]) })) };
+      const projNodes = ST.projects.map(p=>({ key:'p:'+p.id, label:`${p.name} (${p.hull})`, icon:'deck', color:'geo', meta: p.id===ST.cur?'현재':'',
+        click: () => { ST.cur = p.id; ST.area = p.areas[0] ? p.areas[0].id : null; X.setStep(ST.step); },
+        kids: p.areas.length ? p.areas.map(a=>{
+          const rs = X.ruleState(a), sel = p.id===ST.cur && a.id===ST.area;
+          const go = s => b => { ST.cur = p.id; ST.area = a.id; b.run(C[s]); X.setStep(s); };
+          const he = X.heightErrors(a.heights, a.type);
+          return { key:'a:'+a.id, label:a.name, icon:'room', color: rs.ok?'ok':'hl', meta:a.type + (rs.ok?' · 완성':' · 미완성'), cls: rs.ok?'':'warn', sel, open: sel,
+            click: () => { ST.cur = p.id; ST.area = a.id; X.setStep(ST.step); },
+            kids: [
+              { key:'b', label:`Bore ${a.min??'—'} ~ ${a.max??'—'}A`, icon:'pipe', cls: a.min==null?'warn':'', meta: a.min==null?'미정의':'', click: go('s2') },
+              { key:'n', label:`Ancillary (${a.anc.length})`, icon:'support', color:'hl', cls: a.anc.length?'':'warn', meta: a.anc.length?'':'미정의', click: go('s3'), open:false,
+                kids: a.anc.map(id=>({ key:id, label:id, icon:'item', click: go('s3') })) },
+              { key:'t', label:`Ancillary Type · C${a.common.length} / S${a.specific.length}`, icon:'rule', color:'ok', cls: a.common.length?'':'warn', meta: a.common.length?'':'미정의', click: go('s4') },
+              { key:'f', label:`Profile ${a.prof.span}`, icon:'wall', click: go('s5') },
+              { key:'h', label:`Type & Size (${a.heights.length})`, icon:'stair', color: he.errs.length?'warn':'ok', cls: he.errs.length?'warn':'', meta: he.errs.length?'오류':'', click: go('s6'), open:false,
+                kids: a.heights.map((r,i)=>({ key:'h'+i, label:`${r.from}~${r.to} mm · ${X.MAIN[r.main]} · ${r.sub}`, icon:'support', meta:r.prof, click: go('s6') })) }
+            ] };
+        }) : [{ key:'none', label:'Area 없음', cls:'empty', icon:'' }]
+      }));
+      const ex = ST.exports.length ? [{ key:'ex', label:`Exports (${ST.exports.length})`, icon:'folder', color:'folder', open:false, kids: ST.exports.map((e,i)=>({ key:'e'+i, label:e.file, icon:'copy', meta:e.areas.length+' Area', click: b => { ST.imp.src = i; b.run(C.s8); X.setStep('s8'); } })) }] : [];
+      return [ ucNode, { key:'db', label:'Support Rule DB', icon:'prod', color:'prod', kids: projNodes.concat(ex) } ];
+    },
+    init: (A) => { window.__out223side = id => A.sideTab(id); }
+  });
+})();
+
+</script>
+</body>
+</html>

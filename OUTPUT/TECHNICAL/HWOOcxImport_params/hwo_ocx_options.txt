@@ -1,0 +1,10 @@
+# hwo_ocx_options.txt - HWO OCX Check v01 options. Copy to %HWO_OCX_CONFIG%. Missing keys keep the default.
+closeTol     = 1.0     # mm  contour start-end gap -> W021
+planarTol    = 5.0     # mm  max distance to best-fit plane: flat / curved plate (I022)
+straightTol  = 1.0     # mm  stiffener trace straight / curved
+areaTol      = 0.05    # -   (outer - openings) vs NetArea -> W026
+weightTol    = 0.05    # -   NetArea x t x density vs DryWeight -> W027
+density      = 7850    # kg/m3
+holePlaneTol = 60      # mm  opening origin to plate plane
+thkMin       = 4       # mm  -> W024
+thkMax       = 60      # mm

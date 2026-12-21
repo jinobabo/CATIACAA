@@ -1,0 +1,13 @@
+﻿Panel,Kind,Name,Status,Message
+"222-000",PANEL,"222-000",FAIL,"지지 평면: CreateRefPlane (SDD) failed (hr=0x80004005)"
+"232-GR0A",PANEL,"232-GR0A",SKIP,"자료 필요: 패널/곡선 '232-TT1A' 없음"
+"222-FR68C",PANEL,"222-FR68C",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"
+"222-FR69A",PANEL,"222-FR69A",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"
+"222-FR69B",PANEL,"222-FR69B",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"
+"222-FR70B",PANEL,"222-FR70B",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"
+"222-FR70C",PANEL,"222-FR70C",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"
+"222-FR71B",PANEL,"222-FR71B",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"
+"222-FR71C",PANEL,"222-FR71C",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"
+"222-TT1A-B1B",PANEL,"222-TT1A-B1B",SKIP,"자료 필요: 교차 보강재 경계 222-TT1A SL3: 패널 '222-TT1A' 없음"
+"222-TT1A-B1C",PANEL,"222-TT1A-B1C",SKIP,"자료 필요: 교차 보강재 경계 222-TT1A SL3: 패널 '222-TT1A' 없음"
+"222-TT1A-B2",PANEL,"222-TT1A-B2",SKIP,"자료 필요: 패널/곡선 '222-TT1A' 없음"

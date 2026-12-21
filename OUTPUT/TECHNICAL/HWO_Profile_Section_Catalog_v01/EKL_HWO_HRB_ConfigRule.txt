@@ -1,0 +1,10 @@
+/* HWO HRB — Half Round Bar */
+let i (Integer)
+let l (List)
+i = 1
+for i while i <= Relations\DT_HWO_HRB\Sheet .RowsNb - 1
+{
+  l->Append(Relations\DT_HWO_HRB\Sheet ->CellAsString(i, 1))
+}
+`TemplateParameters\Section size` .AuthorizedValues = l
+Relations\DT_HWO_HRB\Configuration = Relations\DT_HWO_HRB\Sheet ->LocateInColumn(1, `TemplateParameters\Section size` )

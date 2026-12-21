@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Scheme Demo</title>
+<style>
+:root{
+  --bg:#eef1f5;--panel:#ffffff;--line:#dbe1e8;--line2:#e9edf2;--ink:#17222d;--ink2:#3b4a59;--muted:#6b7b8b;
+  --accent:#0a5cab;--accent-ink:#ffffff;--accent-soft:#e3eefa;
+  --ootb:#1d7f47;--ootb-soft:#e2f3e8;--partial:#a86d00;--partial-soft:#fbf0d9;--gap:#b5332a;--gap-soft:#fbe5e2;
+  --vp:#e9edf2;--shadow:0 1px 2px rgba(16,30,45,.06),0 2px 10px rgba(16,30,45,.05);
+  --ow-bg:#f5efe6;--ow-ink:#2c2219;--ow-acc:#8c5a2b;--ow-line:#e4d8c7;
+  font-family:"Malgun Gothic","맑은 고딕","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:grid;grid-template-columns:236px 1fr;grid-template-rows:54px 1fr;height:100vh}
+header#top{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:0 16px;background:#0f2235;color:#fff}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-size:15px;letter-spacing:.2px}
+.brand span{font-size:11px;color:#a9bccf}
+header .sp{flex:1}
+header select{background:#1b3550;border:1px solid #2d4d6d;color:#fff;border-radius:6px;padding:5px 8px}
+header .hbtn{background:transparent;border:1px solid #3a5a7a;color:#d7e3ef;border-radius:6px;padding:5px 10px;cursor:pointer}
+header .hbtn:hover{background:#1b3550}
+header label{font-size:11px;color:#a9bccf}
+nav#nav{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:10px 8px}
+.nav-g{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;margin:12px 8px 6px}
+.nav-i{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:2px}
+.nav-i:hover{background:#f3f6f9}
+.nav-i.on{background:var(--accent-soft)}
+.nav-i .k{flex:none;width:24px;height:24px;border-radius:6px;background:#e8edf3;color:var(--ink2);display:grid;place-items:center;font-weight:700;font-size:12px}
+.nav-i.on .k{background:var(--accent);color:#fff}
+.nav-i .t{font-weight:600;line-height:1.3}
+.nav-i .s{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+main#main{overflow:hidden;display:flex;flex-direction:column;min-width:0}
+#guide{flex:none;display:flex;align-items:center;gap:8px;padding:8px 16px;background:#f8fafc;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+#guide .gt{font-weight:700;margin-right:6px;color:var(--ink2)}
+.step{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:12px}
+.step .ck{width:16px;height:16px;border-radius:50%;border:1.5px solid #b9c4cf;display:grid;place-items:center;font-size:10px;color:#fff}
+.step.done{border-color:#b9dcc6;background:#f2faf5}
+.step.done .ck{background:var(--ootb);border-color:var(--ootb)}
+.step .arrow{color:#b9c4cf}
+#screen{flex:1;overflow:auto;padding:14px 16px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line2)}
+.card-h h3{margin:0;font-size:13.5px}
+.card-b{padding:12px 14px}
+.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap;border:1px solid transparent}
+.chip.ootb{background:var(--ootb-soft);color:var(--ootb);border-color:#bfe2cc}
+.chip.partial{background:var(--partial-soft);color:var(--partial);border-color:#efd9a8}
+.chip.gap{background:var(--gap-soft);color:var(--gap);border-color:#f0c4be}
+.chip.mix{background:linear-gradient(90deg,var(--ootb-soft) 50%,var(--gap-soft) 50%);color:#3d4a3f;border-color:#d8d8c8}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{background:#f3f6f9}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.pri:hover{background:#084e93}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.danger{color:var(--gap)}
+.btn:disabled{opacity:.45;cursor:default}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11.5px;text-align:left;color:var(--muted);font-weight:600;padding:7px 10px;border-bottom:1px solid var(--line);background:#fafbfc;position:sticky;top:0}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr.on td{background:#f1f7fd}
+.tbl tr[data-act]{cursor:pointer}
+.tbl tr[data-act]:hover td{background:#f6f9fc}
+.pill{font-size:11px;background:var(--accent-soft);color:var(--accent);padding:1px 8px;border-radius:10px;font-weight:700}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:12px;padding:16px;text-align:center}
+.req{background:#fbfcfd;border:1px dashed #cfd8e1;border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink2);line-height:1.5}
+.req b{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+input[type=text],input[type=password],input[type=date],select.inp,textarea{border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #9cc3ea;outline-offset:0;border-color:#7aa9d8}
+label.f{display:block;font-size:12px;color:var(--ink2);font-weight:600;margin:10px 0 4px}
+
+/* overview */
+.ov-hero{padding:18px 20px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.ov-hero h1{margin:0 0 6px;font-size:21px}
+.ov-hero p{margin:0;color:var(--ink2);max-width:760px;line-height:1.55}
+.kpis{display:flex;gap:10px}
+.kpi{border:1px solid var(--line);border-radius:9px;padding:8px 14px;min-width:92px;background:#fff}
+.kpi b{display:block;font-size:22px;line-height:1.1}
+.kpi span{font-size:11px;color:var(--muted)}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
+.sc{padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s}
+.sc:hover{border-color:#9cc3ea}
+.sc .h{display:flex;align-items:center;gap:8px}
+.sc .h .k{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.sc h4{margin:0;font-size:14px}
+.sc p{margin:0;color:var(--ink2);line-height:1.5;font-size:12.5px}
+.sc .ft{display:flex;gap:6px;align-items:center;margin-top:auto;font-size:11.5px;color:var(--muted)}
+
+/* A */
+.a-grid{display:grid;grid-template-columns:340px 1fr;grid-template-rows:auto 1fr;gap:12px;min-height:100%}
+.a-proj{grid-column:1/3}
+.tree .l1{display:flex;align-items:center;gap:6px;padding:7px 10px;font-weight:700;background:#f6f8fa;border-bottom:1px solid var(--line2)}
+.tree .l2{display:flex;align-items:center;gap:6px;padding:7px 10px 7px 26px;border-bottom:1px solid var(--line2);cursor:pointer}
+.tree .l2:hover{background:#f6f9fc}
+.tree .l2.on{background:var(--accent-soft)}
+.tree .cnt{font-size:11px;color:var(--muted)}
+.tree .acts{display:none;gap:2px}
+.tree .l1:hover .acts,.tree .l2:hover .acts,.tree .l2.on .acts{display:flex}
+.exp{font-size:11px;padding:1px 7px;border-radius:9px;background:#eef1f4;color:var(--ink2)}
+.exp.match{background:var(--ootb-soft);color:var(--ootb);font-weight:700}
+
+/* B */
+.b-grid{display:grid;grid-template-columns:268px 1fr 300px;gap:12px;height:100%;min-height:560px}
+.b-left,.b-right{overflow:auto;min-height:0;display:flex;flex-direction:column}
+.b-center{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.sec-t{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;padding:10px 12px 6px;display:flex;align-items:center;gap:6px}
+.plan{padding:0 10px 6px}
+.plan svg{width:100%;height:auto;display:block}
+.plan rect.rm{cursor:pointer;stroke:#fff;stroke-width:1.5}
+.plan rect.rm.on{stroke:#0f2235;stroke-width:2.5}
+.plan text{font-size:7px;fill:#fff;pointer-events:none;font-weight:700}
+.plan text.dk{fill:var(--muted);font-size:7.5px}
+.rlist{padding:0 8px 8px}
+.ritem{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:12px}
+.ritem:hover{background:#f3f6f9}
+.ritem.on{background:var(--accent-soft);font-weight:700}
+.ritem .v{margin-left:auto;font-size:10px;color:var(--ootb);font-weight:700}
+.htree{padding:0 8px 10px;font-size:12px}
+.hn{display:flex;align-items:center;gap:5px;padding:3px 4px;border-radius:5px}
+.hn:hover{background:#f3f6f9}
+.hn.g{font-weight:700;margin-top:3px}
+.hn.p{padding-left:22px}
+.hn.fx{color:#a3afba}
+.hn .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.15);background-size:cover;flex:none;margin-left:auto}
+.hn .nm{cursor:pointer;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbar{display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}
+.bbar .rt{font-weight:800;font-size:14px}
+.bbar .rn{color:var(--muted);font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:6px 10px;cursor:pointer;font-weight:600;font-size:12px}
+.seg button.on{background:var(--accent);color:#fff}
+.vp{position:relative;flex:1;min-height:300px;border-radius:10px;overflow:hidden;background:var(--vp);border:1px solid var(--line)}
+.vp canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vp .ovl{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.vp .ovl .btn{background:rgba(255,255,255,.92)}
+.vp .ovl .btn.on{background:#0f2235;color:#fff;border-color:#0f2235}
+.vp .tl{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;max-width:60%}
+.vp .bl{position:absolute;left:10px;bottom:10px;z-index:2;font-size:11.5px;color:var(--ink2);background:rgba(255,255,255,.88);padding:5px 9px;border-radius:6px;max-width:calc(100% - 20px)}
+.vp .hov{position:absolute;right:10px;bottom:10px;z-index:2;font-size:11.5px;background:#0f2235;color:#fff;padding:4px 9px;border-radius:6px;display:none}
+.bstat{font-size:12px;color:var(--ink2);padding:0 2px;min-height:18px}
+.bstat b{color:var(--accent)}
+.bfoot{display:flex;gap:12px;align-items:center;padding:10px 12px;flex-wrap:wrap}
+.bfoot .thumb{width:132px;height:84px;border-radius:6px;border:1px solid var(--line);background:#f2f4f6 center/cover no-repeat;flex:none;display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.bfoot .info{font-size:12px;color:var(--ink2);line-height:1.5}
+.mtabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 10px 8px}
+.mtabs button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:2px 9px;font-size:11.5px;cursor:pointer}
+.mtabs button.on{background:#0f2235;color:#fff;border-color:#0f2235}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 12px}
+.mc{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;position:relative}
+.mc:hover{border-color:#8fb7df}
+.mc.armed{outline:3px solid var(--accent);outline-offset:-1px}
+.mc .im{height:62px;background-size:cover;background-position:center}
+.mc .tx{padding:5px 7px 6px;font-size:11px;line-height:1.3}
+.mc .tx b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc .tx span{color:var(--muted)}
+.mc .used{position:absolute;top:4px;left:4px;background:rgba(15,34,53,.85);color:#fff;font-size:9.5px;padding:1px 5px;border-radius:4px}
+.mc .pub{position:absolute;top:4px;right:4px;background:rgba(255,255,255,.92);color:var(--ow-acc);font-size:9.5px;padding:1px 5px;border-radius:4px;font-weight:700}
+.mhead{padding:10px 12px 6px}
+.mhead .req{margin-top:6px}
+.batch{display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 12px 8px}
+
+/* E */
+.e-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.e-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:12px}
+.ec .ft .btn{padding:3px 6px}
+.ec{overflow:hidden}
+.ec .im{height:110px;background-size:cover;background-position:center;position:relative}
+.ec .im .cat{position:absolute;left:8px;top:8px;background:rgba(15,34,53,.82);color:#fff;font-size:10.5px;padding:1px 7px;border-radius:5px}
+.ec .bd{padding:9px 11px}
+.ec .bd b{display:block;font-size:13px}
+.ec .bd .m{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ec .ft{display:flex;gap:2px;align-items:center;padding:6px 8px;border-top:1px solid var(--line2)}
+.sw-tg{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;cursor:pointer;user-select:none;white-space:nowrap}
+.sw-tg i{flex:none;width:28px;height:16px;border-radius:9px;background:#cdd5dd;position:relative;transition:.15s}
+.sw-tg i:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.15s}
+.sw-tg.on i{background:var(--ow-acc)}
+.sw-tg.on i:after{left:14px}
+
+/* C owner web */
+.ow{background:var(--ow-bg);border:1px solid var(--ow-line);border-radius:12px;overflow:hidden;height:100%;min-height:560px;display:flex;flex-direction:column;color:var(--ow-ink)}
+.ow-url{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#e9e2d7;border-bottom:1px solid var(--ow-line);font-size:12px}
+.ow-url .dots{display:flex;gap:5px}
+.ow-url .dots i{width:10px;height:10px;border-radius:50%;background:#cfc4b4}
+.ow-url .u{flex:1;background:#fff;border-radius:6px;padding:4px 10px;color:#6c5c4b}
+.ow-hd{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--ow-line);background:#fbf8f3}
+.ow-hd b{font-size:15px;letter-spacing:.3px}
+.ow-hd .sub{font-size:11.5px;color:#8a7967}
+.ow-body{flex:1;min-height:0;display:flex}
+.ow-login{margin:auto;width:340px;background:#fff;border:1px solid var(--ow-line);border-radius:12px;padding:24px}
+.ow-login h2{margin:0 0 4px;font-size:18px}
+.ow-btn{background:var(--ow-acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+.ow-btn.sm{width:auto;padding:5px 10px;margin:0;font-size:12px}
+.ow-btn.line{background:#fff;color:var(--ow-acc);border:1px solid var(--ow-line)}
+.ow-err{color:var(--gap);font-size:12px;margin-top:8px;min-height:16px}
+.ow-projs{margin:auto;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:20px}
+.ow-pc{width:260px;background:#fff;border:1px solid var(--ow-line);border-radius:12px;padding:18px;cursor:pointer}
+.ow-pc:hover{border-color:var(--ow-acc)}
+.ow-pc b{font-size:16px;display:block}
+.ow-left{width:250px;border-right:1px solid var(--ow-line);overflow:auto;padding:12px;background:#fbf8f3}
+.ow-cls{background:#fff;border:1px solid var(--ow-line);border-radius:10px;overflow:hidden;margin-bottom:10px;cursor:pointer}
+.ow-cls.on{border-color:var(--ow-acc);box-shadow:0 0 0 2px rgba(140,90,43,.18)}
+.ow-cls .im{height:92px;background:#eee center/cover}
+.ow-cls .tx{padding:7px 10px;font-size:12px}
+.ow-cls .tx b{display:block;font-size:13px}
+.ow-mid{flex:1;display:flex;flex-direction:column;min-width:0;padding:12px;gap:8px}
+.ow-banner{background:#fff6e0;border:1px solid #f0d9a0;color:#7a5600;border-radius:8px;padding:7px 10px;font-size:12px}
+.ow-rooms{display:flex;gap:6px;flex-wrap:wrap}
+.ow-rooms button{border:1px solid var(--ow-line);background:#fff;border-radius:14px;padding:3px 10px;font-size:12px;cursor:pointer}
+.ow-rooms button.on{background:var(--ow-acc);color:#fff;border-color:var(--ow-acc)}
+.ow .vp{border-color:var(--ow-line);background:#efe9e0}
+.ow-right{width:270px;border-left:1px solid var(--ow-line);overflow:auto;padding:12px;background:#fbf8f3}
+.ow-right h4{margin:0 0 6px;font-size:13px}
+.ow .mc .pub{display:none}
+
+/* modal / toast */
+#modal-root .bk{position:fixed;inset:0;background:rgba(10,20,30,.42);display:grid;place-items:center;z-index:50;padding:16px}
+.md{background:#fff;border-radius:12px;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.md.wide{width:min(720px,100%)}
+.md .mh{padding:14px 18px;border-bottom:1px solid var(--line2);font-weight:800;font-size:15px}
+.md .mb{padding:6px 18px 16px}
+.md .mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line2);background:#fafbfc}
+#toast-root{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{background:#0f2235;color:#fff;padding:8px 14px;border-radius:8px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.2);animation:tin .2s ease}
+.toast.warn{background:#8a2b22}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+/* drawing */
+#drawing{position:fixed;inset:0;z-index:40;background:#5d6873;overflow:auto}
+#drawing .dbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0f2235;color:#fff}
+#drawing .dbar .btn{border-color:#3a5a7a}
+#drawing .dbar .btn:not(.pri){background:transparent;color:#fff}
+#drawing .dbar .btn:not(.pri):hover{background:#1b3550}
+.sheets{padding:20px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.sheet{width:1123px;height:794px;background:#fff;padding:18px;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(0,0,0,.3);font-family:"Segoe UI","Malgun Gothic",sans-serif;color:#111}
+.sheet .frame{flex:1;border:2px solid #111;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1fr auto;min-height:0}
+.sheet .ttl{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #111;padding:8px 12px}
+.sheet .ttl b{font-size:19px;letter-spacing:.5px}
+.sheet .pv{border-right:1.5px solid #111;padding:10px;display:flex;flex-direction:column;min-height:0}
+.sheet .pv img{width:100%;flex:1;object-fit:contain;min-height:0;border:1px solid #bbb;background:#f6f6f6}
+.sheet .cap{font-size:11px;font-weight:700;margin:0 0 6px;letter-spacing:.3px}
+.sheet .ml{padding:10px;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:0}
+.sheet table{width:100%;border-collapse:collapse;font-size:10.5px}
+.sheet th,.sheet td{border:1px solid #666;padding:3px 5px;text-align:left;vertical-align:middle}
+.sheet th{background:#eee;font-weight:700}
+.sheet td.tx{width:44px;padding:2px}
+.sheet td.tx div{width:40px;height:26px;background-size:cover;border:1px solid #999}
+.sheet .bt{grid-column:1/3;display:grid;grid-template-columns:1.35fr 1fr;border-top:1.5px solid #111}
+.sheet .note{border-right:1.5px solid #111;padding:6px 10px;display:flex;flex-direction:column}
+.sheet .note textarea{flex:1;border:1px dashed #bbb;font-size:11px;resize:none;min-height:46px;font-family:inherit;padding:4px}
+.sheet .tb{display:grid;grid-template-columns:auto 1fr;font-size:10.5px}
+.sheet .tb div{border-bottom:1px solid #666;padding:3px 7px}
+.sheet .tb div:nth-child(odd){font-weight:700;background:#f2f2f2;border-right:1px solid #666}
+@media print{
+  @page{size:A3 landscape;margin:8mm}
+  body>*:not(#drawing){display:none!important}
+  #drawing{position:static;background:#fff;overflow:visible}
+  #drawing .dbar{display:none}
+  .sheets{padding:0;gap:0}
+  .sheet{box-shadow:none;width:100%;height:270mm;page-break-after:always;break-after:page;padding:0}
+  .sheet .note textarea{border:0}
+}
+@media (max-width:900px){
+  #app{grid-template-columns:1fr;grid-template-rows:54px auto 1fr}
+  nav#nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}
+  .nav-g{display:none}
+  .nav-i{flex:none}
+  .b-grid{grid-template-columns:1fr;height:auto}
+  .vp{min-height:360px}
+  .a-grid{grid-template-columns:1fr}
+  .a-proj{grid-column:auto}
+}
+</style>
+<style>
+/* ===== CATIA-style skin for multi-screen demo apps (header tabs · Action Bar · Prompt Bar) ===== */
+body.ck-on{--ck-line:#cdd4db;--ck-panel2:#f3f5f7;--ck-blue:#0f6db3;--ck-sel:#d6e7f6;--ck-selline:#4a8fc6;--ck-hl:#ef8a00;--ck-muted:#5f6b77;--ck-fg:#1d2730;
+  --ck-vp:linear-gradient(#c7d4e2,#f5f7f9);background:#e7ebef}
+body.ck-on #app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important;height:100vh;height:100dvh}
+body.ck-on nav#nav{display:none!important}
+body.ck-on main#main{grid-column:1/-1}
+
+/* top bar */
+body.ck-on header#top{grid-column:1/-1!important;background:#fff!important;color:var(--ck-fg)!important;border-bottom:1px solid var(--ck-line);padding:6px 12px!important;gap:12px!important;min-height:48px;flex-wrap:nowrap;min-width:0}
+body.ck-on header#top .brand{min-width:0;flex:none;max-width:300px}
+body.ck-on header#top .brand b{font-size:13.5px!important;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ck-on header#top .brand span{color:var(--ck-muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ck-on header#top .sp{display:block;flex:1}
+.ck-badge{width:28px;height:28px;border-radius:6px;background:var(--ck-blue);color:#fff;display:grid;place-items:center;flex:none}
+.ck-badge svg{width:18px;height:18px}
+body.ck-on header#top .hbtn{border:1px solid var(--ck-line)!important;color:var(--ck-fg)!important;background:#fff!important;border-radius:3px!important;padding:4px 10px!important;font-size:12px}
+body.ck-on header#top .hbtn:hover{background:var(--ck-panel2)!important}
+body.ck-on header#top select{background:#fff!important;border:1px solid var(--ck-line)!important;color:var(--ck-fg)!important;border-radius:3px!important}
+body.ck-on header#top label{color:var(--ck-muted)!important}
+.ck-tabs{grid-column:1/-1;display:flex;align-items:stretch;gap:2px;overflow-x:auto;min-width:0;background:#fff;border-bottom:1px solid var(--ck-line);padding:0 12px}
+.ck-tabs .g{align-self:center;font-size:10.5px;color:var(--ck-muted);padding:0 4px 0 10px;white-space:nowrap;border-left:1px solid var(--ck-line);margin-left:6px}
+.ck-tabs .g:first-child{border-left:0;margin-left:0;padding-left:0}
+.ck-tabs button{border:none;background:none;padding:6px 10px;font-size:12px;color:var(--ck-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ck-tabs button .k{width:18px;height:18px;border-radius:3px;background:#e8edf3;color:var(--ck-fg);display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.ck-tabs button[aria-selected="true"]{color:var(--ck-fg);font-weight:600;border-bottom-color:var(--ck-blue)}
+.ck-tabs button[aria-selected="true"] .k{background:var(--ck-blue);color:#fff}
+.ck-tabs button:hover{background:var(--ck-panel2)}
+.ck-tools{display:flex;gap:6px;align-items:center;flex:none}
+.ck-mock{font-family:"IBM Plex Mono",Consolas,monospace;font-size:10.5px;padding:2px 7px;border:1px solid var(--ck-hl);color:var(--ck-hl);border-radius:3px;white-space:nowrap;flex:none}
+
+/* guide strip */
+body.ck-on #guide{background:#fff!important;padding:5px 12px!important}
+
+/* general flattening */
+body.ck-on .card{border-radius:4px!important;box-shadow:none!important}
+body.ck-on .btn{border-radius:3px!important}
+body.ck-on .btn.on,body.ck-on .mb.on{background:var(--ck-sel)!important;color:var(--ck-fg)!important;border-color:var(--ck-selline)!important}
+body.ck-on .mb.on .tg{background:rgba(255,255,255,.7)!important}
+body.ck-on .seg button.on{background:var(--ck-blue)}
+body.ck-on #toast-root{top:auto!important;bottom:118px!important;right:auto!important;left:50%!important;transform:translateX(-50%);align-items:center!important}
+body.ck-on .toast{border-radius:3px!important}
+
+/* workspace screens → CATIA layout (edge-to-edge, tree | viewport | command panel) */
+body.ck-on #screen:has(.ws),body.ck-on #screen:has(.b-grid){padding:0!important;overflow:hidden!important}
+body.ck-on .ws,body.ck-on .b-grid{gap:0!important;height:100%!important;min-height:0!important}
+body.ck-on .ws{grid-template-columns:240px minmax(0,1fr) 340px!important}
+body.ck-on .ws>.card,body.ck-on .b-grid>.card{border-radius:0!important;border-width:0!important}
+body.ck-on .ws>.tree,body.ck-on .b-grid>.b-left{border-right:1px solid var(--ck-line)!important}
+body.ck-on .ws>.panel,body.ck-on .b-grid>.b-right{border-left:1px solid var(--ck-line)!important}
+body.ck-on .ws .center,body.ck-on .b-grid .b-center{gap:0!important;padding:0!important}
+body.ck-on .ws .view{border-radius:0!important;border-width:0 0 1px 0!important}
+body.ck-on .ws .gl-wrap,body.ck-on .b-grid .vp{background:var(--ck-vp)!important}
+body.ck-on .ws .vh,body.ck-on .b-grid .bbar{border-radius:0!important}
+body.ck-on .ws .view .prompt{display:none!important}
+body.ck-on .b-grid .b-center>.card{border-radius:0!important;border-width:0 0 1px 0!important}
+body.ck-on .b-grid .vp{border-radius:0!important;border:0!important}
+body.ck-on .b-grid .bstat{display:none!important}
+
+/* tree look */
+body.ck-on .sec-t{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;color:var(--ck-fg)!important;background:var(--ck-panel2);border-bottom:1px solid var(--ck-line);padding:6px 10px!important;font-weight:600!important}
+body.ck-on .ti{border-radius:0!important;margin:0!important;border:1px solid transparent;padding:3px 10px!important}
+body.ck-on .ti.on{background:var(--ck-sel)!important;border-color:var(--ck-selline);font-weight:400!important}
+body.ck-on .rlist>*{border-radius:0!important}
+
+/* command panel = docked dialog */
+body.ck-on .ws>.panel::before,body.ck-on .b-grid>.b-right::before{content:attr(data-ck-title);display:block;position:sticky;top:0;z-index:2;padding:6px 10px;font-weight:600;font-size:12.5px;background:var(--ck-panel2);border-bottom:1px solid var(--ck-line)}
+body.ck-on .ps>.h .n{background:var(--ck-blue)!important;border-radius:3px!important}
+
+/* action bar */
+.ck-ab{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;background:#fff;border-top:1px solid var(--ck-line);padding:4px 8px 0;min-width:0}
+.ck-ab[hidden]{display:none}
+.ck-ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ck-ab .grp{display:none;gap:2px}
+.ck-ab .grp.on{display:flex}
+.ck-ab .sep{width:1px;background:var(--ck-line);margin:4px}
+.ck-ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:80px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--ck-fg);flex:none}
+.ck-ab .ib:hover{background:var(--ck-panel2);border-color:var(--ck-line)}
+.ck-ab .ib[aria-pressed="true"]{background:var(--ck-sel);border-color:var(--ck-selline)}
+.ck-ab .ib:disabled{opacity:.4;cursor:default}
+.ck-ab .ib svg{width:26px;height:26px}
+.ck-ab .ib span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ck-ab .ib small{font-family:"IBM Plex Mono",Consolas,monospace;font-size:9px;color:var(--ck-muted);margin-top:-2px}
+.ck-ab .secs{display:flex;border-top:1px solid var(--ck-line);margin-top:1px;overflow-x:auto;max-width:100%}
+.ck-ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--ck-muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px;white-space:nowrap}
+.ck-ab .secs button[aria-selected="true"]{color:var(--ck-blue);font-weight:600;border-top-color:var(--ck-blue)}
+.ck-ab .ib:focus-visible,.ck-ab .secs button:focus-visible,.ck-tabs button:focus-visible{outline:2px solid var(--ck-selline);outline-offset:1px}
+.cs-a{color:var(--ck-blue)} .cs-o{color:var(--ck-hl)} .cs-r{color:#c8362f} .cs-g{color:#1f8a5b}
+
+/* prompt bar */
+.ck-sb{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:3px 12px;background:var(--ck-panel2);border-top:1px solid var(--ck-line);font-size:11.5px;min-width:0}
+.ck-sb .p{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-sb .p::before{content:"▸ ";color:var(--ck-blue)}
+.ck-sb .m{font-family:"IBM Plex Mono",Consolas,monospace;font-size:10.5px;padding:1px 6px;border:1px solid var(--ck-line);border-radius:2px;background:#fff;white-space:nowrap}
+.ck-sb .m.on{border-color:var(--ck-hl);color:var(--ck-hl)}
+.ck-sb .s{color:var(--ck-muted);white-space:nowrap;font-family:"IBM Plex Mono",Consolas,monospace;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.ck-flash{animation:ckfl 1.2s ease}
+@keyframes ckfl{0%,60%{box-shadow:0 0 0 2px var(--ck-hl)}100%{box-shadow:0 0 0 0 transparent}}
+
+@media (max-width:1100px){
+  body.ck-on #app{height:auto!important;min-height:100vh}
+  body.ck-on header#top{flex-wrap:wrap}
+  body.ck-on #screen:has(.ws),body.ck-on #screen:has(.b-grid){overflow:visible!important}
+  body.ck-on .ws,body.ck-on .b-grid{grid-template-columns:minmax(0,1fr)!important;height:auto!important}
+  .ck-sb .s{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ck-flash{animation:none}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><b>Color Scheme · Interactive Demo</b><span>HWO StoryBoard Outfitting · UC-06 · OUT-112 · V8</span></div>
+    <div class="sp"></div>
+    <label>Project(호선)</label>
+    <select id="projSel"></select>
+    <button class="hbtn" data-act="reset">Demo 초기화</button>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"><div id="guide"></div><div id="screen"></div></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<div id="drawing" hidden></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Utilities
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let _uid=Date.now()%100000;const uid=p=>p+'_'+(++_uid).toString(36);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+
+/* ============================================================
+   Procedural textures (offline, no external images)
+   ============================================================ */
+const PAT_SCALE={carpet:.8,wood:1.0,plank:1.2,tile:1.2,panel:1.2,fabric:.45,plain:1,metal:.6,leather:.7,perf:1.2,image:1.0};
+const PAT_LABEL={carpet:'Carpet',wood:'Wood grain',plank:'Plank (floor)',tile:'Tile',panel:'Panel (seam)',fabric:'Fabric weave',plain:'Plain / Matt',metal:'Brushed metal',leather:'Leather',perf:'Perforated ceiling',image:'Image upload'};
+const Tex=(()=>{
+  const cache=new Map(),thumbs=new Map(),imgs=new Map();
+  function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function hs(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  function noise(x,amp,r){const d=x.getImageData(0,0,256,256),a=d.data;for(let i=0;i<a.length;i+=4){const n=(r()-.5)*amp;a[i]+=n;a[i+1]+=n;a[i+2]+=n;}x.putImageData(d,0,0);}
+  function draw(m){
+    const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+    const r=rng(hs((m.id||'')+m.pat+m.c1+(m.c2||'')));const c1=m.c1||'#cccccc',c2=m.c2||c1;
+    x.fillStyle=c1;x.fillRect(0,0,256,256);
+    switch(m.pat){
+      case'carpet':noise(x,36,r);x.globalAlpha=.35;for(let i=0;i<6000;i++){x.fillStyle=r()<.5?c2:c1;x.fillRect(r()*256,r()*256,1.6,1.6);}x.globalAlpha=1;
+        for(let y=0;y<256;y+=4){x.fillStyle='rgba(0,0,0,0.05)';x.fillRect(0,y,256,1);}break;
+      case'wood':case'plank':
+        for(let i=0;i<70;i++){const y0=r()*256,amp=2+r()*5,f=(1+Math.floor(r()*3))*Math.PI*2/256,ph=r()*6;x.strokeStyle=c2;x.globalAlpha=.12+r()*.25;x.lineWidth=.6+r()*2;x.beginPath();
+          for(let X=0;X<=256;X+=4){const Y=y0+Math.sin(X*f+ph)*amp;X?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();}
+        x.globalAlpha=1;noise(x,14,r);
+        if(m.pat==='plank'){x.fillStyle='rgba(0,0,0,0.28)';for(let y=0;y<256;y+=64){x.fillRect(0,y,256,2);const off=(y/64)%2?96:200;x.fillRect(off,y,2,64);x.fillRect((off+128)%256,y,2,64);}}
+        break;
+      case'tile':noise(x,12,r);x.fillStyle=c2;for(let k=0;k<256;k+=64){x.fillRect(k,0,3,256);x.fillRect(0,k,256,3);}break;
+      case'panel':noise(x,8,r);for(let X=0;X<256;X++){x.fillStyle='rgba(0,0,0,'+(0.025*r()).toFixed(3)+')';x.fillRect(X,0,1,256);}x.fillStyle=c2;x.fillRect(0,0,2,256);x.fillRect(128,0,2,256);break;
+      case'perf':x.fillStyle=c2;x.fillRect(0,0,256,2);x.fillRect(0,128,256,2);x.fillRect(0,0,2,256);x.fillRect(128,0,2,256);x.globalAlpha=.45;
+        for(let a=8;a<256;a+=10)for(let b=8;b<256;b+=10){if(a%128<6||b%128<6)continue;x.fillRect(a,b,2,2);}x.globalAlpha=1;noise(x,6,r);break;
+      case'fabric':for(let y=0;y<256;y+=2){x.fillStyle=y%4?c2:c1;x.globalAlpha=.5;x.fillRect(0,y,256,1);}for(let X=0;X<256;X+=2){x.fillStyle=X%4?c1:c2;x.globalAlpha=.35;x.fillRect(X,0,1,256);}x.globalAlpha=1;noise(x,22,r);break;
+      case'leather':x.globalAlpha=.09;for(let i=0;i<900;i++){x.fillStyle=c2;x.beginPath();x.arc(r()*256,r()*256,1+r()*4,0,7);x.fill();}x.globalAlpha=1;noise(x,16,r);break;
+      case'metal':for(let y=0;y<256;y++){x.fillStyle=r()<.5?'rgba(255,255,255,'+(r()*.2).toFixed(3)+')':'rgba(0,0,0,'+(r()*.12).toFixed(3)+')';x.fillRect(0,y,256,1);}break;
+      case'image':{
+        let im=imgs.get(m.img);
+        if(!im){im=new Image();imgs.set(m.img,im);im.onload=()=>{window.__texReady&&window.__texReady(m.id);};im.src=m.img;return null;}
+        if(!im.complete||!im.naturalWidth)return null;
+        const s=Math.min(im.naturalWidth,im.naturalHeight);x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,256,256);break;}
+      default:noise(x,6,r);
+    }
+    return c;
+  }
+  const key=m=>m.id+':'+(m.v||0);
+  return{
+    canvas(m){const k=key(m);if(cache.has(k))return cache.get(k);const c=draw(m);if(c)cache.set(k,c);return c;},
+    thumb(m){const k=key(m);if(thumbs.has(k))return thumbs.get(k);const c=this.canvas(m);if(!c)return'';const u=c.toDataURL('image/jpeg',.82);thumbs.set(k,u);return u;},
+    preview(m,cv){const c=draw(Object.assign({},m,{id:'preview'}));const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);if(c)x.drawImage(c,0,0,cv.width,cv.height);},
+    key
+  };
+})();
+
+/* ============================================================
+   Room templates (geometry as boxes, meters; origin = floor center)
+   ============================================================ */
+function shell(r,o){
+  o=o||{};const W=r.W,D=r.D,H=r.H||2.4,t=.06,dx0=o.door?o.door[0]:W/2-1.3,dx1=o.door?o.door[1]:W/2-.45,P=[];
+  P.push({key:'deck',name:'Deck Covering',cat:'Floor',boxes:[[-W/2,-.05,-D/2,W/2,0,D/2]]});
+  P.push({key:'ceiling',name:'Ceiling Panel',cat:'Ceiling',side:'TOP',boxes:[[-W/2,H,-D/2,W/2,H+.04,D/2]]});
+  P.push({key:'wall_n',name:o.accent===false?'Wall Panel N':'Wall Panel N (Accent)',cat:'Wall Panel',side:'N',boxes:[[-W/2-t,0,-D/2-t,W/2+t,H,-D/2]]});
+  P.push({key:'wall_e',name:'Wall Panel E',cat:'Wall Panel',side:'E',boxes:[[W/2,0,-D/2-t,W/2+t,H,D/2+t]]});
+  P.push({key:'wall_w',name:'Wall Panel W',cat:'Wall Panel',side:'W',boxes:[[-W/2-t,0,-D/2-t,-W/2,H,D/2+t]]});
+  P.push({key:'wall_s',name:'Wall Panel S',cat:'Wall Panel',side:'S',boxes:[[-W/2-t,0,D/2,dx0,H,D/2+t],[dx1,0,D/2,W/2+t,H,D/2+t],[dx0,2.05,D/2,dx1,H,D/2+t]]});
+  P.push({key:'door_frame',name:'Door Frame',cat:'Door Frame',side:'S',boxes:[[dx0-.06,0,D/2-.015,dx0,2.11,D/2+t+.015],[dx1,0,D/2-.015,dx1+.06,2.11,D/2+t+.015],[dx0-.06,2.05,D/2-.015,dx1+.06,2.11,D/2+t+.015]]});
+  P.push({key:'door_blade',name:'Door Blade',cat:'Door Blade',side:'S',boxes:[[dx0,.01,D/2+.005,dx1,2.045,D/2+.045]]});
+  P.push({key:'handle',name:'Door Handle',fixed:[.78,.79,.8],side:'S',boxes:[[dx0+.06,.98,D/2-.03,dx0+.2,1.02,D/2+.005]]});
+  return P;
+}
+function chair(P,cx,cz,face){ // face: 'E' (back to west)
+  const legs=[];[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([a,b])=>legs.push([cx+a*.2-.015,0,cz+b*.2-.015,cx+a*.2+.015,.42,cz+b*.2+.015]));
+  P.push({key:'chair_frame',name:'Chair Frame',cat:'Furniture',boxes:legs});
+  P.push({key:'chair_seat',name:'Chair Seat / Back',cat:'Fabric',boxes:[[cx-.23,.42,cz-.23,cx+.23,.49,cz+.23],face==='E'?[cx-.27,.42,cz-.23,cx-.21,.92,cz+.23]:[cx-.23,.42,cz-.27,cx+.23,.92,cz-.21]]});
+}
+const TPL={
+  cabin(r){const W=r.W,D=r.D,x0=-W/2,z0=-D/2,P=shell(r);
+    P.push({key:'bed',name:'Bed Frame',cat:'Furniture',boxes:[[x0+.08,0,z0+.1,x0+1.08,.38,z0+2.1],[x0+.08,0,z0+.02,x0+1.08,1.05,z0+.1]]});
+    P.push({key:'bedcover',name:'Bed Cover / Mattress',cat:'Fabric',boxes:[[x0+.12,.38,z0+.12,x0+1.04,.56,z0+2.06],[x0+.2,.56,z0+.18,x0+.96,.66,z0+.55]]});
+    P.push({key:'wardrobe',name:'Wardrobe',cat:'Furniture',boxes:[[W/2-.62,0,z0+.02,W/2-.02,2.05,z0+.62]]});
+    P.push({key:'desk',name:'Writing Desk',cat:'Furniture',boxes:[[W/2-.62,.72,z0+.9,W/2-.02,.76,z0+2.2],[W/2-.58,0,z0+1.75,W/2-.06,.72,z0+2.18],[W/2-.6,0,z0+.92,W/2-.06,.72,z0+.96]]});
+    chair(P,W/2-.95,z0+1.5,'E');
+    P.push({key:'sofa_base',name:'Sofa Base',cat:'Furniture',boxes:[[x0+.08,0,D/2-.82,x0+1.7,.22,D/2-.05]]});
+    P.push({key:'sofa',name:'Sofa Cushion',cat:'Fabric',boxes:[[x0+.13,.22,D/2-.78,x0+1.65,.45,D/2-.1],[x0+.08,.22,D/2-.3,x0+1.7,.85,D/2-.05]]});
+    P.push({key:'window',name:'Window (Glass)',fixed:[.56,.69,.8],side:'E',boxes:[[W/2-.02,1.05,z0+1.0,W/2,1.75,z0+1.9]]});
+    return P;},
+  office(r){const W=r.W,D=r.D,x0=-W/2,z0=-D/2,P=shell(r);
+    P.push({key:'desk',name:'Office Desk',cat:'Furniture',boxes:[[W/2-.85,.72,z0+.6,W/2-.05,.76,z0+2.2],[W/2-.8,0,z0+.62,W/2-.1,.72,z0+1.1],[W/2-.82,0,z0+2.12,W/2-.08,.72,z0+2.18]]});
+    chair(P,W/2-1.2,z0+1.45,'E');
+    const sh=[[-.9,0,z0+.02,-.86,2.0,z0+.4],[.56,0,z0+.02,.6,2.0,z0+.4],[-.9,0,z0+.02,.6,2.0,z0+.04]];[0,.5,1.0,1.5,1.96].forEach(y=>sh.push([-.9,y,z0+.02,.6,y+.04,z0+.4]));
+    P.push({key:'shelf',name:'Book Shelf',cat:'Furniture',boxes:sh});
+    P.push({key:'sofa_base',name:'Sofa Base',cat:'Furniture',boxes:[[x0+.05,0,z0+1.0,x0+.85,.22,z0+3.0]]});
+    P.push({key:'sofa',name:'Sofa Cushion',cat:'Fabric',boxes:[[x0+.1,.22,z0+1.05,x0+.8,.45,z0+2.95],[x0+.05,.22,z0+1.0,x0+.3,.85,z0+3.0]]});
+    P.push({key:'table',name:'Coffee Table',cat:'Furniture',boxes:[[x0+1.15,.38,z0+1.5,x0+1.85,.42,z0+2.5],[x0+1.3,0,z0+1.65,x0+1.7,.38,z0+2.35]]});
+    P.push({key:'armchair',name:'Arm Chair',cat:'Fabric',boxes:[[x0+2.1,0,z0+1.7,x0+2.75,.45,z0+2.35],[x0+2.6,.45,z0+1.7,x0+2.75,.85,z0+2.35]]});
+    P.push({key:'window',name:'Window (Glass)',fixed:[.56,.69,.8],side:'E',boxes:[[W/2-.02,1.05,z0+1.0,W/2,1.75,z0+2.0]]});
+    return P;},
+  sanitary(r){const W=r.W,D=r.D,x0=-W/2,z0=-D/2,P=shell(r,{door:[-.4,.4],accent:false});
+    P.push({key:'toilet',name:'W.C. (Toilet)',cat:'Sanitary',boxes:[[x0+.25,0,z0+.05,x0+.65,.4,z0+.68],[x0+.22,.4,z0+.02,x0+.68,.8,z0+.2]]});
+    P.push({key:'vanity',name:'Vanity Cabinet',cat:'Furniture',boxes:[[-.35,0,z0+.02,.35,.8,z0+.52]]});
+    P.push({key:'basin',name:'Wash Basin',cat:'Sanitary',boxes:[[-.25,.8,z0+.08,.25,.9,z0+.45]]});
+    P.push({key:'mirror',name:'Mirror',fixed:[.78,.84,.88],side:'N',boxes:[[-.3,1.1,z0,.3,1.8,z0+.02]]});
+    P.push({key:'shower',name:'Shower Tray',cat:'Sanitary',boxes:[[W/2-.85,0,z0+.02,W/2-.02,.08,z0+.85]]});
+    P.push({key:'glass',name:'Shower Screen (Glass)',fixed:[.72,.84,.86],boxes:[[W/2-.87,.08,z0+.02,W/2-.85,2.0,z0+.85],[W/2-.87,.08,z0+.85,W/2-.02,2.0,z0+.87]]});
+    return P;},
+  sundry(r){const W=r.W,D=r.D,x0=-W/2,z0=-D/2,P=shell(r,{door:[W/2-1.2,W/2-.4],accent:false});
+    const sh=[[x0+.1,0,z0+.02,x0+.14,2.0,z0+.47],[x0+1.96,0,z0+.02,x0+2.0,2.0,z0+.47]];[.1,.55,1.0,1.45,1.95].forEach(y=>sh.push([x0+.1,y,z0+.02,x0+2.0,y+.04,z0+.47]));
+    P.push({key:'shelf',name:'Linen Shelf',cat:'Furniture',boxes:sh});
+    P.push({key:'washer',name:'Washing Machine / Dryer',fixed:[.92,.93,.94],boxes:[[W/2-.65,0,z0+.1,W/2-.05,.85,z0+.7],[W/2-.65,0,z0+.75,W/2-.05,.85,z0+1.35]]});
+    P.push({key:'counter',name:'Folding Counter',cat:'Furniture',boxes:[[x0+.9,.85,z0+1.2,x0+2.3,.9,z0+1.9],[x0+.95,0,z0+1.25,x0+.99,.85,z0+1.29],[x0+2.21,0,z0+1.25,x0+2.25,.85,z0+1.29],[x0+.95,0,z0+1.81,x0+.99,.85,z0+1.85],[x0+2.21,0,z0+1.81,x0+2.25,.85,z0+1.85]]});
+    P.push({key:'bench',name:'Bench',cat:'Furniture',boxes:[[x0+.05,0,z0+1.7,x0+.45,.4,z0+2.8]]});
+    P.push({key:'bench_pad',name:'Bench Cushion',cat:'Fabric',boxes:[[x0+.07,.4,z0+1.72,x0+.43,.47,z0+2.78]]});
+    return P;}
+};
+
+/* ============================================================
+   Mini WebGL engine (no external library → works offline)
+   ============================================================ */
+const M4={
+  persp(f,a,n,fa){const t=1/Math.tan(f/2),nf=1/(n-fa);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)*nf,-1,0,0,2*fa*n*nf,0]);},
+  look(e,c,u){const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];},
+    cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    const z=nrm(sub(e,c)),x=nrm(cr(u,z)),y=cr(z,x);
+    return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-dt(z,e),1]);},
+  mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
+};
+const Engine=(()=>{
+  const E={onPick:null,onHover:null,ok:false};
+  let cv,gl,prog,pprog,scene=null,resolver=null,dirty=true,white;
+  let cam={yaw:-.62,pitch:.68,dist:7,tx:0,ty:.7,tz:0};
+  let hiW=.4,sel=new Set(),hoverIdx=-1,showVol=false,volBuf=null,pickFB=null,bg=[.914,.929,.949];
+  const texCache=new Map();
+  const VS='attribute vec3 aP;attribute vec3 aN;attribute vec2 aU;uniform mat4 uVP;varying vec3 vN;varying vec2 vU;varying vec3 vP;void main(){vN=aN;vU=aU;vP=aP;gl_Position=uVP*vec4(aP,1.0);}';
+  const FS='precision mediump float;uniform sampler2D uT;uniform float uS;uniform vec3 uC;uniform float uHi;uniform float uHo;uniform float uFlat;varying vec3 vN;varying vec2 vU;varying vec3 vP;'+
+    'void main(){if(uFlat>0.5){gl_FragColor=vec4(uC,1.0);return;}vec3 c=texture2D(uT,vU*uS).rgb*uC;vec3 n=normalize(vN);'+
+    'float d=max(dot(n,normalize(vec3(0.35,0.9,0.25))),0.0);float d2=max(dot(n,normalize(vec3(-0.6,0.25,-0.5))),0.0);'+
+    'float l=0.52+0.40*d+0.16*d2;float ao=0.80+0.20*smoothstep(0.0,0.9,vP.y);c=c*l*ao;'+
+    'c=mix(c,vec3(0.12,0.52,1.0),uHi*0.40);c=mix(c,vec3(1.0,0.78,0.2),uHo*0.28);gl_FragColor=vec4(c,1.0);}';
+  const PFS='precision mediump float;uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}';
+  function mk(vs,fs){const p=gl.createProgram();[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([t,s])=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);});
+    gl.bindAttribLocation(p,0,'aP');gl.bindAttribLocation(p,1,'aN');gl.bindAttribLocation(p,2,'aU');gl.linkProgram(p);
+    const u={};['uVP','uT','uS','uC','uHi','uHo','uFlat'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return{h:p,u};}
+  function mkTex(c){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+    gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);return t;}
+  function texFor(m){const k=Tex.key(m);if(texCache.has(k))return texCache.get(k);const c=Tex.canvas(m);if(!c)return white;const t=mkTex(c);texCache.set(k,t);return t;}
+  function boxVerts(b,out){const[x0,y0,z0,x1,y1,z1]=b;
+    const F=[[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1],[1,0,0],0],[[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1],[-1,0,0],0],
+      [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],[0,1,0],1],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,-1,0],1],
+      [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],2],[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[0,0,-1],2]];
+    for(const f of F){const n=f[4],m=f[5];for(const i of[0,1,2,0,2,3]){const v=f[i];const u=m===0?[v[2],-v[1]]:m===1?[v[0],v[2]]:[v[0],-v[1]];out.push(v[0],v[1],v[2],n[0],n[1],n[2],u[0],u[1]);}}}
+  function buildScene(room){const H=room.H||2.4;
+    const parts=TPL[room.tpl](room).map(p=>{const a=[];p.boxes.forEach(b=>boxVerts(b,a));const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return Object.assign({},p,{buf,n:a.length/8,pickable:!p.fixed});});
+    return{parts,W:room.W,D:room.D,H,room};}
+  function freeScene(s){s.parts.forEach(p=>gl.deleteBuffer(p.buf));}
+  const eyeOf=c=>{const cp=Math.cos(c.pitch);return[c.tx+c.dist*cp*Math.sin(c.yaw),c.ty+c.dist*Math.sin(c.pitch),c.tz+c.dist*cp*Math.cos(c.yaw)];};
+  function hidden(p,s,e){switch(p.side){case'N':return e[2]<-s.D/2;case'S':return e[2]>s.D/2;case'W':return e[0]<-s.W/2;case'E':return e[0]>s.W/2;case'TOP':return e[1]>s.H;}return false;}
+  function attribs(){gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,32,12);gl.vertexAttribPointer(2,2,gl.FLOAT,false,32,24);}
+  function drawScene(s,c,aspect,mode,res){
+    const e=eyeOf(c);const VP=M4.mul(M4.persp(.87,aspect,.05,100),M4.look(e,[c.tx,c.ty,c.tz],[0,1,0]));
+    const pr=mode==='pick'?pprog:prog;gl.useProgram(pr.h);gl.uniformMatrix4fv(pr.u.uVP,false,VP);
+    [0,1,2].forEach(i=>gl.enableVertexAttribArray(i));
+    if(mode!=='pick'){gl.activeTexture(gl.TEXTURE0);gl.uniform1i(pr.u.uT,0);gl.uniform1f(pr.u.uFlat,0);}
+    s.parts.forEach((p,i)=>{if(hidden(p,s,e))return;gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);attribs();
+      if(mode==='pick'){const id=p.pickable?i+1:0;gl.uniform3f(pr.u.uC,(id&255)/255,((id>>8)&255)/255,0);}
+      else{let tex=white,sc=1,col=[1,1,1];if(p.fixed)col=p.fixed;else{const m=res?res(s.room,p):null;if(m){tex=texFor(m);sc=1/(PAT_SCALE[m.pat]||1);}}
+        gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1f(pr.u.uS,sc);gl.uniform3fv(pr.u.uC,col);
+        const live=mode==='live';gl.uniform1f(pr.u.uHi,live&&sel.has(p.key)?hiW/.4:0);gl.uniform1f(pr.u.uHo,live&&i===hoverIdx&&p.pickable?1:0);}
+      gl.drawArrays(gl.TRIANGLES,0,p.n);});
+    if(mode==='live'&&showVol&&volBuf){gl.bindBuffer(gl.ARRAY_BUFFER,volBuf.b);attribs();gl.uniform1f(pr.u.uFlat,1);gl.uniform3fv(pr.u.uC,[.95,.45,.05]);gl.drawArrays(gl.LINES,0,volBuf.n);gl.uniform1f(pr.u.uFlat,0);}
+  }
+  function buildVol(){if(volBuf){gl.deleteBuffer(volBuf.b);volBuf=null;}if(!scene)return;const W=scene.W/2+.02,D=scene.D/2+.02,H=scene.H+.02,y0=.01;
+    const C=[[-W,y0,-D],[W,y0,-D],[W,y0,D],[-W,y0,D],[-W,H,-D],[W,H,-D],[W,H,D],[-W,H,D]],Ed=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    const a=[];Ed.forEach(([i,j])=>[C[i],C[j]].forEach(v=>a.push(v[0],v[1],v[2],0,1,0,0,0)));const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);volBuf={b,n:a.length/8};}
+  function mkFB(w,h){const fb=gl.createFramebuffer(),tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    const rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);return{fb,tx,rb,w,h};}
+  function freeFB(f){gl.deleteFramebuffer(f.fb);gl.deleteTexture(f.tx);gl.deleteRenderbuffer(f.rb);}
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.max(1,Math.round(cv.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
+  function pickAt(x,y){if(!scene||!cv.clientWidth)return-1;resize();const w=cv.width,h=cv.height;
+    if(!pickFB||pickFB.w!==w||pickFB.h!==h){if(pickFB)freeFB(pickFB);pickFB=mkFB(w,h);}
+    gl.bindFramebuffer(gl.FRAMEBUFFER,pickFB.fb);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+    drawScene(scene,cam,w/h,'pick');const px=new Uint8Array(4);const dpr=w/cv.clientWidth;
+    gl.readPixels(clamp(Math.floor(x*dpr),0,w-1),clamp(Math.floor(h-y*dpr-1),0,h-1),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.FRAMEBUFFER,null);dirty=true;
+    return px[0]+px[1]*256-1;}
+  function frame(){requestAnimationFrame(frame);if(!dirty||!scene||!cv.isConnected||!cv.clientWidth)return;dirty=false;resize();
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(bg[0],bg[1],bg[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+    drawScene(scene,cam,cv.width/cv.height,'live',resolver);}
+  E.init=()=>{
+    cv=document.createElement('canvas');cv.className='gl';
+    gl=cv.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
+    if(!gl){return false;}
+    prog=mk(VS,FS);pprog=mk(VS,PFS);
+    const wc=document.createElement('canvas');wc.width=wc.height=4;const wx=wc.getContext('2d');wx.fillStyle='#fff';wx.fillRect(0,0,4,4);white=mkTex(wc);
+    let drag=null,lx=0,ly=0,hp=false;
+    cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,b:e.button,pan:e.button!==0||e.shiftKey,moved:0,c:Object.assign({},cam)};});
+    cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();lx=e.clientX-r.left;ly=e.clientY-r.top;
+      if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
+        if(drag.pan){const k=drag.c.dist*.0016,cy=Math.cos(drag.c.yaw),sy=Math.sin(drag.c.yaw);cam.tx=drag.c.tx-(dx*cy)*k+(-sy*dy)*k;cam.tz=drag.c.tz-(-dx*sy)*k+(-cy*dy)*k;}
+        else{cam.yaw=drag.c.yaw-dx*.008;cam.pitch=clamp(drag.c.pitch+dy*.006,.06,1.53);}dirty=true;return;}
+      if(!hp){hp=true;requestAnimationFrame(()=>{hp=false;const i=pickAt(lx,ly);if(i!==hoverIdx){hoverIdx=i;dirty=true;const p=i>=0?scene.parts[i]:null;cv.style.cursor=p&&p.pickable?'pointer':'grab';E.onHover&&E.onHover(p&&p.pickable?p:null);}});}});
+    cv.addEventListener('pointerup',e=>{if(drag&&drag.moved<5&&drag.b===0){const r=cv.getBoundingClientRect();const i=pickAt(e.clientX-r.left,e.clientY-r.top);const p=i>=0&&scene?scene.parts[i]:null;E.onPick&&E.onPick(p&&p.pickable?p:null,e);}drag=null;});
+    cv.addEventListener('pointerleave',()=>{if(hoverIdx!==-1){hoverIdx=-1;dirty=true;E.onHover&&E.onHover(null);}});
+    cv.addEventListener('contextmenu',e=>e.preventDefault());
+    cv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=clamp(cam.dist*Math.exp(e.deltaY*.0012),1.5,30);dirty=true;},{passive:false});
+    if(window.ResizeObserver)new ResizeObserver(()=>dirty=true).observe(cv);
+    window.addEventListener('resize',()=>dirty=true);
+    requestAnimationFrame(frame);E.ok=true;return true;};
+  E.mount=el=>{if(!E.ok)return;el.appendChild(cv);dirty=true;};
+  E.defaultCam=r=>({yaw:-.62,pitch:.66,dist:Math.max(r.W,r.D)*.95+1.7,tx:0,ty:.6,tz:0});
+  E.load=(room,res,o)=>{if(!E.ok)return;if(scene)freeScene(scene);scene=buildScene(room);resolver=res;sel=new Set();hoverIdx=-1;bg=(o&&o.bg)||[.914,.929,.949];hiW=(o&&o.hi)||.4;
+    cam=Object.assign({},room.view||E.defaultCam(room));buildVol();dirty=true;};
+  E.refresh=()=>{dirty=true;};
+  E.setSel=s=>{sel=new Set(s);dirty=true;};
+  E.getCam=()=>Object.assign({},cam);
+  E.setCam=c=>{cam=Object.assign({},c);dirty=true;};
+  E.top=()=>{if(!scene)return;cam={yaw:0,pitch:1.52,dist:Math.max(scene.W,scene.D)*1.3+1.4,tx:0,ty:.5,tz:0};dirty=true;};
+  E.vol=v=>{showVol=v;dirty=true;};
+  E.parts=()=>scene?scene.parts:[];
+  E.invalidate=id=>{for(const k of[...texCache.keys()])if(k.startsWith(id+':')){gl.deleteTexture(texCache.get(k));texCache.delete(k);}dirty=true;};
+  E.renderImage=(room,res,c,w,h)=>{if(!E.ok)return'';w=w||800;h=h||520;const W2=w*2,H2=h*2;const s=buildScene(room);const f=mkFB(W2,H2);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,f.fb);gl.viewport(0,0,W2,H2);gl.clearColor(.965,.968,.972,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+    drawScene(s,c||E.defaultCam(room),w/h,'color',res);const px=new Uint8Array(W2*H2*4);gl.readPixels(0,0,W2,H2,gl.RGBA,gl.UNSIGNED_BYTE,px);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);freeFB(f);freeScene(s);dirty=true;
+    const big=document.createElement('canvas');big.width=W2;big.height=H2;const bx=big.getContext('2d');const id=bx.createImageData(W2,H2);
+    for(let y=0;y<H2;y++)id.data.set(px.subarray((H2-1-y)*W2*4,(H2-y)*W2*4),y*W2*4);bx.putImageData(id,0,0);
+    const out=document.createElement('canvas');out.width=w;out.height=h;const ox=out.getContext('2d');ox.imageSmoothingQuality='high';ox.drawImage(big,0,0,w,h);return out.toDataURL('image/jpeg',.9);};
+  return E;
+})();
+
+/* ============================================================
+   Demo data (fictional — for illustration only)
+   ============================================================ */
+const CATS=['Floor','Wall Panel','Ceiling','Furniture','Fabric','Door Blade','Door Frame','Sanitary'];
+const CAT_KO={'Floor':'Deck (바닥재)','Wall Panel':'Wall Panel (벽체)','Ceiling':'Ceiling (천장)','Furniture':'Furniture (가구)','Fabric':'Fabric (패브릭)','Door Blade':'Door Blade','Door Frame':'Door Frame','Sanitary':'Sanitary (위생도기)'};
+const DEF_PAT={'Floor':'carpet','Wall Panel':'panel','Ceiling':'perf','Furniture':'wood','Fabric':'fabric','Door Blade':'wood','Door Frame':'metal','Sanitary':'plain'};
+const M=(id,cat,name,maker,no,pat,c1,c2,pub)=>({id,cat,name,maker,no,pat,c1,c2,pub});
+const SEED_MATS=[
+  M('m_fl_cp_navy','Floor','Carpet Loop Navy','Marine Floor Co.','FL-CP-101','carpet','#2b3a55','#3f5378',true),
+  M('m_fl_cp_grey','Floor','Carpet Tweed Grey','Marine Floor Co.','FL-CP-102','carpet','#7a7d82','#5d6066',true),
+  M('m_fl_cp_terra','Floor','Carpet Terracotta','Marine Floor Co.','FL-CP-103','carpet','#8d4f3a','#a8664d',true),
+  M('m_fl_vn_oak','Floor','Vinyl Plank Oak','Marine Floor Co.','FL-VN-201','plank','#b98d5c','#8a6238',true),
+  M('m_fl_vn_sand','Floor','Vinyl Tile Sand','Marine Floor Co.','FL-VN-202','tile','#cbbd9f','#a99b7d',true),
+  M('m_fl_ce_grey','Floor','Ceramic Tile Grey 300','Ceramica Marine','FL-CE-301','tile','#9da3a8','#7c8287',true),
+  M('m_fl_ce_anth','Floor','Anti-slip Tile Anthracite','Ceramica Marine','FL-CE-302','tile','#4b4f54','#36393d',false),
+  M('m_wp_ash','Wall Panel','Laminate White Ash','Nordic Panel Co.','WP-LM-101','panel','#e9e5dd','#c9c3b8',true),
+  M('m_wp_wgrey','Wall Panel','Laminate Warm Grey','Nordic Panel Co.','WP-LM-102','panel','#bdb5aa','#9c9488',true),
+  M('m_wp_walnut','Wall Panel','Veneer Walnut Accent','Nordic Panel Co.','WP-VN-201','wood','#6b4a32','#4a3020',true),
+  M('m_wp_oak','Wall Panel','Veneer Light Oak','Nordic Panel Co.','WP-VN-202','wood','#c9a675','#a7834f',true),
+  M('m_wp_fab','Wall Panel','Fabric Wall Linen','Nordic Panel Co.','WP-FB-301','fabric','#d8ccb6','#c3b69e',true),
+  M('m_wp_tile','Wall Panel','Ceramic Wall Tile White','Ceramica Marine','WP-CE-401','tile','#f1f1ee','#d3d3cf',true),
+  M('m_wp_navy','Wall Panel','Laminate Deep Navy','Nordic Panel Co.','WP-LM-103','panel','#2f3e57','#24314a',false),
+  M('m_cl_white','Ceiling','Ceiling Panel White Perforated','Deck Ceiling Systems','CL-PF-101','perf','#f3f3f1','#c9c9c5',true),
+  M('m_cl_grey','Ceiling','Ceiling Panel Light Grey','Deck Ceiling Systems','CL-PF-102','perf','#d9dadb','#b4b6b8',false),
+  M('m_fu_oak','Furniture','Oak Natural','Cabin Furniture Works','FU-WD-101','wood','#b8915e','#94703f',true),
+  M('m_fu_walnut','Furniture','Walnut Dark','Cabin Furniture Works','FU-WD-102','wood','#5e3f2a','#3f2919',true),
+  M('m_fu_teak','Furniture','Teak Honey','Cabin Furniture Works','FU-WD-103','wood','#a46a3c','#7e4c26',true),
+  M('m_fu_white','Furniture','Laminate White Matt','Cabin Furniture Works','FU-LM-201','plain','#ecebe7','',true),
+  M('m_fu_graphite','Furniture','Laminate Graphite','Cabin Furniture Works','FU-LM-202','plain','#4a4c50','',false),
+  M('m_fa_navy','Fabric','Wool Fabric Navy','Textile Marine','FA-WL-101','fabric','#263a5c','#34507a',true),
+  M('m_fa_sand','Fabric','Fabric Sand','Textile Marine','FA-WL-102','fabric','#c9b691','#b39e78',true),
+  M('m_fa_teal','Fabric','Fabric Teal','Textile Marine','FA-WL-103','fabric','#2f6f6c','#3f8682',true),
+  M('m_fa_cognac','Fabric','Leather Cognac','Textile Marine','FA-LT-201','leather','#8a4f27','#6b3a1a',true),
+  M('m_fa_grey','Fabric','Fabric Charcoal','Textile Marine','FA-WL-104','fabric','#4a4d52','#5b5f65',false),
+  M('m_db_oak','Door Blade','Door Laminate Oak','Marine Door Co.','DB-LM-101','wood','#b78f60','#946d40',true),
+  M('m_db_grey','Door Blade','Door Laminate Light Grey','Marine Door Co.','DB-LM-102','plain','#c9cbcc','',true),
+  M('m_db_walnut','Door Blade','Door Veneer Walnut','Marine Door Co.','DB-VN-201','wood','#5e3f2a','#3f2919',true),
+  M('m_df_steel','Door Frame','Stainless Brushed','Marine Door Co.','DF-ST-101','metal','#b9bcbf','#8e9195',false),
+  M('m_df_white','Door Frame','Frame Painted White','Marine Door Co.','DF-PT-102','plain','#f0efea','',false),
+  M('m_df_black','Door Frame','Frame Painted Black','Marine Door Co.','DF-PT-103','plain','#2a2a2c','',false),
+  M('m_sa_white','Sanitary','Vitreous China White','AquaMarine Sanitary','SA-VC-101','plain','#f7f7f5','',true),
+  M('m_sa_bone','Sanitary','Vitreous China Bone','AquaMarine Sanitary','SA-VC-102','plain','#e8dfcf','',true)
+];
+const DEFAULTS={'Floor':'m_fl_vn_oak','Wall Panel':'m_wp_ash','Ceiling':'m_cl_white','Furniture':'m_fu_oak','Fabric':'m_fa_sand','Door Blade':'m_db_oak','Door Frame':'m_df_steel','Sanitary':'m_sa_white'};
+const PALETTE={
+  'Captain Class':{'Floor':'m_fl_cp_navy','Wall Panel':'m_wp_ash',wall_n:'m_wp_walnut','Furniture':'m_fu_walnut','Fabric':'m_fa_cognac','Door Blade':'m_db_walnut','Door Frame':'m_df_steel'},
+  'Senior Class':{'Floor':'m_fl_cp_grey','Wall Panel':'m_wp_wgrey',wall_n:'m_wp_oak','Furniture':'m_fu_oak','Fabric':'m_fa_navy','Door Blade':'m_db_oak'},
+  'Sanitary Space':{'Floor':'m_fl_ce_grey','Wall Panel':'m_wp_tile','Furniture':'m_fu_white','Sanitary':'m_sa_white','Door Blade':'m_db_grey','Door Frame':'m_df_white'},
+  'Sundry Space':{'Floor':'m_fl_vn_sand','Wall Panel':'m_wp_ash','Furniture':'m_fu_white','Fabric':'m_fa_grey','Door Blade':'m_db_grey','Door Frame':'m_df_white'},
+  'Etc':{'Floor':'m_fl_vn_oak','Wall Panel':'m_wp_ash','Furniture':'m_fu_oak','Fabric':'m_fa_sand'}
+};
+const ROOM_DEF=[
+  ['A-101','CAPTAIN DAY ROOM','office',5.0,4.0],['A-102','CAPTAIN BED ROOM','cabin',4.4,3.6],['A-103','CAPTAIN TOILET','sanitary',2.4,1.9,2.3],
+  ['A-104','CH. ENGINEER DAY ROOM','office',5.0,4.0],['A-105','CH. ENGINEER BED ROOM','cabin',4.4,3.6],
+  ['B-201','CHIEF OFFICER ROOM','cabin',4.2,3.4],['B-202','1ST ENGINEER ROOM','cabin',4.2,3.4],['B-203','2ND OFFICER ROOM','cabin',4.0,3.2],
+  ['B-204','2ND ENGINEER ROOM','cabin',4.0,3.2],['B-205','OFFICER TOILET','sanitary',2.2,1.8,2.3],['B-206','OFFICER TOILET (2)','sanitary',2.2,1.8,2.3],
+  ['C-301','LAUNDRY','sundry',3.6,3.0],['C-302','LINEN LOCKER','sundry',3.2,3.0],['C-303',"SHIP'S OFFICE",'office',4.6,3.6]
+];
+const STD_CLASSES=[['Cabin Class',['Captain Class','Senior Class']],['Space',['Sanitary Space','Sundry Space','Etc']]];
+function expectClass(name){const n=name.toUpperCase();
+  if(/TOILET|SHOWER|W\.C|BATH/.test(n))return'Sanitary Space';if(/LAUNDRY|LOCKER|STORE|LINEN/.test(n))return'Sundry Space';
+  if(/CAPTAIN|CH\. ENG|CHIEF ENG/.test(n))return'Captain Class';if(/OFFICER|ENGINEER/.test(n))return'Senior Class';return'Etc';}
+const CLASS_COLORS=['#2f62a8','#3b8f80','#7b68b8','#bb7b2e','#7d8a97','#b2475d','#4d7f2f','#a0632b'];
+
+/* ============================================================
+   State
+   ============================================================ */
+const LS='hwo_colorscheme_demo_v1';
+let S;
+function mkProject(id,hull,name){
+  const p={id,hull,name,classes:[],rooms:[],notes:{}};
+  ROOM_DEF.forEach(([no,nm,tpl,W,D,H])=>{const r={id:id+'-'+no,no,name:nm,tpl,W,D,H:H||2.4,deck:no[0],classId:null,mats:{},view:null};applyPalette(r,'Etc');p.rooms.push(r);});
+  return p;}
+function addStdClasses(p){STD_CLASSES.forEach(([l1,ch])=>{const c1={id:uid('c'),name:l1,parent:null};p.classes.push(c1);ch.forEach(n=>p.classes.push({id:uid('c'),name:n,parent:c1.id}));});}
+function partsOf(r){return TPL[r.tpl](r);}
+function applyPalette(r,cls){const pal=PALETTE[cls]||PALETTE.Etc;partsOf(r).forEach(pt=>{if(pt.fixed)return;r.mats[pt.key]=pal[pt.key]||pal[pt.cat]||DEFAULTS[pt.cat];});}
+function seed(){
+  const p=mkProject('P1','H-DEMO-01','174K LNG Carrier (Demo)');addStdClasses(p);
+  const unassigned=['B-203','B-204','B-206'];
+  p.rooms.forEach(r=>{if(unassigned.includes(r.no))return;const cn=expectClass(r.name);const c=p.classes.find(c=>c.name===cn&&c.parent);r.classId=c.id;applyPalette(r,cn);});
+  // a few pre-set perspective views
+  const v=(no,cam)=>{const r=p.rooms.find(r=>r.no===no);if(r)r.view=cam;};
+  v('A-102',{yaw:-.75,pitch:.55,dist:5.6,tx:0,ty:.6,tz:0});
+  return{v:1,cur:'P1',projects:[p],materials:SEED_MATS.map(m=>Object.assign({},m)),
+    accounts:[{id:uid('a'),login:'owner01',pw:'demo1234',expiry:'2027-06-30',projects:['P1']},{id:uid('a'),login:'owner-old',pw:'demo1234',expiry:'2026-09-30',projects:['P1']}],
+    done:{},scr:'O'};}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.v===1&&s.projects)return s;}catch(e){}return null;}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+S=load()||seed();
+
+const P=()=>S.projects.find(p=>p.id===S.cur)||S.projects[0];
+const matById=id=>S.materials.find(m=>m.id===id);
+const roomById=id=>{for(const p of S.projects){const r=p.rooms.find(r=>r.id===id);if(r)return r;}return null;};
+const L1s=p=>p.classes.filter(c=>!c.parent);
+const L2s=p=>{const o=[];L1s(p).forEach(l1=>p.classes.filter(c=>c.parent===l1.id).forEach(c=>o.push(c)));return o;};
+const clsById=(p,id)=>p.classes.find(c=>c.id===id);
+function clsColor(p,id){const i=L2s(p).findIndex(c=>c.id===id);return i<0?'#b8c2cc':CLASS_COLORS[i%CLASS_COLORS.length];}
+function resolveMat(r,pt){return matById(r.mats[pt.key])||matById(DEFAULTS[pt.cat])||S.materials.find(m=>m.cat===pt.cat)||null;}
+function mark(k){if(!S.done[k]){S.done[k]=true;save();renderGuide();}}
+
+/* UI-only state */
+const U={room:null,mode:'A',armed:null,sel:new Set(),tab:'All',batch:true,vol:false,aCls:null,aChk:new Set(),eTab:'All',eQ:'',
+  ow:{acct:null,proj:null,cls:null,room:null,overlay:{},part:null}};
+
+/* ============================================================
+   Modal / toast
+   ============================================================ */
+function toast(msg,warn){const t=document.createElement('div');t.className='toast'+(warn?' warn':'');t.textContent=msg;$('#toast-root').appendChild(t);setTimeout(()=>t.remove(),2600);}
+function modal(o){
+  const root=$('#modal-root');
+  root.innerHTML=`<div class="bk"><div class="md ${o.wide?'wide':''}"><div class="mh">${esc(o.title)}</div><div class="mb">${o.body}</div>
+    <div class="mf">${o.cancel===false?'':`<button class="btn" data-m="x">${esc(o.cancel||'취소')}</button>`}<button class="btn ${o.danger?'danger':'pri'}" data-m="ok">${esc(o.ok||'확인')}</button></div></div></div>`;
+  const close=()=>{root.innerHTML='';};
+  root.querySelector('[data-m=ok]').onclick=()=>{if(o.onOk&&o.onOk(root)===false)return;close();};
+  const x=root.querySelector('[data-m=x]');if(x)x.onclick=close;
+  root.querySelector('.bk').addEventListener('mousedown',e=>{if(e.target.classList.contains('bk'))close();});
+  o.onOpen&&o.onOpen(root);const f=root.querySelector('input,select');if(f)f.focus();
+}
+function confirmBox(title,msg,ok,fn,danger){modal({title,body:`<p style="line-height:1.6">${msg}</p>`,ok,danger,onOk:fn});}
+
+/* ============================================================
+   Shell: nav, guide, project select
+   ============================================================ */
+const NAV=[
+  {g:'개요'},
+  {k:'O',t:'Overview · Fit/Gap',s:'StoryBoard V8 요약'},
+  {g:'설계원 · 3DEXPERIENCE Platform'},
+  {k:'A',t:'Room 분류체계 설정',s:'Scenario A',c:'개발'},
+  {k:'B',t:'Room 지정 → 내장재 → 도면',s:'Scenario B',c:'OOTB + 개발'},
+  {k:'E',t:'Material 관리',s:'Scenario E',c:'Partial'},
+  {g:'Color Scheme Web app'},
+  {k:'C',t:'선주 조회 (Web)',s:'Scenario C',c:'Partial'},
+  {k:'D',t:'선주 계정 관리',s:'Scenario D',c:'개발'}
+];
+const STEPS={
+  A:[['A1','Project 생성','개발'],['A2','Room Class 생성 (Level 1~2)','개발'],['A3','Room Application (Class별 Room 할당)','개발']],
+  B:[['B1','Room 선택 · Room Class 지정','OOTB + 개발'],['B2','내장재 적용 (2.A / 2.B)','Partial'],['B3','Perspective View 지정','OOTB'],['B4','Color Scheme 도면 생성','Partial'] ],
+  C:[['C1','Web 접속 · 로그인','Partial'],['C2','Project(호선) 선택','개발'],['C3','Room Class 확인','Partial'],['C4','공개 내장재로 변경 확인 (저장 X)','개발']],
+  D:[['D1','선주 계정 생성','개발'],['D2','계정 수정 / 삭제','개발']],
+  E:[['E1','Category별 조회','개발'],['E2','추가','OOTB'],['E3','수정','OOTB'],['E4','복사','OOTB'],['E5','삭제','OOTB'],['E6','선주 공개 설정','개발']]
+};
+function chip(t){if(!t)return'';const c=/OOTB/.test(t)&&/개발|Gap/.test(t)?'mix':/Partial/.test(t)?'partial':/OOTB/.test(t)?'ootb':'gap';return`<span class="chip ${c}">${esc(t==='개발'?'Gap → 개발':t)}</span>`;}
+function renderNav(){
+  $('#nav').innerHTML=NAV.map(n=>n.g?`<div class="nav-g">${esc(n.g)}</div>`:
+    `<div class="nav-i ${S.scr===n.k?'on':''}" data-act="go" data-k="${n.k}"><div class="k">${n.k==='O'?'◎':n.k}</div><div><div class="t">${esc(n.t)}</div><div class="s">${esc(n.s)} ${chip(n.c)}</div></div></div>`).join('');
+  $('#projSel').innerHTML=S.projects.map(p=>`<option value="${p.id}" ${p.id===S.cur?'selected':''}>${esc(p.hull)} · ${esc(p.name)}</option>`).join('');
+}
+function renderGuide(){
+  const st=STEPS[S.scr];const g=$('#guide');
+  if(!st){g.innerHTML=`<span class="gt">Demo Guide</span><span class="muted">왼쪽에서 Scenario를 선택하면 StoryBoard Step 진행 상황이 여기에 표시됩니다. · 데모 데이터(Room · Material · Maker)는 설명용 가상 데이터입니다.</span>`;return;}
+  g.innerHTML=`<span class="gt">Scenario ${S.scr} 진행</span>`+st.map((s,i)=>`${i?'<span class="arrow">›</span>':''}<span class="step ${S.done[s[0]]?'done':''}"><span class="ck">${S.done[s[0]]?'✓':''}</span>${esc(s[1])} ${chip(s[2])}</span>`).join('');
+}
+function go(k){S.scr=k;save();renderNav();renderGuide();renderScreen();}
+function renderScreen(){
+  $('#screen').scrollTop=0;
+  ({O:scrO,A:scrA,B:scrB,C:scrC,D:scrD,E:scrE}[S.scr]||scrO)();
+}
+
+/* ============================================================
+   Overview
+   ============================================================ */
+const FITGAP=[
+  ['Room 선택 (Area 모델 / 3D 영역)','Space Allocation / Selection Trap','OOTB'],['Room Class 지정','—','Gap'],['Room Application (Class별 Room 할당)','—','Gap'],
+  ['Naming Rule 기반 예상 Room Class','—','Gap'],['Material 적용 (단일/다중/Hierarchy)','Applying Materials / Pick and Apply','OOTB'],['2.A Material 선택 → 모델 연속 적용','Pick and Apply Material','Partial'],
+  ['2.B 모델 선택 → Category 재질 UI','—','Gap'],['Texture 즉시 반영','Material Textures (Core / Covering)','OOTB'],['모델 Category (Furniture/Wall/Deck…)','Accom. Catalogue 속성 (Estimate)','Partial'],
+  ['Perspective View (현재 Camera 기준)','Create Camera / Cameras Panel','OOTB'],['Color Scheme 도면 (View·Material·Room)','Space Drawing + Report','Partial'],['Room Type 묶음 · 1 Volume 1 Page · 1 PDF','—','Gap'],
+  ['Material 관리 (조회/추가/삭제/수정/복사)','Create / Duplicate / Remove Material','Partial'],['Material 속성 (Maker·Name·선주 공개)','—','Gap'],['선주 계정 관리 (ID/PW/만료/Project)','—','Gap'],
+  ['Web 조회 (라이선스 없이 접속)','3DEXPERIENCE Platform Web (Estimate)','Partial'],['Web 내장재 변경 (공개 재질만, 저장 X)','—','Gap']];
+const SCN=[
+  ['A','Room 분류체계 설정','Project(호선)를 만들고 Room Class를 Level 1~2로 정의한 뒤, 미할당 Room만 골라 Class에 할당 (Room Application).','설계원 (선실)','개발'],
+  ['B','Room 지정 → 내장재 적용 → 도면','3D에서 Room을 선택해 Class를 지정하고, 2가지 방법(2.A / 2.B)으로 내장재를 적용 → Perspective View 지정 → Room Type별 Color Scheme 도면 생성.','설계원 (선실)','OOTB + 개발'],
+  ['C','선주 조회 (Web app)','선주 계정으로 Color Scheme Web에 로그인 → 호선 선택 → Room Class별 Rendering 확인 → "선주 공개" 재질로 바꿔보기 (저장 X).','선주 / 외부 사용자','Partial'],
+  ['D','선주 계정 관리','Color Scheme Web 접속용 선주 계정(ID · PW · 만료일 · 접속 가능 Project) 생성 · 수정 · 삭제.','설계원 (선실)','개발'],
+  ['E','Material 관리','Category별 조회(썸네일), 추가(이미지 · Maker · Name · 선주 공개), 수정 · 복사 · 삭제.','설계원 (선실)','Partial']];
+function scrO(){
+  const cnt=t=>FITGAP.filter(r=>r[2]===t).length;
+  $('#screen').innerHTML=`
+  <div class="card"><div class="ov-hero"><div style="flex:1;min-width:300px">
+    <h1>UC-06 · OUT-112 Color Scheme</h1>
+    <p>HWO StoryBoard V8의 다섯 개 Scenario(A~E)를 한 화면에서 따라가 볼 수 있는 인터랙티브 데모입니다. 각 기능에는 <b>3DEXPERIENCE Platform 표준(OOTB)</b>과 <b>개발 필요(Gap)</b> 구분이 표시되어, 요구사항 대비 Fit/Gap을 시연 흐름 속에서 설명할 수 있습니다.</p>
+    <p class="muted" style="margin-top:8px;font-size:12px">※ 화면 흐름 시연용 Mock-up이며 3DEXPERIENCE Platform 실제 화면이 아닙니다. Room · Material · Maker 데이터는 가상입니다.</p></div>
+    <div class="kpis"><div class="kpi"><b>17</b><span>HWO 요구 항목</span></div><div class="kpi" style="border-color:#bfe2cc"><b style="color:var(--ootb)">${cnt('OOTB')}</b><span>OOTB</span></div>
+      <div class="kpi" style="border-color:#efd9a8"><b style="color:var(--partial)">${cnt('Partial')}</b><span>Partial</span></div><div class="kpi" style="border-color:#f0c4be"><b style="color:var(--gap)">${cnt('Gap')}</b><span>Gap → 개발</span></div></div></div></div>
+  <div class="ov-grid">${SCN.map(s=>`<div class="card sc" data-act="go" data-k="${s[0]}"><div class="h"><div class="k">${s[0]}</div><h4>${esc(s[1])}</h4></div><p>${esc(s[2])}</p><div class="ft">Actor: ${esc(s[3])}<span class="sp"></span>${chip(s[4])}</div></div>`).join('')}</div>
+  <div class="card"><div class="card-h"><h3>Fit / Gap Summary — HWO 요구사항 vs CATIA R2026x 매뉴얼</h3><span class="sp"></span><span class="muted" style="font-size:11.5px">Source: StoryBoard V8 · Slide 7</span></div>
+  <div style="overflow:auto"><table class="tbl"><thead><tr><th style="width:40px">No</th><th>HWO 요구 항목</th><th>CATIA 대응 기능 (매뉴얼)</th><th style="width:110px">판정</th><th style="width:90px">데모</th></tr></thead><tbody>
+  ${FITGAP.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td class="muted">${esc(r[1])}</td><td>${chip(r[2]==='Gap'?'개발':r[2])}</td><td><span class="muted">${['B','B','A','A','B','B','B','B','B','B','B','B','E','E','D','C','C'][i]}</span></td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+
+/* ============================================================
+   Scenario A — Room 분류체계
+   ============================================================ */
+function scrA(){
+  const p=P();if(U.aCls&&!clsById(p,U.aCls))U.aCls=null;if(!U.aCls){const f=L2s(p)[0];U.aCls=f?f.id:null;}
+  const asg=p.rooms.filter(r=>r.classId).length;
+  $('#screen').innerHTML=`<div class="a-grid">
+  <section class="card a-proj"><div class="card-h"><h3>Project (호선)</h3>${chip('개발')}<span class="muted" style="font-size:12px">Accommodation 분류체계(Category) 정보 생성을 위한 호선 Project</span><span class="sp"></span><button class="btn pri" data-act="proj-new">+ Project 생성</button></div>
+    <div style="overflow:auto"><table class="tbl"><thead><tr><th>Hull No.</th><th>선종 / Name</th><th>모델링된 Room</th><th>Room Class (L2)</th><th>할당 현황</th><th></th></tr></thead><tbody>
+    ${S.projects.map(pr=>`<tr class="${pr.id===S.cur?'on':''}" data-act="proj-sel" data-id="${pr.id}"><td><b>${esc(pr.hull)}</b></td><td>${esc(pr.name)}</td><td>${pr.rooms.length}</td><td>${L2s(pr).length}</td><td>${pr.rooms.filter(r=>r.classId).length} / ${pr.rooms.length}</td><td>${pr.id===S.cur?'<span class="pill">작업 중</span>':'<span class="muted">선택</span>'}</td></tr>`).join('')}
+    </tbody></table></div></section>
+  <section class="card"><div class="card-h"><h3>Room 분류체계 (Level 1 ~ 2)</h3>${chip('개발')}<span class="sp"></span><button class="btn sm" data-act="cls-add-l1">+ Level 1</button></div>
+    <div class="tree" id="a-tree">${treeHTML(p)}</div>
+    ${L1s(p).length?'':`<div class="hint">분류체계가 비어 있습니다.<br><br><button class="btn pri" data-act="cls-std">HWO 표준 분류체계 불러오기</button><div style="margin-top:8px">Captain / Senior / Sanitary / Sundry / Etc</div></div>`}
+    <div class="card-b"><div class="req"><b>■ 요구사항</b><br>- Room Type 별 Category 구조의 분류체계 (Level 1 ~ Level 2)<br>- 표준 Class 및 Space: ① Captain ② Senior ③ Sanitary ④ Sundry ⑤ Etc</div></div></section>
+  <section class="card" id="a-app">${appHTML(p)}</section></div>`;
+  void asg;
+}
+function treeHTML(p){
+  return L1s(p).map(l1=>`<div class="l1"><span>📁</span><span>${esc(l1.name)}</span><span class="cnt">Level 1</span><span class="sp"></span><span class="acts">
+    <button class="btn sm ghost" data-act="cls-add-l2" data-id="${l1.id}" title="Level 2 추가">+ L2</button><button class="btn sm ghost" data-act="cls-ren" data-id="${l1.id}">이름</button><button class="btn sm ghost danger" data-act="cls-del" data-id="${l1.id}">삭제</button></span></div>`+
+    p.classes.filter(c=>c.parent===l1.id).map(c=>{const n=p.rooms.filter(r=>r.classId===c.id).length;return`<div class="l2 ${U.aCls===c.id?'on':''}" data-act="cls-pick" data-id="${c.id}"><span class="dot" style="background:${clsColor(p,c.id)}"></span><span>${esc(c.name)}</span><span class="cnt">${n} Room</span><span class="sp"></span><span class="acts"><button class="btn sm ghost" data-act="cls-ren" data-id="${c.id}">이름</button><button class="btn sm ghost danger" data-act="cls-del" data-id="${c.id}">삭제</button></span></div>`;}).join('')).join('');
+}
+function appHTML(p){
+  const c=U.aCls&&clsById(p,U.aCls);
+  if(!c)return`<div class="card-h"><h3>Room Application</h3>${chip('개발')}</div><div class="hint">왼쪽 분류체계에서 Level 2 Room Class를 선택하세요.</div>`;
+  const free=p.rooms.filter(r=>!r.classId),mine=p.rooms.filter(r=>r.classId===c.id);
+  return`<div class="card-h"><h3>Room Application</h3>${chip('개발')}<span class="muted" style="font-size:12px">선택 Class:</span><b><span class="dot" style="background:${clsColor(p,c.id)}"></span>${esc(c.name)}</b></div>
+  <div class="card-b" style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px">
+   <div><div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap"><b>미할당 Room</b><span class="muted" style="font-size:12px">— 다른 Class에 할당되지 않은 Room만 표시</span><span class="sp"></span>
+     <button class="btn sm" data-act="a-match">예상 Class 일치 선택</button><button class="btn sm pri" data-act="a-assign" ${U.aChk.size?'':'disabled'}>선택 Room 할당 (${U.aChk.size}) →</button></div>
+    <div style="border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:420px"><table class="tbl"><thead><tr><th style="width:30px"><input type="checkbox" data-chg="a-all" ${free.length&&free.every(r=>U.aChk.has(r.id))?'checked':''}></th><th>Room No.</th><th>Room Name</th><th>예상 Room Class</th></tr></thead><tbody>
+    ${free.map(r=>{const ex=expectClass(r.name);return`<tr><td><input type="checkbox" data-chg="a-chk" data-id="${r.id}" ${U.aChk.has(r.id)?'checked':''}></td><td>${esc(r.no)}</td><td>${esc(r.name)}</td><td><span class="exp ${ex===c.name?'match':''}">${esc(ex)}</span></td></tr>`;}).join('')||`<tr><td colspan="4" class="hint">모든 Room이 할당되었습니다.</td></tr>`}
+    </tbody></table></div>
+    <div class="req" style="margin-top:10px"><b>■ 요구사항</b> 입력: Room Class 선택 · 동작: 미할당 Room만 표시, Multi Select로 할당 · 결과: Class별 Room Application 완료 (반복)<br>예상 Room Class = Room Name 기반 Naming Rule (TOILET→Sanitary, LAUNDRY/LOCKER→Sundry, CAPTAIN/CH. ENG→Captain, OFFICER/ENGINEER→Senior)</div></div>
+   <div><div style="margin-bottom:6px"><b>${esc(c.name)}</b> 에 할당된 Room (${mine.length})</div>
+    <div style="border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:420px"><table class="tbl"><tbody>
+    ${mine.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(r.name)}</td><td style="text-align:right"><button class="btn sm ghost danger" data-act="a-unassign" data-id="${r.id}">해제</button></td></tr>`).join('')||'<tr><td class="hint">할당된 Room 없음</td></tr>'}
+    </tbody></table></div></div></div>`;
+}
+function rerenderA(){const p=P();const t=$('#a-tree');if(t)t.innerHTML=treeHTML(p);const a=$('#a-app');if(a)a.innerHTML=appHTML(p);}
+function assignRoom(p,r,clsId){
+  r.classId=clsId;if(!clsId)return;
+  const rep=p.rooms.find(x=>x.classId===clsId&&x.id!==r.id);
+  if(rep){const rp=partsOf(rep);partsOf(r).forEach(pt=>{if(pt.fixed)return;let m=rep.mats[pt.key];if(!m){const same=rp.find(q=>q.cat===pt.cat&&!q.fixed);if(same)m=rep.mats[same.key];}if(m)r.mats[pt.key]=m;});}
+  else{const c=clsById(p,clsId);if(c&&PALETTE[c.name])applyPalette(r,c.name);}
+}
+
+/* ============================================================
+   Scenario B — Room 지정 → 내장재 → View → 도면
+   ============================================================ */
+const curRoom=()=>{const p=P();let r=p.rooms.find(r=>r.id===U.room);if(!r){r=p.rooms[0];U.room=r&&r.id;}return r;};
+function scrB(){
+  const r=curRoom();if(!r){$('#screen').innerHTML='<div class="hint">Room 없음</div>';return;}
+  $('#screen').innerHTML=`<div class="b-grid">
+   <aside class="card b-left"><div class="sec-t">Deck Plan · Room 선택 ${chip('OOTB')}</div><div class="plan" id="b-plan"></div>
+     <div class="sec-t">Room List</div><div class="rlist" id="b-rooms"></div>
+     <div class="sec-t">Hierarchy (모델 트리)</div><div class="htree" id="b-tree"></div></aside>
+   <section class="b-center"><div class="card bbar" id="b-bar"></div>
+     <div class="vp" id="vp"><div class="tl" id="b-tl"></div><div class="ovl">
+       <button class="btn sm" data-act="cam-persp">Perspective</button><button class="btn sm" data-act="cam-top">Top View</button>
+       <button class="btn sm ${U.vol?'on':''}" data-act="cam-vol" title="Room Area Volume 표시">Room Volume</button><button class="btn sm" data-act="cam-reset">Reset</button></div>
+       <div class="bl">좌클릭 드래그: 회전 · 우클릭/Shift 드래그: 이동 · 휠: 확대/축소 · Esc: 선택 해제</div><div class="hov" id="b-hov"></div></div>
+     <div class="bstat" id="b-stat"></div>
+     <div class="card bfoot" id="b-foot"></div></section>
+   <aside class="card b-right" id="b-mats"></aside></div>`;
+  if(!Engine.ok){$('#vp').innerHTML='<div class="hint" style="margin-top:120px">이 브라우저에서 WebGL을 사용할 수 없어 3D View를 표시할 수 없습니다.</div>';}
+  Engine.mount($('#vp'));Engine.load(r,resolveMat);Engine.vol(U.vol);Engine.setSel(U.sel);
+  Engine.onPick=bPick;Engine.onHover=pt=>{const h=$('#b-hov');if(!h)return;if(pt){const m=resolveMat(curRoom(),pt);h.style.display='block';h.textContent=pt.name+' · '+pt.cat+(m?' · '+m.name:'');}else h.style.display='none';};
+  renderB();
+}
+function renderB(){bPlan();bRooms();bTree();bBar();bMats();bFoot();bStat();}
+function bPlan(){
+  const p=P(),r0=curRoom(),S2=12,gap=.25;let y=8,svg='',maxW=0;
+  ['A','B','C'].forEach(dk=>{const rs=p.rooms.filter(r=>r.deck===dk);if(!rs.length)return;let x=22;const rowH=Math.max(...rs.map(r=>r.D))*S2;
+    svg+=`<text class="dk" x="2" y="${y+rowH/2+3}">${dk}-DK</text>`;
+    rs.forEach(r=>{const w=r.W*S2*.62,h=r.D*S2;svg+=`<rect class="rm ${r.id===r0.id?'on':''}" data-act="room" data-id="${r.id}" x="${x}" y="${y+(rowH-h)}" width="${w}" height="${h}" rx="2" fill="${clsColor(p,r.classId)}"><title>${esc(r.no+' '+r.name)}</title></rect><text x="${x+3}" y="${y+rowH-4}">${esc(r.no.slice(2))}</text>`;x+=w+gap*S2;});
+    maxW=Math.max(maxW,x);y+=rowH+10;});
+  $('#b-plan').innerHTML=`<svg viewBox="0 0 ${maxW+4} ${y}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+}
+function bRooms(){
+  const p=P(),r0=curRoom();
+  $('#b-rooms').innerHTML=p.rooms.map(r=>`<div class="ritem ${r.id===r0.id?'on':''}" data-act="room" data-id="${r.id}"><span class="dot" style="background:${clsColor(p,r.classId)}"></span>${esc(r.no)} <span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name)}</span>${r.view?'<span class="v">VIEW</span>':''}</div>`).join('');
+}
+const HGROUP=[['Deck',['Floor']],['Wall Panel',['Wall Panel']],['Ceiling',['Ceiling']],['Door',['Door Blade','Door Frame']],['Furniture',['Furniture']],['Fabric / Upholstery',['Fabric']],['Sanitary',['Sanitary']]];
+function bTree(){
+  const r=curRoom(),parts=partsOf(r);
+  let h=`<div class="hn g"><input type="checkbox" data-chg="h-all" ${parts.filter(p=>!p.fixed).every(p=>U.sel.has(p.key))?'checked':''}><span class="nm" data-act="h-apply" data-keys="${parts.filter(p=>!p.fixed).map(p=>p.key).join(',')}">${esc(r.no)} ${esc(r.name)}</span></div>`;
+  HGROUP.forEach(([g,cats])=>{const ps=parts.filter(p=>!p.fixed&&cats.includes(p.cat));if(!ps.length)return;const keys=ps.map(p=>p.key).join(',');
+    h+=`<div class="hn g"><input type="checkbox" data-chg="h-grp" data-keys="${keys}" ${ps.every(p=>U.sel.has(p.key))?'checked':''}><span class="nm" data-act="h-apply" data-keys="${keys}">${esc(g)}</span></div>`;
+    ps.forEach(p=>{const m=resolveMat(r,p);h+=`<div class="hn p"><input type="checkbox" data-chg="h-one" data-key="${p.key}" ${U.sel.has(p.key)?'checked':''}><span class="nm" data-act="h-apply" data-keys="${p.key}" title="${esc(m?m.name:'')}">${esc(p.name)}</span><span class="sw" style="background-image:url(${m?Tex.thumb(m):''})"></span></div>`;});});
+  const fx=parts.filter(p=>p.fixed);if(fx.length)h+=`<div class="hn g fx">Fixed (재질 적용 대상 아님)</div>`+fx.map(p=>`<div class="hn p fx">${esc(p.name)}</div>`).join('');
+  $('#b-tree').innerHTML=h;
+}
+function bBar(){
+  const p=P(),r=curRoom();
+  $('#b-bar').innerHTML=`<div><div class="rt">${esc(r.no)} · ${esc(r.name)}</div><div class="rn">${r.W.toFixed(1)} × ${r.D.toFixed(1)} m · ${esc(r.tpl)}</div></div>
+   <div style="display:flex;align-items:center;gap:6px"><span class="muted" style="font-size:12px">Room Class</span>
+    <select class="inp" style="width:auto" data-chg="b-cls"><option value="">— 미지정 —</option>${L2s(p).map(c=>`<option value="${c.id}" ${r.classId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>${chip('개발')}</div>
+   <span class="sp"></span>
+   <div style="display:flex;align-items:center;gap:6px"><span class="muted" style="font-size:12px">내장재 적용</span><div class="seg">
+    <button class="${U.mode==='A'?'on':''}" data-act="mode" data-m="A">2.A Material → 모델</button><button class="${U.mode==='B'?'on':''}" data-act="mode" data-m="B">2.B 모델 → Material</button></div>${chip(U.mode==='A'?'Partial':'개발')}</div>`;
+}
+function bStat(){
+  const s=$('#b-stat');if(!s)return;const m=U.armed&&matById(U.armed);
+  if(U.mode==='A')s.innerHTML=m?`2.A 모드 · <b>${esc(m.name)}</b> (${esc(m.cat)}) 선택됨 → 3D 모델 또는 Hierarchy 항목을 클릭하면 연속 적용됩니다. (Esc 해제)`:`2.A 모드 · 오른쪽에서 Material을 먼저 선택한 뒤 모델을 클릭해 연속 적용합니다.`;
+  else s.innerHTML=U.sel.size?`2.B 모드 · 모델 <b>${U.sel.size}개</b> 선택됨 → 오른쪽에 선택 모델 Category에 맞는 Material만 표시됩니다. Material 클릭 시 즉시 적용.`:`2.B 모드 · 3D에서 모델 클릭(Ctrl/Shift: 다중 선택) 또는 Hierarchy 체크로 모델을 먼저 선택하세요.`;
+}
+function bMats(){
+  const r=curRoom(),used=new Set(Object.values(r.mats));
+  let cats=null;if(U.mode==='B'&&U.sel.size){const ps=partsOf(r);cats=[...new Set([...U.sel].map(k=>(ps.find(p=>p.key===k)||{}).cat).filter(Boolean))];}
+  const tab=cats?null:U.tab;
+  const list=S.materials.filter(m=>cats?cats.includes(m.cat):(tab==='All'||m.cat===tab));
+  $('#b-mats').innerHTML=`<div class="mhead"><div style="display:flex;align-items:center;gap:6px"><b>Material 적용 UI</b>${chip('개발')}</div>
+     <div class="req">${U.mode==='A'?'<b>2.A</b> Material 선택 → 모델 선택 (연속 적용) · CATIA Pick and Apply와 유사 (Partial)':'<b>2.B</b> 모델 선택 → 해당 모델 Category에 적용 가능한 Material만 활성화 → 클릭 시 적용 (개발)'}</div></div>
+   <label class="batch"><input type="checkbox" data-chg="b-batch" ${U.batch?'checked':''}> 동일 Room Class 전체에 일괄 반영</label>
+   ${cats?`<div class="mtabs"><span class="muted" style="font-size:11.5px;padding:3px 0">선택 모델 Category:</span>${cats.map(c=>`<button class="on">${esc(c)}</button>`).join('')}</div>`:
+     `<div class="mtabs">${['All',...CATS].map(c=>`<button class="${tab===c?'on':''}" data-act="mtab" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
+   <div class="mgrid">${list.map(m=>`<div class="mc ${U.armed===m.id?'armed':''}" data-act="mat" data-id="${m.id}" title="${esc(m.cat+' · '+m.maker+' · '+m.no)}">
+     <div class="im" style="background-image:url(${Tex.thumb(m)})"></div>${used.has(m.id)?'<span class="used">사용중</span>':''}${m.pub?'<span class="pub">공개</span>':''}
+     <div class="tx"><b>${esc(m.name)}</b><span>${esc(m.no)}</span></div></div>`).join('')||'<div class="hint" style="grid-column:1/3">해당 Category의 Material이 없습니다.</div>'}</div>`;
+}
+function bFoot(){
+  const p=P(),r=curRoom();const img=r.view?Engine.renderImage(r,resolveMat,r.view,264,168):'';
+  const groups=schemeGroups(p);const un=p.rooms.filter(x=>!x.classId).length;
+  $('#b-foot').innerHTML=`<div class="thumb" style="${img?`background-image:url(${img})`:''}">${img?'':'View 미지정'}</div>
+   <div class="info"><b>Perspective View</b> ${chip('OOTB')}<br>${r.view?'현재 Room의 View가 저장되어 있습니다 (도면에 사용).':'현재 3D View의 Camera 기준으로 지정합니다.'}<br>
+     <button class="btn sm pri" data-act="view-set" style="margin-top:6px">Perspective View 지정</button> ${r.view?'<button class="btn sm" data-act="view-go">저장된 View로 이동</button>':''}</div>
+   <span class="sp"></span>
+   <div class="info" style="text-align:right">Room Class ${L2s(p).length}개 · 도면 <b>${groups.length} Page</b> 예상${un?` · <span style="color:var(--gap)">미할당 ${un} Room 제외</span>`:''}<br>
+     <button class="btn pri" data-act="draw" style="margin-top:6px">Color Scheme 도면 생성 (전체 Room)</button> ${chip('Partial')}</div>`;
+}
+function bPick(pt,ev){
+  const r=curRoom();
+  if(U.mode==='A'){if(!pt)return;if(!U.armed){toast('먼저 오른쪽에서 Material을 선택하세요');return;}applyMat([pt.key],U.armed);return;}
+  if(!pt){if(!ev.ctrlKey&&!ev.shiftKey&&!ev.metaKey){U.sel.clear();syncSel();}return;}
+  if(ev.ctrlKey||ev.shiftKey||ev.metaKey){U.sel.has(pt.key)?U.sel.delete(pt.key):U.sel.add(pt.key);}else U.sel=new Set([pt.key]);
+  void r;syncSel();
+}
+function syncSel(){Engine.setSel(U.sel);bTree();bMats();bStat();}
+function applyMat(keys,matId){
+  const p=P(),r=curRoom(),m=matById(matId);if(!m)return;const ps=partsOf(r);
+  const ok=keys.filter(k=>{const pt=ps.find(q=>q.key===k);return pt&&pt.cat===m.cat;});
+  if(!ok.length){const pt=ps.find(q=>q.key===keys[0]);toast(`적용 불가: ${m.cat} 재질은 ${pt?pt.cat:''} 모델에 적용할 수 없습니다`,true);return;}
+  ok.forEach(k=>r.mats[k]=matId);let n=0;
+  if(U.batch&&r.classId){p.rooms.forEach(o=>{if(o.id===r.id||o.classId!==r.classId)return;const ops=partsOf(o);let hit=false;ok.forEach(k=>{if(ops.some(q=>q.key===k)){o.mats[k]=matId;hit=true;}});if(hit)n++;});}
+  save();Engine.refresh();bTree();bMats();bFoot();mark('B2');
+  toast(`${m.name} → 모델 ${ok.length}개 적용`+(n?` · 같은 Class ${n}개 Room 동시 반영`:'')+(ok.length<keys.length?` (Category 불일치 ${keys.length-ok.length}개 제외)`:''));
+}
+function selectRoom(id){U.room=id;U.sel.clear();const r=curRoom();Engine.load(r,resolveMat);Engine.vol(U.vol);mark('B1');renderB();}
+
+/* ---------- Drawing (B-4) ---------- */
+function sigOf(r){const s=new Set();partsOf(r).forEach(pt=>{if(pt.fixed)return;const m=resolveMat(r,pt);if(m)s.add(pt.cat+'|'+m.id);});return[...s].sort().join(';');}
+function schemeGroups(p){const out=[];L2s(p).forEach(c=>{const map=new Map();p.rooms.filter(r=>r.classId===c.id).forEach(r=>{const s=sigOf(r);if(!map.has(s))map.set(s,[]);map.get(s).push(r);});
+  let i=0;map.forEach((rooms,sig)=>{out.push({cls:c,rooms,sig,idx:i++,n:map.size});});});return out;}
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36);}
+function openDrawing(){
+  const p=P(),groups=schemeGroups(p);if(!groups.length){toast('Room Class에 할당된 Room이 없습니다',true);return;}
+  const d=$('#drawing');const date=todayStr();
+  const sheets=groups.map((g,gi)=>{
+    const rep=g.rooms.find(r=>r.view)||g.rooms[0];const img=Engine.renderImage(rep,resolveMat,rep.view||Engine.defaultCam(rep),900,600);
+    const rows=[];CATS.forEach(cat=>{const seen=new Set();partsOf(rep).forEach(pt=>{if(pt.fixed||pt.cat!==cat)return;const m=resolveMat(rep,pt);if(m&&!seen.has(m.id)){seen.add(m.id);rows.push({cat,m});}});});
+    const key=g.cls.id+'#'+hashStr(g.sig);const note=p.notes[key]||'';
+    const title='COLOR SCHEME — '+g.cls.name.toUpperCase()+(g.n>1?' (TYPE '+String.fromCharCode(65+g.idx)+')':'');
+    const dwg='CS-'+p.hull.replace(/[^A-Z0-9]/gi,'')+'-'+String(gi+1).padStart(2,'0');
+    return`<div class="sheet"><div class="frame">
+      <div class="ttl"><b>${esc(title)}</b><span style="font-size:11px">PAGE ${gi+1} / ${groups.length}</span></div>
+      <div class="pv"><div class="cap">PERSPECTIVE VIEW — ${esc(rep.no)} ${esc(rep.name)}${rep.view?'':' (default view)'}</div><img src="${img}" alt="perspective view"></div>
+      <div class="ml"><div><div class="cap">MATERIAL LIST</div><table><thead><tr><th>Texture</th><th>Item</th><th>Material</th><th>Maker</th><th>Material No.</th></tr></thead><tbody>
+        ${rows.map(x=>`<tr><td class="tx"><div style="background-image:url(${Tex.thumb(x.m)})"></div></td><td>${esc(x.cat)}</td><td>${esc(x.m.name)}</td><td>${esc(x.m.maker)}</td><td>${esc(x.m.no)}</td></tr>`).join('')}</tbody></table></div>
+        <div><div class="cap">APPLIED ROOMS (${g.rooms.length})</div><table><thead><tr><th style="width:70px">Room No.</th><th>Room Name</th><th style="width:50px">Deck</th></tr></thead><tbody>
+        ${g.rooms.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(r.name)}</td><td>${esc(r.deck)}-DK</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="bt"><div class="note"><div class="cap">NOTE</div><textarea data-note="${esc(key)}" placeholder="Note 입력 (예: 선주 승인 필요 / 대체 재질 검토 등)">${esc(note)}</textarea></div>
+        <div class="tb"><div>PROJECT</div><div>${esc(p.hull)} · ${esc(p.name)}</div><div>ROOM CLASS</div><div>${esc(g.cls.name)}</div><div>DWG NO.</div><div>${esc(dwg)}</div><div>SCALE / DATE</div><div>NTS · ${date}</div><div>GENERATED BY</div><div>Color Scheme Tool (Demo)</div></div></div>
+    </div></div>`;}).join('');
+  const un=p.rooms.filter(r=>!r.classId);
+  d.innerHTML=`<div class="dbar"><b>Color Scheme 도면 Preview</b><span style="font-size:12px;color:#a9bccf">Room Class별 1 Page · 동일 Color Scheme Room은 한 Page로 묶음 · 전체를 하나의 PDF로 저장${un.length?` · 미할당 ${un.length} Room 제외`:''}</span><span class="sp" style="flex:1"></span>
+    <button class="btn pri" data-act="print">PDF로 저장 / 인쇄</button><button class="btn" data-act="draw-close">닫기</button></div><div class="sheets">${sheets}</div>`;
+  d.hidden=false;mark('B4');
+}
+
+/* ============================================================
+   Scenario C — 선주 조회 (Web app)
+   ============================================================ */
+function owResolve(r,pt){const o=U.ow.overlay[r.id];if(o&&o[pt.key])return matById(o[pt.key]);return resolveMat(r,pt);}
+function scrC(){
+  const ow=U.ow;let body='',url='https://colorscheme.demo/login';
+  if(!ow.acct){
+    body=`<div class="ow-login"><h2>Color Scheme Web</h2><div style="color:#8a7967;font-size:12px">선주 / 외부 사용자 전용 · 라이선스 없이 조회</div>
+      <label class="f">ID</label><input type="text" id="ow-id" value="owner01"><label class="f">Password</label><input type="password" id="ow-pw" value="demo1234">
+      <button class="ow-btn" data-act="ow-login">로그인</button><div class="ow-err" id="ow-err"></div>
+      <div style="font-size:11.5px;color:#8a7967;line-height:1.6">데모 계정: <b>owner01 / demo1234</b><br>만료 계정 예시: owner-old / demo1234<br>계정은 Scenario D에서 관리합니다.</div></div>`;
+  }else if(!ow.proj){url='https://colorscheme.demo/projects';
+    const ps=S.projects.filter(p=>ow.acct.projects.includes(p.id));
+    body=`<div class="ow-projs">${ps.map(p=>`<div class="ow-pc" data-act="ow-proj" data-id="${p.id}"><div style="font-size:11px;color:#8a7967">PROJECT</div><b>${esc(p.hull)}</b><div style="margin-top:4px">${esc(p.name)}</div><div style="margin-top:10px;font-size:12px;color:#8a7967">Room Class ${L2s(p).length} · Room ${p.rooms.filter(r=>r.classId).length}</div></div>`).join('')||'<div class="hint">할당된 Project가 없습니다.</div>'}</div>`;
+  }else{const p=S.projects.find(x=>x.id===ow.proj);url='https://colorscheme.demo/'+p.hull.toLowerCase()+'/color-scheme';
+    body=`<div class="ow-left" id="ow-left"></div><div class="ow-mid"><div class="ow-banner">조회 전용 · 변경해 본 내장재는 저장되지 않으며 CAD(3DEXPERIENCE Platform)에 반영되지 않습니다.</div>
+      <div class="ow-rooms" id="ow-rooms"></div><div class="vp" id="vp"><div class="bl">드래그: 회전 · 휠: 확대/축소 · 모델 클릭: 내장재 변경해 보기</div></div></div><div class="ow-right" id="ow-right"></div>`;}
+  $('#screen').innerHTML=`<div class="ow"><div class="ow-url"><span class="dots"><i></i><i></i><i></i></span><span class="u">${esc(url)}</span>${chip(ow.acct?(ow.proj?'Partial':'개발'):'Partial')}</div>
+    <div class="ow-hd"><b>COLOR SCHEME VIEWER</b><span class="sub">Owner Review Portal (Demo)</span><span class="sp"></span>${ow.acct?`<span class="sub">${esc(ow.acct.login)} · 만료 ${esc(ow.acct.expiry)}</span>${ow.proj?'<button class="ow-btn sm line" data-act="ow-back">Project 목록</button>':''}<button class="ow-btn sm line" data-act="ow-logout">로그아웃</button>`:''}</div>
+    <div class="ow-body">${body}</div></div>`;
+  if(ow.acct&&ow.proj)owViewer();
+}
+function owViewer(){
+  const p=S.projects.find(x=>x.id===U.ow.proj),cls=L2s(p).filter(c=>p.rooms.some(r=>r.classId===c.id));
+  if(!U.ow.cls||!cls.some(c=>c.id===U.ow.cls))U.ow.cls=cls[0]&&cls[0].id;
+  $('#ow-left').innerHTML=`<div style="font-weight:700;margin:0 0 8px">Room Class</div>`+cls.map(c=>{const rs=p.rooms.filter(r=>r.classId===c.id);const rep=rs.find(r=>r.view)||rs[0];
+    return`<div class="ow-cls ${U.ow.cls===c.id?'on':''}" data-act="ow-cls" data-id="${c.id}"><div class="im" style="background-image:url(${Engine.renderImage(rep,owResolve,rep.view||Engine.defaultCam(rep),360,220)})"></div><div class="tx"><b>${esc(c.name)}</b>${rs.length} Rooms</div></div>`;}).join('');
+  const rs=p.rooms.filter(r=>r.classId===U.ow.cls);if(!U.ow.room||!rs.some(r=>r.id===U.ow.room))U.ow.room=(rs.find(r=>r.view)||rs[0]||{}).id;
+  $('#ow-rooms').innerHTML=rs.map(r=>`<button class="${r.id===U.ow.room?'on':''}" data-act="ow-room" data-id="${r.id}">${esc(r.no)} ${esc(r.name)}</button>`).join('');
+  const r=roomById(U.ow.room);if(r){Engine.mount($('#vp'));Engine.load(r,owResolve,{bg:[.937,.914,.878],hi:.16});Engine.onHover=null;
+    Engine.onPick=pt=>{U.ow.part=pt?pt.key:null;Engine.setSel(pt?[pt.key]:[]);owRight();};}
+  U.ow.part=null;owRight();
+}
+function owRight(){
+  const r=roomById(U.ow.room);const el=$('#ow-right');if(!el||!r)return;const ps=partsOf(r);const pt=ps.find(q=>q.key===U.ow.part);
+  const ov=U.ow.overlay[r.id]||{};const nChg=Object.keys(ov).length;
+  let h=`<h4>내장재 변경해 보기</h4><div style="font-size:12px;color:#8a7967;margin-bottom:10px">설계원이 <b>"선주 공개"</b>로 설정한 Material만 표시됩니다.</div>`;
+  if(!pt)h+=`<div class="hint" style="background:#fff;border:1px dashed var(--ow-line);border-radius:8px">3D에서 변경해 볼 모델<br>(바닥 · 벽 · 가구 · 패브릭 등)을 클릭하세요.</div>`;
+  else{const cur=owResolve(r,pt);const list=S.materials.filter(m=>m.cat===pt.cat&&m.pub);
+    h+=`<div style="background:#fff;border:1px solid var(--ow-line);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px"><b>${esc(pt.name)}</b><br><span style="color:#8a7967">${esc(pt.cat)} · 현재: ${esc(cur?cur.name:'-')}</span></div>
+      <div class="mgrid" style="padding:0">${list.map(m=>`<div class="mc ${cur&&cur.id===m.id?'armed':''}" data-act="ow-mat" data-id="${m.id}"><div class="im" style="background-image:url(${Tex.thumb(m)})"></div><div class="tx"><b>${esc(m.name)}</b><span>${esc(m.maker)}</span></div></div>`).join('')||'<div class="hint" style="grid-column:1/3">공개된 대체 재질이 없습니다.</div>'}</div>`;}
+  h+=`<div style="margin-top:14px;display:flex;gap:6px;align-items:center"><span style="font-size:12px;color:#8a7967">변경 ${nChg}건 (임시)</span><span class="sp"></span><button class="ow-btn sm line" data-act="ow-revert" ${nChg?'':'disabled'}>원래 Scheme으로</button></div>`;
+  el.innerHTML=h;
+}
+
+/* ============================================================
+   Scenario D — 선주 계정 관리
+   ============================================================ */
+function scrD(){
+  const t=todayStr();
+  $('#screen').innerHTML=`<div class="card"><div class="card-h"><h3>선주 계정 관리 — Color Scheme Web</h3>${chip('개발')}<span class="sp"></span><button class="btn pri" data-act="acc-new">+ 선주 계정 생성</button></div>
+   <div style="overflow:auto"><table class="tbl"><thead><tr><th>ID</th><th>Password</th><th>만료일자</th><th>접속 가능 Project</th><th>상태</th><th style="width:140px"></th></tr></thead><tbody>
+   ${S.accounts.map(a=>{const exp=a.expiry<t;return`<tr><td><b>${esc(a.login)}</b></td><td><span class="muted">${'•'.repeat(Math.min(a.pw.length,10))}</span></td><td>${esc(a.expiry)}</td>
+     <td>${a.projects.map(id=>{const p=S.projects.find(x=>x.id===id);return p?`<span class="pill" style="margin-right:4px">${esc(p.hull)}</span>`:'';}).join('')||'<span class="muted">없음</span>'}</td>
+     <td>${exp?'<span class="chip gap">만료</span>':'<span class="chip ootb">활성</span>'}</td>
+     <td style="text-align:right"><button class="btn sm" data-act="acc-edit" data-id="${a.id}">수정</button> <button class="btn sm danger" data-act="acc-del" data-id="${a.id}">삭제</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="hint">계정 없음</td></tr>'}
+   </tbody></table></div>
+   <div class="card-b"><div class="req"><b>■ 요구사항</b><br>- 입력: ID, PW, 만료일자, 접속 가능 Project → 동작: 선주 계정 생성 → 결과: Color Scheme Web 접속 계정 발급<br>- 계정 정보(PW, Project) 수정 / 계정 삭제 · 만료된 계정은 Web 로그인 불가 (Scenario C에서 owner-old로 확인)</div></div></div>`;
+}
+function accForm(a){
+  return`<label class="f">ID</label><input type="text" id="f-id" value="${esc(a?a.login:'')}" placeholder="예: owner02">
+   <label class="f">Password</label><input type="text" id="f-pw" value="${esc(a?a.pw:'')}" placeholder="임시 비밀번호">
+   <label class="f">만료일자</label><input type="date" id="f-exp" value="${esc(a?a.expiry:'2027-03-31')}">
+   <label class="f">접속 가능 Project</label>${S.projects.map(p=>`<label style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" class="f-pj" value="${p.id}" ${a&&a.projects.includes(p.id)?'checked':(!a&&p.id===S.cur?'checked':'')}> ${esc(p.hull)} · ${esc(p.name)}</label>`).join('')}
+   <div class="ow-err" id="f-err"></div>`;
+}
+function accRead(root,a){
+  const login=root.querySelector('#f-id').value.trim(),pw=root.querySelector('#f-pw').value,expiry=root.querySelector('#f-exp').value,projects=[...root.querySelectorAll('.f-pj:checked')].map(x=>x.value);
+  const err=m=>{root.querySelector('#f-err').textContent=m;return false;};
+  if(!login)return err('ID를 입력하세요.');if(S.accounts.some(x=>x.login===login&&x!==a))return err('이미 존재하는 ID입니다.');
+  if(pw.length<4)return err('Password는 4자 이상이어야 합니다.');if(!expiry)return err('만료일자를 입력하세요.');if(!projects.length)return err('접속 가능 Project를 1개 이상 선택하세요.');
+  return{login,pw,expiry,projects};
+}
+
+/* ============================================================
+   Scenario E — Material 관리
+   ============================================================ */
+function usage(id){let n=0;S.projects.forEach(p=>p.rooms.forEach(r=>{if(Object.values(r.mats).includes(id))n++;}));return n;}
+function scrE(){
+  const q=U.eQ.toLowerCase();const list=S.materials.filter(m=>(U.eTab==='All'||m.cat===U.eTab)&&(!q||(m.name+m.maker+m.no).toLowerCase().includes(q)));
+  $('#screen').innerHTML=`<div class="e-bar"><div class="mtabs" style="padding:0">${['All',...CATS].map(c=>`<button class="${U.eTab===c?'on':''}" data-act="etab" data-c="${esc(c)}">${esc(c)}${c==='All'?'':' ('+S.materials.filter(m=>m.cat===c).length+')'}</button>`).join('')}</div>
+     ${chip('개발')}<span class="sp"></span><input type="text" id="e-q" placeholder="검색 (Name · Maker · No.)" value="${esc(U.eQ)}" style="width:220px"><button class="btn pri" data-act="mat-new">+ Material 추가</button></div>
+   <div class="req" style="margin-bottom:12px"><b>■ 요구사항</b> Category(Furniture, Door Blade, Wall, Deck 등)별 조회 · 썸네일 표시 ${chip('개발')} &nbsp;|&nbsp; 추가 · 수정 · 복사 · 삭제 ${chip('OOTB')} &nbsp;|&nbsp; Maker · Material No. · 선주 공개 여부 속성 ${chip('개발')}</div>
+   <div class="e-grid">${list.map(m=>{const u=usage(m.id);return`<div class="card ec"><div class="im" style="background-image:url(${Tex.thumb(m)})"><span class="cat">${esc(m.cat)}</span></div>
+     <div class="bd"><b>${esc(m.name)}</b><div class="m">${esc(m.maker)} · ${esc(m.no)}</div><div class="m">${esc(PAT_LABEL[m.pat]||m.pat)} · 사용 Room ${u}</div></div>
+     <div class="ft"><span class="sw-tg ${m.pub?'on':''}" data-act="mat-pub" data-id="${m.id}"><i></i>선주 공개</span><span class="sp"></span>
+       <button class="btn sm ghost" data-act="mat-edit" data-id="${m.id}">수정</button><button class="btn sm ghost" data-act="mat-copy" data-id="${m.id}">복사</button><button class="btn sm ghost danger" data-act="mat-del" data-id="${m.id}">삭제</button></div></div>`;}).join('')||'<div class="hint">조건에 맞는 Material이 없습니다.</div>'}</div>`;
+  mark('E1');
+  const qi=$('#e-q');qi.oninput=()=>{U.eQ=qi.value;const pos=qi.selectionStart;scrE();const n=$('#e-q');n.focus();n.setSelectionRange(pos,pos);};
+}
+function matForm(m){
+  return`<div style="display:grid;grid-template-columns:1fr 170px;gap:16px"><div>
+   <label class="f">Category</label><select class="inp" id="f-cat">${CATS.map(c=>`<option ${m.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+   <label class="f">Name</label><input type="text" id="f-name" value="${esc(m.name)}">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="f">Maker</label><input type="text" id="f-maker" value="${esc(m.maker)}"></div><div><label class="f">Material No.</label><input type="text" id="f-no" value="${esc(m.no)}"></div></div>
+   <label class="f">Texture</label><select class="inp" id="f-pat">${Object.keys(PAT_LABEL).filter(k=>k!=='image'||m.img).map(k=>`<option value="${k}" ${m.pat===k?'selected':''}>${esc(PAT_LABEL[k])}</option>`).join('')}</select>
+   <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><label style="font-size:12px">Color 1 <input type="color" id="f-c1" value="${esc(m.c1||'#cccccc')}"></label><label style="font-size:12px">Color 2 <input type="color" id="f-c2" value="${esc(m.c2||m.c1||'#999999')}"></label></div>
+   <label class="f">또는 이미지(썸네일) 업로드</label><input type="file" id="f-img" accept="image/*">
+   <label style="display:flex;gap:6px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="f-pub" ${m.pub?'checked':''}> 선주 공개 (Web app에서 선택 가능) ${chip('개발')}</label>
+   <div class="ow-err" id="f-err"></div></div>
+   <div><label class="f">Preview</label><canvas id="f-prev" width="170" height="170" style="border:1px solid var(--line);border-radius:8px;width:170px;height:170px"></canvas></div></div>`;
+}
+function matFormWire(root,m){
+  const tmp=Object.assign({},m);const pv=root.querySelector('#f-prev');
+  const upd=()=>{tmp.pat=root.querySelector('#f-pat').value;tmp.c1=root.querySelector('#f-c1').value;tmp.c2=root.querySelector('#f-c2').value;
+    if(tmp.pat==='image'&&tmp.img){const im=new Image();im.onload=()=>{const x=pv.getContext('2d');const s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,170,170);};im.src=tmp.img;}
+    else Tex.preview(tmp,pv);};
+  ['#f-pat','#f-c1','#f-c2'].forEach(s=>root.querySelector(s).addEventListener('input',upd));
+  root.querySelector('#f-cat').addEventListener('change',e=>{if(!m.id){const sel=root.querySelector('#f-pat');sel.value=DEF_PAT[e.target.value]||'plain';upd();}});
+  root.querySelector('#f-img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);
+      tmp.img=c.toDataURL('image/jpeg',.85);const sel=root.querySelector('#f-pat');if(!sel.querySelector('option[value=image]')){const o=document.createElement('option');o.value='image';o.textContent=PAT_LABEL.image;sel.appendChild(o);}sel.value='image';upd();};im.src=fr.result;};fr.readAsDataURL(f);});
+  upd();return tmp;
+}
+function matRead(root,tmp,self){
+  const v=s=>root.querySelector(s).value.trim();const err=x=>{root.querySelector('#f-err').textContent=x;return false;};
+  const o={cat:v('#f-cat'),name:v('#f-name'),maker:v('#f-maker'),no:v('#f-no'),pat:root.querySelector('#f-pat').value,c1:root.querySelector('#f-c1').value,c2:root.querySelector('#f-c2').value,pub:root.querySelector('#f-pub').checked};
+  if(!o.name)return err('Name을 입력하세요.');if(!o.no)return err('Material No.를 입력하세요.');
+  if(S.materials.some(x=>x.no===o.no&&x!==self))return err('이미 사용 중인 Material No.입니다.');
+  if(o.pat==='image'){if(!tmp.img)return err('이미지를 업로드하세요.');o.img=tmp.img;}else o.img=undefined;
+  return o;
+}
+
+/* ============================================================
+   Events
+   ============================================================ */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;const p=P();
+  switch(a){
+    case'go':go(t.dataset.k);break;
+    case'reset':confirmBox('Demo 초기화','모든 변경 사항(Project · 분류체계 · 재질 적용 · 계정 · Material)을 초기 데모 데이터로 되돌립니다.','초기화',()=>{try{localStorage.removeItem(LS);}catch(x){}S=seed();Object.assign(U,{room:null,armed:null,sel:new Set(),aCls:null,aChk:new Set(),ow:{acct:null,proj:null,cls:null,room:null,overlay:{},part:null}});renderNav();renderGuide();renderScreen();toast('초기화되었습니다');},true);break;
+    /* A */
+    case'proj-new':modal({title:'Project(호선) 생성',body:`<label class="f">Hull No.</label><input type="text" id="f-hull" placeholder="예: H-DEMO-02"><label class="f">선종 / Name</label><input type="text" id="f-pn" placeholder="예: 300K VLCC (Demo)"><div class="req" style="margin-top:12px">데모에서는 모델링된 Room ${ROOM_DEF.length}개(Room Area 모델)가 새 Project에 연결되며, 분류체계는 비어 있는 상태로 시작합니다.</div><div class="ow-err" id="f-err"></div>`,ok:'생성',
+      onOk:root=>{const hull=root.querySelector('#f-hull').value.trim(),nm=root.querySelector('#f-pn').value.trim();if(!hull){root.querySelector('#f-err').textContent='Hull No.를 입력하세요.';return false;}
+        if(S.projects.some(x=>x.hull===hull)){root.querySelector('#f-err').textContent='이미 존재하는 Hull No.입니다.';return false;}
+        const np=mkProject(uid('P'),hull,nm||'New Project');S.projects.push(np);S.cur=np.id;U.aCls=null;U.aChk.clear();U.room=null;save();mark('A1');renderNav();scrA();toast(hull+' Project 생성');}});break;
+    case'proj-sel':S.cur=id;U.aCls=null;U.aChk.clear();U.room=null;save();renderNav();scrA();break;
+    case'cls-std':addStdClasses(p);save();mark('A2');scrA();toast('표준 분류체계(Level 1~2)를 불러왔습니다');break;
+    case'cls-add-l1':case'cls-add-l2':{const l2=a==='cls-add-l2';modal({title:l2?'Level 2 Room Class 추가':'Level 1 분류 추가',body:`<label class="f">Name</label><input type="text" id="f-cn" placeholder="${l2?'예: Junior Class':'예: Public Space'}"><div class="ow-err" id="f-err"></div>`,ok:'추가',
+      onOk:root=>{const n=root.querySelector('#f-cn').value.trim();if(!n){root.querySelector('#f-err').textContent='이름을 입력하세요.';return false;}const c={id:uid('c'),name:n,parent:l2?id:null};p.classes.push(c);if(l2)U.aCls=c.id;save();mark('A2');scrA();}});break;}
+    case'cls-ren':{const c=clsById(p,id);modal({title:'이름 변경',body:`<label class="f">Name</label><input type="text" id="f-cn" value="${esc(c.name)}">`,ok:'저장',onOk:root=>{const n=root.querySelector('#f-cn').value.trim();if(!n)return false;c.name=n;save();scrA();}});e.stopPropagation();break;}
+    case'cls-del':{const c=clsById(p,id);const ids=[c.id,...p.classes.filter(x=>x.parent===c.id).map(x=>x.id)];const n=p.rooms.filter(r=>ids.includes(r.classId)).length;
+      confirmBox('분류 삭제',`<b>${esc(c.name)}</b>${c.parent?'':' 및 하위 Class'}를 삭제합니다.${n?`<br>할당된 Room ${n}개는 미할당 상태로 돌아갑니다.`:''}`,'삭제',()=>{p.rooms.forEach(r=>{if(ids.includes(r.classId))r.classId=null;});p.classes=p.classes.filter(x=>!ids.includes(x.id));save();scrA();},true);e.stopPropagation();break;}
+    case'cls-pick':U.aCls=id;U.aChk.clear();rerenderA();break;
+    case'a-match':{const c=clsById(p,U.aCls);p.rooms.filter(r=>!r.classId&&expectClass(r.name)===c.name).forEach(r=>U.aChk.add(r.id));rerenderA();break;}
+    case'a-assign':{const c=clsById(p,U.aCls);let n=0;U.aChk.forEach(rid=>{const r=p.rooms.find(x=>x.id===rid);if(r&&!r.classId){assignRoom(p,r,c.id);n++;}});U.aChk.clear();save();mark('A3');rerenderA();toast(`${c.name}에 Room ${n}개 할당 · Class Color Scheme 적용`);break;}
+    case'a-unassign':{const r=p.rooms.find(x=>x.id===id);r.classId=null;save();rerenderA();break;}
+    /* B */
+    case'room':selectRoom(id);break;
+    case'mode':U.mode=t.dataset.m;U.armed=null;U.sel.clear();Engine.setSel(U.sel);bBar();bMats();bTree();bStat();break;
+    case'mtab':U.tab=t.dataset.c;bMats();break;
+    case'mat':{if(U.mode==='A'){U.armed=U.armed===id?null:id;bMats();bStat();}else{if(!U.sel.size){toast('먼저 3D 또는 Hierarchy에서 모델을 선택하세요',true);return;}applyMat([...U.sel],id);}break;}
+    case'h-apply':{const keys=t.dataset.keys.split(',').filter(Boolean);if(U.mode==='A'){if(!U.armed){toast('먼저 오른쪽에서 Material을 선택하세요');return;}applyMat(keys,U.armed);}else{U.sel=new Set(keys);syncSel();}break;}
+    case'cam-persp':{const r=curRoom();Engine.setCam(Engine.defaultCam(r));break;}
+    case'cam-top':Engine.top();break;
+    case'cam-reset':{const r=curRoom();Engine.setCam(r.view||Engine.defaultCam(r));break;}
+    case'cam-vol':U.vol=!U.vol;Engine.vol(U.vol);t.classList.toggle('on',U.vol);break;
+    case'view-set':{const r=curRoom();r.view=Engine.getCam();save();mark('B3');bFoot();bRooms();toast(r.no+' Perspective View 지정 (현재 Camera 기준)');break;}
+    case'view-go':{const r=curRoom();if(r.view)Engine.setCam(r.view);break;}
+    case'draw':openDrawing();break;
+    case'draw-close':$('#drawing').hidden=true;$('#drawing').innerHTML='';break;
+    case'print':window.print();break;
+    /* C */
+    case'ow-login':{const l=$('#ow-id').value.trim(),pw=$('#ow-pw').value;const ac=S.accounts.find(x=>x.login===l&&x.pw===pw);const er=$('#ow-err');
+      if(!ac){er.textContent='ID 또는 Password가 올바르지 않습니다.';return;}if(ac.expiry<todayStr()){er.textContent='만료된 계정입니다 (만료일 '+ac.expiry+'). 담당 설계원에게 문의하세요.';return;}
+      U.ow.acct=ac;U.ow.overlay={};mark('C1');const ps=ac.projects.filter(pid=>S.projects.some(x=>x.id===pid));if(ps.length===1){U.ow.proj=ps[0];mark('C2');mark('C3');}scrC();break;}
+    case'ow-proj':U.ow.proj=id;U.ow.cls=null;U.ow.room=null;mark('C2');mark('C3');scrC();break;
+    case'ow-cls':U.ow.cls=id;U.ow.room=null;mark('C3');owViewer();break;
+    case'ow-room':U.ow.room=id;owViewer();break;
+    case'ow-mat':{const r=roomById(U.ow.room);(U.ow.overlay[r.id]=U.ow.overlay[r.id]||{})[U.ow.part]=id;Engine.refresh();owRight();mark('C4');break;}
+    case'ow-revert':{delete U.ow.overlay[U.ow.room];Engine.refresh();owRight();toast('원래 Color Scheme으로 되돌렸습니다');break;}
+    case'ow-back':U.ow.proj=null;U.ow.overlay={};scrC();break;
+    case'ow-logout':U.ow={acct:null,proj:null,cls:null,room:null,overlay:{},part:null};scrC();break;
+    /* D */
+    case'acc-new':modal({title:'선주 계정 생성',body:accForm(null),ok:'생성',onOk:root=>{const o=accRead(root,null);if(!o)return false;S.accounts.push(Object.assign({id:uid('a')},o));save();mark('D1');scrD();toast(o.login+' 계정이 발급되었습니다');}});break;
+    case'acc-edit':{const ac=S.accounts.find(x=>x.id===id);modal({title:'선주 계정 수정',body:accForm(ac),ok:'저장',onOk:root=>{const o=accRead(root,ac);if(!o)return false;Object.assign(ac,o);save();mark('D2');scrD();toast('계정 정보가 수정되었습니다');}});break;}
+    case'acc-del':{const ac=S.accounts.find(x=>x.id===id);confirmBox('계정 삭제',`<b>${esc(ac.login)}</b> 계정을 삭제합니다. 해당 선주는 더 이상 Color Scheme Web에 접속할 수 없습니다.`,'삭제',()=>{S.accounts=S.accounts.filter(x=>x!==ac);save();mark('D2');scrD();},true);break;}
+    /* E */
+    case'etab':U.eTab=t.dataset.c;scrE();break;
+    case'mat-pub':{const m=matById(id);m.pub=!m.pub;save();mark('E6');scrE();toast(m.name+(m.pub?' → 선주 공개':' → 비공개'));break;}
+    case'mat-new':{const blank={cat:U.eTab!=='All'?U.eTab:'Floor',name:'',maker:'',no:'',pat:DEF_PAT[U.eTab!=='All'?U.eTab:'Floor'],c1:'#8a7a66',c2:'#6d5f4e',pub:true};let tmp;
+      modal({title:'Material 추가',wide:true,body:matForm(blank),ok:'추가',onOpen:root=>{tmp=matFormWire(root,blank);},onOk:root=>{const o=matRead(root,tmp,null);if(!o)return false;const m=Object.assign({id:uid('m'),v:0},o);S.materials.push(m);U.eTab=m.cat;save();mark('E2');scrE();toast(m.name+' 추가 완료');}});break;}
+    case'mat-edit':{const m=matById(id);let tmp;modal({title:'Material 수정',wide:true,body:matForm(m),ok:'저장',onOpen:root=>{tmp=matFormWire(root,m);},onOk:root=>{const o=matRead(root,tmp,m);if(!o)return false;
+      if(o.cat!==m.cat&&usage(m.id)){root.querySelector('#f-err').textContent='사용 중인 Material은 Category를 변경할 수 없습니다.';return false;}
+      Object.assign(m,o);m.v=(m.v||0)+1;Engine.invalidate(m.id);save();mark('E3');scrE();toast('수정 완료 — 적용된 모든 Room에 즉시 반영');}});break;}
+    case'mat-copy':{const m=matById(id);let no=m.no+'-C',i=2;while(S.materials.some(x=>x.no===no))no=m.no+'-C'+(i++);const c=Object.assign({},m,{id:uid('m'),name:m.name+' (Copy)',no,v:0});S.materials.splice(S.materials.indexOf(m)+1,0,c);save();mark('E4');scrE();toast('복사 완료: '+c.name);break;}
+    case'mat-del':{const m=matById(id);const u=usage(m.id);const alt=S.materials.find(x=>x.cat===m.cat&&x.id!==m.id);
+      if(u&&!alt){toast('해당 Category의 유일한 Material이라 삭제할 수 없습니다',true);return;}
+      confirmBox('Material 삭제',`<b>${esc(m.name)}</b> (${esc(m.no)})를 삭제합니다.${u?`<br><br>현재 <b>${u}개 Room</b>에 적용되어 있으며, 삭제 시 <b>${esc(alt.name)}</b>로 대체됩니다.`:''}`,'삭제',()=>{
+        S.projects.forEach(pp=>pp.rooms.forEach(r=>Object.keys(r.mats).forEach(k=>{if(r.mats[k]===m.id)r.mats[k]=alt.id;})));Object.values(DEFAULTS).includes(m.id)&&(DEFAULTS[m.cat]=alt.id);
+        S.materials=S.materials.filter(x=>x!==m);save();mark('E5');scrE();},true);break;}
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;const c=t.dataset&&t.dataset.chg;const p=P();
+  if(t.id==='projSel'){S.cur=t.value;U.room=null;U.aCls=null;U.aChk.clear();U.sel.clear();save();renderNav();renderScreen();return;}
+  if(!c)return;
+  switch(c){
+    case'a-chk':t.checked?U.aChk.add(t.dataset.id):U.aChk.delete(t.dataset.id);rerenderA();break;
+    case'a-all':p.rooms.filter(r=>!r.classId).forEach(r=>t.checked?U.aChk.add(r.id):U.aChk.delete(r.id));rerenderA();break;
+    case'b-cls':{const r=curRoom();const was=r.classId;if(t.value){assignRoom(p,r,t.value);}else r.classId=null;save();Engine.refresh();mark('B1');renderB();
+      if(t.value&&t.value!==was)toast(`${r.no} → ${clsById(p,t.value).name} 지정 · Class Color Scheme 적용`);break;}
+    case'b-batch':U.batch=t.checked;break;
+    case'h-one':t.checked?U.sel.add(t.dataset.key):U.sel.delete(t.dataset.key);if(U.mode==='A'){U.mode='B';U.armed=null;bBar();}syncSel();break;
+    case'h-grp':case'h-all':{const keys=(t.dataset.keys||partsOf(curRoom()).filter(q=>!q.fixed).map(q=>q.key).join(',')).split(',');keys.forEach(k=>t.checked?U.sel.add(k):U.sel.delete(k));if(U.mode==='A'){U.mode='B';U.armed=null;bBar();}syncSel();break;}
+  }
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.note!==undefined){P().notes[t.dataset.note]=t.value;save();}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('#modal-root').innerHTML){$('#modal-root').innerHTML='';return;}if(!$('#drawing').hidden){$('#drawing').hidden=true;return;}
+    if(S.scr==='B'){U.armed=null;U.sel.clear();Engine.setSel(U.sel);bMats();bTree();bStat();}}
+  if(e.key==='Enter'&&S.scr==='C'&&!U.ow.acct&&(e.target.id==='ow-pw'||e.target.id==='ow-id')){const b=document.querySelector('[data-act=ow-login]');b&&b.click();}
+});
+window.__texReady=id=>{Engine.invalidate(id);if(S.scr==='E')scrE();else if(S.scr==='B')bMats();};
+
+/* boot */
+Engine.init();
+renderNav();renderGuide();renderScreen();
+</script>
+<script>
+/* ===== CATIA-style workbench shell (demo mock-up) — wraps an existing demo without changing its logic ===== */
+(function(){
+'use strict';
+const P = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  app:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  prod:   P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".18"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  folder: P('<path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z" fill="currentColor" fill-opacity=".8" stroke="none"/>'),
+  create: P('<rect x="3" y="7" width="14" height="14" rx="1"/><path d="M19 2v6M16 5h6" class="cs-a"/>'),
+  modify: P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4" class="cs-a"/>'),
+  util:   P('<path d="M14.5 5.5a4 4 0 00-5.2 5.2L4 16l4 4 5.3-5.3a4 4 0 005.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+  rule:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/><path d="M12 14l2 2 4-4" class="cs-g"/>'),
+  settings:P('<circle cx="12" cy="12" r="3" class="cs-a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  iso:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="cs-a"/>'),
+  top:    P('<rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="cs-a"/>'),
+  front:  P('<rect x="3" y="4" width="14" height="14" rx="1"/><path d="M23 11h-6M20 8l-3 3 3 3" class="cs-a"/>'),
+  side:   P('<rect x="7" y="4" width="14" height="14" rx="1"/><path d="M1 11h6M4 8l3 3-3 3" class="cs-a"/>'),
+  fit:    P('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="cs-a"/>'),
+  eye:    P('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="cs-a"/>'),
+  log:    P('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1" class="cs-a"/>'),
+  info:   P('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 11v6M12 7.5v.5" class="cs-a"/>'),
+  fitgap: P('<path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="cs-g"/><path d="M17 17l4 2M21 17l-4 2" class="cs-r"/>'),
+  update: P('<path d="M20 11a8 8 0 00-14-5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0014 5l2-2"/><path d="M20 21v-5h-5" class="cs-a"/>'),
+  sort:   P('<path d="M4 6h9M4 12h7M4 18h5"/><path d="M18 5v14M15 16l3 3 3-3" class="cs-a"/>'),
+  del:    P('<path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="cs-r"/>'),
+  run:    P('<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor" class="cs-a"/>'),
+  reset:  P('<path d="M4 4v6h6"/><path d="M5 15a8 8 0 102-9l-3 4"/>'),
+  undo:   P('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="cs-a"/>'),
+  redo:   P('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3" class="cs-a"/>'),
+  copy:   P('<rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/>'),
+  move:   P('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" class="cs-a"/>'),
+  pipe:   P('<path d="M2 9h20M2 15h20"/><path d="M7 7v10M17 7v10" class="cs-a"/>'),
+  support:P('<path d="M5 21V7h14v14" stroke-width="2.2"/><circle cx="12" cy="11" r="2.6" class="cs-o"/>'),
+  grid:   P('<path d="M3 3h18v18H3z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" opacity=".55"/>'),
+  wall:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5" opacity=".7"/>'),
+  fire:   P('<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 2 1 3 3 3 5 1-1 1.5-2 1.5-3 2 1.5 3.5 4.5 3.5 8 0 3-2 6-6 6z" class="cs-r"/>'),
+  room:   P('<path d="M3 21V8l9-5 9 5v13z"/><rect x="9" y="13" width="6" height="8"/>'),
+  furn:   P('<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11h18v6H3zM5 17v3M19 17v3"/>'),
+  stair:  P('<path d="M3 21h4v-4h4v-4h4V9h4V5h2"/>'),
+  palette:P('<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3h3a4 4 0 004-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.3" class="cs-r" fill="currentColor"/><circle cx="11" cy="7" r="1.3" class="cs-o" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" class="cs-a" fill="currentColor"/>'),
+  symbol: P('<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8" class="cs-a"/>'),
+  window: P('<rect x="3" y="4" width="18" height="14" rx="1"/><path d="M12 4v14M3 11h18"/><path d="M7 21h10" class="cs-a"/>'),
+  draw2d: P('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 16l4-8 3 5 3-3" class="cs-a"/>'),
+  deck:   P('<path d="M2 17h20M4 12h16M6 7h12"/>'),
+  item:   P('<rect x="7" y="3" width="10" height="18" rx="1"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/>'),
+  plate:  P('<path d="M3 15l9-5 9 5-9 5z" fill="currentColor" fill-opacity=".18"/><path d="M3 15v2l9 5 9-5v-2"/>'),
+  sketch: P('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M3 3h6M3 3v6" class="cs-a"/>'),
+  hole:   P('<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.2" class="cs-a"/>'),
+  split:  P('<path d="M2 12h8M14 12h8" class="cs-o" stroke-width="2.4"/><path d="M12 5v14" stroke-dasharray="2 2"/>'),
+  handle: P('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3" class="cs-o"/>'),
+  scenario:P('<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14l2 2 4-4" class="cs-g"/>'),
+  account:P('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0" class="cs-a"/>'),
+  web:    P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" class="cs-a"/>'),
+  material:P('<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" class="cs-o"/><rect x="3" y="13" width="8" height="8" class="cs-a"/><rect x="13" y="13" width="8" height="8"/>'),
+  view:   P('<path d="M3 7l4-3h10l4 3v10l-4 3H7l-4-3z"/><circle cx="12" cy="12" r="3" class="cs-a"/>')
+};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = (s, r) => typeof s==='string' ? (r||document).querySelector(s) : s;
+const mk = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+
+window.CatiaIcons = ICON;
+window.CatiaShell = function(cfg){
+  const api = { ICON, cfg };
+  document.body.classList.add('cs-on');
+  const app = mk('div','cs-app');
+
+  /* ---- top bar ---- */
+  const tb = mk('header','cs-tb', `<div class="cs-badge" aria-hidden="true">${cfg.icon?ICON[cfg.icon]||cfg.icon:ICON.app}</div>
+    <div class="cs-ttl"><b></b><span></span></div>
+    ${cfg.tree?`<label class="cs-search">${P('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input type="search" placeholder="${esc(cfg.searchHint||'Tree 검색')}" aria-label="Tree 검색"></label>`:'<div style="flex:1"></div>'}
+    <div class="cs-tbx"></div><div class="cs-chips"></div>`);
+  tb.querySelector('.cs-ttl b').textContent = cfg.title;
+  tb.querySelector('.cs-ttl span').textContent = cfg.product || '';
+  const chipBox = tb.querySelector('.cs-chips');
+  (cfg.chips ? [].concat(cfg.chips) : []).forEach(sel=> document.querySelectorAll(sel).forEach(c=>chipBox.appendChild(c)));
+  chipBox.appendChild(mk('span','chip cs-mock','Demo mock-up'));
+  (cfg.topExtra||[]).forEach(sel=>{ const e=q(sel); if(e) tb.querySelector('.cs-tbx').appendChild(e); });
+  const search = tb.querySelector('.cs-search input');
+
+  /* ---- main ---- */
+  const main = mk('div','cs-main');
+  let treeEl = null;
+  if(cfg.tree){
+    const l = mk('aside','cs-pane l'); l.setAttribute('aria-label','Spec Tree');
+    l.innerHTML = `<div class="cs-ph">${esc(cfg.treeTitle||'Tree')}<span class="cs-hint"></span></div><div class="cs-tree" role="tree"></div>`;
+    treeEl = l.querySelector('.cs-tree'); main.appendChild(l);
+  } else main.style.gridTemplateColumns = 'minmax(0,1fr) 360px';
+
+  const vpcell = mk('div','cs-vpcell');
+  const vp = q(cfg.viewport||'#vp'); vpcell.appendChild(vp);
+  (cfg.viewportExtra||[]).forEach(sel=>{ const e=q(sel); if(e){ const w=mk('div','cs-vbar'); w.appendChild(e); vp.appendChild(w); } });
+
+  /* command dialog */
+  const D = cfg.dialog || {};
+  const dlg = mk('section','cs-dlg'); dlg.setAttribute('aria-label', D.title||'Command');
+  dlg.innerHTML = `<div class="cs-bar">${ICON[D.icon||'create']}<b></b><button class="cs-x" aria-label="닫기">✕</button></div><div class="cs-bd"></div><div class="cs-ft"><button class="cs-btn cs-close">Close</button></div>`;
+  if(D.width) dlg.style.width = D.width+'px';
+  const dlgBd = dlg.querySelector('.cs-bd');
+  [].concat(D.el||[]).forEach(sel=>{ const e=q(sel); if(e) dlgBd.appendChild(e); });
+  vpcell.appendChild(dlg);
+  main.appendChild(vpcell);
+
+  /* side panel */
+  const r = mk('aside','cs-pane r'); r.setAttribute('aria-label','결과 패널');
+  const tabs = mk('div','cs-tabs'); tabs.setAttribute('role','tablist'); r.appendChild(tabs);
+  const sideTabs = (cfg.side||[]).slice();
+  if(cfg.fitgap!==false) sideTabs.push({id:'fitgap', label:'Fit / Gap', fitgap:true});
+  const grab = sels => [].concat(sels||[]).flatMap(sel=> typeof sel==='string' ? [...document.querySelectorAll(sel)] : [sel]);
+  sideTabs.forEach(t=>{ t._els = t.fitgap ? grab((cfg.fitgap||{}).els||['.req','.foot']) : grab(t.el); });
+  sideTabs.forEach((t,i)=>{
+    const b = mk('button',null,esc(t.label)); b.setAttribute('role','tab'); b.dataset.t=t.id; b.setAttribute('aria-selected', i===0); tabs.appendChild(b);
+    const p = mk('div','cs-tp'); p.id='cs-tp-'+t.id; p.setAttribute('role','tabpanel'); p.hidden = i!==0;
+    if(t.fitgap){
+      p.classList.add('cs-fg'); const F = cfg.fitgap||{};
+      if(F.overview){ const o=q(F.overview); if(o){ p.appendChild(mk('h3',null,'데모 개요')); const n=mk('p','cs-note'); n.textContent=o.textContent.trim(); p.appendChild(n);} }
+      if(F.title!==false) p.appendChild(mk('h3',null,esc(F.title||'데모가 보여주는 HWO 요구 항목')));
+      t._els.forEach(e=>p.appendChild(e));
+      p.appendChild(mk('p','cs-note','화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.'));
+    } else t._els.forEach(e=>p.appendChild(e));
+    r.appendChild(p);
+  });
+  if(!sideTabs.length) r.hidden = true;
+  main.appendChild(r);
+  function sideTab(id){ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===id)); r.querySelectorAll('.cs-tp').forEach(p=>p.hidden = p.id!=='cs-tp-'+id); }
+  tabs.onclick = e=>{ const b=e.target.closest('button'); if(b) sideTab(b.dataset.t); };
+  api.sideTab = sideTab;
+
+  /* ---- action bar ---- */
+  const ab = mk('nav','cs-ab'); ab.setAttribute('aria-label','Action Bar');
+  const icons = mk('div','icons'), secs = mk('div','secs'); secs.setAttribute('role','tablist');
+  const allCmds = [];
+  (cfg.sections||[]).forEach((s,si)=>{
+    const g = mk('div','grp'+(si===(cfg.defaultSection||0)?' on':'')); g.dataset.g = si;
+    s.cmds.forEach(c=>{
+      if(c==='|'){ g.appendChild(mk('div','sep')); return; }
+      const b = mk('button','ib', `${ICON[c.icon]||c.icon||ICON.app}<span>${esc(c.label)}</span>${c.sub?`<small>${esc(c.sub)}</small>`:''}`);
+      b.title = c.title || c.label; b.setAttribute('aria-pressed','false'); c._b = b; allCmds.push(c);
+      b.onclick = ()=>runCmd(c); g.appendChild(b);
+    });
+    icons.appendChild(g);
+    const sb = mk('button',null,esc(s.name)); sb.setAttribute('role','tab'); sb.setAttribute('aria-selected', si===(cfg.defaultSection||0)); sb.dataset.s=si; secs.appendChild(sb);
+  });
+  secs.onclick = e=>{ const b=e.target.closest('button'); if(!b) return; secs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); icons.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); };
+  ab.appendChild(icons); ab.appendChild(secs);
+
+  /* ---- status / prompt bar ---- */
+  const sb = mk('footer','cs-sb', `<span class="cs-prompt"></span><span class="cs-mode">대기</span><span class="cs-st"></span><span class="cs-st">${esc(cfg.unit||'Unit mm')}</span>`);
+  const promptEl = sb.querySelector('.cs-prompt'), modeEl = sb.querySelector('.cs-mode'), stEl = sb.querySelectorAll('.cs-st')[0];
+  const DEF_PROMPT = cfg.prompt || '명령 또는 객체를 선택하세요';
+  api.prompt = t => { promptEl.textContent = t || DEF_PROMPT; promptEl.title = promptEl.textContent; };
+  api.mode = (t,on) => { modeEl.textContent = t; modeEl.classList.toggle('on', !!on); };
+  api.prompt();
+
+  app.appendChild(tb); app.appendChild(main); app.appendChild(ab); app.appendChild(sb);
+  if(cfg.keepHidden){ const hold = mk('div','cs-hold'); hold.hidden = true; grab(cfg.keepHidden).forEach(e=>hold.appendChild(e)); app.appendChild(hold); }
+  (cfg.remove||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=>e.remove()));
+  document.body.prepend(app);
+
+  /* ---- dialog behaviour ---- */
+  let activeCmd = null;
+  function openDlg(on, cmd){
+    dlg.hidden = !on;
+    if(on){ activeCmd = cmd || activeCmd; dlg.querySelector('.cs-bar b').textContent = D.titleFn ? D.titleFn(api) : (D.title||'Command') + (activeCmd&&activeCmd.dlgTitle!==''?' · '+(activeCmd.dlgTitle||activeCmd.label):''); api.mode(activeCmd?activeCmd.label:(D.title||'Command'), true); if(activeCmd&&activeCmd.prompt) api.prompt(activeCmd.prompt); }
+    else { activeCmd = null; api.mode('대기'); api.prompt(); }
+    pressed();
+  }
+  api.openDlg = openDlg;
+  dlg.querySelector('.cs-x').onclick = dlg.querySelector('.cs-close').onclick = ()=>openDlg(false);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden && !document.querySelector('.confirm:not([hidden]), #modal-root:not(:empty)')) openDlg(false); });
+  (function drag(){ const bar = dlg.querySelector('.cs-bar'); let d=null;
+    bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return; const rc=dlg.getBoundingClientRect(), pr=vpcell.getBoundingClientRect(); d={dx:e.clientX-rc.left, dy:e.clientY-rc.top, pr}; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', e=>{ if(!d) return; const x=Math.max(0,Math.min(d.pr.width-dlg.offsetWidth, e.clientX-d.pr.left-d.dx)), y=Math.max(0,Math.min(d.pr.height-40, e.clientY-d.pr.top-d.dy)); dlg.style.left=x+'px'; dlg.style.top=y+'px'; });
+    bar.addEventListener('pointerup', ()=>d=null); bar.addEventListener('pointercancel', ()=>d=null); })();
+
+  function runCmd(c){
+    if(c.tab){
+      if(!dlg.hidden && activeCmd===c && c.toggle!==false){ openDlg(false); return; }
+      const t = q(c.tab); if(t) t.click();
+      openDlg(true, c);
+    }
+    if(c.dialog===true && dlg.hidden) openDlg(true, c);
+    if(c.toggleDialog){ if(dlg.hidden) openDlg(true, c); else openDlg(false); }
+    if(c.click){ const t = q(c.click); if(t) t.click(); }
+    if(c.side) sideTab(c.side);
+    if(c.view) api.view(c.view);
+    if(c.run) c.run(api);
+    if(c.prompt && !c.tab) api.prompt(c.prompt);
+    setTimeout(refresh, 0);
+  }
+  api.run = runCmd;
+  function pressed(){ allCmds.forEach(c=>{ let p=false; if(c.pressed) p=!!c.pressed(api); else if(c.tab) p = !dlg.hidden && activeCmd===c; else if(c.toggleDialog) p = !dlg.hidden; c._b.setAttribute('aria-pressed', p); }); }
+
+  /* ---- 3D view helpers (camera exposed by the demo as window.__cs) ---- */
+  const T = window.THREE, K = window.__cs;
+  if(T && K && K.camera && K.controls){
+    const home = { p:K.camera.position.clone(), t:K.controls.target.clone() };
+    api.view = kind=>{
+      const c=K.camera, ctl=K.controls;
+      if(cfg.views && cfg.views[kind]){ cfg.views[kind](c, ctl, T); ctl.update(); return; }
+      if(kind==='fit'||kind==='home'){ c.position.copy(home.p); ctl.target.copy(home.t); ctl.update(); return; }
+      const dir = {iso:[-.6,.6,.75], top:[0,1,.001], front:[0,.12,1], back:[0,.12,-1], side:[1,.12,0]}[kind] || [-.6,.6,.75];
+      const d = Math.max(c.position.distanceTo(ctl.target), .1);
+      c.position.copy(ctl.target).add(new T.Vector3(dir[0],dir[1],dir[2]).normalize().multiplyScalar(d)); ctl.update();
+    };
+    api.homeReset = ()=>{ home.p.copy(K.camera.position); home.t.copy(K.controls.target); };
+    // axis triad: red X (longitudinal), green Y (transverse), blue Z (vertical)
+    const tw = mk('div','cs-triad'); vp.appendChild(tw);
+    try{
+      const tr = new T.WebGLRenderer({antialias:true, alpha:true}); tr.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tr.setSize(84,84); tw.appendChild(tr.domElement);
+      const ts = new T.Scene(), tc = new T.PerspectiveCamera(40,1,.1,10);
+      const AX = (cfg.axes||[['X',[1,0,0],0xd23c3c,'#d23c3c'],['Y',[0,0,1],0x2f9a4a,'#2f9a4a'],['Z',[0,1,0],0x2f6fd0,'#2f6fd0']]).map(a=>{
+        const v = new T.Vector3(a[1][0],a[1][1],a[1][2]); ts.add(new T.ArrowHelper(v, new T.Vector3(), 1, a[2], .3, .16));
+        const el = mk('span','cs-tx'); el.textContent=a[0]; el.style.color=a[3]; tw.appendChild(el); return {v, el}; });
+      const tv = new T.Vector3();
+      (function loop(){ tc.position.copy(K.camera.position).sub(K.controls.target).setLength(3.4); tc.up.copy(K.camera.up); tc.lookAt(0,0,0); tr.render(ts,tc);
+        AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(tc); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+        requestAnimationFrame(loop); })();
+    }catch(e){ tw.remove(); }
+  } else api.view = ()=>{};
+
+  /* ---- Tree ---- */
+  const open = new Map(); let flat = [], selKeyCache='';
+  function renderTree(){
+    if(!treeEl) return;
+    let nodes; try{ nodes = cfg.tree(api) || []; }catch(e){ console.error(e); return; }
+    const ql = search ? search.value.trim().toLowerCase() : '';
+    const match = n => !ql || String(n.label).toLowerCase().includes(ql) || String(n.meta||'').toLowerCase().includes(ql) || (n.kids||[]).some(match);
+    let html=''; flat=[]; let cnt=0;
+    const walk = (n, depth, path) => {
+      if(!match(n)) return;
+      const key = path+'/'+(n.key||n.label), has = !!(n.kids&&n.kids.length);
+      const isOpen = ql ? true : (open.has(key) ? open.get(key) : n.open!==false);
+      const i = flat.push({n,key,has})-1; cnt++;
+      html += `<div class="cs-tn${n.sel?' sel':''}${n.cls?' '+n.cls:''}" role="treeitem" data-i="${i}"${has?` aria-expanded="${isOpen}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(isOpen?'▾':'▸'):''}</span>${n.swatch?`<span class="sw" style="background:${esc(n.swatch)}"></span>`:`<span class="ti c-${n.color||'geo'}">${ICON[n.icon]||''}</span>`}<span class="tl">${esc(n.label)}</span>${n.meta?`<span class="tm">${esc(n.meta)}</span>`:''}</div>`;
+      if(has && isOpen) n.kids.forEach(k=>walk(k, depth+1, key));
+    };
+    nodes.forEach(n=>walk(n,0,''));
+    const st = treeEl.scrollTop;
+    treeEl.innerHTML = html || '<div class="cs-tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+    treeEl.scrollTop = st;
+    treeEl.parentElement.querySelector('.cs-hint').textContent = ql ? `${cnt}개 일치` : (cfg.treeHint ? cfg.treeHint(api) : '');
+    const sel = treeEl.querySelector('.cs-tn.sel'); const sk = sel ? sel.dataset.i+sel.textContent : '';
+    if(sel && sk!==selKeyCache && sel.scrollIntoView){ const tr=treeEl.getBoundingClientRect(), sr=sel.getBoundingClientRect(); if(sr.top<tr.top||sr.bottom>tr.bottom) sel.scrollIntoView({block:'nearest'}); }
+    selKeyCache = sk;
+  }
+  if(treeEl){
+    treeEl.addEventListener('click', e=>{
+      const el = e.target.closest('.cs-tn'); if(!el || el.dataset.i==null) return; const f = flat[+el.dataset.i]; if(!f) return;
+      if(e.target.closest('[data-cv]') && f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); return; }
+      if(f.n.click){ f.n.click(api, e); setTimeout(refresh, 0); }
+      else if(f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); }
+    });
+    treeEl.addEventListener('dblclick', e=>{ const el=e.target.closest('.cs-tn'); const f=el&&flat[+el.dataset.i]; if(f&&f.has&&f.n.click){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); } });
+    if(search) search.addEventListener('input', renderTree);
+  }
+
+  /* ---- status mirrors ---- */
+  function status(){ if(cfg.status){ const t = typeof cfg.status==='function' ? cfg.status(api) : [].concat(cfg.status).map(s=>{const e=q(s); return e?e.textContent.trim():'';}).filter(Boolean).join(' · '); stEl.textContent=t; stEl.title=t; } }
+  let pending = false;
+  function refresh(){ pending=false; renderTree(); pressed(); status(); if(D.titleFn && !dlg.hidden) dlg.querySelector('.cs-bar b').textContent = D.titleFn(api); if(cfg.onRefresh) cfg.onRefresh(api); }
+  api.refresh = refresh;
+  const schedule = ()=>{ if(!pending){ pending=true; requestAnimationFrame(refresh); } };
+  (cfg.watch||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=> new MutationObserver(schedule).observe(e, {childList:true, subtree:true, attributes:true, characterData:true})));
+  app.addEventListener('click', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('change', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('input', e=>{ if(!e.target.closest('.cs-search')) setTimeout(schedule,0); }, true);
+
+  // prompt mirrors the demo's toast / message elements
+  [].concat(cfg.toast||[]).forEach(sel=>{ const t = q(sel); if(!t) return;
+    const read = ()=>{ const last = cfg.toastText ? cfg.toastText(t) : (!t.hidden ? t.textContent.trim() : ''); if(last) api.prompt(last); };
+    new MutationObserver(read).observe(t, {childList:true, subtree:true, characterData:true, attributes:true}); });
+  if(cfg.mode){ const m = q(cfg.mode); if(m){ const rd=()=>{ if(dlg.hidden||!activeCmd) api.mode(m.textContent.trim()||'대기', false); }; new MutationObserver(rd).observe(m,{childList:true,subtree:true,characterData:true}); } }
+
+  // initial state
+  if(D.open!==false && D.initial){ const c = allCmds.find(x=>x.label===D.initial); if(c){ if(c.tab){ const t=q(c.tab); if(t) t.click(); } openDlg(true, c); } else openDlg(true); }
+  else if(D.open===false) openDlg(false); else openDlg(true);
+  window.dispatchEvent(new Event('resize'));
+  refresh();
+  if(cfg.init) cfg.init(api);
+  return api;
+};
+})();
+
+/* ===== CATIA-style skin for multi-screen demo apps ===== */
+(function(){
+'use strict';
+const ICON = window.CatiaIcons || {};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+const $ = (s, r) => (r||document).querySelector(s);
+
+window.CatiaSkin = function(cfg){
+  document.body.classList.add('ck-on');
+  const app = $('#app'), top = $('header#top');
+
+  /* top bar: badge + brand + screen tabs (from the old side nav) + tools + mock chip */
+  top.insertBefore(mk('div','ck-badge', ICON[cfg.icon]||ICON.app), top.firstChild);
+  const tabs = mk('div','ck-tabs'); tabs.setAttribute('role','tablist');
+  const brand = $('.brand', top); top.after(tabs);
+  if(cfg.title){ $('b', brand).textContent = cfg.title; }
+  if(cfg.product){ $('span', brand).textContent = cfg.product; }
+  top.appendChild(mk('span','ck-mock','Demo mock-up'));
+  function renderTabs(){
+    let html='';
+    [...document.querySelectorAll('#nav > *')].forEach(n=>{
+      if(n.classList.contains('nav-g')) html += `<span class="g">${esc(n.textContent)}</span>`;
+      else if(n.classList.contains('nav-i')){ const k=n.dataset.k, t=$('.t',n), s=$('.s',n);
+        html += `<button role="tab" data-act="go" data-k="${esc(k)}" aria-selected="${n.classList.contains('on')}" title="${esc((t?t.textContent:'')+' · '+(s?s.textContent.trim():''))}"><span class="k">${esc($('.k',n).textContent)}</span>${esc(t?t.textContent:k)}</button>`; }
+    });
+    tabs.innerHTML = html;
+  }
+  renderTabs();
+  new MutationObserver(()=>{ renderTabs(); update(); }).observe($('#nav'), {childList:true, subtree:true, attributes:true});
+
+  /* action bar */
+  const ab = mk('nav','ck-ab'); ab.setAttribute('aria-label','Action Bar');
+  const sb = mk('footer','ck-sb', '<span class="p"></span><span class="m">대기</span><span class="s"></span><span class="s">Unit mm</span>');
+  app.appendChild(ab); app.appendChild(sb);
+  const pEl = $('.p', sb), mEl = $('.m', sb), sEl = $('.s', sb);
+  let lastToast = '', toastAt = 0;
+  const cur = () => { const on = $('#nav .nav-i.on'); return on ? on.dataset.k : ''; };
+  let built = null, secIdx = {};
+
+  function cmdEl(c){ return c.sel ? $(c.sel) : null; }
+  function run(c){
+    const go = ()=>{
+      if(c.run){ c.run(); }
+      else { const e = cmdEl(c); if(e && !e.disabled) e.click(); }
+      if(c.reveal) setTimeout(()=>reveal(c.reveal), 30);
+      setTimeout(update, 30);
+    };
+    if(c.screen && cur()!==c.screen){ const g = $(`#nav .nav-i[data-k="${c.screen}"]`); if(g) g.click(); setTimeout(go, 60); } else go();
+  }
+  function reveal(sel){ const e = typeof sel==='function' ? sel() : $(sel); if(!e) return; e.scrollIntoView({block:'nearest'}); e.classList.remove('ck-flash'); void e.offsetWidth; e.classList.add('ck-flash'); }
+  function build(){
+    const k = cur(), bar = cfg.bars[k];
+    ab.hidden = !bar;
+    if(!bar){ built = null; return; }
+    if(built === k) return;
+    built = k; const si = secIdx[k] || 0;
+    ab.innerHTML = '';
+    const icons = mk('div','icons'), secs = mk('div','secs'); secs.setAttribute('role','tablist');
+    bar.forEach((s,i)=>{
+      const g = mk('div','grp'+(i===si?' on':'')); g.dataset.g=i;
+      s.cmds.forEach(c=>{
+        if(c==='|'){ g.appendChild(mk('div','sep')); return; }
+        const b = mk('button','ib', `${ICON[c.icon]||ICON.app}<span>${esc(c.label)}</span>${c.sub?`<small>${esc(c.sub)}</small>`:''}`);
+        b.title = c.title || c.label; b.setAttribute('aria-pressed','false'); b._c = c; b.onclick = ()=>run(c); g.appendChild(b);
+      });
+      icons.appendChild(g);
+      const t = mk('button',null,esc(s.name)); t.setAttribute('role','tab'); t.setAttribute('aria-selected', i===si); t.dataset.s=i; secs.appendChild(t);
+    });
+    secs.onclick = e=>{ const b=e.target.closest('button'); if(!b) return; secIdx[k]=+b.dataset.s; secs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); icons.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); };
+    ab.appendChild(icons); ab.appendChild(secs);
+  }
+  function update(){
+    build();
+    ab.querySelectorAll('.ib').forEach(b=>{ const c=b._c; let p=false;
+      if(c.on){ p = typeof c.on==='function' ? !!c.on() : !!$(c.on); }
+      b.setAttribute('aria-pressed', p);
+      if(c.sel && !c.run && !c.screen){ const e=cmdEl(c); b.disabled = !e || !!e.disabled; } });
+    // docked panel titles
+    (cfg.panelTitles||[]).forEach(([sel,t])=>{ const e=$(sel); if(e) e.dataset.ckTitle = typeof t==='function'?t():t; });
+    // prompt & mode
+    const recent = Date.now()-toastAt < 3500 && lastToast;
+    const p = recent ? lastToast : (cfg.prompt ? cfg.prompt(cur()) : '');
+    pEl.textContent = p || '명령 또는 객체를 선택하세요'; pEl.title = pEl.textContent;
+    const m = cfg.mode ? cfg.mode(cur()) : '';
+    mEl.textContent = m || '대기'; mEl.classList.toggle('on', !!m);
+    const s = cfg.status ? cfg.status(cur()) : ''; sEl.textContent = s || ''; sEl.title = s || '';
+  }
+  // toasts → prompt bar
+  const tr = $('#toast-root');
+  if(tr) new MutationObserver(muts=>{ muts.forEach(mu=>mu.addedNodes.forEach(n=>{ if(n.nodeType===1 && n.textContent.trim()){ lastToast=n.textContent.trim(); toastAt=Date.now(); } })); update(); setTimeout(update, 3600); }).observe(tr, {childList:true});
+  let pend=false; const sched = ()=>{ if(!pend){ pend=true; requestAnimationFrame(()=>{ pend=false; update(); }); } };
+  new MutationObserver(sched).observe($('#screen'), {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['class','disabled']});
+  document.addEventListener('click', ()=>setTimeout(sched,0), true);
+  update();
+  window.dispatchEvent(new Event('resize'));
+};
+})();
+
+</script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const A = (act, label, icon, extra) => Object.assign({ label, icon, sel: `[data-act="${act}"]` }, extra || {});
+  CatiaSkin({
+    icon: 'palette',
+    title: 'Color Scheme · Accommodation Design',
+    product: 'HWO StoryBoard Outfitting · UC-06 · OUT-112 · V8',
+    bars: {
+      A: [{ name: 'Room Class', cmds: [
+        A('proj-new', 'Project 생성', 'create', { sub: 'Gap', title: '+ Project 생성' }),
+        A('cls-std', '표준 분류체계', 'rule', { sub: 'Gap', title: 'HWO 표준 분류체계 불러오기 (Level 1~2)' }),
+        A('cls-add-l1', 'Level 1 추가', 'folder', { sub: 'Gap' }),
+        '|',
+        A('a-match', 'Class 일치 선택', 'scenario', { title: '예상 Class 일치 Room 선택' }),
+        A('a-assign', 'Room 할당', 'room', { sub: 'Gap', title: '선택 Room을 Class에 할당' })
+      ]}],
+      B: [
+        { name: '내장재 적용', cmds: [
+          { label: '2.A Mat→모델', icon: 'material', sub: 'Partial', sel: '[data-act="mode"][data-m="A"]', on: '[data-act="mode"][data-m="A"].on', title: '2.A Material 선택 → 모델 연속 적용' },
+          { label: '2.B 모델→Mat', icon: 'material', sub: 'Partial', sel: '[data-act="mode"][data-m="B"]', on: '[data-act="mode"][data-m="B"].on', title: '2.B 모델 선택 → Material 적용' }
+        ]},
+        { name: 'View', cmds: [
+          A('cam-persp', 'Perspective', 'iso'), A('cam-top', 'Top View', 'top'),
+          A('cam-vol', 'Room Volume', 'room', { on: '[data-act="cam-vol"].on' }), A('cam-reset', 'Reset', 'fit'),
+          '|',
+          A('view-set', 'View 지정', 'view', { sub: 'OOTB', title: 'Perspective View 지정 (현재 Camera)' }), A('view-go', '저장 View', 'eye', { title: '저장된 View로 이동' })
+        ]},
+        { name: '도면', cmds: [ A('draw', 'Color Scheme 도면', 'draw2d', { sub: 'Partial', title: 'Color Scheme 도면 생성 (전체 Room)' }) ]}
+      ],
+      E: [{ name: 'Material', cmds: [ A('mat-new', 'Material 추가', 'create', { sub: 'OOTB' }) ]}]
+    },
+    prompt: k => {
+      if (k === 'B') return (($('#b-stat') || {}).textContent || '').trim();
+      if (k === 'A') return 'Room 분류체계: Project 생성 → 표준 분류체계(Level 1~2) → Class별 Room 할당';
+      if (k === 'E') return 'Material 관리: Category별 조회 · 추가 · 수정 · 복사 · 삭제 · 선주 공개 설정';
+      if (k === 'C' || k === 'D') return 'Color Scheme Web App (선주용 웹 화면) — 3DEXPERIENCE 설계 화면이 아닙니다';
+      return 'Overview: 위쪽 탭에서 Scenario를 선택하세요';
+    },
+    mode: k => { if (k !== 'B') return ''; const b = $('[data-act="mode"].on'); return b ? b.textContent.trim() : ''; },
+    status: () => { const s = $('#projSel'); return s && s.selectedOptions[0] ? s.selectedOptions[0].textContent : ''; }
+  });
+})();
+
+</script>
+</body>
+</html>

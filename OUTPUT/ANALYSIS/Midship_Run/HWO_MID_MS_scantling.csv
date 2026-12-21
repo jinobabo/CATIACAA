@@ -1,0 +1,36 @@
+﻿ID,Group,Side,Thickness_mm,Material,Stiffener,Stiffener_Count,Longitudinal_Strength
+BOT,Bottom Shell,C,16.5,AH36,T450x12+150x20,36,Y
+BLG-P,Bilge Plate,P,16.5,AH36,T450x12+150x20,4,Y
+BLG-S,Bilge Plate,S,16.5,AH36,T450x12+150x20,4,Y
+SID-P,Side Shell,P,13.5,AH32,HP430x17,20,Y
+SID-S,Side Shell,S,13.5,AH32,HP430x17,20,Y
+DCK,Strength Deck,C,15.5,AH36,HP430x17,48,Y
+IB,Inner Bottom,C,15.5,AH32,T450x12+150x20,30,Y
+HOP-P,Hopper Plate,P,13.0,AH32,T450x12+150x20,4,Y
+HOP-S,Hopper Plate,S,13.0,AH32,T450x12+150x20,4,Y
+INS-P,Inner Side,P,12.5,AH32,HP430x17,18,Y
+INS-S,Inner Side,S,12.5,AH32,HP430x17,18,Y
+LBH,Long. Bulkhead,C,12.0,AH32,HP430x17,21,Y
+GIR-CL,DB Girder,C,12.5,AH32,,0,Y
+GIR-1-P,DB Girder,P,12.5,AH32,,0,Y
+GIR-1-S,DB Girder,S,12.5,AH32,,0,Y
+GIR-2-P,DB Girder,P,12.5,AH32,,0,Y
+GIR-2-S,DB Girder,S,12.5,AH32,,0,Y
+GIR-3-P,DB Girder,P,12.5,AH32,,0,Y
+GIR-3-S,DB Girder,S,12.5,AH32,,0,Y
+STR-1-P,Side Stringer,P,11.0,AH32,,0,Y
+STR-1-S,Side Stringer,S,11.0,AH32,,0,Y
+STR-2-P,Side Stringer,P,11.0,AH32,,0,Y
+STR-2-S,Side Stringer,S,11.0,AH32,,0,Y
+STR-3-P,Side Stringer,P,11.0,AH32,,0,Y
+STR-3-S,Side Stringer,S,11.0,AH32,,0,Y
+TW-FR125,Transverse Web Ring,P/S,11.0,AH32,,,N
+TW-FR130,Transverse Web Ring,P/S,11.0,AH32,,,N
+TW-FR135,Transverse Web Ring,P/S,11.0,AH32,,,N
+TW-FR140,Transverse Web Ring,P/S,11.0,AH32,,,N
+TW-FR145,Transverse Web Ring,P/S,11.0,AH32,,,N
+DT-FR125,Deck Transverse,P/S,11.0,AH32,,,N
+DT-FR130,Deck Transverse,P/S,11.0,AH32,,,N
+DT-FR135,Deck Transverse,P/S,11.0,AH32,,,N
+DT-FR140,Deck Transverse,P/S,11.0,AH32,,,N
+DT-FR145,Deck Transverse,P/S,11.0,AH32,,,N

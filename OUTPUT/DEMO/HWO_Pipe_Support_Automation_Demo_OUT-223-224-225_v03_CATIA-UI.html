@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rule-based Support Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: CAD workbench — left = Support Modeling System form (Create / Modify / Utilities / Rule / Settings), centre = 3D viewport, right = rule trace + generated outputs */
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --panel-2:#f5f7f9; --line:#d5dbe2; --fg:#18212b; --muted:#5b6876;
+  --accent:#d97a12; --accent-soft:#fbeedc; --ok:#1f8a5b; --ok-soft:#e2f3ea; --warn:#c8362f; --warn-soft:#fbe5e3;
+  --info:#2f6fb5; --info-soft:#e3edf8;
+  --vp-top:#dfe6ee; --vp-bot:#b9c5d2; --label-bg:rgba(255,255,255,.92); --label-fg:#18212b; --scrim:rgba(20,26,33,.35);
+  --sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#1a2129; --panel-2:#202933; --line:#2e3946; --fg:#e4e9ef; --muted:#9aa7b5;
+  --accent:#f0a040; --accent-soft:#3a2a14; --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a;
+  --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2a3441; --vp-bot:#151b22; --label-bg:rgba(20,26,33,.9); --label-fg:#e4e9ef; --scrim:rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a2129; --panel-2:#202933; --line:#2e3946; --fg:#e4e9ef; --muted:#9aa7b5;
+  --accent:#f0a040; --accent-soft:#3a2a14; --ok:#47c08a; --ok-soft:#173527; --warn:#ff6b63; --warn-soft:#3d1c1a;
+  --info:#6aa8ec; --info-soft:#172a40;
+  --vp-top:#2a3441; --vp-bot:#151b22; --label-bg:rgba(20,26,33,.9); --label-fg:#e4e9ef; --scrim:rgba(0,0,0,.45); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:13px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 24px}
+h1,h2,h3{margin:0;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
+.top h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.top .sub{color:var(--muted);margin-top:2px;max-width:78ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.chip.ok{color:var(--ok);border-color:var(--ok)} .chip.bad{color:var(--warn);border-color:var(--warn)} .chip.acc{color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr) 380px;gap:12px;align-items:start}
+@media (max-width:1280px){.grid{grid-template-columns:320px minmax(0,1fr)}.out{grid-column:1/-1}}
+@media (max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}.vpwrap{order:-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;min-width:0}
+.card>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.card>header h2{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;width:100%}
+.tabs button{font:inherit;font-size:12px;padding:4px 9px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:3px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.tabs button small{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg);font-weight:600}
+.sect{display:flex;flex-direction:column;gap:6px}
+.sect>.t{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.sect>.t em{font-style:normal;font-family:var(--mono);letter-spacing:0;text-transform:none;font-weight:500}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row label{min-width:80px;color:var(--muted)}
+select,input[type=text],input[type=number]{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=number]{width:76px;font-family:var(--mono)}
+input[type=range]{flex:1;min-width:110px;accent-color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.frame{font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--fg);cursor:pointer}
+.frame svg{width:38px;height:30px;stroke:currentColor;fill:none;stroke-width:3}
+.frame[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent)}
+.pipes{display:flex;flex-direction:column;gap:4px}
+.pipe{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 8px;border:1px solid var(--line);border-radius:3px;cursor:pointer;background:var(--panel)}
+.pipe .sw{width:10px;height:10px;border-radius:50%}
+.pipe .nm{font-family:var(--mono);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pipe .tag{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.pipe.sel{border-color:var(--accent);background:var(--accent-soft)}
+.pipe.sel .tag{color:var(--accent);font-weight:600}
+.pipe.vol{border-style:dashed;border-color:var(--accent)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:3px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.btn.sm{padding:4px 9px;font-size:11.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1206}
+.btn.danger{color:var(--warn);border-color:var(--warn)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.frame:focus-visible,.pipe:focus-visible,.tabs button:focus-visible,.sw-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pre{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border-radius:3px;font-size:12px}
+.pre.ok{background:var(--ok-soft);color:var(--ok)}
+.pre.bad{background:var(--warn-soft);color:var(--warn)}
+.pre.info{background:var(--info-soft);color:var(--info)}
+.pre .dot{width:8px;height:8px;border-radius:50%;background:currentColor;margin-top:5px;flex:none}
+.swatches{display:flex;gap:6px}
+.sw-btn{width:24px;height:24px;border-radius:3px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw-btn[aria-pressed="true"]{border-color:var(--accent)}
+.anclist{display:flex;flex-direction:column;gap:4px}
+.anc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:3px}
+.anc .nm{font-family:var(--mono);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anc.off{opacity:.5;border-style:dashed}
+.anc label{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--muted)}
+.vpwrap{position:relative;min-width:0}
+#vp{position:relative;height:min(70vh,660px);min-height:380px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--vp-top),var(--vp-bot))}
+#vp canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;background:var(--label-bg);color:var(--label-fg);border:1px solid var(--line)}
+.lb.cp{background:var(--accent);color:#1b1206;border-color:var(--accent);font-weight:600}
+.lb.dim{border-color:var(--accent);color:var(--accent)}
+.lb.err{background:var(--warn);color:#fff;border-color:var(--warn)}
+.lb.rel{background:var(--info);color:#fff;border-color:var(--info)}
+.lb.anc{font-size:10px}
+.hud{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{font-size:11px;padding:2px 7px;border-radius:2px;background:var(--label-bg);color:var(--muted);border:1px solid var(--line)}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:9px 14px;border-radius:3px;font-weight:600;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.toast.bad{background:var(--warn);color:#fff} .toast.ok{background:var(--ok);color:#fff} .toast.info{background:var(--info);color:#fff}
+.confirm{position:absolute;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px}
+.confirm .box{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;max-width:340px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.confirm .box b{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.log{font-family:var(--mono);font-size:11.5px;display:flex;flex-direction:column;gap:3px;max-height:300px;overflow:auto}
+.log .l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.log .k{font-weight:600}
+.log .pass .k{color:var(--ok)} .log .fail .k{color:var(--warn)} .log .info .k{color:var(--muted)} .log .mod .k{color:var(--info)}
+.log .fail{color:var(--warn)}
+.empty{color:var(--muted);font-size:12px}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.m{font-family:var(--mono)}
+pre.nc{margin:0;font-family:var(--mono);font-size:11px;line-height:1.5;background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:8px 10px;overflow:auto;max-height:240px}
+.supps{display:flex;gap:6px;flex-wrap:wrap}
+.supps button{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--fg);cursor:pointer;display:flex;gap:5px;align-items:center}
+.supps button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.supps .st{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.supps .st.stale{background:var(--warn)}
+.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:980px){.req{grid-template-columns:minmax(0,1fr)}}
+.reqcol{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.reqcol h3{font-size:12.5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.reqcol h3 span{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
+.reqcol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.reqcol li{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.g{font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:2px;white-space:nowrap;align-self:flex-start}
+.g.gap{background:var(--warn-soft);color:var(--warn)} .g.part{background:var(--accent-soft);color:var(--accent)} .g.ootb{background:var(--ok-soft);color:var(--ok)}
+.foot{margin-top:10px;color:var(--muted);font-size:11.5px;max-width:110ch}
+.ruletbl td input{width:64px}
+.hint{color:var(--muted);font-size:11.5px}
+#mBody{display:flex;flex-direction:column;gap:12px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:12px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--mono);font-size:11.5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+/* ===== CATIA-style workbench shell (demo mock-up) ===== */
+:root{
+  --cs-bg:#e7ebef; --cs-panel:#ffffff; --cs-panel2:#f3f5f7; --cs-line:#cdd4db; --cs-fg:#1d2730; --cs-muted:#5f6b77;
+  --cs-blue:#0f6db3; --cs-sel:#d6e7f6; --cs-selline:#4a8fc6; --cs-hl:#ef8a00; --cs-hl-soft:#fdf0dc;
+  --cs-vp-top:#c7d4e2; --cs-vp-bot:#f5f7f9; --cs-shadow:0 6px 22px rgba(20,35,50,.18);
+  --cs-sans:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  --cs-mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --cs-bg:#14191f; --cs-panel:#1b222a; --cs-panel2:#212a33; --cs-line:#313c48; --cs-fg:#e3e8ee; --cs-muted:#97a3b0;
+  --cs-blue:#4a9be0; --cs-sel:#1d3a55; --cs-selline:#5aa2dc; --cs-hl:#f5a23a; --cs-hl-soft:#3a2a14;
+  --cs-vp-top:#2c3846; --cs-vp-bot:#12171d; --cs-shadow:0 6px 22px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{
+  --cs-bg:#14191f; --cs-panel:#1b222a; --cs-panel2:#212a33; --cs-line:#313c48; --cs-fg:#e3e8ee; --cs-muted:#97a3b0;
+  --cs-blue:#4a9be0; --cs-sel:#1d3a55; --cs-selline:#5aa2dc; --cs-hl:#f5a23a; --cs-hl-soft:#3a2a14;
+  --cs-vp-top:#2c3846; --cs-vp-bot:#12171d; --cs-shadow:0 6px 22px rgba(0,0,0,.5)}
+
+html,body.cs-on{height:100%}
+.cs-on [hidden]{display:none!important}
+.cs-search svg{width:14px;height:14px;flex:none;color:var(--cs-muted)}
+body.cs-on{margin:0!important;padding:0!important;background:var(--cs-bg);color:var(--cs-fg);font-family:var(--cs-sans);overflow:hidden}
+.cs-app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;font-size:12.5px;line-height:1.4}
+.cs-app button{font:inherit;color:inherit}
+
+/* top bar */
+.cs-tb{display:flex;align-items:center;gap:14px;padding:6px max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:var(--cs-panel);border-bottom:1px solid var(--cs-line);min-width:0}
+.cs-badge{width:28px;height:28px;border-radius:6px;background:var(--cs-blue);color:#fff;display:grid;place-items:center;flex:none}
+.cs-badge svg{width:18px;height:18px}
+.cs-ttl{display:flex;flex-direction:column;min-width:0}
+.cs-ttl b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-ttl span{font-size:11px;color:var(--cs-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-search{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--cs-line);border-radius:14px;padding:3px 10px;background:var(--cs-panel2)}
+.cs-search input{flex:1;border:none;background:none;font:inherit;color:var(--cs-fg);outline:none;min-width:0}
+.cs-search:focus-within{border-color:var(--cs-selline)}
+.cs-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.cs-chips .chip{font-family:var(--cs-mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--cs-line);border-radius:3px;background:var(--cs-panel);color:var(--cs-muted);white-space:nowrap}
+.cs-chips .chip b{color:var(--cs-fg);font-weight:600}
+.cs-chips .cs-mock{border-color:var(--cs-hl);color:var(--cs-hl)}
+.cs-tbx{display:flex;gap:6px;align-items:center}
+
+/* main */
+.cs-main{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;min-height:0}
+.cs-pane{background:var(--cs-panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+.cs-pane.l{border-right:1px solid var(--cs-line)}
+.cs-pane.r{border-left:1px solid var(--cs-line)}
+.cs-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--cs-line);background:var(--cs-panel2);font-weight:600;font-size:12px}
+.cs-ph .cs-hint{font-weight:400}
+.cs-hint{color:var(--cs-muted);font-size:11px}
+
+/* tree */
+.cs-tree{overflow:auto;padding:4px 0 10px;flex:1}
+.cs-tn{display:flex;align-items:center;gap:4px;padding-block:2px;padding-right:8px;white-space:nowrap;border:1px solid transparent;user-select:none;cursor:default}
+.cs-tn:hover{background:var(--cs-panel2)}
+.cs-tn.sel{background:var(--cs-sel);border-color:var(--cs-selline)}
+.cs-tn .cv{width:14px;flex:none;text-align:center;color:var(--cs-muted);font-size:10px;cursor:pointer}
+.cs-tn .ti{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--cs-muted)}
+.cs-tn .ti svg{width:15px;height:15px}
+.cs-tn .tl{overflow:hidden;text-overflow:ellipsis}
+.cs-tn .tm{margin-left:auto;font-family:var(--cs-mono);font-size:10px;color:var(--cs-muted);padding-left:6px}
+.cs-tn.off .tl{color:var(--cs-muted);text-decoration:line-through}
+.cs-tn.warn .tm{color:#c8362f;font-weight:600}
+.cs-tn.ok .tm{color:#1f8a5b;font-weight:600}
+.cs-tn.empty .tl{color:var(--cs-muted);font-style:italic}
+.cs-tn .sw{width:9px;height:9px;border-radius:2px;flex:none}
+.ti.c-prod{color:var(--cs-blue)} .ti.c-folder{color:#c49a3a} .ti.c-hl{color:var(--cs-hl)} .ti.c-ok{color:#5f9a2e} .ti.c-geo{color:#3a7f98} .ti.c-warn{color:#c8362f}
+
+/* viewport cell */
+.cs-vpcell{position:relative;min-width:0;min-height:0;overflow:hidden}
+.cs-vpcell #vp{position:absolute!important;inset:0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important;background:linear-gradient(var(--cs-vp-top),var(--cs-vp-bot))}
+.cs-vpcell .hud{left:auto!important;right:10px;bottom:8px!important;justify-content:flex-end}
+.cs-triad{position:absolute;left:8px;bottom:8px;width:84px;height:84px;pointer-events:none;z-index:2}
+.cs-triad canvas{width:84px;height:84px;display:block}
+.cs-tx{position:absolute;font-family:var(--cs-mono);font-size:10px;font-weight:600;transform:translate(-50%,-50%)}
+.cs-vbar{position:absolute;top:8px;right:10px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* command dialog */
+.cs-dlg{position:absolute;left:12px;top:12px;width:360px;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:var(--cs-panel);border:1px solid var(--cs-line);border-radius:4px;box-shadow:var(--cs-shadow);z-index:6}
+.cs-dlg[hidden]{display:none}
+.cs-dlg .cs-bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--cs-panel2);border-bottom:1px solid var(--cs-line);border-radius:4px 4px 0 0;cursor:move;touch-action:none}
+.cs-dlg .cs-bar b{font-size:12.5px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-dlg .cs-bar>svg{width:16px;height:16px;color:var(--cs-hl);flex:none}
+.cs-x{border:none;background:none;width:22px;height:22px;border-radius:3px;cursor:pointer;color:var(--cs-muted)}
+.cs-x:hover{background:var(--cs-line);color:var(--cs-fg)}
+.cs-dlg .cs-bd{overflow:auto;min-height:0}
+.cs-dlg .cs-ft{display:flex;justify-content:flex-end;gap:6px;padding:7px 10px;border-top:1px solid var(--cs-line);background:var(--cs-panel2);border-radius:0 0 4px 4px}
+.cs-btn{font-size:12px;padding:4px 14px;border-radius:2px;border:1px solid var(--cs-line);background:var(--cs-panel);cursor:pointer;min-width:64px}
+.cs-btn:hover{border-color:var(--cs-selline)}
+
+/* demo content restyled inside the dialog */
+.cs-dlg .card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.cs-dlg .card>header{display:none!important}
+.cs-dlg .body{padding:8px 10px!important;gap:8px!important}
+.cs-dlg .sect{border:1px solid var(--cs-line);border-radius:3px;padding:6px 8px 8px}
+.cs-dlg .sect>.t{text-transform:none!important;letter-spacing:0!important;color:var(--cs-fg)!important;font-size:11.5px!important}
+.cs-on .btn.primary{background:var(--cs-blue)!important;border-color:var(--cs-blue)!important;color:#fff!important}
+.cs-on .card>header h2{text-transform:none!important;letter-spacing:0!important}
+
+/* side panel */
+.cs-tabs{display:flex;border-bottom:1px solid var(--cs-line);background:var(--cs-panel2);overflow-x:auto}
+.cs-tabs button{flex:1;border:none;background:none;padding:7px 8px;font-size:12px;color:var(--cs-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.cs-tabs button[aria-selected="true"]{color:var(--cs-fg);font-weight:600;border-bottom-color:var(--cs-blue);background:var(--cs-panel)}
+.cs-tp{overflow:auto;flex:1;min-height:0}
+.cs-tp[hidden]{display:none}
+.cs-tp .card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.cs-tp .card>header{background:transparent!important;border-bottom:1px solid var(--cs-line)}
+.cs-tp .log{max-height:none!important}
+.cs-fg{padding:10px;display:flex;flex-direction:column;gap:10px}
+.cs-fg h3{margin:0;font-size:12px;font-weight:600}
+.cs-fg .req{grid-template-columns:minmax(0,1fr)!important;margin:0!important}
+.cs-fg .foot,.cs-fg .cs-note{margin:0!important;color:var(--cs-muted);font-size:11px;line-height:1.5}
+
+/* action bar */
+.cs-ab{display:flex;flex-direction:column;align-items:center;background:var(--cs-panel);border-top:1px solid var(--cs-line);padding:4px 8px 0;min-width:0}
+.cs-ab .icons{display:flex;gap:2px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.cs-ab .grp{display:none;gap:2px}
+.cs-ab .grp.on{display:flex}
+.cs-ab .sep{width:1px;background:var(--cs-line);margin:4px}
+.cs-ab .ib{display:flex;flex-direction:column;align-items:center;gap:2px;width:76px;padding:4px 2px 3px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;font-size:10.5px;color:var(--cs-fg);flex:none}
+.cs-ab .ib:hover{background:var(--cs-panel2);border-color:var(--cs-line)}
+.cs-ab .ib[aria-pressed="true"]{background:var(--cs-sel);border-color:var(--cs-selline)}
+.cs-ab .ib svg{width:26px;height:26px}
+.cs-ab .ib span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cs-ab .ib small{font-family:var(--cs-mono);font-size:9px;color:var(--cs-muted);margin-top:-2px}
+.cs-ab .secs{display:flex;border-top:1px solid var(--cs-line);margin-top:1px;overflow-x:auto;max-width:100%}
+.cs-ab .secs button{border:none;background:none;padding:3px 14px 4px;font-size:11px;color:var(--cs-muted);cursor:pointer;border-top:2px solid transparent;margin-top:-1px;white-space:nowrap}
+.cs-ab .secs button[aria-selected="true"]{color:var(--cs-blue);font-weight:600;border-top-color:var(--cs-blue)}
+.cs-a{color:var(--cs-blue)} .cs-o{color:var(--cs-hl)} .cs-r{color:#c8362f} .cs-g{color:#1f8a5b}
+
+/* status / prompt bar */
+.cs-sb{display:flex;align-items:center;gap:14px;padding:3px max(12px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));background:var(--cs-panel2);border-top:1px solid var(--cs-line);font-size:11.5px;min-width:0}
+.cs-sb .cs-prompt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-sb .cs-prompt::before{content:"▸ ";color:var(--cs-blue)}
+.cs-sb .cs-mode{font-family:var(--cs-mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--cs-line);border-radius:2px;background:var(--cs-panel);white-space:nowrap}
+.cs-sb .cs-mode.on{border-color:var(--cs-hl);color:var(--cs-hl)}
+.cs-sb .cs-st{color:var(--cs-muted);white-space:nowrap;font-family:var(--cs-mono);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+
+.cs-ab .ib:focus-visible,.cs-ab .secs button:focus-visible,.cs-tabs button:focus-visible,.cs-x:focus-visible,.cs-btn:focus-visible{outline:2px solid var(--cs-selline);outline-offset:1px}
+
+@media (max-width:1240px){.cs-main{grid-template-columns:220px minmax(0,1fr) 330px}.cs-chips .chip:not(.cs-mock){display:none}}
+@media (max-width:980px){
+  body.cs-on{overflow:auto}
+  .cs-app{height:auto;min-height:100vh}
+  .cs-main{grid-template-columns:minmax(0,1fr)}
+  .cs-vpcell{order:-1;display:flex;flex-direction:column;gap:8px;overflow:visible}
+  .cs-vpcell #vp{position:relative!important;inset:auto!important;height:62vh!important;min-height:340px!important}
+  .cs-dlg{position:static;width:auto!important;max-height:none;margin:0 12px 4px}
+  .cs-pane.l{border-right:none;border-top:1px solid var(--cs-line);max-height:340px}
+  .cs-pane.r{border-left:none;border-top:1px solid var(--cs-line);max-height:none}
+  .cs-tp{overflow:visible}
+  .cs-search{display:none}
+  .cs-sb .cs-st{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cs-app *{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+
+
+<div class="top">
+  <div>
+    <h1>Pipe Support 자동화 데모</h1>
+    <div class="sub">Area Rule 정의(OUT-223) → Rule기반 Support 생성(OUT-224) → Support Utility 수정·관리(OUT-225)를 한 화면에서 보여줍니다. 배관을 옮기면 연결된 Support가 '갱신 필요'로 바뀌고, Update Relate로 Rule을 다시 적용해 갱신합니다.</div>
+  </div>
+  <div class="chips">
+    <span class="chip">ER <b>ER184084</b> HGR Complete hanger solution</span>
+    <span class="chip">L4 <b>FL.3.3.3</b> Support 3D 모델링</span>
+    <span class="chip">Scope <b>OUT-223 · 224 · 225</b></span>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- LEFT: Support Modeling System form -->
+  <section class="card" aria-label="Support Modeling System">
+    <header><h2>Support Modeling System</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-create" aria-selected="true">Create<small>OUT-224</small></button>
+        <button role="tab" id="tab-modify" aria-selected="false">Modify<small>OUT-225</small></button>
+        <button role="tab" id="tab-util" aria-selected="false">Utilities<small>OUT-225</small></button>
+        <button role="tab" id="tab-rule" aria-selected="false">Area Rule<small>OUT-223</small></button>
+        <button role="tab" id="tab-set" aria-selected="false">Settings<small>공통</small></button>
+      </div>
+    </header>
+
+    <!-- CREATE -->
+    <div class="body" id="pane-create">
+      <div class="sect">
+        <div class="t">1 · 위치 지정 — Pipe 선택 (Cp1, Cp2)</div>
+        <div class="pipes" id="pipeList"></div>
+        <div class="hint">목록이나 3D 화면에서 배관을 클릭하세요. Creation by Volume을 켜면 양 끝 배관 사이의 배관이 자동 포함됩니다.</div>
+      </div>
+      <div class="sect">
+        <div class="t">2 · Main Frame</div>
+        <div class="frames" id="frames">
+          <button class="frame" data-f="P2" aria-pressed="true" title="2-Leg 바닥 지지"><svg viewBox="0 0 40 30"><path d="M5 28V6H35V28"/></svg>Π 2-Leg</button>
+          <button class="frame" data-f="P1" aria-pressed="false" title="1-Leg 캔틸레버"><svg viewBox="0 0 40 30"><path d="M8 28V6H34"/></svg>Γ 1-Leg</button>
+          <button class="frame" data-f="T1" aria-pressed="false" title="T형 중앙 1-Leg"><svg viewBox="0 0 40 30"><path d="M20 28V6M5 6H35"/></svg>T 1-Leg</button>
+        </div>
+      </div>
+      <div class="sect">
+        <div class="t">3 · 1차 Option</div>
+        <div class="opts">
+          <label><input type="checkbox" id="oDim" checked>Support Dimension</label>
+          <label><input type="checkbox" id="oAnc" checked>Ancillary Information</label>
+          <label><input type="checkbox" id="oPad" checked>Profile Pad</label>
+          <label><input type="checkbox" id="oWeld">Weld Mark</label>
+          <label><input type="checkbox" id="oVol" checked>Creation by Volume</label>
+          <label><input type="checkbox" id="oHole" checked>Hole 자동 생성</label>
+        </div>
+      </div>
+      <div class="sect">
+        <div class="t">4 · 2차 Option — 위치</div>
+        <div class="row"><label for="bop">BOP 높이</label><input type="range" id="bop" min="250" max="1400" step="10" value="480"><span class="mono" id="bopV">480 mm</span></div>
+        <div class="row"><label for="posX">Support X</label><input type="range" id="posX" min="-3000" max="3000" step="50" value="-1500"><span class="mono" id="posXV">-1,500 mm</span></div>
+      </div>
+      <div id="pre" class="pre ok"><span class="dot"></span><span id="preT">—</span></div>
+      <div class="btns">
+        <button class="btn primary" id="btnCreate">Support 생성</button>
+        <button class="btn" id="btnClear">선택 해제</button>
+        <button class="btn" id="btnReset">모두 삭제</button>
+      </div>
+    </div>
+
+    <!-- MODIFY -->
+    <div class="body" id="pane-modify" hidden>
+      <div class="sect">
+        <div class="t">대상 Support</div>
+        <div class="row"><select id="mSup" style="flex:1" aria-label="대상 Support"></select></div>
+        <div class="hint">3D 화면에서 Support를 클릭해도 선택됩니다.</div>
+      </div>
+      <div id="mBody">
+        <div class="sect">
+          <div class="t">Support 이동 · 복사 <em>Move / Copy</em></div>
+          <div class="row"><label for="mOff">이동 Offset</label><input type="number" id="mOff" value="500" step="50"><span class="hint">mm, Pipe 방향</span><button class="btn sm" id="bMove">이동</button></div>
+          <div class="row"><label for="cNum">복사 수</label><input type="number" id="cNum" value="2" min="1" max="6"><label for="cDist" style="min-width:auto">거리</label><input type="number" id="cDist" value="800" step="50"><button class="btn sm" id="bCopy">Multiple Copy</button></div>
+        </div>
+        <div class="sect">
+          <div class="t">Flip <em>Edge / Center 기준</em></div>
+          <div class="btns"><button class="btn sm" id="bFlipE">Edge 기준 Flip</button><button class="btn sm" id="bFlipC">Center 기준 Flip</button></div>
+        </div>
+        <div class="sect">
+          <div class="t">Color</div>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="sect">
+          <div class="t">Profile <em>Size 일괄 · 길이조정</em></div>
+          <div class="row"><label for="pSize">Size</label><select id="pSize"></select><button class="btn sm" id="bSize">일괄 적용</button></div>
+          <div class="row"><label for="extS">Beam 연장</label><input type="number" id="extS" value="0" step="10" aria-label="Start 연장"><input type="number" id="extE" value="0" step="10" aria-label="End 연장"><button class="btn sm" id="bExt">적용</button></div>
+          <div class="hint">Start / End 연장 길이(mm). Rule과 다른 Size는 수동 변경으로 기록됩니다.</div>
+        </div>
+        <div class="sect">
+          <div class="t">Ancillary Manager</div>
+          <div class="anclist" id="ancList"></div>
+          <div class="btns"><button class="btn sm" id="bAncRule">Design Rule로 다시 연결</button><button class="btn sm danger" id="bAncAll">STRU 단위 모두 삭제</button></div>
+        </div>
+        <div class="sect">
+          <div class="t">Update Relate <em>PSM</em></div>
+          <div class="row"><label for="mvPipe">설계변경</label><select id="mvPipe"></select></div>
+          <div class="row"><label for="mvDz">Pipe 이동</label><input type="range" id="mvDz" min="-250" max="250" step="10" value="0"><span class="mono" id="mvDzV">0 mm</span></div>
+          <div id="relState" class="pre ok"><span class="dot"></span><span id="relT">—</span></div>
+          <div class="btns"><button class="btn sm primary" id="bRelAll">일괄 Update Relate</button><button class="btn sm" id="bRelOne">선택 Support만 Update</button></div>
+        </div>
+        <div class="btns"><button class="btn danger" id="bDel">Support 삭제</button></div>
+      </div>
+      <div class="empty" id="mEmpty" hidden>먼저 Create 탭에서 Support를 생성하세요.</div>
+    </div>
+
+    <!-- UTILITIES -->
+    <div class="body" id="pane-util" hidden>
+      <div class="sect">
+        <div class="t">Relate Pipe 호출</div>
+        <div class="btns"><button class="btn sm" id="bRelPipe">선택 Support의 연결 배관 표시</button></div>
+      </div>
+      <div class="sect">
+        <div class="t">Support No. 정렬</div>
+        <div class="row"><label for="sCode">Group Code</label><select id="sCode"><option value="PM">PM · 기장배관</option><option value="PA">PA · 선실배관</option><option value="PD">PD · 선장배관</option></select></div>
+        <div class="row"><label for="sStart">Start No.</label><input type="number" id="sStart" value="1" min="1"><label for="sAxis" style="min-width:auto">Sort</label><select id="sAxis"><option value="x+">X 오름차순</option><option value="x-">X 내림차순</option></select></div>
+        <div class="tblw"><table><thead><tr><th>현재</th><th>X</th><th>정렬 후</th></tr></thead><tbody id="sortPrev"></tbody></table></div>
+        <div class="btns"><button class="btn sm primary" id="bSort">정렬 적용</button></div>
+      </div>
+      <div class="sect">
+        <div class="t">생산정보 등록</div>
+        <div class="row"><label for="prStage">Stage</label><select id="prStage"><option>선행의장 (Unit)</option><option>블록 의장</option><option>PE 의장</option><option>탑재 후 의장</option></select></div>
+        <div class="row"><label for="prPaint">Paint Code</label><input type="text" id="prPaint" value="P31" style="width:80px"><label for="prPost" style="min-width:auto">후처리</label><select id="prPost"><option>GP</option><option>PT</option><option>PS</option><option>없음</option></select></div>
+        <div class="row"><label for="prBlock">PE Block</label><input type="text" id="prBlock" value="E22P" style="width:80px"><label style="min-width:auto"><input type="checkbox" id="prAll"> 전체 Support</label></div>
+        <div class="btns"><button class="btn sm primary" id="bProd">등록</button></div>
+      </div>
+    </div>
+
+    <!-- RULE -->
+    <div class="body" id="pane-rule" hidden>
+      <div class="sect">
+        <div class="t">Support Area</div>
+        <div class="row"><label for="area">Area</label><select id="area"></select></div>
+        <div class="row"><label>Bore 범위</label><input type="number" id="minBore" step="5" aria-label="Min Bore"><span>~</span><input type="number" id="maxBore" step="5" aria-label="Max Bore"><span class="hint">A (N/D)</span></div>
+      </div>
+      <div class="sect">
+        <div class="t">N/D별 Ancillary Type</div>
+        <div class="tblw"><table class="ruletbl"><thead><tr><th>N/D (A)</th><th>Group</th><th>Type</th><th>Rod/Hole</th></tr></thead><tbody id="ancT"></tbody></table></div>
+      </div>
+      <div class="sect">
+        <div class="t">Pipe Spec → 재질 · Sliding Pad</div>
+        <div class="tblw"><table><thead><tr><th>Spec</th><th>재질</th><th>Pad</th></tr></thead><tbody id="specT"></tbody></table></div>
+      </div>
+      <div class="sect">
+        <div class="t">Height별 Sub Frame (Support Type &amp; Size)</div>
+        <div class="tblw"><table class="ruletbl"><thead><tr><th>Max Height</th><th>Sub Frame</th><th>Profile</th></tr></thead><tbody id="hT"></tbody></table></div>
+        <div class="hint">Height가 마지막 구간을 넘으면 Rule 미해당입니다. 1-Leg 형식은 Span 600 mm 이하만 허용합니다.</div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="body" id="pane-set" hidden>
+      <div class="sect">
+        <div class="t">Storage &amp; Name (Personal Setting)</div>
+        <div class="row"><label for="zone">Support ZONE</label><input type="text" id="zone" value="E22UM" maxlength="8" style="width:90px"></div>
+        <div class="row"><label for="code">Support Code</label><select id="code">
+          <option value="PM">PM · 기장배관</option><option value="PA">PA · 선실배관</option><option value="PD">PD · 선장배관</option><option value="PS">PS · Pipe Support</option></select></div>
+        <div class="row"><label for="idx">Index 시작</label><input type="number" id="idx" value="1" min="1" max="999"></div>
+        <div class="row"><label>다음 이름</label><span class="mono" id="nameEx"></span></div>
+      </div>
+      <div class="sect">
+        <div class="t">Model &amp; Information</div>
+        <div class="row"><label for="clr">Pipe 여유</label><input type="number" id="clr" value="120"><span class="hint">mm, 최외곽 배관 ~ Leg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTRE: viewport -->
+  <div class="vpwrap">
+    <div id="vp"><div id="labels"></div>
+      <div class="hud"><span>드래그 회전 · 휠 확대 · 우클릭 이동</span><span id="hudArea"></span><span id="hudTab"></span></div>
+      <div class="toast" id="toast" hidden></div>
+      <div class="confirm" id="confirm" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="cfMsg"><b>Confirm</b><div id="cfMsg"></div><div class="btns"><button class="btn primary" id="cfYes">Yes</button><button class="btn" id="cfNo">No</button></div></div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: outputs -->
+  <div class="out" style="display:flex;flex-direction:column;gap:12px;min-width:0">
+    <section class="card"><header><h2>Rule Check · 작업 이력</h2><span class="chip" id="logState">대기</span></header>
+      <div class="body"><div class="log" id="log"><div class="empty">Support 생성이나 수정을 하면 Rule 조회와 작업 내용이 여기에 쌓입니다.</div></div></div>
+    </section>
+    <section class="card"><header><h2>Support 정보</h2><div class="supps" id="supps"></div></header>
+      <div class="body" id="result"><div class="empty">아직 생성된 Support가 없습니다.</div></div>
+    </section>
+  </div>
+</div>
+
+<div class="req" aria-label="데모가 보여주는 HWO 요구 항목">
+  <div class="reqcol"><h3>Area Rule 정의 <span>OUT-223</span></h3><ul>
+    <li>Support Area List · Bore Min/Max<span class="g gap">Gap</span></li>
+    <li>N/D별 Ancillary Type<span class="g part">Partial</span></li>
+    <li>Height 범위별 Sub Frame<span class="g gap">Gap</span></li></ul></div>
+  <div class="reqcol"><h3>Rule기반 생성 <span>OUT-224</span></h3><ul>
+    <li>Area Rule 조회 → 자동 판별<span class="g gap">Gap</span></li>
+    <li>Rule 미해당 Warning, 모델링 중단<span class="g gap">Gap</span></li>
+    <li>Frame–Ancillary 체결부 Hole 생성<span class="g gap">Gap</span></li>
+    <li>SCTN NC 추출 · Name 체계<span class="g part">Partial</span></li>
+    <li>Sub Frame Template · Pipe Pick<span class="g ootb">OOTB</span></li></ul></div>
+  <div class="reqcol"><h3>Support Utility <span>OUT-225</span></h3><ul>
+    <li>Move / Multiple Copy<span class="g part">Partial</span></li>
+    <li>Flip (Edge / Center)<span class="g gap">Gap</span></li>
+    <li>Profile Size 일괄 · 길이조정<span class="g part">Partial</span></li>
+    <li>Ancillary Manager · Hole 연동<span class="g gap">Gap</span></li>
+    <li>Update Relate (PSM)<span class="g gap">Gap</span></li>
+    <li>Support No. 정렬 · 생산정보 등록<span class="g part">Partial</span> <span class="g gap">Gap</span></li>
+    <li>Color<span class="g ootb">OOTB</span></li></ul></div>
+</div>
+<p class="foot">Rule 값(Bore 구간, Height 구간, Profile, 재질 코드)은 HWO 원문(Area기반 Support Rule 정의 시스템 구축_R1, Rule기반 Support 모델링 자동화_R1, Support Utility 기능_R1) 화면 예시를 바탕으로 정한 데모용 가정값입니다. NC 출력 포맷도 예시이며 실제 포맷은 HWO와 협의가 필요합니다. 판정(Gap / Partial / OOTB)은 Pipe Support 통합 Fit/Gap 기준입니다.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const S = 0.001; // mm → m
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Rule data (demo assumptions) ---------- */
+const AREAS = {
+  MP_GE_HSTD:{label:'MP_GE_HSTD · 기관실 일반배관', code:'PM', minBore:15, maxBore:300,
+    anc:[{min:15,max:50,group:'UBLT',type:'A1',rod:10,hole:12},{min:65,max:150,group:'UBLT',type:'A2',rod:12,hole:14},{min:200,max:300,group:'STRP',type:'B1',rod:16,hole:18}],
+    heights:[{max:500,frame:'A01',prof:'L50x50x6'},{max:1000,frame:'B01',prof:'L75x75x9'}]},
+  AA_ACCOM:{label:'AA_ACCOM · 선실 구역', code:'PA', minBore:15, maxBore:100,
+    anc:[{min:15,max:50,group:'PLCP',type:'A',rod:8,hole:10},{min:65,max:100,group:'UBLT',type:'A1',rod:10,hole:12}],
+    heights:[{max:400,frame:'A02',prof:'L50x50x5'},{max:800,frame:'B02',prof:'L65x65x6'}]},
+  DP_OIL_TK:{label:'DP_OIL_TK · Oil Tank 내부', code:'PD', minBore:25, maxBore:350,
+    anc:[{min:25,max:80,group:'UBLT',type:'A1',rod:10,hole:12},{min:100,max:350,group:'STRP',type:'B1',rod:16,hole:18}],
+    heights:[{max:600,frame:'A03',prof:'L75x75x9'},{max:1200,frame:'D01',prof:'L90x90x10'}]}
+};
+const PROFILES = {'L50x50x5':{a:50,t:5},'L50x50x6':{a:50,t:6},'L65x65x6':{a:65,t:6},'L75x75x9':{a:75,t:9},'L90x90x10':{a:90,t:10}};
+const SPECS = {
+  S11:{mat:'S4', matName:'SUS304', pad:'SL2', padName:'2T SUS Liner'},
+  C21:{mat:'MG', matName:'Mild Steel Galv.', pad:'', padName:'미적용'},
+  L10:{mat:'MB', matName:'Mild Steel Black', pad:'TL4', padName:'4T Teflon Liner'}
+};
+const PIPES = [
+  {id:'P1', line:'FW-1201-080A-S11', sys:'FW', nd:80,  od:89.1,  spec:'S11', z:-470, dz:0, color:0x3d7fd9},
+  {id:'P2', line:'SW-1305-150A-C21', sys:'SW', nd:150, od:165.2, spec:'C21', z:-180, dz:0, color:0x2f9e6e},
+  {id:'P3', line:'LO-2110-050A-L10', sys:'LO', nd:50,  od:60.5,  spec:'L10', z:90,   dz:0, color:0xc9962b},
+  {id:'P4', line:'SW-1402-350A-C21', sys:'SW', nd:350, od:355.6, spec:'C21', z:430,  dz:0, color:0x2f9e6e}
+];
+const COLORS = [{n:'기본',c:0x7d8796},{n:'Yellow',c:0xd8b02a},{n:'Green',c:0x3f9a5a},{n:'Magenta',c:0xb8459a},{n:'Cyan',c:0x2fa7b8}];
+const zOf = p => p.z + p.dz;
+const pipeById = id => PIPES.find(p=>p.id===id);
+
+/* ---------- State ---------- */
+const st = { area:'MP_GE_HSTD', frame:'P2', sel:['P1','P3'], sups:[], active:-1, seq:0, sid:0, tab:'create' };
+
+/* ---------- Three.js scene ---------- */
+const vp = $('vp'), labelsEl = $('labels');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+vp.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 100);
+camera.position.set(3.4, 2.2, 3.4);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); window.__cs={camera:camera,controls:controls};
+controls.target.set(-0.3, 0.45, 0); controls.enableDamping = true; controls.dampingFactor = 0.12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 0.85));
+const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(3,5,2); scene.add(dl);
+const deckMat = new THREE.MeshStandardMaterial({color:0x8d98a4, roughness:.9, metalness:.1});
+const deck = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.012, 2.2), deckMat); deck.position.y = -0.006; scene.add(deck);
+const grid = new THREE.GridHelper(7.6, 19, 0x5d6975, 0x77838f); grid.position.y = 0.0005; grid.material.opacity = .35; grid.material.transparent = true; scene.add(grid);
+[-3.0,-1.5,1.5,3.0].forEach(x=>{ const w = new THREE.Mesh(new THREE.BoxGeometry(0.012,0.25,2.2), deckMat); w.position.set(x,-0.137,0); scene.add(w); });
+const pipeMeshes = {};
+PIPES.forEach(p=>{
+  const geo = new THREE.CylinderGeometry(p.od/2*S, p.od/2*S, 7.0, 40); geo.rotateZ(Math.PI/2);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:p.color, roughness:.45, metalness:.25, emissive:0x000000}));
+  mesh.userData.pid = p.id; scene.add(mesh); pipeMeshes[p.id] = mesh;
+});
+const supportRoot = new THREE.Group(); scene.add(supportRoot);
+const posPlane = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({color:0xd97a12, transparent:true, opacity:.16, side:THREE.DoubleSide, depthWrite:false}));
+posPlane.rotation.y = Math.PI/2; scene.add(posPlane);
+const selBox = new THREE.BoxHelper(undefined, 0xf0a040); selBox.visible = false; scene.add(selBox);
+
+/* ---------- labels ---------- */
+let labels = [];
+function addLabel(text, pos, cls, group){ const el = document.createElement('div'); el.className = 'lb ' + (cls||''); el.textContent = text; labelsEl.appendChild(el); labels.push({el,pos,group}); }
+function clearLabels(group){ labels = labels.filter(L=>{ if(L.group===group){L.el.remove(); return false;} return true; }); }
+const v3 = new THREE.Vector3();
+function placeLabels(){
+  const w = vp.clientWidth, h = vp.clientHeight;
+  labels.forEach(L=>{ v3.copy(L.pos).project(camera);
+    if(v3.z>1||v3.z<-1){L.el.style.display='none';return;}
+    L.el.style.display=''; L.el.style.left=((v3.x+1)/2*w)+'px'; L.el.style.top=((1-v3.y)/2*h)+'px'; });
+}
+
+/* ---------- geometry helpers ---------- */
+function steelMat(c){ return new THREE.MeshStandardMaterial({color:c, roughness:.55, metalness:.45}); }
+// angle profile; m = ±1 mirrors the vertical flange side (Flip)
+function angle(len, a, t, axis, mat, m){
+  const g = new THREE.Group(); a*=S; t*=S; len*=S; m = m||1;
+  if(axis==='z'){
+    const f1 = new THREE.Mesh(new THREE.BoxGeometry(a, t, len), mat); f1.position.set(0, -t/2, 0);
+    const f2 = new THREE.Mesh(new THREE.BoxGeometry(t, a, len), mat); f2.position.set(m*(-a/2+t/2), -a/2, 0);
+    g.add(f1, f2);
+  } else {
+    const f1 = new THREE.Mesh(new THREE.BoxGeometry(a, len, t), mat); f1.position.set(0, len/2, -a/2+t/2);
+    const f2 = new THREE.Mesh(new THREE.BoxGeometry(t, len, a), mat); f2.position.set(m*(-a/2+t/2), len/2, 0);
+    g.add(f1, f2);
+  }
+  return g;
+}
+
+/* ---------- Rule engine ---------- */
+function ancName(r, sp, p, padOn){ return [r.group,'J',r.type,sp.mat].concat(sp.pad&&padOn?[sp.pad]:[]).concat([p.sys]).join('-'); }
+function evalRule(pipes, areaKey, frame, bop){
+  const A = AREAS[areaKey], steps = [], fails = [], items = [];
+  const push = (k,msg,cls) => steps.push({k,msg,cls});
+  const clr = +$('clr').value || 0;
+  if(!pipes.length){ fails.push('배관을 1개 이상 선택하세요 (Cp1)'); push('PICK','선택된 배관 없음','fail'); return {ok:false, steps, fails, pipes, items}; }
+  pipes.forEach(p=>{
+    const sp = SPECS[p.spec];
+    if(p.nd < A.minBore || p.nd > A.maxBore){ fails.push(`${p.id} ${p.line}: ${p.nd}A는 Area Bore 범위(${A.minBore}~${A.maxBore}A) 밖`); push(p.id, `${p.nd}A → Bore 범위 밖 (${A.minBore}~${A.maxBore}A)`, 'fail'); return; }
+    const r = A.anc.find(x=>p.nd>=x.min && p.nd<=x.max);
+    if(!r){ fails.push(`${p.id}: ${p.nd}A에 맞는 Ancillary Type 없음`); push(p.id, `${p.nd}A → Ancillary Rule 없음`, 'fail'); return; }
+    if(!sp){ fails.push(`${p.id}: Pipe Spec ${p.spec} 재질 Rule 없음`); push(p.id, `Spec ${p.spec} → 재질 Rule 없음`, 'fail'); return; }
+    items.push({p, r, sp});
+    push(p.id, `${p.nd}A · ${p.spec} → ${r.group} ${r.type} · ${sp.matName} · Pad ${sp.padName} ⇒ ${ancName(r,sp,p,true)}`, 'pass');
+  });
+  const zMin = Math.min(...pipes.map(p=>zOf(p) - p.od/2)) - clr;
+  const zMax = Math.max(...pipes.map(p=>zOf(p) + p.od/2)) + clr;
+  const span = zMax - zMin;
+  const H = A.heights.find(h=>bop<=h.max);
+  if(!H){ fails.push(`Height ${fmt(bop)} mm: Sub Frame 구간(≤ ${fmt(A.heights[A.heights.length-1].max)} mm) 밖`); push('HGT', `Height ${fmt(bop)} mm → Sub Frame Rule 미해당`, 'fail'); }
+  else push('HGT', `Height ${fmt(bop)} mm (≤ ${fmt(H.max)}) → Sub Frame ${H.frame} · ${H.prof}`, 'pass');
+  if(frame!=='P2'){
+    const nm = frame==='P1'?'Γ':'T';
+    if(span>600){ fails.push(`1-Leg 형식은 Span ≤ 600 mm만 허용 (현재 ${fmt(span)} mm)`); push('FRAME', `${nm} 1-Leg · Span ${fmt(span)} mm > 600 mm`, 'fail'); }
+    else push('FRAME', `${nm} 1-Leg · Span ${fmt(span)} mm ≤ 600 mm`, 'pass');
+  } else push('FRAME', `Π 2-Leg · Span ${fmt(span)} mm`, 'pass');
+  return {ok:fails.length===0, steps, fails, pipes, items, zMin, zMax, span, H, A, bop};
+}
+function expandSelection(){
+  const chosen = PIPES.filter(p=>st.sel.includes(p.id));
+  if($('oVol').checked && chosen.length>=2){
+    const zs = chosen.map(zOf), lo=Math.min(...zs), hi=Math.max(...zs);
+    return {pipes:PIPES.filter(p=>zOf(p)>=lo && zOf(p)<=hi), auto:PIPES.filter(p=>zOf(p)>lo && zOf(p)<hi && !st.sel.includes(p.id))};
+  }
+  return {pipes:chosen, auto:[]};
+}
+function evaluateCreate(){
+  const {pipes, auto} = expandSelection(), A = AREAS[st.area];
+  const ev = evalRule(pipes, st.area, st.frame, +$('bop').value);
+  ev.steps.unshift({k:'PICK', msg:`Cp ${st.sel.length}개 지정 → 대상 배관 ${pipes.length}개` + (auto.length?` (Volume 자동 포함: ${auto.map(p=>p.id).join(', ')})`:''), cls:'info'});
+  ev.steps.unshift({k:'AREA', msg:`${A.label} — Bore ${A.minBore}A ~ ${A.maxBore}A`, cls:'info'});
+  ev.steps.push({k:'STRU', msg:'Cp3 구조물: Tank Top Deck EL 0 (Leg 착지면)', cls:'info'});
+  return ev;
+}
+
+/* ---------- Support object: params → geometry ---------- */
+function newSupport(ev, x){
+  const name = nameFor((+$('idx').value||1) + st.seq++);
+  return { sid: st.sid++, name, x, frame: st.frame, areaKey: st.area, pipeIds: ev.pipes.map(p=>p.id),
+    opts:{pad:$('oPad').checked, weld:$('oWeld').checked, hole:$('oHole').checked, dim:$('oDim').checked, anc:$('oAnc').checked},
+    flip:1, flipLeg:false, color:COLORS[0].c, prof:null, ext:[0,0], removed:[], padOff:[], prod:null, manual:[], warn:null,
+    snap:null, data:null, group:null, ev };
+}
+function nameFor(idx){ return `${($('zone').value||'ZONE').toUpperCase()}-${$('code').value}-${String(idx).padStart(3,'0')}`; }
+function snapOf(sup){ const z={}; sup.pipeIds.forEach(id=>z[id]=zOf(pipeById(id))); return {bop:+$('bop').value, z}; }
+function isStale(sup){ if(!sup.snap) return false; if(sup.snap.bop !== +$('bop').value) return true; return sup.pipeIds.some(id=>sup.snap.z[id]!==zOf(pipeById(id))); }
+
+function build(sup){
+  const ev = sup.ev, H = ev.H;
+  const P = sup.prof ? {prof:sup.prof, ...PROFILES[sup.prof]} : {prof:H.prof, ...PROFILES[H.prof]};
+  const a = P.a, t = P.t, g = new THREE.Group();
+  const mat = steelMat(sup.color), padMat = steelMat(0xb07a3a), weldMat = new THREE.MeshBasicMaterial({color:0xff7a00}), holeMat = new THREE.MeshBasicMaterial({color:0x111111});
+  const padT = sup.opts.pad ? 12 : 0, bop = ev.bop, X = sup.x*S, m = sup.flip;
+  let bz0, bz1, legs;
+  if(sup.frame==='P2'){ bz0 = ev.zMin - a; bz1 = ev.zMax + a; legs = [ev.zMin - a/2, ev.zMax + a/2]; }
+  else if(sup.frame==='P1'){ if(sup.flipLeg){ bz0 = ev.zMin - 40; bz1 = ev.zMax + a; legs = [ev.zMax + a/2]; } else { bz0 = ev.zMin - a; bz1 = ev.zMax + 40; legs = [ev.zMin - a/2]; } }
+  else { bz0 = ev.zMin - 40; bz1 = ev.zMax + 40; legs = [(ev.zMin+ev.zMax)/2]; }
+  bz0 -= sup.ext[0]; bz1 += sup.ext[1];
+  const beamLen = bz1 - bz0;
+  const beam = angle(beamLen, a, t, 'z', mat, m); beam.position.set(X, bop*S, (bz0+bz1)/2*S); g.add(beam);
+  const legLen = bop - t - padT;
+  const sctn = [{id:'S01', role:'Beam', prof:P.prof, len:beamLen, holes:[]}];
+  legs.forEach((lz,i)=>{
+    const L = angle(legLen, a, t, 'y', mat, m); L.position.set(X, padT*S, lz*S); g.add(L);
+    sctn.push({id:'S0'+(i+2), role:'Leg', prof:P.prof, len:legLen, holes:[]});
+    if(padT){ const pd = new THREE.Mesh(new THREE.BoxGeometry(0.15, padT*S, 0.15), padMat); pd.position.set(X, padT/2*S, lz*S); g.add(pd); }
+    if(sup.opts.weld) [[X,(bop-t)*S,lz*S],[X,padT*S,lz*S]].forEach(pp=>{ const w=new THREE.Mesh(new THREE.SphereGeometry(0.014,12,8),weldMat); w.position.set(...pp); g.add(w); });
+  });
+  if((H.frame[0]==='B' || H.frame[0]==='D') && legs.length===2){
+    const rail = angle(ev.zMax-ev.zMin, a, t, 'z', mat, m); rail.position.set(X, bop/2*S, (ev.zMin+ev.zMax)/2*S); g.add(rail);
+    sctn.push({id:'S0'+(sctn.length+1), role:'Mid Rail', prof:P.prof, len:ev.zMax-ev.zMin, holes:[]});
+  }
+  const anc = [];
+  ev.items.forEach(it=>{
+    const p = it.p, r = it.r, R = p.od/2, yC = bop + R, pz = zOf(p);
+    const removed = sup.removed.includes(p.id), padOn = !sup.padOff.includes(p.id);
+    const name = ancName(r, it.sp, p, padOn);
+    anc.push({pid:p.id, name, mat:it.sp.matName, pad: it.sp.pad ? (padOn?it.sp.padName:'해제') : '미적용', hasPad:!!it.sp.pad, padOn, pipe:p.line, removed});
+    if(removed) return;
+    const am = new THREE.MeshStandardMaterial({color: it.sp.mat==='S4'?0xd0d5dc:(it.sp.mat==='MG'?0xa8b3a6:0x4a4f57), roughness:.35, metalness:.7});
+    const off = R + r.rod/2 + 2;
+    if(r.group==='STRP'){
+      const tor = new THREE.Mesh(new THREE.TorusGeometry((R+3)*S, 0.004, 6, 40, Math.PI), am); tor.scale.set(1,1,6); tor.rotation.y = Math.PI/2; tor.position.set(X, yC*S, pz*S); g.add(tor);
+      [-1,1].forEach(sg=>{ const l=new THREE.Mesh(new THREE.BoxGeometry(0.05,R*S,0.006),am); l.position.set(X,(bop+R/2)*S,(pz+sg*(R+3))*S); g.add(l); });
+    } else {
+      const tor = new THREE.Mesh(new THREE.TorusGeometry((R+r.rod/2+1)*S, r.rod/2*S, 8, 36, Math.PI), am); tor.rotation.y = Math.PI/2; tor.position.set(X, yC*S, pz*S); g.add(tor);
+      [-1,1].forEach(sg=>{ const rod=new THREE.Mesh(new THREE.CylinderGeometry(r.rod/2*S,r.rod/2*S,(R+30)*S,10),am); rod.position.set(X,(bop+R/2-15)*S,(pz+sg*off)*S); g.add(rod); });
+    }
+    if(it.sp.pad && padOn){ const spm=new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.004, Math.min(p.od*0.9,120)*S), new THREE.MeshStandardMaterial({color:it.sp.pad.startsWith('TL')?0xf2f2f2:0xb8c2cc})); spm.position.set(X,(bop+2)*S,pz*S); g.add(spm); }
+    if(sup.opts.hole){
+      const hz = r.group==='STRP' ? [pz-(R+3), pz+(R+3)] : [pz-off, pz+off];
+      hz.forEach(z=>{ const h=new THREE.Mesh(new THREE.CylinderGeometry(r.hole/2*S, r.hole/2*S, 0.002, 18), holeMat); h.position.set(X,(bop+1)*S,z*S); g.add(h);
+        sctn[0].holes.push({d:r.hole, pos:z-bz0, by:name}); });
+    }
+  });
+  sctn[0].holes.sort((u,v)=>u.pos-v.pos);
+  g.traverse(o=>{ o.userData.sid = sup.sid; });
+  sup.group = g;
+  sup.data = {H, P, bop, span:ev.span, beamLen, legLen, legs, bz0, bz1, sctn, anc, padT, A:ev.A};
+}
+function mount(sup){
+  if(sup.group) supportRoot.remove(sup.group);
+  build(sup); supportRoot.add(sup.group); relabel(sup);
+}
+function relabel(sup){
+  const grp = 'sup'+sup.sid, d = sup.data, X = sup.x*S; clearLabels(grp);
+  addLabel(sup.name, new THREE.Vector3(X, (d.bop - d.P.a - 40)*S, (d.bz0+d.bz1)/2*S), 'cp', grp);
+  if(sup.opts.dim){
+    addLabel(`Span ${fmt(d.span)}`, new THREE.Vector3(X, (d.bop+20)*S, d.bz0*S), 'dim', grp);
+    addLabel(`H ${fmt(d.bop)}`, new THREE.Vector3(X, d.bop/2*S, (d.legs[0]-30)*S), 'dim', grp);
+  }
+  if(sup.opts.anc) d.anc.forEach(a=>{ if(a.removed) return; const p = pipeById(a.pid); addLabel(a.name, new THREE.Vector3(X, (d.bop + p.od + 40)*S, sup.ev.items.find(i=>i.p.id===a.pid) ? zOf(p)*S : 0), 'anc', grp); });
+}
+function unmount(sup){ if(sup.group) supportRoot.remove(sup.group); clearLabels('sup'+sup.sid); clearLabels('stale'+sup.sid); }
+const activeSup = () => st.sups[st.active] || null;
+
+/* ---------- Log ---------- */
+function logLine(k, msg, cls){
+  const log = $('log'); if(log.querySelector('.empty')) log.innerHTML='';
+  const el=document.createElement('div'); el.className='l '+cls; el.innerHTML = `<span class="k">${esc(k)}</span><span>${esc(msg)}</span>`;
+  log.appendChild(el); log.scrollTop = log.scrollHeight;
+}
+function playSteps(steps, done){
+  const log = $('log'); if(log.querySelector('.empty')) log.innerHTML='';
+  log.appendChild(Object.assign(document.createElement('div'),{className:'l info',innerHTML:'<span class="k">────</span><span></span>'}));
+  let i=0; const tick=()=>{ if(i>=steps.length){ done(); return; } const s=steps[i++]; logLine(s.k, s.msg, s.cls); RM ? tick() : setTimeout(tick, 120); }; tick();
+}
+let toastT;
+function toast(msg, kind){ const t=$('toast'); t.textContent=msg; t.className='toast '+kind; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, 3400); }
+let cfCb = null;
+function ask(msg, cb){ $('cfMsg').textContent = msg; cfCb = cb; $('confirm').hidden = false; $('cfYes').focus(); }
+$('cfYes').onclick = ()=>{ $('confirm').hidden = true; const c=cfCb; cfCb=null; c && c(); };
+$('cfNo').onclick = ()=>{ $('confirm').hidden = true; cfCb=null; };
+
+/* ---------- Create ---------- */
+function create(){
+  const ev = evaluateCreate(); $('btnCreate').disabled = true; $('logState').textContent='조회 중';
+  playSteps(ev.steps, ()=>{
+    $('btnCreate').disabled = false;
+    if(!ev.ok){
+      logLine('STOP','Warning — Rule에 해당하지 않아 모델링하지 않았습니다. 수동 처리하거나 Rule을 확인하세요.','fail');
+      $('logState').textContent='Warning'; toast('Warning: '+ev.fails[0], 'bad');
+      ev.pipes.forEach(p=>{ if(ev.fails.some(f=>f.startsWith(p.id))){ pipeMeshes[p.id].material.emissive.setHex(0x8a0d08); addLabel('Rule 미해당', new THREE.Vector3(2.2,(+$('bop').value+p.od+30)*S,zOf(p)*S),'err','err'); } });
+      setTimeout(()=>{ clearLabels('err'); renderPipes(); }, 3400);
+      return;
+    }
+    const x = +$('posX').value; const sup = newSupport(ev, x);
+    mount(sup); sup.snap = snapOf(sup); st.sups.push(sup); st.active = st.sups.length-1;
+    logLine('MAKE', `${sup.name} 생성 · SCTN ${sup.data.sctn.length}개 · Hole ${sup.data.sctn[0].holes.length}개 · NC 추출 완료`, 'pass');
+    $('logState').textContent='생성 완료'; toast(`${sup.name} 생성 완료`, 'ok');
+    $('posX').value = Math.min(3000, x + 1500);
+    refresh();
+  });
+}
+
+/* ---------- Modify (OUT-225) ---------- */
+function rebuildActive(msg){ const s = activeSup(); if(!s) return; mount(s); if(msg) logLine('MOD', `${s.name} · ${msg}`, 'mod'); $('logState').textContent='수정'; refresh(); }
+function inRange(x){ return x>=-3300 && x<=3300; }
+$('bMove').onclick = ()=>{ const s=activeSup(); if(!s) return; const nx = s.x + (+$('mOff').value||0);
+  if(!inRange(nx)){ toast('배관 범위를 벗어나 이동할 수 없습니다', 'bad'); return; }
+  s.x = nx; rebuildActive(`Pipe 방향 ${fmt(+$('mOff').value)} mm 이동 → X ${fmt(nx)}`); };
+$('bCopy').onclick = ()=>{ const s=activeSup(); if(!s) return; const n=Math.max(1,Math.min(6,+$('cNum').value||1)), d=+$('cDist').value||0; let made=0, skip=0;
+  for(let i=1;i<=n;i++){ const nx = s.x + d*i; if(!inRange(nx)){ skip++; continue; }
+    const c = Object.assign({}, s, {sid:st.sid++, name:nameFor((+$('idx').value||1)+st.seq++), x:nx, group:null, data:null,
+      opts:{...s.opts}, ext:[...s.ext], removed:[...s.removed], padOff:[...s.padOff], manual:[...s.manual], prod:s.prod?{...s.prod}:null});
+    mount(c); c.snap = s.snap ? {bop:s.snap.bop, z:{...s.snap.z}} : snapOf(c); st.sups.push(c); made++; }
+  logLine('MOD', `${s.name} · Multiple Copy ${made}개 (간격 ${fmt(d)} mm)` + (skip?` · 범위 밖 ${skip}개 생략`:''), 'mod');
+  toast(`${made}개 복사했습니다` + (skip?` (${skip}개는 배관 범위 밖)`:''), made?'ok':'bad'); refresh(); };
+$('bFlipE').onclick = ()=>{ const s=activeSup(); if(!s) return; ask(`${s.name}을(를) Edge 기준으로 Flip 할까요?`, ()=>{ const a = s.data.P.a; s.x += s.flip*a; s.flip *= -1; rebuildActive(`Edge 기준 Flip (X ${s.flip>0?'+':'−'}방향 Flange)`); }); };
+$('bFlipC').onclick = ()=>{ const s=activeSup(); if(!s) return; ask(`${s.name}을(를) Center 기준으로 Flip 할까요?`, ()=>{ s.flip *= -1; if(s.frame==='P1') s.flipLeg = !s.flipLeg; rebuildActive('Center 기준 Flip' + (s.frame==='P1'?' (Leg 위치 반전)':'')); }); };
+COLORS.forEach((c,i)=>{ const b=document.createElement('button'); b.className='sw-btn'; b.style.background='#'+c.c.toString(16).padStart(6,'0'); b.title=c.n; b.setAttribute('aria-label','Color '+c.n);
+  b.onclick=()=>{ const s=activeSup(); if(!s) return; s.color=c.c; rebuildActive(`Color → ${c.n}`); }; $('swatches').appendChild(b); });
+const ps = $('pSize'); ps.innerHTML = '<option value="">Rule 값 사용</option>' + Object.keys(PROFILES).map(k=>`<option>${k}</option>`).join('');
+$('bSize').onclick = ()=>{ const s=activeSup(); if(!s) return; const v = ps.value || null; s.prof = v;
+  s.manual = s.manual.filter(x=>x!=='size'); if(v && v!==s.ev.H.prof) s.manual.push('size');
+  rebuildActive(v ? `Profile Size 일괄 변경 → ${v}` + (v!==s.ev.H.prof?` (Rule 값 ${s.ev.H.prof}과 다름, 수동 변경)`:'') : `Profile Size → Rule 값 ${s.ev.H.prof}`); };
+$('bExt').onclick = ()=>{ const s=activeSup(); if(!s) return; s.ext=[+$('extS').value||0, +$('extE').value||0]; rebuildActive(`Beam 길이조정 Start +${s.ext[0]} / End +${s.ext[1]} mm`); };
+$('bAncAll').onclick = ()=>{ const s=activeSup(); if(!s) return; ask(`${s.name}의 Ancillary ${s.data.anc.filter(a=>!a.removed).length}개를 모두 삭제할까요? 체결 Hole도 함께 삭제됩니다.`, ()=>{ s.removed = s.data.anc.map(a=>a.pid); rebuildActive('STRU 단위 Ancillary 전체 삭제 · Hole 연동 삭제'); }); };
+$('bAncRule').onclick = ()=>{ const s=activeSup(); if(!s) return; s.removed=[]; s.padOff=[]; rebuildActive('Design Rule 기준으로 Ancillary 다시 연결'); };
+$('bDel').onclick = ()=>{ const s=activeSup(); if(!s) return; ask(`${s.name}을(를) 삭제할까요? 하위 Profile과 Ancillary가 모두 삭제됩니다.`, ()=>{ unmount(s); st.sups.splice(st.active,1); st.active = Math.min(st.active, st.sups.length-1); logLine('MOD', `${s.name} 삭제 (하위 Profile · Ancillary 포함)`, 'mod'); refresh(); }); };
+function renderAncList(){
+  const s = activeSup(), box = $('ancList'); box.innerHTML='';
+  if(!s) return;
+  s.data.anc.forEach(a=>{
+    const el = document.createElement('div'); el.className = 'anc' + (a.removed?' off':'');
+    el.innerHTML = `<span class="nm" title="${esc(a.pipe)}">${esc(a.name)}</span>` +
+      (a.hasPad ? `<label><input type="checkbox" ${a.padOn?'checked':''} ${a.removed?'disabled':''}>Pad</label>` : '<span class="hint">Pad 없음</span>') +
+      `<button class="btn sm ${a.removed?'':'danger'}">${a.removed?'복원':'삭제'}</button>`;
+    const cb = el.querySelector('input'); if(cb) cb.onchange = ()=>{ s.padOff = cb.checked ? s.padOff.filter(x=>x!==a.pid) : s.padOff.concat(a.pid); rebuildActive(`${a.pid} Sliding Pad ${cb.checked?'적용':'해제'} → ${ancName(s.ev.items.find(i=>i.p.id===a.pid).r, s.ev.items.find(i=>i.p.id===a.pid).sp, pipeById(a.pid), cb.checked)}`); };
+    el.querySelector('button').onclick = ()=>{ if(a.removed){ s.removed = s.removed.filter(x=>x!==a.pid); rebuildActive(`${a.name} 복원 · Hole 재생성`); } else { s.removed = s.removed.concat(a.pid); rebuildActive(`${a.name} 1개 삭제 · 체결 Hole 연동 삭제`); } };
+    box.appendChild(el);
+  });
+}
+
+/* ---------- Update Relate (PSM) ---------- */
+PIPES.forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.textContent=p.line; $('mvPipe').appendChild(o); });
+$('mvPipe').value = 'P1';
+$('mvPipe').onchange = ()=>{ $('mvDz').value = pipeById($('mvPipe').value).dz; refresh(); };
+$('mvDz').oninput = ()=>{ pipeById($('mvPipe').value).dz = +$('mvDz').value; refresh(); };
+function updateRelate(list){
+  if(!list.length){ toast('갱신이 필요한 Support가 없습니다', 'info'); return; }
+  let ok=0, bad=0;
+  logLine('────','','info');
+  list.forEach(s=>{
+    const pipes = s.pipeIds.map(pipeById);
+    const ev = evalRule(pipes, s.areaKey, s.frame, +$('bop').value);
+    if(!ev.ok){ s.warn = ev.fails[0]; bad++; logLine('RELATE', `${s.name} · Rule 재검사 실패 → 갱신 보류: ${ev.fails[0]}`, 'fail'); return; }
+    s.ev = ev; s.warn = null; mount(s); s.snap = snapOf(s); ok++;
+    logLine('RELATE', `${s.name} · Span ${fmt(ev.span)} mm · Sub Frame ${ev.H.frame} · Ancillary 위치와 Hole ${s.data.sctn[0].holes.length}개 갱신`, 'pass');
+  });
+  $('logState').textContent = bad ? 'Relate Warning' : 'Relate 갱신';
+  toast(`Update Relate: ${ok}개 갱신` + (bad?`, ${bad}개 Rule 미해당으로 보류`:''), bad?'bad':'ok');
+  refresh();
+}
+$('bRelAll').onclick = ()=> updateRelate(st.sups.filter(isStale));
+$('bRelOne').onclick = ()=>{ const s=activeSup(); if(s) updateRelate(isStale(s)?[s]:[]); };
+
+/* ---------- Utilities ---------- */
+$('bRelPipe').onclick = ()=>{ const s=activeSup(); if(!s){ toast('Support를 먼저 선택하세요','info'); return; }
+  clearLabels('relp'); s.pipeIds.forEach(id=>{ const p=pipeById(id); pipeMeshes[id].material.emissive.setHex(0x0b3a6a); addLabel('Relate · '+p.line, new THREE.Vector3(s.x*S+0.4,(+$('bop').value+p.od+60)*S,zOf(p)*S),'rel','relp'); });
+  logLine('UTIL', `${s.name} · Relate Pipe ${s.pipeIds.length}개 호출 (${s.pipeIds.join(', ')})`, 'mod');
+  setTimeout(()=>{ clearLabels('relp'); renderPipes(); }, 3000); };
+function sortedPreview(){
+  const list = st.sups.map((s,i)=>({s,i})).sort((u,v)=> $('sAxis').value==='x+' ? u.s.x-v.s.x : v.s.x-u.s.x);
+  const start = +$('sStart').value||1, code = $('sCode').value, zone = ($('zone').value||'ZONE').toUpperCase();
+  return list.map((o,k)=>({s:o.s, nn:`${zone}-${code}-${String(start+k).padStart(3,'0')}`}));
+}
+function renderSort(){ $('sortPrev').innerHTML = st.sups.length ? sortedPreview().map(o=>`<tr><td class="m">${esc(o.s.name)}</td><td class="n">${fmt(o.s.x)}</td><td class="m">${esc(o.nn)}</td></tr>`).join('') : '<tr><td colspan="3" class="hint">생성된 Support 없음</td></tr>'; }
+['sCode','sStart','sAxis'].forEach(id=> $(id).addEventListener('input', renderSort));
+$('bSort').onclick = ()=>{ if(!st.sups.length) return; const pv = sortedPreview(); const act = activeSup();
+  pv.forEach(o=>{ o.s.name = o.nn; relabel(o.s); });
+  st.sups = pv.map(o=>o.s); st.active = act ? st.sups.indexOf(act) : -1;
+  logLine('UTIL', `Support No. 정렬 · ${pv.length}개 · ${$('sAxis').value==='x+'?'X 오름차순':'X 내림차순'} · Start ${$('sStart').value}`, 'mod'); toast('Support No.를 정렬했습니다','ok'); refresh(); };
+$('bProd').onclick = ()=>{ const targets = $('prAll').checked ? st.sups : (activeSup()?[activeSup()]:[]); if(!targets.length){ toast('Support를 먼저 선택하세요','info'); return; }
+  const pr = {stage:$('prStage').value, paint:$('prPaint').value, post:$('prPost').value, block:$('prBlock').value};
+  targets.forEach(s=> s.prod = {...pr});
+  logLine('UTIL', `생산정보 등록 · ${targets.map(s=>s.name).join(', ')} · ${pr.stage} · Paint ${pr.paint} · ${pr.post} · Block ${pr.block}`, 'mod'); toast(`${targets.length}개 Support에 생산정보를 등록했습니다`,'ok'); refresh(); };
+
+/* ---------- UI: pipe list & refresh ---------- */
+function renderPipes(){
+  const {auto} = expandSelection(); $('pipeList').innerHTML = '';
+  PIPES.forEach(p=>{
+    const i = st.sel.indexOf(p.id), isAuto = auto.some(a=>a.id===p.id);
+    const el = document.createElement('div'); el.className = 'pipe' + (i>=0?' sel':'') + (isAuto?' vol':''); el.tabIndex = 0; el.setAttribute('role','button');
+    el.innerHTML = `<span class="sw" style="background:#${p.color.toString(16).padStart(6,'0')}"></span><span class="nm">${p.line}</span><span class="tag">${i>=0?'Cp'+(i+1):(isAuto?'Volume':'OD '+p.od)}</span>`;
+    el.onclick = ()=>togglePipe(p.id);
+    el.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); togglePipe(p.id); } };
+    $('pipeList').appendChild(el);
+  });
+  const mvId = $('mvPipe').value;
+  PIPES.forEach(p=>{ const s = st.tab==='create' && st.sel.includes(p.id), a = st.tab==='create' && auto.some(x=>x.id===p.id), mv = st.tab==='modify' && p.id===mvId;
+    pipeMeshes[p.id].material.emissive.setHex(s?0x7a3e00:(a?0x3a2000:(mv?0x0b3a6a:0x000000))); });
+  clearLabels('cp');
+  if(st.tab==='create') st.sel.forEach((id,i)=>{ const p = pipeById(id); addLabel('Cp'+(i+1), new THREE.Vector3(2.9, (+$('bop').value + p.od + 30)*S, zOf(p)*S), 'cp', 'cp'); });
+}
+function togglePipe(id){ const i = st.sel.indexOf(id); if(i>=0) st.sel.splice(i,1); else st.sel.push(id); refresh(); }
+function layoutPipes(){
+  const bop = +$('bop').value;
+  PIPES.forEach(p=> pipeMeshes[p.id].position.set(0, (bop + p.od/2)*S, zOf(p)*S));
+  clearLabels('tags'); PIPES.forEach(p=> addLabel(`${p.line}` + (p.dz?` (Δ${p.dz>0?'+':''}${p.dz})`:''), new THREE.Vector3(-3.3, (bop + p.od + 20)*S, zOf(p)*S), p.dz?'rel':'', 'tags'));
+  const x = +$('posX').value; posPlane.visible = st.tab==='create';
+  posPlane.position.set(x*S, (bop/2+150)*S, 0); posPlane.scale.set(2.0, (bop+500)*S, 1);
+}
+function refresh(){
+  $('bopV').textContent = fmt(+$('bop').value)+' mm'; $('posXV').textContent = fmt(+$('posX').value)+' mm'; $('mvDzV').textContent = (+$('mvDz').value>0?'+':'')+fmt(+$('mvDz').value)+' mm';
+  layoutPipes(); renderPipes();
+  const ev = evaluateCreate(), pre = $('pre');
+  if(ev.ok){ pre.className='pre ok'; $('preT').textContent = `Rule 적합 · Sub Frame ${ev.H.frame} (${ev.H.prof}) · Ancillary ${ev.items.length}개 · Span ${fmt(ev.span)} mm`; }
+  else { pre.className='pre bad'; $('preT').textContent = 'Rule 미해당: ' + ev.fails[0] + (ev.fails.length>1?` 외 ${ev.fails.length-1}건`:''); }
+  $('nameEx').textContent = nameFor((+$('idx').value||1) + st.seq);
+  $('hudArea').textContent = AREAS[st.area].label;
+  // stale flags
+  let n = 0; st.sups.forEach(s=>{ clearLabels('stale'+s.sid); if(isStale(s)){ n++; addLabel(s.warn?'Relate 보류 · Rule 미해당':'Relate 갱신 필요', new THREE.Vector3(s.x*S, (s.data.bop+260)*S, (s.data.bz1)*S), 'err', 'stale'+s.sid); } });
+  const rs = $('relState');
+  if(!st.sups.length){ rs.className='pre info'; $('relT').textContent='Support가 없습니다.'; }
+  else if(n){ rs.className='pre bad'; $('relT').textContent=`배관 위치가 바뀌어 Support ${n}개가 갱신 필요 상태입니다.`; }
+  else { rs.className='pre ok'; $('relT').textContent='모든 Support가 배관 위치와 일치합니다. 설계변경 배관을 이동해 보세요.'; }
+  // modify pane availability
+  const has = st.sups.length>0; $('mBody').hidden = !has; $('mEmpty').hidden = has;
+  $('mSup').innerHTML = st.sups.map((s,i)=>`<option value="${i}">${esc(s.name)}${isStale(s)?' · 갱신 필요':''}</option>`).join(''); if(st.active>=0) $('mSup').value = st.active;
+  const a = activeSup();
+  if(a){ ps.value = a.prof||''; $('extS').value=a.ext[0]; $('extE').value=a.ext[1]; document.querySelectorAll('.sw-btn').forEach((b,i)=>b.setAttribute('aria-pressed', COLORS[i].c===a.color)); }
+  renderAncList(); renderSort(); renderResult();
+  if(a && a.group){ selBox.setFromObject(a.group); selBox.visible = true; } else selBox.visible = false;
+}
+$('mSup').onchange = e=>{ st.active = +e.target.value; refresh(); };
+
+/* ---------- Result panel ---------- */
+function ncText(s){
+  const d = s.data, L = [];
+  L.push(`; SUPPORT ${s.name}   AREA ${s.areaKey}   SUB FRAME ${d.H.frame}`);
+  L.push(`; X=${fmt(s.x)}  BOP=${fmt(d.bop)}` + (s.prod?`  STAGE=${s.prod.stage}  PAINT=${s.prod.paint}/${s.prod.post}  BLOCK=${s.prod.block}`:'') + '  (sample NC format)');
+  d.sctn.forEach(c=>{
+    L.push(`SCTN ${s.name}-${c.id}  ${c.role.toUpperCase()}`);
+    L.push(`  PROF ${c.prof}  MAT SS400  LEN ${c.len.toFixed(1)}`);
+    L.push(`  END1 SQ  END2 SQ`);
+    c.holes.forEach((h,i)=> L.push(`  HOLE${String(i+1).padStart(2,'0')} D${h.d}  POS ${h.pos.toFixed(1)}  FACE H  ; ${h.by}`));
+  });
+  if(d.padT) d.legs.forEach((_,i)=> L.push(`PLATE ${s.name}-PD${i+1}  PL12  150x150  MAT SS400`));
+  return L.join('\n');
+}
+function renderResult(){
+  const sb = $('supps'); sb.innerHTML='';
+  st.sups.forEach((s,i)=>{ const b=document.createElement('button'); b.innerHTML=`<span class="st${isStale(s)?' stale':''}"></span>${esc(s.name)}`; b.setAttribute('aria-pressed', i===st.active); b.onclick=()=>{ st.active=i; focusSupport(s); refresh(); }; sb.appendChild(b); });
+  const R = $('result'), s = activeSup();
+  if(!s){ R.innerHTML='<div class="empty">아직 생성된 Support가 없습니다.</div>'; return; }
+  const d = s.data, stale = isStale(s);
+  const ancRows = d.anc.map(a=>`<tr${a.removed?' style="opacity:.45"':''}><td class="m">${esc(a.name)}${a.removed?' (삭제)':''}</td><td>${a.mat}</td><td>${a.pad}</td><td class="m">${a.pipe}</td></tr>`).join('');
+  const sRows = d.sctn.map(c=>`<tr><td class="m">${c.id}</td><td>${c.role}</td><td class="m">${c.prof}</td><td class="n">${c.len.toFixed(1)}</td><td class="n">${c.holes.length}</td></tr>`).join('')
+    + (d.padT? `<tr><td class="m">PD</td><td>Profile Pad</td><td class="m">PL12 150x150</td><td class="n">—</td><td class="n">×${d.legs.length}</td></tr>`:'');
+  const status = stale ? `<span class="chip bad">${s.warn?'Relate 보류: '+esc(s.warn):'Relate 갱신 필요'}</span>` : '<span class="chip ok">배관과 일치</span>';
+  R.innerHTML = `
+    <div class="row">${status}${s.manual.length?'<span class="chip acc">수동 변경 포함</span>':''}${s.flip<0?'<span class="chip">Flipped</span>':''}</div>
+    <dl class="kv">
+      <dt>Support Name</dt><dd>${esc(s.name)}</dd>
+      <dt>Type</dt><dd>SUPP · ${s.frame==='P2'?'Π 2-Leg':(s.frame==='P1'?'Γ 1-Leg':'T 1-Leg')} · ${d.H.frame} · ${d.P.prof}</dd>
+      <dt>X / Span / Height</dt><dd>${fmt(s.x)} / ${fmt(d.span)} / ${fmt(d.bop)} mm</dd>
+      <dt>Relate Pipe</dt><dd>${s.pipeIds.join(', ')}</dd>
+      <dt>생산정보</dt><dd>${s.prod?esc(`${s.prod.stage} · Paint ${s.prod.paint} · ${s.prod.post} · Block ${s.prod.block}`):'미등록'}</dd>
+    </dl>
+    <div class="sect"><div class="t">Ancillary</div>
+      <div class="tblw"><table><thead><tr><th>Name</th><th>재질</th><th>Pad</th><th>Pipe</th></tr></thead><tbody>${ancRows}</tbody></table></div></div>
+    <div class="sect"><div class="t">SCTN · BOM</div>
+      <div class="tblw"><table><thead><tr><th>ID</th><th>구분</th><th>Profile</th><th>Length</th><th>Hole</th></tr></thead><tbody>${sRows}</tbody></table></div></div>
+    <div class="sect"><div class="t">SCTN 가공정보 (NC)</div><pre class="nc" id="ncPre"></pre>
+      <div class="btns"><button class="btn sm" id="btnCopy">NC 복사</button></div></div>`;
+  $('ncPre').textContent = ncText(s);
+  $('btnCopy').onclick = ()=>{ const txt=ncText(s); const fall=()=>{ const r=document.createRange(); r.selectNodeContents($('ncPre')); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); toast('NC 텍스트를 선택했습니다. 복사하세요','info'); };
+    try{ navigator.clipboard.writeText(txt).then(()=>toast('NC 정보를 복사했습니다','ok'), fall); }catch(e){ fall(); } };
+}
+function focusSupport(s){ controls.target.set(s.x*S, s.data.bop/2*S, 0); }
+
+/* ---------- Rule tab ---------- */
+function renderRule(){
+  const A = AREAS[st.area];
+  $('minBore').value = A.minBore; $('maxBore').value = A.maxBore;
+  $('ancT').innerHTML = A.anc.map(r=>`<tr><td class="m">${r.min}~${r.max}</td><td class="m">${r.group}</td><td class="m">${r.type}</td><td class="m">M${r.rod} / Ø${r.hole}</td></tr>`).join('');
+  $('specT').innerHTML = Object.entries(SPECS).map(([k,s])=>`<tr><td class="m">${k}</td><td>${s.mat} · ${s.matName}</td><td>${s.pad||'Blank'}</td></tr>`).join('');
+  $('hT').innerHTML = A.heights.map((h,i)=>`<tr><td><input type="number" id="hmax${i}" value="${h.max}" step="50" aria-label="Max Height ${h.frame}"></td><td class="m">${h.frame}</td><td class="m">${h.prof}</td></tr>`).join('');
+  A.heights.forEach((h,i)=> $('hmax'+i).addEventListener('input', e=>{ h.max = +e.target.value||0; refresh(); }));
+}
+Object.entries(AREAS).forEach(([k,a])=>{ const o=document.createElement('option'); o.value=k; o.textContent=a.label; $('area').appendChild(o); });
+$('area').onchange = e=>{ st.area=e.target.value; $('code').value = AREAS[st.area].code; $('sCode').value = AREAS[st.area].code; renderRule(); refresh(); };
+$('minBore').oninput = e=>{ AREAS[st.area].minBore=+e.target.value||0; refresh(); };
+$('maxBore').oninput = e=>{ AREAS[st.area].maxBore=+e.target.value||0; refresh(); };
+
+/* ---------- tabs, frames, controls ---------- */
+const TABS = {create:'pane-create', modify:'pane-modify', util:'pane-util', rule:'pane-rule', set:'pane-set'};
+const TABNAME = {create:'Create · OUT-224', modify:'Modify · OUT-225', util:'Utilities · OUT-225', rule:'Area Rule · OUT-223', set:'Settings'};
+function setTab(k){ st.tab = k; Object.keys(TABS).forEach(j=>{ $('tab-'+j).setAttribute('aria-selected', j===k); $(TABS[j]).hidden = j!==k; }); $('hudTab').textContent = TABNAME[k]; refresh(); }
+Object.keys(TABS).forEach(k=> $('tab-'+k).onclick = ()=>setTab(k));
+document.querySelectorAll('.frame').forEach(b=> b.onclick = ()=>{ st.frame=b.dataset.f; document.querySelectorAll('.frame').forEach(x=>x.setAttribute('aria-pressed', x===b)); refresh(); });
+['bop','posX','oVol','clr','zone','code','idx'].forEach(id=> $(id).addEventListener('input', refresh));
+$('btnCreate').onclick = create;
+$('btnClear').onclick = ()=>{ st.sel=[]; refresh(); };
+$('btnReset').onclick = ()=> ask('생성된 Support를 모두 삭제할까요?', ()=>{ st.sups.forEach(unmount); st.sups=[]; st.active=-1; st.seq=0; PIPES.forEach(p=>p.dz=0); $('mvDz').value=0; $('posX').value=-1500;
+  $('log').innerHTML='<div class="empty">Support 생성이나 수정을 하면 Rule 조회와 작업 내용이 여기에 쌓입니다.</div>'; $('logState').textContent='대기'; refresh(); });
+
+/* ---------- picking ---------- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down=null;
+renderer.domElement.addEventListener('pointerdown', e=>{ down=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if(!down || Math.hypot(e.clientX-down[0], e.clientY-down[1])>5) return; down=null;
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  const hs = ray.intersectObjects(supportRoot.children, true)[0];
+  const hp = ray.intersectObjects(Object.values(pipeMeshes))[0];
+  if(hs && (!hp || hs.distance <= hp.distance + 0.05)){
+    const i = st.sups.findIndex(s=>s.sid===hs.object.userData.sid);
+    if(i>=0){ st.active = i; if(st.tab==='create') setTab('modify'); else refresh(); return; }
+  }
+  if(hp){
+    const id = hp.object.userData.pid;
+    if(st.tab==='modify'){ $('mvPipe').value = id; $('mvDz').value = pipeById(id).dz; refresh(); }
+    else togglePipe(id);
+  }
+});
+
+/* ---------- resize + loop ---------- */
+function resize(){ const w=vp.clientWidth, h=vp.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(vp); resize();
+(function loop(){ controls.update(); if(selBox.visible && activeSup()) selBox.setFromObject(activeSup().group); renderer.render(scene,camera); placeLabels(); requestAnimationFrame(loop); })();
+
+/* ---------- initial demo state: one support already created so Modify has something to work on ---------- */
+renderRule();
+(function seed(){
+  const ev = evaluateCreate(); if(!ev.ok) return;
+  const sup = newSupport(ev, -1500); mount(sup); sup.snap = snapOf(sup); st.sups.push(sup); st.active = 0;
+  logLine('MAKE', `${sup.name} 생성 (예시) · Cp1 P1 · Cp2 P3 · Volume으로 P2 포함`, 'pass');
+  $('posX').value = 0;
+})();
+setTab('create');
+})();
+</script>
+
+<script>
+/* ===== CATIA-style workbench shell (demo mock-up) — wraps an existing demo without changing its logic ===== */
+(function(){
+'use strict';
+const P = (d, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  app:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  prod:   P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".18"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  folder: P('<path d="M3 6a1 1 0 011-1h5l2 2h9a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1z" fill="currentColor" fill-opacity=".8" stroke="none"/>'),
+  create: P('<rect x="3" y="7" width="14" height="14" rx="1"/><path d="M19 2v6M16 5h6" class="cs-a"/>'),
+  modify: P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4" class="cs-a"/>'),
+  util:   P('<path d="M14.5 5.5a4 4 0 00-5.2 5.2L4 16l4 4 5.3-5.3a4 4 0 005.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+  rule:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/><path d="M12 14l2 2 4-4" class="cs-g"/>'),
+  settings:P('<circle cx="12" cy="12" r="3" class="cs-a"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  iso:    P('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" class="cs-a"/>'),
+  top:    P('<rect x="4" y="8" width="16" height="12" rx="1"/><path d="M12 2v6M9 5l3 3 3-3" class="cs-a"/>'),
+  front:  P('<rect x="3" y="4" width="14" height="14" rx="1"/><path d="M23 11h-6M20 8l-3 3 3 3" class="cs-a"/>'),
+  side:   P('<rect x="7" y="4" width="14" height="14" rx="1"/><path d="M1 11h6M4 8l3 3-3 3" class="cs-a"/>'),
+  fit:    P('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1" class="cs-a"/>'),
+  eye:    P('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" class="cs-a"/>'),
+  log:    P('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1" class="cs-a"/>'),
+  info:   P('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 11v6M12 7.5v.5" class="cs-a"/>'),
+  fitgap: P('<path d="M4 6h10M4 12h10M4 18h10"/><path d="M17 5l1.5 1.5L21 4" class="cs-g"/><path d="M17 17l4 2M21 17l-4 2" class="cs-r"/>'),
+  update: P('<path d="M20 11a8 8 0 00-14-5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0014 5l2-2"/><path d="M20 21v-5h-5" class="cs-a"/>'),
+  sort:   P('<path d="M4 6h9M4 12h7M4 18h5"/><path d="M18 5v14M15 16l3 3 3-3" class="cs-a"/>'),
+  del:    P('<path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13" class="cs-r"/>'),
+  run:    P('<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor" class="cs-a"/>'),
+  reset:  P('<path d="M4 4v6h6"/><path d="M5 15a8 8 0 102-9l-3 4"/>'),
+  undo:   P('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3" class="cs-a"/>'),
+  redo:   P('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3" class="cs-a"/>'),
+  copy:   P('<rect x="8" y="3" width="12" height="15" rx="1"/><path d="M5 7v13a1 1 0 001 1h10"/>'),
+  move:   P('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" class="cs-a"/>'),
+  pipe:   P('<path d="M2 9h20M2 15h20"/><path d="M7 7v10M17 7v10" class="cs-a"/>'),
+  support:P('<path d="M5 21V7h14v14" stroke-width="2.2"/><circle cx="12" cy="11" r="2.6" class="cs-o"/>'),
+  grid:   P('<path d="M3 3h18v18H3z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" opacity=".55"/>'),
+  wall:   P('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5" opacity=".7"/>'),
+  fire:   P('<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 2 1 3 3 3 5 1-1 1.5-2 1.5-3 2 1.5 3.5 4.5 3.5 8 0 3-2 6-6 6z" class="cs-r"/>'),
+  room:   P('<path d="M3 21V8l9-5 9 5v13z"/><rect x="9" y="13" width="6" height="8"/>'),
+  furn:   P('<path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3"/><path d="M3 11h18v6H3zM5 17v3M19 17v3"/>'),
+  stair:  P('<path d="M3 21h4v-4h4v-4h4V9h4V5h2"/>'),
+  palette:P('<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-2 0-3h3a4 4 0 004-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1.3" class="cs-r" fill="currentColor"/><circle cx="11" cy="7" r="1.3" class="cs-o" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" class="cs-a" fill="currentColor"/>'),
+  symbol: P('<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8" class="cs-a"/>'),
+  window: P('<rect x="3" y="4" width="18" height="14" rx="1"/><path d="M12 4v14M3 11h18"/><path d="M7 21h10" class="cs-a"/>'),
+  draw2d: P('<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 16l4-8 3 5 3-3" class="cs-a"/>'),
+  deck:   P('<path d="M2 17h20M4 12h16M6 7h12"/>'),
+  item:   P('<rect x="7" y="3" width="10" height="18" rx="1"/><circle cx="14.5" cy="12" r=".8" fill="currentColor"/>'),
+  plate:  P('<path d="M3 15l9-5 9 5-9 5z" fill="currentColor" fill-opacity=".18"/><path d="M3 15v2l9 5 9-5v-2"/>'),
+  sketch: P('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M3 3h6M3 3v6" class="cs-a"/>'),
+  hole:   P('<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.2" class="cs-a"/>'),
+  split:  P('<path d="M2 12h8M14 12h8" class="cs-o" stroke-width="2.4"/><path d="M12 5v14" stroke-dasharray="2 2"/>'),
+  handle: P('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3" class="cs-o"/>'),
+  scenario:P('<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14l2 2 4-4" class="cs-g"/>'),
+  account:P('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0" class="cs-a"/>'),
+  web:    P('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" class="cs-a"/>'),
+  material:P('<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8" class="cs-o"/><rect x="3" y="13" width="8" height="8" class="cs-a"/><rect x="13" y="13" width="8" height="8"/>'),
+  view:   P('<path d="M3 7l4-3h10l4 3v10l-4 3H7l-4-3z"/><circle cx="12" cy="12" r="3" class="cs-a"/>')
+};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = (s, r) => typeof s==='string' ? (r||document).querySelector(s) : s;
+const mk = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+
+window.CatiaIcons = ICON;
+window.CatiaShell = function(cfg){
+  const api = { ICON, cfg };
+  document.body.classList.add('cs-on');
+  const app = mk('div','cs-app');
+
+  /* ---- top bar ---- */
+  const tb = mk('header','cs-tb', `<div class="cs-badge" aria-hidden="true">${cfg.icon?ICON[cfg.icon]||cfg.icon:ICON.app}</div>
+    <div class="cs-ttl"><b></b><span></span></div>
+    ${cfg.tree?`<label class="cs-search">${P('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input type="search" placeholder="${esc(cfg.searchHint||'Tree 검색')}" aria-label="Tree 검색"></label>`:'<div style="flex:1"></div>'}
+    <div class="cs-tbx"></div><div class="cs-chips"></div>`);
+  tb.querySelector('.cs-ttl b').textContent = cfg.title;
+  tb.querySelector('.cs-ttl span').textContent = cfg.product || '';
+  const chipBox = tb.querySelector('.cs-chips');
+  (cfg.chips ? [].concat(cfg.chips) : []).forEach(sel=> document.querySelectorAll(sel).forEach(c=>chipBox.appendChild(c)));
+  chipBox.appendChild(mk('span','chip cs-mock','Demo mock-up'));
+  (cfg.topExtra||[]).forEach(sel=>{ const e=q(sel); if(e) tb.querySelector('.cs-tbx').appendChild(e); });
+  const search = tb.querySelector('.cs-search input');
+
+  /* ---- main ---- */
+  const main = mk('div','cs-main');
+  let treeEl = null;
+  if(cfg.tree){
+    const l = mk('aside','cs-pane l'); l.setAttribute('aria-label','Spec Tree');
+    l.innerHTML = `<div class="cs-ph">${esc(cfg.treeTitle||'Tree')}<span class="cs-hint"></span></div><div class="cs-tree" role="tree"></div>`;
+    treeEl = l.querySelector('.cs-tree'); main.appendChild(l);
+  } else main.style.gridTemplateColumns = 'minmax(0,1fr) 360px';
+
+  const vpcell = mk('div','cs-vpcell');
+  const vp = q(cfg.viewport||'#vp'); vpcell.appendChild(vp);
+  (cfg.viewportExtra||[]).forEach(sel=>{ const e=q(sel); if(e){ const w=mk('div','cs-vbar'); w.appendChild(e); vp.appendChild(w); } });
+
+  /* command dialog */
+  const D = cfg.dialog || {};
+  const dlg = mk('section','cs-dlg'); dlg.setAttribute('aria-label', D.title||'Command');
+  dlg.innerHTML = `<div class="cs-bar">${ICON[D.icon||'create']}<b></b><button class="cs-x" aria-label="닫기">✕</button></div><div class="cs-bd"></div><div class="cs-ft"><button class="cs-btn cs-close">Close</button></div>`;
+  if(D.width) dlg.style.width = D.width+'px';
+  const dlgBd = dlg.querySelector('.cs-bd');
+  [].concat(D.el||[]).forEach(sel=>{ const e=q(sel); if(e) dlgBd.appendChild(e); });
+  vpcell.appendChild(dlg);
+  main.appendChild(vpcell);
+
+  /* side panel */
+  const r = mk('aside','cs-pane r'); r.setAttribute('aria-label','결과 패널');
+  const tabs = mk('div','cs-tabs'); tabs.setAttribute('role','tablist'); r.appendChild(tabs);
+  const sideTabs = (cfg.side||[]).slice();
+  if(cfg.fitgap!==false) sideTabs.push({id:'fitgap', label:'Fit / Gap', fitgap:true});
+  const grab = sels => [].concat(sels||[]).flatMap(sel=> typeof sel==='string' ? [...document.querySelectorAll(sel)] : [sel]);
+  sideTabs.forEach(t=>{ t._els = t.fitgap ? grab((cfg.fitgap||{}).els||['.req','.foot']) : grab(t.el); });
+  sideTabs.forEach((t,i)=>{
+    const b = mk('button',null,esc(t.label)); b.setAttribute('role','tab'); b.dataset.t=t.id; b.setAttribute('aria-selected', i===0); tabs.appendChild(b);
+    const p = mk('div','cs-tp'); p.id='cs-tp-'+t.id; p.setAttribute('role','tabpanel'); p.hidden = i!==0;
+    if(t.fitgap){
+      p.classList.add('cs-fg'); const F = cfg.fitgap||{};
+      if(F.overview){ const o=q(F.overview); if(o){ p.appendChild(mk('h3',null,'데모 개요')); const n=mk('p','cs-note'); n.textContent=o.textContent.trim(); p.appendChild(n);} }
+      if(F.title!==false) p.appendChild(mk('h3',null,esc(F.title||'데모가 보여주는 HWO 요구 항목')));
+      t._els.forEach(e=>p.appendChild(e));
+      p.appendChild(mk('p','cs-note','화면 구성(Tree · 3D 뷰 · Command Dialog · Action Bar · Prompt Bar)은 CATIA 작업 화면 배치를 참고한 데모용 목업이며, 실제 제품의 화면·아이콘이 아닙니다.'));
+    } else t._els.forEach(e=>p.appendChild(e));
+    r.appendChild(p);
+  });
+  if(!sideTabs.length) r.hidden = true;
+  main.appendChild(r);
+  function sideTab(id){ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===id)); r.querySelectorAll('.cs-tp').forEach(p=>p.hidden = p.id!=='cs-tp-'+id); }
+  tabs.onclick = e=>{ const b=e.target.closest('button'); if(b) sideTab(b.dataset.t); };
+  api.sideTab = sideTab;
+
+  /* ---- action bar ---- */
+  const ab = mk('nav','cs-ab'); ab.setAttribute('aria-label','Action Bar');
+  const icons = mk('div','icons'), secs = mk('div','secs'); secs.setAttribute('role','tablist');
+  const allCmds = [];
+  (cfg.sections||[]).forEach((s,si)=>{
+    const g = mk('div','grp'+(si===(cfg.defaultSection||0)?' on':'')); g.dataset.g = si;
+    s.cmds.forEach(c=>{
+      if(c==='|'){ g.appendChild(mk('div','sep')); return; }
+      const b = mk('button','ib', `${ICON[c.icon]||c.icon||ICON.app}<span>${esc(c.label)}</span>${c.sub?`<small>${esc(c.sub)}</small>`:''}`);
+      b.title = c.title || c.label; b.setAttribute('aria-pressed','false'); c._b = b; allCmds.push(c);
+      b.onclick = ()=>runCmd(c); g.appendChild(b);
+    });
+    icons.appendChild(g);
+    const sb = mk('button',null,esc(s.name)); sb.setAttribute('role','tab'); sb.setAttribute('aria-selected', si===(cfg.defaultSection||0)); sb.dataset.s=si; secs.appendChild(sb);
+  });
+  secs.onclick = e=>{ const b=e.target.closest('button'); if(!b) return; secs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected', x===b)); icons.querySelectorAll('.grp').forEach(g=>g.classList.toggle('on', g.dataset.g===b.dataset.s)); };
+  ab.appendChild(icons); ab.appendChild(secs);
+
+  /* ---- status / prompt bar ---- */
+  const sb = mk('footer','cs-sb', `<span class="cs-prompt"></span><span class="cs-mode">대기</span><span class="cs-st"></span><span class="cs-st">${esc(cfg.unit||'Unit mm')}</span>`);
+  const promptEl = sb.querySelector('.cs-prompt'), modeEl = sb.querySelector('.cs-mode'), stEl = sb.querySelectorAll('.cs-st')[0];
+  const DEF_PROMPT = cfg.prompt || '명령 또는 객체를 선택하세요';
+  api.prompt = t => { promptEl.textContent = t || DEF_PROMPT; promptEl.title = promptEl.textContent; };
+  api.mode = (t,on) => { modeEl.textContent = t; modeEl.classList.toggle('on', !!on); };
+  api.prompt();
+
+  app.appendChild(tb); app.appendChild(main); app.appendChild(ab); app.appendChild(sb);
+  if(cfg.keepHidden){ const hold = mk('div','cs-hold'); hold.hidden = true; grab(cfg.keepHidden).forEach(e=>hold.appendChild(e)); app.appendChild(hold); }
+  (cfg.remove||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=>e.remove()));
+  document.body.prepend(app);
+
+  /* ---- dialog behaviour ---- */
+  let activeCmd = null;
+  function openDlg(on, cmd){
+    dlg.hidden = !on;
+    if(on){ activeCmd = cmd || activeCmd; dlg.querySelector('.cs-bar b').textContent = D.titleFn ? D.titleFn(api) : (D.title||'Command') + (activeCmd&&activeCmd.dlgTitle!==''?' · '+(activeCmd.dlgTitle||activeCmd.label):''); api.mode(activeCmd?activeCmd.label:(D.title||'Command'), true); if(activeCmd&&activeCmd.prompt) api.prompt(activeCmd.prompt); }
+    else { activeCmd = null; api.mode('대기'); api.prompt(); }
+    pressed();
+  }
+  api.openDlg = openDlg;
+  dlg.querySelector('.cs-x').onclick = dlg.querySelector('.cs-close').onclick = ()=>openDlg(false);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !dlg.hidden && !document.querySelector('.confirm:not([hidden]), #modal-root:not(:empty)')) openDlg(false); });
+  (function drag(){ const bar = dlg.querySelector('.cs-bar'); let d=null;
+    bar.addEventListener('pointerdown', e=>{ if(e.target.closest('button') || matchMedia('(max-width:980px)').matches) return; const rc=dlg.getBoundingClientRect(), pr=vpcell.getBoundingClientRect(); d={dx:e.clientX-rc.left, dy:e.clientY-rc.top, pr}; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', e=>{ if(!d) return; const x=Math.max(0,Math.min(d.pr.width-dlg.offsetWidth, e.clientX-d.pr.left-d.dx)), y=Math.max(0,Math.min(d.pr.height-40, e.clientY-d.pr.top-d.dy)); dlg.style.left=x+'px'; dlg.style.top=y+'px'; });
+    bar.addEventListener('pointerup', ()=>d=null); bar.addEventListener('pointercancel', ()=>d=null); })();
+
+  function runCmd(c){
+    if(c.tab){
+      if(!dlg.hidden && activeCmd===c && c.toggle!==false){ openDlg(false); return; }
+      const t = q(c.tab); if(t) t.click();
+      openDlg(true, c);
+    }
+    if(c.dialog===true && dlg.hidden) openDlg(true, c);
+    if(c.toggleDialog){ if(dlg.hidden) openDlg(true, c); else openDlg(false); }
+    if(c.click){ const t = q(c.click); if(t) t.click(); }
+    if(c.side) sideTab(c.side);
+    if(c.view) api.view(c.view);
+    if(c.run) c.run(api);
+    if(c.prompt && !c.tab) api.prompt(c.prompt);
+    setTimeout(refresh, 0);
+  }
+  api.run = runCmd;
+  function pressed(){ allCmds.forEach(c=>{ let p=false; if(c.pressed) p=!!c.pressed(api); else if(c.tab) p = !dlg.hidden && activeCmd===c; else if(c.toggleDialog) p = !dlg.hidden; c._b.setAttribute('aria-pressed', p); }); }
+
+  /* ---- 3D view helpers (camera exposed by the demo as window.__cs) ---- */
+  const T = window.THREE, K = window.__cs;
+  if(T && K && K.camera && K.controls){
+    const home = { p:K.camera.position.clone(), t:K.controls.target.clone() };
+    api.view = kind=>{
+      const c=K.camera, ctl=K.controls;
+      if(cfg.views && cfg.views[kind]){ cfg.views[kind](c, ctl, T); ctl.update(); return; }
+      if(kind==='fit'||kind==='home'){ c.position.copy(home.p); ctl.target.copy(home.t); ctl.update(); return; }
+      const dir = {iso:[-.6,.6,.75], top:[0,1,.001], front:[0,.12,1], back:[0,.12,-1], side:[1,.12,0]}[kind] || [-.6,.6,.75];
+      const d = Math.max(c.position.distanceTo(ctl.target), .1);
+      c.position.copy(ctl.target).add(new T.Vector3(dir[0],dir[1],dir[2]).normalize().multiplyScalar(d)); ctl.update();
+    };
+    api.homeReset = ()=>{ home.p.copy(K.camera.position); home.t.copy(K.controls.target); };
+    // axis triad: red X (longitudinal), green Y (transverse), blue Z (vertical)
+    const tw = mk('div','cs-triad'); vp.appendChild(tw);
+    try{
+      const tr = new T.WebGLRenderer({antialias:true, alpha:true}); tr.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); tr.setSize(84,84); tw.appendChild(tr.domElement);
+      const ts = new T.Scene(), tc = new T.PerspectiveCamera(40,1,.1,10);
+      const AX = (cfg.axes||[['X',[1,0,0],0xd23c3c,'#d23c3c'],['Y',[0,0,1],0x2f9a4a,'#2f9a4a'],['Z',[0,1,0],0x2f6fd0,'#2f6fd0']]).map(a=>{
+        const v = new T.Vector3(a[1][0],a[1][1],a[1][2]); ts.add(new T.ArrowHelper(v, new T.Vector3(), 1, a[2], .3, .16));
+        const el = mk('span','cs-tx'); el.textContent=a[0]; el.style.color=a[3]; tw.appendChild(el); return {v, el}; });
+      const tv = new T.Vector3();
+      (function loop(){ tc.position.copy(K.camera.position).sub(K.controls.target).setLength(3.4); tc.up.copy(K.camera.up); tc.lookAt(0,0,0); tr.render(ts,tc);
+        AX.forEach(a=>{ tv.copy(a.v).multiplyScalar(1.32).project(tc); a.el.style.left=((tv.x+1)/2*84)+'px'; a.el.style.top=((1-tv.y)/2*84)+'px'; });
+        requestAnimationFrame(loop); })();
+    }catch(e){ tw.remove(); }
+  } else api.view = ()=>{};
+
+  /* ---- Tree ---- */
+  const open = new Map(); let flat = [], selKeyCache='';
+  function renderTree(){
+    if(!treeEl) return;
+    let nodes; try{ nodes = cfg.tree(api) || []; }catch(e){ console.error(e); return; }
+    const ql = search ? search.value.trim().toLowerCase() : '';
+    const match = n => !ql || String(n.label).toLowerCase().includes(ql) || String(n.meta||'').toLowerCase().includes(ql) || (n.kids||[]).some(match);
+    let html=''; flat=[]; let cnt=0;
+    const walk = (n, depth, path) => {
+      if(!match(n)) return;
+      const key = path+'/'+(n.key||n.label), has = !!(n.kids&&n.kids.length);
+      const isOpen = ql ? true : (open.has(key) ? open.get(key) : n.open!==false);
+      const i = flat.push({n,key,has})-1; cnt++;
+      html += `<div class="cs-tn${n.sel?' sel':''}${n.cls?' '+n.cls:''}" role="treeitem" data-i="${i}"${has?` aria-expanded="${isOpen}"`:''} style="padding-left:${depth*14+4}px"><span class="cv" data-cv>${has?(isOpen?'▾':'▸'):''}</span>${n.swatch?`<span class="sw" style="background:${esc(n.swatch)}"></span>`:`<span class="ti c-${n.color||'geo'}">${ICON[n.icon]||''}</span>`}<span class="tl">${esc(n.label)}</span>${n.meta?`<span class="tm">${esc(n.meta)}</span>`:''}</div>`;
+      if(has && isOpen) n.kids.forEach(k=>walk(k, depth+1, key));
+    };
+    nodes.forEach(n=>walk(n,0,''));
+    const st = treeEl.scrollTop;
+    treeEl.innerHTML = html || '<div class="cs-tn empty"><span class="tl">검색 결과가 없습니다</span></div>';
+    treeEl.scrollTop = st;
+    treeEl.parentElement.querySelector('.cs-hint').textContent = ql ? `${cnt}개 일치` : (cfg.treeHint ? cfg.treeHint(api) : '');
+    const sel = treeEl.querySelector('.cs-tn.sel'); const sk = sel ? sel.dataset.i+sel.textContent : '';
+    if(sel && sk!==selKeyCache && sel.scrollIntoView){ const tr=treeEl.getBoundingClientRect(), sr=sel.getBoundingClientRect(); if(sr.top<tr.top||sr.bottom>tr.bottom) sel.scrollIntoView({block:'nearest'}); }
+    selKeyCache = sk;
+  }
+  if(treeEl){
+    treeEl.addEventListener('click', e=>{
+      const el = e.target.closest('.cs-tn'); if(!el || el.dataset.i==null) return; const f = flat[+el.dataset.i]; if(!f) return;
+      if(e.target.closest('[data-cv]') && f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); return; }
+      if(f.n.click){ f.n.click(api, e); setTimeout(refresh, 0); }
+      else if(f.has){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); }
+    });
+    treeEl.addEventListener('dblclick', e=>{ const el=e.target.closest('.cs-tn'); const f=el&&flat[+el.dataset.i]; if(f&&f.has&&f.n.click){ open.set(f.key, el.getAttribute('aria-expanded')!=='true'); renderTree(); } });
+    if(search) search.addEventListener('input', renderTree);
+  }
+
+  /* ---- status mirrors ---- */
+  function status(){ if(cfg.status){ const t = typeof cfg.status==='function' ? cfg.status(api) : [].concat(cfg.status).map(s=>{const e=q(s); return e?e.textContent.trim():'';}).filter(Boolean).join(' · '); stEl.textContent=t; stEl.title=t; } }
+  let pending = false;
+  function refresh(){ pending=false; renderTree(); pressed(); status(); if(D.titleFn && !dlg.hidden) dlg.querySelector('.cs-bar b').textContent = D.titleFn(api); if(cfg.onRefresh) cfg.onRefresh(api); }
+  api.refresh = refresh;
+  const schedule = ()=>{ if(!pending){ pending=true; requestAnimationFrame(refresh); } };
+  (cfg.watch||[]).forEach(sel=> document.querySelectorAll(sel).forEach(e=> new MutationObserver(schedule).observe(e, {childList:true, subtree:true, attributes:true, characterData:true})));
+  app.addEventListener('click', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('change', ()=>setTimeout(schedule,0), true);
+  app.addEventListener('input', e=>{ if(!e.target.closest('.cs-search')) setTimeout(schedule,0); }, true);
+
+  // prompt mirrors the demo's toast / message elements
+  [].concat(cfg.toast||[]).forEach(sel=>{ const t = q(sel); if(!t) return;
+    const read = ()=>{ const last = cfg.toastText ? cfg.toastText(t) : (!t.hidden ? t.textContent.trim() : ''); if(last) api.prompt(last); };
+    new MutationObserver(read).observe(t, {childList:true, subtree:true, characterData:true, attributes:true}); });
+  if(cfg.mode){ const m = q(cfg.mode); if(m){ const rd=()=>{ if(dlg.hidden||!activeCmd) api.mode(m.textContent.trim()||'대기', false); }; new MutationObserver(rd).observe(m,{childList:true,subtree:true,characterData:true}); } }
+
+  // initial state
+  if(D.open!==false && D.initial){ const c = allCmds.find(x=>x.label===D.initial); if(c){ if(c.tab){ const t=q(c.tab); if(t) t.click(); } openDlg(true, c); } else openDlg(true); }
+  else if(D.open===false) openDlg(false); else openDlg(true);
+  window.dispatchEvent(new Event('resize'));
+  refresh();
+  if(cfg.init) cfg.init(api);
+  return api;
+};
+})();
+
+</script>
+<script>
+CatiaShell({
+  title: 'Pipe Support 모델링 · Piping Design',
+  product: 'HWO_ER_Piping_SupportDemo A.1',
+  icon: 'support',
+  chips: '.top .chips .chip',
+  searchHint: 'Tree 검색 (예: FW, PM-E22UM)',
+  viewport: '#vp',
+  dialog: { el: 'section.card[aria-label="Support Modeling System"]', title: 'Support Modeling System', icon: 'support', width: 370, initial: 'Create' },
+  side: [
+    { id: 'log',  label: 'Rule Check · 이력', el: '.out > section:nth-of-type(1)' },
+    { id: 'info', label: 'Support 정보',      el: '.out > section:nth-of-type(2)' }
+  ],
+  fitgap: { overview: '.top .sub', els: ['.req', '.foot'] },
+  remove: ['.top', '.grid'],
+  watch: ['#pipeList', '#supps', '#hudArea', '#logState'],
+  toast: '#toast',
+  mode: '#logState',
+  status: ['#hudArea'],
+  sections: [
+    { name: 'Support', cmds: [
+      { label: 'Create', sub: 'OUT-224', icon: 'create', tab: '#tab-create', title: 'Rule기반 Support 생성', prompt: 'Create: 배관(Cp1, Cp2)을 목록이나 3D에서 고르고 Frame · Option을 정한 뒤 Support 생성을 누르세요' },
+      { label: 'Modify', sub: 'OUT-225', icon: 'modify', tab: '#tab-modify', title: 'Support 수정', prompt: 'Modify: 대상 Support를 고르고 이동 · 복사 · Flip · Ancillary · Update Relate를 실행하세요' },
+      { label: 'Utilities', sub: 'OUT-225', icon: 'util', tab: '#tab-util', title: 'Support Utility', prompt: 'Utilities: Relate Pipe 호출 · Support No. 정렬 · 생산정보 등록' },
+      '|',
+      { label: 'Support 생성', icon: 'support', click: '#btnCreate', title: '현재 조건으로 Support 생성' },
+      { label: 'Update Relate', icon: 'update', click: '#bRelAll', title: '갱신 필요 Support 일괄 Update Relate' },
+      { label: '모두 삭제', icon: 'del', click: '#btnReset', title: '생성한 Support 모두 삭제' }
+    ]},
+    { name: 'Rule', cmds: [
+      { label: 'Area Rule', sub: 'OUT-223', icon: 'rule', tab: '#tab-rule', title: 'Area기반 Support Rule', prompt: 'Area Rule: Area별 Bore 범위 · N/D별 Ancillary · Height별 Sub Frame을 확인하세요' },
+      { label: 'Settings', icon: 'settings', tab: '#tab-set', title: 'Storage & Name', prompt: 'Settings: Support ZONE · Code · Index와 Pipe 여유를 정하세요' }
+    ]},
+    { name: 'View', cmds: [
+      { label: 'Iso', icon: 'iso', view: 'iso' }, { label: 'Top', icon: 'top', view: 'top' },
+      { label: 'Front', icon: 'front', view: 'front' }, { label: 'Side', icon: 'side', view: 'side' },
+      { label: 'Fit All', icon: 'fit', view: 'fit' }
+    ]},
+    { name: 'Report', cmds: [
+      { label: 'Rule Check', icon: 'log', side: 'log', title: 'Rule Check · 작업 이력' },
+      { label: 'Support 정보', icon: 'info', side: 'info', title: 'SCTN · Ancillary · NC 정보' },
+      { label: 'Fit / Gap', icon: 'fitgap', side: 'fitgap' }
+    ]}
+  ],
+  treeHint: () => '',
+  tree: () => {
+    const pipes = [...document.querySelectorAll('#pipeList .pipe')].map(el => ({
+      key: 'p:' + el.querySelector('.nm').textContent,
+      label: el.querySelector('.nm').textContent,
+      meta: el.querySelector('.tag').textContent,
+      swatch: el.querySelector('.sw').style.background,
+      sel: el.classList.contains('sel'),
+      cls: el.classList.contains('vol') ? 'ok' : '',
+      click: () => el.click()
+    }));
+    const sups = [...document.querySelectorAll('#supps button')].map(b => {
+      const stale = !!b.querySelector('.st.stale');
+      return { key: 's:' + b.textContent, label: b.textContent.trim(), icon: 'support', color: 'hl',
+        meta: stale ? '갱신 필요' : '', cls: stale ? 'warn' : '', sel: b.getAttribute('aria-pressed') === 'true', click: () => b.click() };
+    });
+    const area = (document.getElementById('hudArea') || {}).textContent || '';
+    return [{ key: 'root', label: 'HWO_ER_Piping_SupportDemo A.1', icon: 'prod', color: 'prod', kids: [
+      { key: 'area', label: 'Support Area', icon: 'rule', color: 'ok', meta: area.split(' · ')[0],
+        click: api => api.run(api.cfg.sections[1].cmds[0]) },
+      { key: 'pipes', label: `Piping (${pipes.length})`, icon: 'folder', color: 'folder', kids: pipes },
+      { key: 'sups', label: `Supports (${sups.length})`, icon: 'folder', color: 'folder',
+        kids: sups.length ? sups : [{ key: 'none', label: '생성된 Support 없음', cls: 'empty', icon: '' }] }
+    ]}];
+  }
+});
+
+</script>
+</body>
+</html>

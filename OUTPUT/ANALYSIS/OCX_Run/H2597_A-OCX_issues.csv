@@ -1,0 +1,52 @@
+﻿severity,code,object,message,line
+WARN,W080,PrincipalParticulars,BlockCoefficient = 0 (미입력),
+WARN,W080,PrincipalParticulars,DesignSpeed = 0 (미입력),
+WARN,W013,793675dd-634b-90bf-eccf-d37f9b147d7f,GUIDRef가 9개 요소에서 중복,
+WARN,W012,S:9JQQ844CFC/A_DKSK_TUG_B1_P,refType 불일치: Stiffener → <EdgeReinforcement>,58481
+WARN,W070,Material E,"grade 속성 ""A""이 이름 ""E""과 다름 → 3DX 재질 매핑은 name 기준 권장",250241
+WARN,W050,Hole2D HRM850X2000X15X0,형식 Contour — 표준 Opening이 아님 (v02: Contour Opening),250754
+WARN,W060,(326 / 326 panels),functionType이 UNDEFINED → Panel 분류는 Description으로 합니다,
+WARN,W052,O:BL7JITJWNH/A_DKSG_NW1_X1.3_P,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C1120),151777
+WARN,W052,O:TQDAF0RCGJ/A_DKSG_NW1_X1_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C1120),161778
+WARN,W052,O:KWS4KHBZN8/A_DKSG_NW1_X1.1_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C1120),164050
+WARN,W052,O:MUKMM7LHXZ/A_DKSG_NW1_X1.1_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (400X600),164066
+WARN,W052,O:Q99VKJ002S/A_DKSG_NW1_X1.1_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (400X600),164074
+WARN,W052,O:W0CJJ1Y6QO/A_DKSG_NW1_X1.1_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (400X600),164082
+WARN,W052,O:DJ5YVWCD7R/A_DKSG_NW1_X1.2_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C1120),166031
+WARN,W052,O:MLZEATXMLE/A_DKSG_NW1_X1.2_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C450),166039
+WARN,W052,O:BL7JITJWNH/A_DKSG_NW1_X1.3_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C1120),167420
+WARN,W052,O:Y1BK4UBDGX/A_DKSG_NW1_X.2_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C1120),185357
+WARN,W052,O:63BPZRU2OV/A_DKSG_NW1_X.3_S,Opening 중심이 같은 Panel의 어느 Plate 위에도 없음 (C1120),187556
+WARN,W026,P:P6/A_DKSG,"면적 불일치: 외곽 92.03 − Opening 4.16 = 87.86 m², OCX NetArea 73.78 m² (+19.1%) → OCX에 없는 개구부/Cut 추정",32281
+WARN,W026,P:P4/A_DKSG_NW1_Y6_S,"면적 불일치: 외곽 1.63 − Opening 0.00 = 1.63 m², OCX NetArea 1.49 m² (+9.4%) → OCX에 없는 개구부/Cut 추정",64506
+WARN,W026,P:P4/A_DKSG_NW1_Y6_P,"면적 불일치: 외곽 1.63 − Opening 0.00 = 1.63 m², OCX NetArea 1.49 m² (+9.4%) → OCX에 없는 개구부/Cut 추정",66688
+WARN,W026,P:P2/A_DKSG_NW1_X1.3_P,"면적 불일치: 외곽 3.29 − Opening 0.50 = 2.79 m², OCX NetArea 2.55 m² (+9.6%) → OCX에 없는 개구부/Cut 추정",150909
+WARN,W026,P:P2/A_DKSG_NW1_X1.2_P,"면적 불일치: 외곽 5.44 − Opening 1.74 = 3.71 m², OCX NetArea 4.28 m² (-13.4%)",152414
+WARN,W026,P:P1/A_DKSG_NW1_X1.1_P,"면적 불일치: 외곽 7.83 − Opening 2.19 = 5.64 m², OCX NetArea 6.44 m² (-12.5%)",154168
+WARN,W026,P:P2/A_DKSG_NW1_X1_P,"면적 불일치: 외곽 9.52 − Opening 1.96 = 7.56 m², OCX NetArea 8.06 m² (-6.2%)",156654
+WARN,W026,P:P2/A_DKSG_NW1_X1_S,"면적 불일치: 외곽 9.52 − Opening 1.18 = 8.34 m², OCX NetArea 7.85 m² (+6.2%) → OCX에 없는 개구부/Cut 추정",159188
+WARN,W026,P:P1/A_DKSG_NW1_X1.1_S,"면적 불일치: 외곽 7.83 − Opening 0.66 = 7.17 m², OCX NetArea 6.38 m² (+12.5%) → OCX에 없는 개구부/Cut 추정",162315
+WARN,W026,P:P2/A_DKSG_NW1_X1.2_S,"면적 불일치: 외곽 5.44 − Opening 0.59 = 4.85 m², OCX NetArea 4.28 m² (+13.3%) → OCX에 없는 개구부/Cut 추정",164782
+WARN,W026,P:P2/A_DKSG_NW1_X1.3_S,"면적 불일치: 외곽 3.29 − Opening 0.50 = 2.79 m², OCX NetArea 2.55 m² (+9.6%) → OCX에 없는 개구부/Cut 추정",166552
+WARN,W026,P:P1/A_DKSG_NW1_X.2_P,"면적 불일치: 외곽 7.98 − Opening 1.19 = 6.79 m², OCX NetArea 7.37 m² (-7.9%)",178779
+WARN,W026,P:P4/A_DKSG_NW1_X.2_P,"면적 불일치: 외곽 1.38 − Opening 0.00 = 1.38 m², OCX NetArea 1.29 m² (+6.7%) → OCX에 없는 개구부/Cut 추정",179731
+WARN,W026,P:P1/A_DKSG_NW1_X.3_P,"면적 불일치: 외곽 7.33 − Opening 1.58 = 5.75 m², OCX NetArea 6.33 m² (-9.2%)",181029
+WARN,W026,P:P4/A_DKSG_NW1_X.3_P,"면적 불일치: 외곽 1.18 − Opening 0.00 = 1.18 m², OCX NetArea 1.09 m² (+7.9%) → OCX에 없는 개구부/Cut 추정",181963
+WARN,W026,P:P1/A_DKSG_NW1_X.2_S,"면적 불일치: 외곽 7.98 − Opening 0.00 = 7.98 m², OCX NetArea 7.58 m² (+5.3%) → OCX에 없는 개구부/Cut 추정",183623
+WARN,W026,P:P4/A_DKSG_NW1_X.2_S,"면적 불일치: 외곽 1.38 − Opening 0.00 = 1.38 m², OCX NetArea 1.29 m² (+6.7%) → OCX에 없는 개구부/Cut 추정",184575
+WARN,W026,P:P1/A_DKSG_NW1_X.3_S,"면적 불일치: 외곽 7.33 − Opening 0.59 = 6.74 m², OCX NetArea 6.33 m² (+6.4%) → OCX에 없는 개구부/Cut 추정",185850
+WARN,W026,P:P4/A_DKSG_NW1_X.3_S,"면적 불일치: 외곽 1.18 − Opening 0.16 = 1.02 m², OCX NetArea 0.94 m² (+9.2%) → OCX에 없는 개구부/Cut 추정",186784
+WARN,W026,P:P1/A_DKSG_4WB1_X3_S,"면적 불일치: 외곽 24.27 − Opening 0.00 = 24.27 m², OCX NetArea 16.24 m² (+49.4%) → OCX에 없는 개구부/Cut 추정",233041
+WARN,W026,P:P1/A_DKSG_4WB1_X3_P,"면적 불일치: 외곽 24.27 − Opening 0.00 = 24.27 m², OCX NetArea 16.24 m² (+49.4%) → OCX에 없는 개구부/Cut 추정",233977
+WARN,W026,P:P1/A_DKSG_4WEB1_X2_S,"면적 불일치: 외곽 30.99 − Opening 0.30 = 30.69 m², OCX NetArea 16.54 m² (+85.6%) → OCX에 없는 개구부/Cut 추정",236922
+WARN,W026,P:P1/A_DKSG_4WEB1_X2_P,"면적 불일치: 외곽 30.99 − Opening 0.30 = 30.69 m², OCX NetArea 16.54 m² (+85.6%) → OCX에 없는 개구부/Cut 추정",238125
+WARN,W026,P:P1/A_DKSG_2WB1_X1_S,"면적 불일치: 외곽 20.10 − Opening 0.30 = 19.80 m², OCX NetArea 15.26 m² (+29.7%) → OCX에 없는 개구부/Cut 추정",242000
+WARN,W026,P:P1/A_DKSG_2WB1_X1_P,"면적 불일치: 외곽 20.10 − Opening 0.30 = 19.80 m², OCX NetArea 15.26 m² (+29.7%) → OCX에 없는 개구부/Cut 추정",243006
+INFO,I022,P:P1/A_DKUP_BX1,곡판/꺾인 판 (평면 편차 12.6 mm) → 곡면 Support 필요,40790
+INFO,I022,P:P1/A_DKUP_BX1_Y4_P,곡판/꺾인 판 (평면 편차 576.3 mm) → 곡면 Support 필요,75281
+INFO,I022,P:P1/A_DKUP_BX1_Y4_S,곡판/꺾인 판 (평면 편차 576.3 mm) → 곡면 Support 필요,75493
+INFO,I022,P:P1/A_SKG_P,곡판/꺾인 판 (평면 편차 859.5 mm) → 곡면 Support 필요,106536
+INFO,I022,P:P1/A_SKG_S,곡판/꺾인 판 (평면 편차 859.5 mm) → 곡면 Support 필요,107666
+INFO,I022,P:P1/A_SKG_BB_P,곡판/꺾인 판 (평면 편차 447.8 mm) → 곡면 Support 필요,115579
+INFO,I022,P:P1/A_SKG_BB_S,곡판/꺾인 판 (평면 편차 447.8 mm) → 곡면 Support 필요,116258
+INFO,I091,SlotParameters,109개 — v01에서 해석하지 않음 (v02 이후),

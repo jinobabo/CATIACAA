@@ -1,0 +1,746 @@
+[
+ {
+  "uc": "OUT-078",
+  "step": 1,
+  "screen": "OUT-078_1.jpg",
+  "state": "OUT-078 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-078",
+  "step": 2,
+  "screen": "OUT-078_2.jpg",
+  "state": "OUT-078 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-078",
+  "step": 3,
+  "screen": "OUT-078_3.jpg",
+  "state": "OUT-078 실행 결과 · 3D 모델 · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-078",
+  "step": 4,
+  "screen": "OUT-078_4.jpg",
+  "state": "OUT-117 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-078",
+  "step": 5,
+  "screen": "OUT-078_5.jpg",
+  "state": "OUT-117 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-109",
+  "step": 1,
+  "screen": "OUT-109_1.jpg",
+  "state": "OUT-109 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-109",
+  "step": 2,
+  "screen": "OUT-109_2.jpg",
+  "state": "OUT-109 입력 (실행 전) · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-109",
+  "step": 3,
+  "screen": "OUT-109_3.jpg",
+  "state": "OUT-109 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-109",
+  "step": 4,
+  "screen": "OUT-109_4.jpg",
+  "state": "OUT-109 실행 결과 · 3D 모델 · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-109",
+  "step": 5,
+  "screen": "OUT-109_5.jpg",
+  "state": "OUT-109 실행 결과 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-110",
+  "step": 1,
+  "screen": "OUT-110_1.jpg",
+  "state": "OUT-110 입력 (실행 전) · 3D 모델 · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-110",
+  "step": 2,
+  "screen": "OUT-110_2.jpg",
+  "state": "OUT-110 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-110",
+  "step": 3,
+  "screen": "OUT-110_3.jpg",
+  "state": "OUT-110 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-110",
+  "step": 4,
+  "screen": "OUT-110_4.jpg",
+  "state": "OUT-110 실행 결과 · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-110",
+  "step": 5,
+  "screen": "OUT-110_5.jpg",
+  "state": "OUT-110 특정 간격 수정 후 재실행 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-111",
+  "step": 1,
+  "screen": "OUT-111_1.jpg",
+  "state": "OUT-111 입력 (실행 전) · 3D 모델 · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-111",
+  "step": 2,
+  "screen": "OUT-111_2.jpg",
+  "state": "OUT-111 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-111",
+  "step": 3,
+  "screen": "OUT-111_3.jpg",
+  "state": "OUT-111 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-111",
+  "step": 4,
+  "screen": "OUT-111_4.jpg",
+  "state": "OUT-111 실행 결과 · 3D 모델 · 벽 투시 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-111",
+  "step": 5,
+  "screen": "OUT-111_5.jpg",
+  "state": "OUT-111 실행 결과 · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-111",
+  "step": 6,
+  "screen": "OUT-111_6.jpg",
+  "state": "OUT-111 실행 결과 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-113",
+  "step": 1,
+  "screen": "OUT-113_1.jpg",
+  "state": "OUT-113 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-113",
+  "step": 2,
+  "screen": "OUT-113_2.jpg",
+  "state": "OUT-113 입력 (실행 전) · 3D 모델 · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-113",
+  "step": 3,
+  "screen": "OUT-113_3.jpg",
+  "state": "OUT-113 입력 (실행 전) · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-113",
+  "step": 4,
+  "screen": "OUT-113_4.jpg",
+  "state": "OUT-113 실행 결과 · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-113",
+  "step": 5,
+  "screen": "OUT-113_5.jpg",
+  "state": "OUT-113 Symbol → Wireline 재변환 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-114",
+  "step": 1,
+  "screen": "OUT-114_1.jpg",
+  "state": "OUT-114 입력 (실행 전) · 2D 도면 (Plan) · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-114",
+  "step": 2,
+  "screen": "OUT-114_2.jpg",
+  "state": "OUT-114 실행 결과 · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-114",
+  "step": 3,
+  "screen": "OUT-114_3.jpg",
+  "state": "OUT-114 실행 결과 · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-114",
+  "step": 4,
+  "screen": "OUT-114_4.jpg",
+  "state": "OUT-114 실행 결과 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-114",
+  "step": 5,
+  "screen": "OUT-114_5.jpg",
+  "state": "OUT-114 실행 결과 · 2D 도면 (Plan) · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-114",
+  "step": 6,
+  "screen": "OUT-114_6.jpg",
+  "state": "OUT-114 실행 결과 · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-115",
+  "step": 1,
+  "screen": "OUT-115_1.jpg",
+  "state": "OUT-115 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-115",
+  "step": 2,
+  "screen": "OUT-115_2.jpg",
+  "state": "OUT-115 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-115",
+  "step": 3,
+  "screen": "OUT-115_3.jpg",
+  "state": "OUT-115 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-115",
+  "step": 4,
+  "screen": "OUT-115_4.jpg",
+  "state": "OUT-115 실행 결과 · 2D 도면 (Mast 방진검토) · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-115",
+  "step": 5,
+  "screen": "OUT-115_5.jpg",
+  "state": "OUT-115 실행 결과 · 2D 도면 (Mast 방진검토) · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-116",
+  "step": 1,
+  "screen": "OUT-116_1.jpg",
+  "state": "OUT-116 입력 (실행 전) · 3D 모델 · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-116",
+  "step": 2,
+  "screen": "OUT-116_2.jpg",
+  "state": "OUT-116 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-116",
+  "step": 3,
+  "screen": "OUT-116_3.jpg",
+  "state": "OUT-116 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-116",
+  "step": 4,
+  "screen": "OUT-116_4.jpg",
+  "state": "OUT-116 실행 결과 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-117",
+  "step": 1,
+  "screen": "OUT-117_1.jpg",
+  "state": "OUT-117 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-117",
+  "step": 2,
+  "screen": "OUT-117_2.jpg",
+  "state": "OUT-117 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-117",
+  "step": 3,
+  "screen": "OUT-117_3.jpg",
+  "state": "OUT-117 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-117",
+  "step": 4,
+  "screen": "OUT-117_4.jpg",
+  "state": "OUT-117 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 2,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-117",
+  "step": 5,
+  "screen": "OUT-117_5.jpg",
+  "state": "OUT-117 실행 결과 · 3D 모델 · 작업 이력 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-118",
+  "step": 1,
+  "screen": "OUT-118_1.jpg",
+  "state": "OUT-118 입력 (실행 전) · 3D 모델 · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-118",
+  "step": 2,
+  "screen": "OUT-118_2.jpg",
+  "state": "OUT-118 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 2,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-118",
+  "step": 3,
+  "screen": "OUT-118_3.jpg",
+  "state": "OUT-118 입력 (실행 전) · 2D 도면 (Window Front) · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-118",
+  "step": 4,
+  "screen": "OUT-118_4.jpg",
+  "state": "OUT-118 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 0.76
+ },
+ {
+  "uc": "OUT-118",
+  "step": 5,
+  "screen": "OUT-118_5.jpg",
+  "state": "OUT-118 실행 결과 · 2D 도면 (Window Front) · 작업 이력 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-119",
+  "step": 1,
+  "screen": "OUT-119_1.jpg",
+  "state": "OUT-119 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-119",
+  "step": 2,
+  "screen": "OUT-119_2.jpg",
+  "state": "OUT-119 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-119",
+  "step": 3,
+  "screen": "OUT-119_3.jpg",
+  "state": "OUT-119 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-119",
+  "step": 4,
+  "screen": "OUT-119_4.jpg",
+  "state": "OUT-119 실행 결과 · 3D 모델 · 벽 투시 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-119",
+  "step": 5,
+  "screen": "OUT-119_5.jpg",
+  "state": "OUT-119 실행 결과 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-120",
+  "step": 1,
+  "screen": "OUT-120_1.jpg",
+  "state": "OUT-120 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-120",
+  "step": 2,
+  "screen": "OUT-120_2.jpg",
+  "state": "OUT-120 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-120",
+  "step": 3,
+  "screen": "OUT-120_3.jpg",
+  "state": "OUT-120 입력 (실행 전) · 3D 모델 · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-120",
+  "step": 4,
+  "screen": "OUT-120_4.jpg",
+  "state": "OUT-120 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-120",
+  "step": 5,
+  "screen": "OUT-120_5.jpg",
+  "state": "OUT-120 실행 결과 · 3D 모델 · 작업 이력 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-121",
+  "step": 1,
+  "screen": "OUT-121_1.jpg",
+  "state": "OUT-121 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-121",
+  "step": 2,
+  "screen": "OUT-121_2.jpg",
+  "state": "OUT-121 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 2,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-121",
+  "step": 3,
+  "screen": "OUT-121_3.jpg",
+  "state": "OUT-121 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-121",
+  "step": 4,
+  "screen": "OUT-121_4.jpg",
+  "state": "OUT-121 실행 결과 · 3D 모델 · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-121",
+  "step": 5,
+  "screen": "OUT-121_5.jpg",
+  "state": "OUT-121 실행 결과 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-122",
+  "step": 1,
+  "screen": "OUT-122_1.jpg",
+  "state": "OUT-122 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-122",
+  "step": 2,
+  "screen": "OUT-122_2.jpg",
+  "state": "OUT-122 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-122",
+  "step": 3,
+  "screen": "OUT-122_3.jpg",
+  "state": "OUT-122 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-122",
+  "step": 4,
+  "screen": "OUT-122_4.jpg",
+  "state": "OUT-122 실행 결과 · 3D 모델 · 벽 투시 · Command Dialog · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-123",
+  "step": 1,
+  "screen": "OUT-123_1.jpg",
+  "state": "OUT-123 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-123",
+  "step": 2,
+  "screen": "OUT-123_2.jpg",
+  "state": "OUT-123 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-123",
+  "step": 3,
+  "screen": "OUT-123_3.jpg",
+  "state": "OUT-123 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-123",
+  "step": 4,
+  "screen": "OUT-123_4.jpg",
+  "state": "OUT-123 실행 결과 · 3D 모델 · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-123",
+  "step": 5,
+  "screen": "OUT-123_5.jpg",
+  "state": "OUT-123 실행 결과 · 3D 모델 · Command Dialog · 작업 이력 패널",
+  "ref_pics": 2,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-124",
+  "step": 1,
+  "screen": "OUT-124_1.jpg",
+  "state": "OUT-124 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-124",
+  "step": 2,
+  "screen": "OUT-124_2.jpg",
+  "state": "OUT-124 입력 (실행 전) · 3D 모델 · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-124",
+  "step": 3,
+  "screen": "OUT-124_3.jpg",
+  "state": "OUT-124 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-124",
+  "step": 4,
+  "screen": "OUT-124_4.jpg",
+  "state": "OUT-124 실행 결과 · 3D 모델 · Command Dialog · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-125",
+  "step": 1,
+  "screen": "OUT-125_1.jpg",
+  "state": "OUT-125 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-125",
+  "step": 2,
+  "screen": "OUT-125_2.jpg",
+  "state": "OUT-125 입력 (실행 전) · 3D 모델 · Command Dialog · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-125",
+  "step": 3,
+  "screen": "OUT-125_3.jpg",
+  "state": "OUT-125 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-125",
+  "step": 4,
+  "screen": "OUT-125_4.jpg",
+  "state": "OUT-125 실행 결과 · 3D 모델 · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-126",
+  "step": 1,
+  "screen": "OUT-126_1.jpg",
+  "state": "OUT-126 입력 (실행 전) · 3D 모델 · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-126",
+  "step": 2,
+  "screen": "OUT-126_2.jpg",
+  "state": "OUT-126 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-126",
+  "step": 3,
+  "screen": "OUT-126_3.jpg",
+  "state": "OUT-126 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 2,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-126",
+  "step": 4,
+  "screen": "OUT-126_4.jpg",
+  "state": "OUT-126 실행 결과 · 3D 모델 · Command Dialog · 작업 이력 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-126",
+  "step": 5,
+  "screen": "OUT-126_5.jpg",
+  "state": "OUT-126 실행 결과 · 2D 도면 (Plan) · 결과 패널",
+  "ref_pics": 2,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-127",
+  "step": 1,
+  "screen": "OUT-127_1.jpg",
+  "state": "OUT-127 입력 (실행 전) · 3D 모델 · Fit/Gap 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-127",
+  "step": 2,
+  "screen": "OUT-127_2.jpg",
+  "state": "OUT-127 입력 (실행 전) · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-127",
+  "step": 3,
+  "screen": "OUT-127_3.jpg",
+  "state": "OUT-127 실행 결과 · 3D 모델 · Command Dialog · 결과 패널",
+  "ref_pics": 1,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-127",
+  "step": 4,
+  "screen": "OUT-127_4.jpg",
+  "state": "OUT-127 실행 결과 · 2D 도면 (Visibility Section) · 결과 패널",
+  "ref_pics": 2,
+  "text_scale": 1.0
+ },
+ {
+  "uc": "OUT-127",
+  "step": 5,
+  "screen": "OUT-127_5.jpg",
+  "state": "OUT-127 실행 결과 · 2D 도면 (Plan) · 작업 이력 패널",
+  "ref_pics": 0,
+  "text_scale": 1.0
+ }
+]
